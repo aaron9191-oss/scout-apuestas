@@ -1,0 +1,103 @@
+# Analizador previo de partidos con contexto y valor (1X2) — versión web que se actualiza sola
+
+## LO MÁS FÁCIL: página web automática (sin instalar nada)
+
+GitHub ejecuta el programa cada 4 horas, busca noticias de todo el mundo y publica una página web con **solo los
+partidos seleccionados** y el "por qué" de cada uno. Funciona aunque tu computadora esté apagada y no depende de Claude.
+Es gratis (repositorio público + GitHub Pages + GitHub Actions).
+
+**Pasos (una sola vez, ~10 minutos):**
+1. Entra a https://github.com (crea una cuenta gratis si no tienes) → botón **New repository** → nombre `scout-apuestas`,
+   marca **Public** → **Create repository**.
+2. En ese repositorio: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+3. Descomprime el zip, vuelve al repositorio → **Add file → Upload files** → arrastra TODO el contenido de la carpeta
+   (incluida la carpeta `.github`) → **Commit changes**.
+   - Si `.github` no se sube (algunos sistemas ocultan las carpetas con punto): **Add file → Create new file**, escribe como
+     nombre `.github/workflows/actualizar.yml`, pega el contenido de `actualizar_workflow_COPIA.yml.txt` y confirma.
+4. Pestaña **Actions** → **Actualizar página** → **Run workflow** (la primera vez tarda 2-6 minutos).
+5. Tu página queda en `https://TU_USUARIO.github.io/scout-apuestas/` y se actualiza sola cada 4 horas.
+
+**Opcional (mejor lectura de noticias, también gratis): Gemini**
+1. Entra a https://aistudio.google.com/apikey → **Create API key** (plan gratuito, no pide tarjeta).
+2. En tu repositorio: **Settings → Secrets and variables → Actions → New repository secret** → nombre `GEMINI_API_KEY`,
+   valor = la clave. Listo: la clave queda como secreto (no se ve en el código ni en la página).
+3. Sin clave, o si se agota el cupo del día, el programa vuelve solo a la lectura por palabras clave y la página sigue
+   funcionando (arriba de la página dice qué modo se usó). El cupo diario se reinicia a medianoche hora del Pacífico.
+
+**Qué hace con las noticias:** busca los titulares de cada equipo en Google News (ediciones en inglés, español, portugués,
+italiano, alemán y francés + la edición local de la liga) y en GDELT. Con Gemini los lee en cualquier idioma, decide si
+hablan de una baja, un técnico nuevo, una crisis, etc., y los resume en español. Cada titular usado aparece enlazado.
+
+**Cambiar la frecuencia o los filtros:** edita `.github/workflows/actualizar.yml` (línea `cron`) o crea un `config.json`
+(ver más abajo). Si pasan semanas sin que GitHub ejecute nada, entra a Actions y pulsa **Run workflow**.
+
+Probar en tu PC (opcional): `pip install -r requirements.txt` y `python main.py --web` → abre `docs/index.html`.
+
+---
+## Uso por consola (versión original)
+
+Programa en Python que, antes del pitazo inicial, busca partidos próximos y evalúa 30 contextos previos
+(rachas, calendario, tabla, localía/altura/clima, noticias de plantel y técnicos, H2H y estilos). Luego
+los cruza con cuotas referenciales 1X2 de fuentes públicas y muestra **solo** los partidos seleccionados,
+con la explicación de por qué se eligió cada uno.
+
+## Archivos
+| Archivo | Función |
+|---|---|
+| `scraper.py` | Fuentes sin API key: ESPN (partidos, resultados, copas, tabla, H2H, noticias, cuotas), football-data.co.uk (cuotas y resultados de respaldo), Open-Meteo (clima). Reintentos, caché, fallback y modo respaldo. |
+| `context_engine.py` | Las 30 reglas con pesos configurables, el Context Score y las explicaciones en lenguaje natural. |
+| `value_calculator.py` | Probabilidad implícita y justa (sin margen), ajuste conservador por contexto, Edge, EV y Kelly referencial. |
+| `storage_and_logger.py` | `logs/errores.log`, historial `data/historial_partidos.json/.csv` sin alertas duplicadas. |
+| `main.py` | Corrida única o bucle, fichas en consola, `reporte_partidos.csv/.json`. |
+| `config.py` | Valores por defecto. En la primera corrida se crea `config.json` para que edites pesos y umbrales. |
+
+## Instalación (Python 3.9 o superior)
+```bash
+cd scout_apuestas
+python -m venv .venv
+# Windows: .venv\Scripts\activate      Linux/Mac: source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+## Uso
+```bash
+python main.py                                     # corrida única
+python main.py --loop --intervalo-minutos 60       # bucle automático (Ctrl+C para salir)
+python main.py --dias 2 --ligas per.1,eng.1        # ventana y ligas específicas
+python main.py --offline                           # prueba sin red (caché o datos DEMO)
+python main.py --verbose                           # más detalle en consola
+```
+Códigos de liga: `eng.1 esp.1 ita.1 ger.1 fra.1 per.1 arg.1 bra.1 mex.1 uefa.champions conmebol.libertadores`.
+
+## Dejarlo corriendo solo
+- **Windows (Programador de tareas):** Crear tarea básica, desencadenador "Al iniciar sesión". Acción "Iniciar programa":
+  `C:\ruta\scout_apuestas\.venv\Scripts\python.exe`, argumentos `main.py --loop --intervalo-minutos 60`,
+  "Iniciar en" `C:\ruta\scout_apuestas`.
+- **Linux/Mac (cron, una corrida por hora):** `crontab -e` y agrega
+  `5 * * * * cd /ruta/scout_apuestas && .venv/bin/python main.py >> logs/cron.log 2>&1`
+- **En segundo plano:** `nohup .venv/bin/python main.py --loop --intervalo-minutos 60 > logs/salida.log 2>&1 &`
+
+## Ajustes útiles (`config.json`)
+- `seleccion`: EV mínimo, edge mínimo, Context Score mínimo, contextos a favor, rango de cuotas. Si no aparecen
+  partidos, puedes bajar `ev_minimo_pct` o `context_score_minimo`. El filtro es exigente a propósito.
+- `valor.beta_contexto` y `valor.max_ajuste_pp`: cuánto puede mover el contexto la probabilidad (tope por resultado).
+- `reglas.<codigo>.peso` / `activa`: peso o apagado de cada contexto. `umbrales`: rachas, días, km, altura, etc.
+- `clasicos`, `estadios_sinteticos`, `ciudades_extra`, `palabras_clave`: personalización del entorno y de noticias.
+
+## Datos que la fuente no publica
+Edita `data/contextos_manuales.json` (se crea en la primera corrida) para cargar lesiones, técnico nuevo,
+problemas de pagos, sanciones o la urgencia por la tabla acumulada (Perú y Argentina definen el descenso por
+acumulado/promedios, que la fuente no trae).
+
+## Límites honestos
+- Las cuotas son referenciales (proveedor que publique ESPN, o football-data). Compara siempre con tu casa.
+- Las reglas de noticias leen titulares en inglés/español con palabras clave: son una señal heurística.
+- El ajuste por contexto es una estimación conservadora, no una garantía. Apuesta con responsabilidad.
+
+## Archivos nuevos de la versión web
+| Archivo | Función |
+|---|---|
+| `noticias_global.py` | Titulares de todo el mundo (Google News RSS multi-idioma + GDELT), con caché. |
+| `gemini_news.py` | Lectura opcional con Gemini (clave gratis): etiqueta y resume en español; elige solo el modelo disponible; caché de lecturas. |
+| `sitio_web.py` | Genera `docs/index.html` y `docs/datos.json`. |
+| `.github/workflows/actualizar.yml` | Programa de GitHub Actions: ejecuta, guarda historial y publica en GitHub Pages. |

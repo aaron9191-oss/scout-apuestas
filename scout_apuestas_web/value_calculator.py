@@ -1,0 +1,161 @@
+"""
+value_calculator.py
+-------------------
+Cálculos de valor sobre cuotas 1X2:
+
+  1. Probabilidad implícita (1 / cuota) y margen de la casa (overround).
+  2. Probabilidad justa quitando el margen (método de potencia o proporcional).
+  3. Ajuste CONSERVADOR según el Context Score de cada resultado:
+        p_aj ∝ p_justa · exp(beta · factor_completitud · score / 100)
+     con tope de ±max_ajuste_pp puntos porcentuales por resultado y
+     renormalización para que las tres probabilidades sumen 100 %.
+  4. Edge (pp) = p_ajustada − p_implícita   ·   EV = p_ajustada · cuota − 1
+  5. Fracción de Kelly referencial (1/4 de Kelly por defecto, con tope).
+
+Sin contexto a favor, el EV de cualquier resultado es negativo (el margen de la
+casa juega en contra): solo aparece valor cuando los contextos empujan lo
+suficiente en una dirección. Es una estimación heurística, no una garantía.
+"""
+import math
+
+RESULTADOS = ("local", "empate", "visitante")
+
+
+def cuotas_completas(cuotas):
+    if not isinstance(cuotas, dict):
+        return False
+    try:
+        return all(float(cuotas.get(r) or 0) > 1.0 for r in RESULTADOS)
+    except (TypeError, ValueError):
+        return False
+
+
+def probabilidades_implicitas(cuotas):
+    return {r: 1.0 / float(cuotas[r]) for r in RESULTADOS}
+
+
+def overround(cuotas):
+    return sum(probabilidades_implicitas(cuotas).values()) - 1.0
+
+
+def quitar_margen(cuotas, metodo="potencia"):
+    """Probabilidades justas (suman 1). 'potencia' reparte el margen de forma no
+    lineal (más margen en los resultados poco probables, sesgo favorito-sorpresa)."""
+    imp = probabilidades_implicitas(cuotas)
+    suma = sum(imp.values())
+    if metodo == "proporcional" or suma <= 1.0:
+        return {r: imp[r] / suma for r in RESULTADOS}
+    bajo, alto = 1.0, 6.0
+    for _ in range(100):
+        k = (bajo + alto) / 2
+        total = sum(p ** k for p in imp.values())
+        if total > 1.0:
+            bajo = k
+        else:
+            alto = k
+    k = (bajo + alto) / 2
+    justas = {r: imp[r] ** k for r in RESULTADOS}
+    s = sum(justas.values())
+    return {r: v / s for r, v in justas.items()}
+
+
+def ajustar_por_contexto(p_justa, scores, completitud, cfg_valor):
+    beta = float(cfg_valor.get("beta_contexto", 0.6))
+    tope = float(cfg_valor.get("max_ajuste_pp", 5.0)) / 100.0
+    factor = 0.5 + 0.5 * max(0.0, min(1.0, float(completitud or 0)))
+    bruto = {r: p_justa[r] * math.exp(beta * factor * float(scores.get(r, 0.0)) / 100.0) for r in RESULTADOS}
+    s = sum(bruto.values())
+    p = {r: v / s for r, v in bruto.items()}
+    for _ in range(10):
+        p = {r: min(max(p[r], p_justa[r] - tope), p_justa[r] + tope) for r in RESULTADOS}
+        s = sum(p.values())
+        p = {r: max(1e-6, v / s) for r, v in p.items()}
+        if all(abs(p[r] - p_justa[r]) <= tope + 1e-9 for r in RESULTADOS):
+            break
+    return p, factor
+
+
+def kelly(prob, cuota, fraccion=0.25, tope_pct=3.0):
+    if cuota <= 1.0:
+        return 0.0
+    f = (prob * cuota - 1.0) / (cuota - 1.0)
+    return round(max(0.0, min(f * fraccion * 100.0, tope_pct)), 2)
+
+
+def calcular_valor(partido, evaluacion, cfg):
+    """Devuelve el detalle de valor por resultado o None si no hay cuotas válidas."""
+    cuotas = partido.get("cuotas")
+    if not cuotas_completas(cuotas):
+        return None
+    cfg_valor = cfg.get("valor", {})
+    metodo = cfg_valor.get("metodo_margen", "potencia")
+    imp = probabilidades_implicitas(cuotas)
+    justas = quitar_margen(cuotas, metodo)
+    ajustadas, factor = ajustar_por_contexto(justas, evaluacion.get("scores", {}), evaluacion.get("completitud", 0), cfg_valor)
+    resultados = {}
+    for r in RESULTADOS:
+        c = float(cuotas[r])
+        pa = ajustadas[r]
+        resultados[r] = {
+            "cuota": round(c, 3),
+            "p_implicita": round(imp[r] * 100, 2),
+            "p_justa": round(justas[r] * 100, 2),
+            "p_ajustada": round(pa * 100, 2),
+            "cuota_justa": round(1.0 / pa, 3),
+            "edge_pp": round((pa - imp[r]) * 100, 2),
+            "ev_pct": round((pa * c - 1.0) * 100, 2),
+            "kelly_pct": kelly(pa, c, float(cfg_valor.get("fraccion_kelly", 0.25)), float(cfg_valor.get("kelly_max_pct", 3.0))),
+        }
+    return {"overround_pct": round(overround(cuotas) * 100, 2), "metodo": metodo,
+            "factor_completitud": round(factor, 3), "fuente": cuotas.get("fuente", "desconocida"),
+            "resultados": resultados}
+
+
+def seleccionar(valor, evaluacion, cfg):
+    """Elige el resultado con mayor EV que cumpla todos los criterios.
+    Devuelve (resultado | None, motivo_texto)."""
+    crit = cfg.get("seleccion", {})
+    if valor is None:
+        return None, "sin cuotas 1X2 válidas"
+    if valor["overround_pct"] > float(crit.get("max_overround_pct", 12)):
+        return None, f"margen de la casa demasiado alto ({valor['overround_pct']:.1f}%)"
+    comp = float(evaluacion.get("completitud", 0))
+    if comp < float(crit.get("completitud_minima", 0.35)):
+        return None, f"datos insuficientes (completitud {comp * 100:.0f}%)"
+    candidatos, motivos = [], []
+    for r in RESULTADOS:
+        d = valor["resultados"][r]
+        score = float(evaluacion["scores"].get(r, 0))
+        a_favor = [a for a in evaluacion["activaciones"] if a["deltas"].get(r, 0) > 0]
+        fallas = []
+        if not (float(crit.get("cuota_min", 1.45)) <= d["cuota"] <= float(crit.get("cuota_max", 6.0))):
+            fallas.append("cuota fuera de rango")
+        if d["ev_pct"] < float(crit.get("ev_minimo_pct", 3.0)):
+            fallas.append(f"EV {d['ev_pct']:+.1f}%")
+        if d["edge_pp"] < float(crit.get("edge_minimo_pp", 1.5)):
+            fallas.append(f"edge {d['edge_pp']:+.1f}pp")
+        if score < float(crit.get("context_score_minimo", 12)):
+            fallas.append(f"score {score:+.1f}")
+        if len(a_favor) < int(crit.get("min_contextos_a_favor", 2)):
+            fallas.append(f"{len(a_favor)} contextos a favor")
+        if fallas:
+            motivos.append(f"{r}: " + ", ".join(fallas))
+        else:
+            candidatos.append((d["ev_pct"], score, r))
+    if not candidatos:
+        return None, "; ".join(motivos)
+    candidatos.sort(reverse=True)
+    return candidatos[0][2], "cumple todos los criterios"
+
+
+def doble_oportunidad(valor, seleccion, nombres):
+    """Alternativa conservadora: doble oportunidad con su cuota justa estimada."""
+    res = valor["resultados"]
+    if seleccion == "empate":
+        lado = "local" if res["local"]["p_ajustada"] >= res["visitante"]["p_ajustada"] else "visitante"
+    else:
+        lado = seleccion
+    etiqueta = "1X" if lado == "local" else "X2"
+    p = (res[lado]["p_ajustada"] + res["empate"]["p_ajustada"]) / 100.0
+    return (f"Doble oportunidad {etiqueta} ({nombres[lado]} o empate): probabilidad estimada {p * 100:.1f}%, "
+            f"cuota justa {1 / p:.2f}. Solo tiene valor si tu casa paga por encima de esa cifra.")
