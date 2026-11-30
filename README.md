@@ -2,8 +2,9 @@
 
 ## LO MÁS FÁCIL: página web automática (sin instalar nada)
 
-GitHub ejecuta el programa cada 4 horas, busca noticias de todo el mundo y publica una página web con **solo los
-partidos seleccionados** y el "por qué" de cada uno. Funciona aunque tu computadora esté apagada y no depende de Claude.
+GitHub ejecuta el programa cada hora, mira los próximos 15 días, busca noticias de todo el mundo y publica una página web con
+**solo los partidos seleccionados** y el "por qué" de cada uno. La página tiene cuatro pestañas: Selecciones (con filtros y una
+calculadora para tu cuota), Rendimiento (aciertos, ROI y CLV), Historial y Metodología. Funciona aunque tu computadora esté apagada y no depende de Claude.
 Es gratis (repositorio público + GitHub Pages + GitHub Actions).
 
 **Pasos (una sola vez, ~10 minutos):**
@@ -15,7 +16,7 @@ Es gratis (repositorio público + GitHub Pages + GitHub Actions).
    - Si `.github` no se sube (algunos sistemas ocultan las carpetas con punto): **Add file → Create new file**, escribe como
      nombre `.github/workflows/actualizar.yml`, pega el contenido de `actualizar_workflow_COPIA.yml.txt` y confirma.
 4. Pestaña **Actions** → **Actualizar página** → **Run workflow** (la primera vez tarda 2-6 minutos).
-5. Tu página queda en `https://TU_USUARIO.github.io/scout-apuestas/` y se actualiza sola cada 4 horas.
+5. Tu página queda en `https://TU_USUARIO.github.io/scout-apuestas/` y se actualiza sola cada hora.
 
 **Opcional (mejor lectura de noticias, también gratis): Gemini**
 1. Entra a https://aistudio.google.com/apikey → **Create API key** (plan gratuito, no pide tarjeta).
@@ -24,12 +25,23 @@ Es gratis (repositorio público + GitHub Pages + GitHub Actions).
 3. Sin clave, o si se agota el cupo del día, el programa vuelve solo a la lectura por palabras clave y la página sigue
    funcionando (arriba de la página dice qué modo se usó). El cupo diario se reinicia a medianoche hora del Pacífico.
 
+**Opcional: avisos al celular por Telegram (gratis)**
+1. En Telegram busca **@BotFather**, escribe `/newbot`, ponle nombre y copia el *token* que te da.
+2. Abre tu bot nuevo y escríbele cualquier mensaje. Luego entra a `https://api.telegram.org/bot<TU_TOKEN>/getUpdates`
+   y copia el número que aparece en `"chat":{"id":...}`.
+3. En GitHub, **Settings → Secrets and variables → Actions → New repository secret**: crea `TELEGRAM_BOT_TOKEN` (el token)
+   y `TELEGRAM_CHAT_ID` (el número). Te avisará cuando salga una selección nueva y cuando se resuelva (ganada/perdida).
+
+**Seguimiento de resultados:** cada selección se guarda una sola vez con la cuota del momento. Antes del partido se sigue su
+cuota (CLV) y, al terminar, se consulta el resultado a los 90 minutos en ESPN. Con pocas selecciones los aciertos y el ROI
+no son concluyentes; la propia página lo avisa. Se guarda en `data/seguimiento.json`.
+
 **Qué hace con las noticias:** busca los titulares de cada equipo en Google News (ediciones en inglés, español, portugués,
 italiano, alemán y francés + la edición local de la liga) y en GDELT. Con Gemini los lee en cualquier idioma, decide si
 hablan de una baja, un técnico nuevo, una crisis, etc., y los resume en español. Cada titular usado aparece enlazado.
 
 **Cambiar la frecuencia o los filtros:** edita `.github/workflows/actualizar.yml` (línea `cron`) o crea un `config.json`
-(ver más abajo). Si pasan semanas sin que GitHub ejecute nada, entra a Actions y pulsa **Run workflow**.
+(ver más abajo). Los días hacia adelante se cambian con `"sitio": {"dias_adelante": 15}`. Si pasan semanas sin que GitHub ejecute nada, entra a Actions y pulsa **Run workflow**.
 
 Probar en tu PC (opcional): `pip install -r requirements.txt` y `python main.py --web` → abre `docs/index.html`.
 
@@ -99,5 +111,7 @@ acumulado/promedios, que la fuente no trae).
 |---|---|
 | `noticias_global.py` | Titulares de todo el mundo (Google News RSS multi-idioma + GDELT), con caché. |
 | `gemini_news.py` | Lectura opcional con Gemini (clave gratis): etiqueta y resume en español; elige solo el modelo disponible; caché de lecturas. |
-| `sitio_web.py` | Genera `docs/index.html` y `docs/datos.json`. |
+| `sitio_web.py` | Genera `docs/index.html` y `docs/datos.json` (pestañas, filtros, calculadora, rendimiento, historial, metodología). |
+| `seguimiento.py` | Registra cada selección, sigue su cuota (CLV), resuelve el resultado con ESPN y calcula aciertos/ROI por liga, resultado y contexto. |
+| `notificador.py` | Avisos opcionales por Telegram (secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`). |
 | `.github/workflows/actualizar.yml` | Programa de GitHub Actions: ejecuta, guarda historial y publica en GitHub Pages. |

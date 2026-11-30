@@ -180,15 +180,19 @@ DEFAULT_CONFIG = {
     "zona_horaria": "America/Lima",
     # Noticias de todo el mundo (Google News RSS + GDELT), sin claves.
     "noticias_global": {
-        "activo": True, "usar_gdelt": True, "max_gdelt": 12, "ediciones_por_equipo": 3, "minimo_antes_gdelt": 3,
-        "max_titulares_equipo": 12, "max_partidos": 40, "hilos": 4, "cache_minutos": 90,
+        "activo": True, "usar_gdelt": True, "max_gdelt": 12, "ediciones_por_equipo": 2, "minimo_antes_gdelt": 3,
+        "max_titulares_equipo": 12, "max_partidos": 80, "hilos": 3, "cache_minutos": 90,
     },
     # Lectura opcional de titulares con Gemini (clave gratuita en la variable GEMINI_API_KEY).
     "gemini": {
         "activo": True, "modelo": "", "max_llamadas": 45, "segundos_entre_llamadas": 6.5, "max_titulares_por_equipo": 10,
     },
     # Página web estática (carpeta docs/) que se publica en GitHub Pages.
-    "sitio": {"carpeta": "docs", "titulo": "Scout de valor 1X2", "refresco_segundos": 600, "alerta_vieja_horas": 8},
+    "sitio": {"carpeta": "docs", "titulo": "Scout de valor 1X2", "refresco_segundos": 600, "alerta_vieja_horas": 4,
+              "dias_adelante": 15},
+    # Seguimiento de resultados (aciertos, ROI, CLV) y avisos opcionales por Telegram.
+    "seguimiento": {"activo": True, "max_resolver_por_corrida": 40},
+    "telegram": {"activo": True},
     "ligas_activas": ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "per.1", "arg.1", "bra.1", "mex.1"],
     "ligas": LIGAS,
     "ventana_dias": 3,

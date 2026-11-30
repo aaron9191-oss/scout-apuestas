@@ -27,6 +27,8 @@ from config import BASE_DIR, cargar_config
 from context_engine import ContextEngine, explicar_seleccion
 from gemini_news import Gemini
 from noticias_global import NoticiasGlobal
+from notificador import Telegram
+from seguimiento import Seguimiento
 from scraper import Scraper, SourceTracker, parse_fecha
 from sitio_web import generar_sitio
 from storage_and_logger import HistoryStore, exportar_reporte, get_logger, nivel_consola
@@ -166,7 +168,8 @@ def ejecutar_ciclo(cfg, args, log, store):
     tracker = SourceTracker()
     scraper = Scraper(cfg, tracker, get_logger("scraper"))
     ligas = [x.strip() for x in args.ligas.split(",")] if args.ligas else None
-    partidos, modo = scraper.obtener_partidos(ligas=ligas, dias=args.dias, forzar_respaldo=args.offline)
+    dias = args.dias if args.dias is not None else (cfg.get("sitio", {}).get("dias_adelante") if args.web else None)
+    partidos, modo = scraper.obtener_partidos(ligas=ligas, dias=dias, forzar_respaldo=args.offline)
     log.info("Corrida iniciada: %d partidos obtenidos (modo %s)", len(partidos), modo)
 
     estado_ia = "no se consultaron"
@@ -188,7 +191,7 @@ def ejecutar_ciclo(cfg, args, log, store):
         estado_ia = "datos de demostración"
 
     motor = ContextEngine(cfg, get_logger("contexto"))
-    fichas, sin_cuotas, descartes = [], 0, {}
+    fichas, sin_cuotas, descartes, cuotas_actuales = [], 0, {}, {}
     for m in partidos:
         try:
             evaluacion = motor.evaluar(m)
@@ -196,6 +199,7 @@ def ejecutar_ciclo(cfg, args, log, store):
             if valor is None:
                 sin_cuotas += 1
                 continue
+            cuotas_actuales[m["id"]] = {k: valor["resultados"][k]["cuota"] for k in RESULTADOS}
             seleccion, motivo = seleccionar(valor, evaluacion, cfg)
             if seleccion is None:
                 descartes[f"{m['local']['nombre']} vs {m['visitante']['nombre']}"] = motivo
@@ -213,6 +217,25 @@ def ejecutar_ciclo(cfg, args, log, store):
     else:
         nuevas, repetidas = store.registrar(fichas)
     ids_repetidas = {f["alerta_id"] for f in repetidas}
+
+    # Seguimiento de rendimiento (solo con datos reales en vivo) y avisos opcionales
+    seg_stats, seg_hist = None, []
+    if args.web or cfg.get("seguimiento", {}).get("activo", True):
+        try:
+            seg = Seguimiento(cfg, get_logger("seguimiento"))
+            if modo == "en_vivo" and cfg.get("seguimiento", {}).get("activo", True):
+                alertas_nuevas = seg.registrar(fichas)
+                seg.actualizar_cuotas(cuotas_actuales)
+                resueltas = seg.resolver()
+                seg.guardar()
+                aviso = Telegram(cfg, get_logger("telegram"))
+                if aviso.activo:
+                    aviso.avisar_nuevas(alertas_nuevas)
+                    aviso.avisar_resueltas(resueltas)
+                log.info("Seguimiento: %d alertas nuevas, %d resueltas", len(alertas_nuevas), len(resueltas))
+            seg_stats, seg_hist = seg.estadisticas(), seg.historial()
+        except Exception:  # noqa: BLE001
+            log.exception("Fallo en el seguimiento de resultados; se continúa sin él")
 
     ahora = datetime.now(tz)
     print()
@@ -242,7 +265,7 @@ def ejecutar_ciclo(cfg, args, log, store):
         try:
             # Los datos DEMO nunca se publican como si fueran reales.
             publicar = [] if modo == "respaldo_demo" else fichas
-            carpeta = generar_sitio(publicar, meta, cfg, estado_ia)
+            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist)
             print(f"Página web generada en: {carpeta}/index.html")
         except Exception:  # noqa: BLE001
             log.exception("No se pudo generar la página web")
