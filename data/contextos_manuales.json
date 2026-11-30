@@ -1,0 +1,50 @@
+{
+  "_instrucciones": "Agrega aquí contextos que conozcas y la fuente no publique. Clave = nombre del equipo (como aparece en el reporte). 'regla' debe ser uno de los códigos de la lista '_reglas_validas'. 'intensidad' entre 0 y 1 (opcional, por defecto 1). 'hasta' (opcional, AAAA-MM-DD) desactiva el dato después de esa fecha. 'efecto' (opcional): favorece | perjudica | no_perder | incertidumbre | empate.",
+  "_reglas_validas": [
+    "altura_clima",
+    "ambiente_hostil_sancion",
+    "baja_sensible",
+    "choque_estilos",
+    "condiciones_cancha",
+    "desgaste_entre_semana",
+    "desgaste_prorroga",
+    "desgaste_racha_invicta",
+    "dinamica_empates",
+    "duelo_desigual_motivacion",
+    "euforia_relajacion",
+    "historial_paternidad",
+    "inicio_torneo",
+    "localia_publico",
+    "objetivo_cumplido",
+    "paron_largo",
+    "partido_trampa",
+    "pelea_titulo_clasificacion",
+    "reaccion_goleada",
+    "rebote_presion",
+    "regreso_figura",
+    "resaca_clasico",
+    "revancha_directa",
+    "semana_convulsionada",
+    "sin_nada_en_juego",
+    "tecnico_cuerda_floja",
+    "tecnico_nuevo",
+    "urgencia_descenso",
+    "vestuario_golpeado",
+    "viaje_largo"
+  ],
+  "_ejemplo": {
+    "Alianza Lima": [
+      {
+        "regla": "baja_sensible",
+        "detalle": "Sin su goleador titular por lesión",
+        "intensidad": 0.8,
+        "hasta": "2026-12-31"
+      },
+      {
+        "regla": "urgencia_descenso",
+        "detalle": "Pelea la permanencia en la tabla acumulada"
+      }
+    ]
+  },
+  "equipos": {}
+}
