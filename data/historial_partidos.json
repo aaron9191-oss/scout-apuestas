@@ -1,0 +1,87 @@
+[
+  {
+    "alerta_id": "espn:eng.1:401879213|visitante",
+    "partido_id": "espn:eng.1:401879213",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "sáb 05/12/2026 07:30",
+    "kickoff_utc": "2026-12-05T12:30:00+00:00",
+    "local": "Chelsea",
+    "visitante": "Liverpool",
+    "estadio": "Stamford Bridge, London",
+    "cuotas": {
+      "local": 3.1,
+      "empate": 3.8,
+      "visitante": 2.1
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 6.19,
+    "probabilidades": {
+      "local": {
+        "implicita": 32.26,
+        "justa": 30.15,
+        "ajustada": 25.63
+      },
+      "empate": {
+        "implicita": 26.32,
+        "justa": 24.3,
+        "ajustada": 24.34
+      },
+      "visitante": {
+        "implicita": 47.62,
+        "justa": 45.55,
+        "ajustada": 50.03
+      }
+    },
+    "seleccion": "visitante",
+    "mercado_sugerido": "1X2: 2 – Gana Liverpool @ 2.10",
+    "cuota_seleccion": 2.1,
+    "cuota_justa": 1.999,
+    "edge_pp": 2.41,
+    "ev_pct": 5.06,
+    "kelly_pct": 1.15,
+    "alternativa_conservadora": "Doble oportunidad X2 (Liverpool o empate): probabilidad estimada 74.4%, cuota justa 1.34. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -17.5,
+      "empate": 3.0,
+      "visitante": 14.5
+    },
+    "context_score_seleccion": 14.5,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "vestuario_golpeado",
+        "nombre": "Vestuario golpeado / crisis tras mala racha",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 5.04,
+        "a_favor": true
+      },
+      {
+        "codigo": "choque_estilos",
+        "nombre": "Choque de estilos",
+        "equipo": "Liverpool",
+        "impacto_seleccion": 5.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Liverpool",
+        "impacto_seleccion": 2.5,
+        "a_favor": true
+      },
+      {
+        "codigo": "tecnico_cuerda_floja",
+        "nombre": "Técnico en la cuerda floja",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 1.96,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: 2 – Gana Liverpool @ 2.10» porque 4 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Vestuario golpeado / crisis tras mala racha] Chelsea encadena 3 derrotas (2-3 vs Nottingham Forest (V), 1-4 vs Leeds United (L), 0-1 vs Sunderland (V)) recibiendo 2.7 goles por partido. Es el patrón típico de un vestuario golpeado: pierde confianza, se desordena tras el primer golpe y le cuesta remontar. Las noticias de la semana refuerzan la señal: «El Chelsea respalda al entrenador Alonso a pesar de otra mala racha de resultados. [BBC]».\n• [Choque de estilos] Liverpool promedia 2.2 goles a favor en sus últimos partidos y Chelsea recibe 1.8 por encuentro: un equipo con vocación ofensiva y transiciones rápidas frente a una defensa que concede espacios, un cruce de estilos que lo potencia.\n• [Pelea directa por título o clasificación] Liverpool (4°, 22 pts) pelea por la clasificación con el 32% del torneo jugado, mientras su rival no está en esa pelea. La presión por el resultado es alta, pero suele traducirse en mayor concentración y en un once sin rotaciones.\n• [Técnico en la cuerda floja] Señal de noticias (heurística) sobre Chelsea: «El Chelsea respalda al entrenador Alonso a pesar de otra mala racha de resultados. [BBC]». Con el técnico en la cuerda floja el ambiente se tensa y el rendimiento suele volverse irregular.\nNúmeros: la cuota 2.10 (ESPN (DraftKings)) implica 47.6% con margen y 45.5% sin margen (margen de la casa 6.2%, método potencia). Con un Context Score de +14.5 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 50.0% (cuota justa 2.00). Edge +2.4 pp · Valor esperado +5.1% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "6bd398bd8fbbe3a5",
+    "registrado_en": "2026-11-30T22:00:44+00:00"
+  }
+]
