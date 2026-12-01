@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-01T12:18:18Z",
+  "actualizado": "2026-12-01T15:17:26Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -14,7 +14,7 @@
       "mercado": "1X2: 2 – Gana Liverpool @ 2.10",
       "cuota_alerta": 2.1,
       "cuota_ultima": 2.1,
-      "actualizaciones": 6,
+      "actualizaciones": 7,
       "ev_pct": 5.06,
       "edge_pp": 2.41,
       "contextos": [
@@ -55,7 +55,7 @@
       "mercado": "1X2: X – Empate @ 3.75",
       "cuota_alerta": 3.75,
       "cuota_ultima": 3.7,
-      "actualizaciones": 5,
+      "actualizaciones": 6,
       "ev_pct": 7.39,
       "edge_pp": 1.97,
       "contextos": [
