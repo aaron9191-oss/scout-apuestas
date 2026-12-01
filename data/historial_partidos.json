@@ -1404,5 +1404,125 @@
     "origen": "en_vivo",
     "firma": "bf3400e1ddbd53ae",
     "registrado_en": "2026-12-01T20:05:02+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401878750|empate",
+    "partido_id": "espn:eng.1:401878750",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "mié 02/12/2026 15:15",
+    "kickoff_utc": "2026-12-02T20:15:00+00:00",
+    "local": "Brentford",
+    "visitante": "Arsenal",
+    "estadio": "Gtech Community Stadium, Brentford",
+    "cuotas": {
+      "local": 3.85,
+      "empate": 3.7,
+      "visitante": 1.952
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.23,
+    "probabilidades": {
+      "local": {
+        "implicita": 25.97,
+        "justa": 24.57,
+        "ajustada": 24.58
+      },
+      "empate": {
+        "implicita": 27.03,
+        "justa": 25.6,
+        "ajustada": 29.04
+      },
+      "visitante": {
+        "implicita": 51.23,
+        "justa": 49.83,
+        "ajustada": 46.39
+      }
+    },
+    "seleccion": "empate",
+    "mercado_sugerido": "1X2: X – Empate @ 3.70",
+    "cuota_seleccion": 3.7,
+    "cuota_justa": 3.444,
+    "edge_pp": 2.01,
+    "ev_pct": 7.43,
+    "kelly_pct": 0.69,
+    "alternativa_conservadora": "Doble oportunidad X2 (Arsenal o empate): probabilidad estimada 75.4%, cuota justa 1.33. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -2.22,
+      "empate": 13.45,
+      "visitante": -11.23
+    },
+    "context_score_seleccion": 13.45,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "dinamica_empates",
+        "nombre": "Dinámica de empates",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 2.7,
+        "a_favor": true
+      },
+      {
+        "codigo": "condiciones_cancha",
+        "nombre": "Condiciones de cancha o superficie",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 2.31,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Ambos",
+        "impacto_seleccion": 2.25,
+        "a_favor": true
+      },
+      {
+        "codigo": "desgaste_racha_invicta",
+        "nombre": "Desconexión o desgaste tras racha invicta larga",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.8,
+        "a_favor": true
+      },
+      {
+        "codigo": "partido_trampa",
+        "nombre": "Partido trampa / posible rotación",
+        "equipo": "Brentford",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "partido_trampa",
+        "nombre": "Partido trampa / posible rotación",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Brentford",
+        "impacto_seleccion": 1.2,
+        "a_favor": true
+      },
+      {
+        "codigo": "resaca_clasico",
+        "nombre": "Resaca post-clásico o partido clave",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 0.67,
+        "a_favor": true
+      },
+      {
+        "codigo": "localia_publico",
+        "nombre": "Localía fuerte con respaldo del público",
+        "equipo": "Brentford",
+        "impacto_seleccion": 0.0,
+        "a_favor": false
+      }
+    ],
+    "por_que": "Se eligió «1X2: X – Empate @ 3.70» porque 8 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Dinámica de empates] Arsenal encadena 3 empates seguidos (2-2 vs Manchester City (L), 1-1 vs Borussia Dortmund (L), 2-2 vs Newcastle United (V)). Es un equipo que vive partidos cerrados y trabados, con poca diferencia en el marcador; esa tendencia empuja la probabilidad del empate.\n• [Condiciones de cancha o superficie] Se pronostican 7.4 mm de lluvia en Brentford alrededor del inicio: cancha pesada que frena el juego asociado y favorece partidos trabados, lo que tiende a nivelar fuerzas.\n• [Pelea directa por título o clasificación] Duelo directo de alta tensión: Brentford (6°, 20 pts) pelea por la clasificación y Arsenal (1°, 29 pts) por el título. Con tanto en juego para ambos, suelen ser partidos cerrados y de pocas concesiones.\n• [Desconexión o desgaste tras racha invicta larga] Arsenal suma 12 partidos sin perder. Rachas tan largas suelen traer exceso de confianza y desgaste acumulado, y el rival suele encarar el partido como una final para cortarla, más aún porque Brentford pelea por la clasificación.\n• [Partido trampa / posible rotación] Brentford tiene en 3.0 días un compromiso de mayor peso: el duelo ante Manchester City (2° de la tabla). Es habitual que el técnico dosifique minutos o rote titulares, y que el plantel tenga la cabeza en ese partido.\n• [Partido trampa / posible rotación] Arsenal tiene en 3.8 días un compromiso de mayor peso: el clásico ante Tottenham Hotspur. Es habitual que el técnico dosifique minutos o rote titulares, y que el plantel tenga la cabeza en ese partido.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Brentford: «El entrenador de Brentford actualiza el estado de la lesion de Callum Wilson antes del partido contra el Arsenal. [Brentford FC]». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Resaca post-clásico o partido clave] Arsenal viene de disputar un partido clave por la parte alta ante el 2° de la tabla (2-2 vs Manchester City) hace 3 días. Ese tipo de partido deja un desgaste físico y emocional alto, y el siguiente compromiso suele jugarse con menos chispa.\nNúmeros: la cuota 3.70 (ESPN (DraftKings)) implica 27.0% con margen y 25.6% sin margen (margen de la casa 4.2%, método potencia). Con un Context Score de +13.4 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 29.0% (cuota justa 3.44). Edge +2.0 pp · Valor esperado +7.4% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "c8f50fabd6ae19b0",
+    "registrado_en": "2026-12-01T22:02:18+00:00"
   }
 ]
