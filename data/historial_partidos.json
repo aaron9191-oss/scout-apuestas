@@ -966,5 +966,316 @@
     "origen": "en_vivo",
     "firma": "2cd95f76cd6031eb",
     "registrado_en": "2026-12-01T15:17:26+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401879222|empate",
+    "partido_id": "espn:eng.1:401879222",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "mié 02/12/2026 14:30",
+    "kickoff_utc": "2026-12-02T19:30:00+00:00",
+    "local": "Chelsea",
+    "visitante": "Crystal Palace",
+    "estadio": "Stamford Bridge, London",
+    "cuotas": {
+      "local": 1.588,
+      "empate": 4.5,
+      "visitante": 5.25
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.24,
+    "probabilidades": {
+      "local": {
+        "implicita": 62.97,
+        "justa": 61.64,
+        "ajustada": 56.64
+      },
+      "empate": {
+        "implicita": 22.22,
+        "justa": 20.73,
+        "ajustada": 23.88
+      },
+      "visitante": {
+        "implicita": 19.05,
+        "justa": 17.64,
+        "ajustada": 19.48
+      }
+    },
+    "seleccion": "empate",
+    "mercado_sugerido": "1X2: X – Empate @ 4.50",
+    "cuota_seleccion": 4.5,
+    "cuota_justa": 4.188,
+    "edge_pp": 1.66,
+    "ev_pct": 7.45,
+    "kelly_pct": 0.53,
+    "alternativa_conservadora": "Doble oportunidad 1X (Chelsea o empate): probabilidad estimada 80.5%, cuota justa 1.24. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -17.09,
+      "empate": 11.18,
+      "visitante": 5.91
+    },
+    "context_score_seleccion": 11.18,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "historial_paternidad",
+        "nombre": "Historial reciente / paternidad",
+        "equipo": "Ambos",
+        "impacto_seleccion": 3.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "condiciones_cancha",
+        "nombre": "Condiciones de cancha o superficie",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 2.72,
+        "a_favor": true
+      },
+      {
+        "codigo": "vestuario_golpeado",
+        "nombre": "Vestuario golpeado / crisis tras mala racha",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 2.16,
+        "a_favor": true
+      },
+      {
+        "codigo": "semana_convulsionada",
+        "nombre": "Semana convulsionada en el club",
+        "equipo": "Crystal Palace",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 1.2,
+        "a_favor": true
+      },
+      {
+        "codigo": "tecnico_cuerda_floja",
+        "nombre": "Técnico en la cuerda floja",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 0.84,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: X – Empate @ 4.50» porque 6 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Historial reciente / paternidad] 3 de los últimos 5 cruces directos terminaron empatados (Crystal Palace 1-3 Chelsea, Chelsea 0-0 Crystal Palace, Crystal Palace 1-1 Chelsea, Chelsea 1-1 Crystal Palace): es un enfrentamiento que históricamente se bloquea.\n• [Condiciones de cancha o superficie] Se pronostican 10.1 mm de lluvia en London alrededor del inicio: cancha pesada que frena el juego asociado y favorece partidos trabados, lo que tiende a nivelar fuerzas.\n• [Vestuario golpeado / crisis tras mala racha] Chelsea encadena 3 derrotas (2-3 vs Nottingham Forest (V), 1-4 vs Leeds United (L), 0-1 vs Sunderland (V)) recibiendo 2.7 goles por partido. Es el patrón típico de un vestuario golpeado: pierde confianza, se desordena tras el primer golpe y le cuesta remontar. Las noticias de la semana refuerzan la señal: «El Chelsea respalda al entrenador Alonso a pesar de otra mala racha de resultados. [BBC]».\n• [Semana convulsionada en el club] Señal de noticias (heurística) sobre Crystal Palace: «Análisis sobre el complejo momento futbolístico que atraviesa el Crystal Palace. [The New York Times]» (y 1 titular(es) más en la misma línea). Problemas dirigenciales, de pagos o de disciplina suelen sacar el foco del plantel justo antes del partido.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Chelsea: «Chelsea injury update ahead of Preston | News | Official Site [Chelsea Football Club]». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Técnico en la cuerda floja] Señal de noticias (heurística) sobre Chelsea: «El Chelsea respalda al entrenador Alonso a pesar de otra mala racha de resultados. [BBC]». Con el técnico en la cuerda floja el ambiente se tensa y el rendimiento suele volverse irregular.\nNúmeros: la cuota 4.50 (ESPN (DraftKings)) implica 22.2% con margen y 20.7% sin margen (margen de la casa 4.2%, método potencia). Con un Context Score de +11.2 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 23.9% (cuota justa 4.19). Edge +1.7 pp · Valor esperado +7.5% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "bb795d5adb75beea",
+    "registrado_en": "2026-12-01T18:03:38+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401878750|empate",
+    "partido_id": "espn:eng.1:401878750",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "mié 02/12/2026 15:15",
+    "kickoff_utc": "2026-12-02T20:15:00+00:00",
+    "local": "Brentford",
+    "visitante": "Arsenal",
+    "estadio": "Gtech Community Stadium, Brentford",
+    "cuotas": {
+      "local": 3.85,
+      "empate": 3.7,
+      "visitante": 1.952
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.23,
+    "probabilidades": {
+      "local": {
+        "implicita": 25.97,
+        "justa": 24.57,
+        "ajustada": 24.5
+      },
+      "empate": {
+        "implicita": 27.03,
+        "justa": 25.6,
+        "ajustada": 28.91
+      },
+      "visitante": {
+        "implicita": 51.23,
+        "justa": 49.83,
+        "ajustada": 46.6
+      }
+    },
+    "seleccion": "empate",
+    "mercado_sugerido": "1X2: X – Empate @ 3.70",
+    "cuota_seleccion": 3.7,
+    "cuota_justa": 3.459,
+    "edge_pp": 1.88,
+    "ev_pct": 6.96,
+    "kelly_pct": 0.64,
+    "alternativa_conservadora": "Doble oportunidad X2 (Arsenal o empate): probabilidad estimada 75.5%, cuota justa 1.32. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -2.5,
+      "empate": 13.03,
+      "visitante": -10.53
+    },
+    "context_score_seleccion": 13.03,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "dinamica_empates",
+        "nombre": "Dinámica de empates",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 2.7,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Ambos",
+        "impacto_seleccion": 2.25,
+        "a_favor": true
+      },
+      {
+        "codigo": "condiciones_cancha",
+        "nombre": "Condiciones de cancha o superficie",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.89,
+        "a_favor": true
+      },
+      {
+        "codigo": "desgaste_racha_invicta",
+        "nombre": "Desconexión o desgaste tras racha invicta larga",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.8,
+        "a_favor": true
+      },
+      {
+        "codigo": "partido_trampa",
+        "nombre": "Partido trampa / posible rotación",
+        "equipo": "Brentford",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "partido_trampa",
+        "nombre": "Partido trampa / posible rotación",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Brentford",
+        "impacto_seleccion": 1.2,
+        "a_favor": true
+      },
+      {
+        "codigo": "resaca_clasico",
+        "nombre": "Resaca post-clásico o partido clave",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 0.67,
+        "a_favor": true
+      },
+      {
+        "codigo": "localia_publico",
+        "nombre": "Localía fuerte con respaldo del público",
+        "equipo": "Brentford",
+        "impacto_seleccion": 0.0,
+        "a_favor": false
+      }
+    ],
+    "por_que": "Se eligió «1X2: X – Empate @ 3.70» porque 8 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Dinámica de empates] Arsenal encadena 3 empates seguidos (2-2 vs Manchester City (L), 1-1 vs Borussia Dortmund (L), 2-2 vs Newcastle United (V)). Es un equipo que vive partidos cerrados y trabados, con poca diferencia en el marcador; esa tendencia empuja la probabilidad del empate.\n• [Pelea directa por título o clasificación] Duelo directo de alta tensión: Brentford (6°, 20 pts) pelea por la clasificación y Arsenal (1°, 29 pts) por el título. Con tanto en juego para ambos, suelen ser partidos cerrados y de pocas concesiones.\n• [Condiciones de cancha o superficie] Se pronostican 4.6 mm de lluvia en Brentford alrededor del inicio: cancha pesada que frena el juego asociado y favorece partidos trabados, lo que tiende a nivelar fuerzas.\n• [Desconexión o desgaste tras racha invicta larga] Arsenal suma 12 partidos sin perder. Rachas tan largas suelen traer exceso de confianza y desgaste acumulado, y el rival suele encarar el partido como una final para cortarla, más aún porque Brentford pelea por la clasificación.\n• [Partido trampa / posible rotación] Brentford tiene en 3.0 días un compromiso de mayor peso: el duelo ante Manchester City (2° de la tabla). Es habitual que el técnico dosifique minutos o rote titulares, y que el plantel tenga la cabeza en ese partido.\n• [Partido trampa / posible rotación] Arsenal tiene en 3.8 días un compromiso de mayor peso: el clásico ante Tottenham Hotspur. Es habitual que el técnico dosifique minutos o rote titulares, y que el plantel tenga la cabeza en ese partido.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Brentford: «El entrenador de Brentford actualiza el estado de la lesion de Callum Wilson antes del partido contra el Arsenal. [Brentford FC]». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Resaca post-clásico o partido clave] Arsenal viene de disputar un partido clave por la parte alta ante el 2° de la tabla (2-2 vs Manchester City) hace 3 días. Ese tipo de partido deja un desgaste físico y emocional alto, y el siguiente compromiso suele jugarse con menos chispa.\nNúmeros: la cuota 3.70 (ESPN (DraftKings)) implica 27.0% con margen y 25.6% sin margen (margen de la casa 4.2%, método potencia). Con un Context Score de +13.0 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 28.9% (cuota justa 3.46). Edge +1.9 pp · Valor esperado +7.0% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "39f72770691fc183",
+    "registrado_en": "2026-12-01T18:03:38+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401879213|visitante",
+    "partido_id": "espn:eng.1:401879213",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "sáb 05/12/2026 07:30",
+    "kickoff_utc": "2026-12-05T12:30:00+00:00",
+    "local": "Chelsea",
+    "visitante": "Liverpool",
+    "estadio": "Stamford Bridge, London",
+    "cuotas": {
+      "local": 3.1,
+      "empate": 3.8,
+      "visitante": 2.1
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 6.19,
+    "probabilidades": {
+      "local": {
+        "implicita": 32.26,
+        "justa": 30.15,
+        "ajustada": 25.15
+      },
+      "empate": {
+        "implicita": 26.32,
+        "justa": 24.3,
+        "ajustada": 24.39
+      },
+      "visitante": {
+        "implicita": 47.62,
+        "justa": 45.55,
+        "ajustada": 50.46
+      }
+    },
+    "seleccion": "visitante",
+    "mercado_sugerido": "1X2: 2 – Gana Liverpool @ 2.10",
+    "cuota_seleccion": 2.1,
+    "cuota_justa": 1.982,
+    "edge_pp": 2.84,
+    "ev_pct": 5.97,
+    "kelly_pct": 1.36,
+    "alternativa_conservadora": "Doble oportunidad X2 (Liverpool o empate): probabilidad estimada 74.8%, cuota justa 1.34. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -21.5,
+      "empate": 4.2,
+      "visitante": 17.3
+    },
+    "context_score_seleccion": 17.3,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "vestuario_golpeado",
+        "nombre": "Vestuario golpeado / crisis tras mala racha",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 5.04,
+        "a_favor": true
+      },
+      {
+        "codigo": "choque_estilos",
+        "nombre": "Choque de estilos",
+        "equipo": "Liverpool",
+        "impacto_seleccion": 5.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 2.8,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Liverpool",
+        "impacto_seleccion": 2.5,
+        "a_favor": true
+      },
+      {
+        "codigo": "tecnico_cuerda_floja",
+        "nombre": "Técnico en la cuerda floja",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 1.96,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: 2 – Gana Liverpool @ 2.10» porque 5 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Vestuario golpeado / crisis tras mala racha] Chelsea encadena 3 derrotas (2-3 vs Nottingham Forest (V), 1-4 vs Leeds United (L), 0-1 vs Sunderland (V)) recibiendo 2.7 goles por partido. Es el patrón típico de un vestuario golpeado: pierde confianza, se desordena tras el primer golpe y le cuesta remontar. Las noticias de la semana refuerzan la señal: «El Chelsea respalda al entrenador Alonso a pesar de otra mala racha de resultados. [BBC]».\n• [Choque de estilos] Liverpool promedia 2.2 goles a favor en sus últimos partidos y Chelsea recibe 1.8 por encuentro: un equipo con vocación ofensiva y transiciones rápidas frente a una defensa que concede espacios, un cruce de estilos que lo potencia.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Chelsea: «Chelsea injury update ahead of Preston | News | Official Site [Chelsea Football Club]». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Pelea directa por título o clasificación] Liverpool (4°, 22 pts) pelea por la clasificación con el 32% del torneo jugado, mientras su rival no está en esa pelea. La presión por el resultado es alta, pero suele traducirse en mayor concentración y en un once sin rotaciones.\n• [Técnico en la cuerda floja] Señal de noticias (heurística) sobre Chelsea: «El Chelsea respalda al entrenador Alonso a pesar de otra mala racha de resultados. [BBC]». Con el técnico en la cuerda floja el ambiente se tensa y el rendimiento suele volverse irregular.\nNúmeros: la cuota 2.10 (ESPN (DraftKings)) implica 47.6% con margen y 45.5% sin margen (margen de la casa 6.2%, método potencia). Con un Context Score de +17.3 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 50.5% (cuota justa 1.98). Edge +2.8 pp · Valor esperado +6.0% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "9ba81107f9563733",
+    "registrado_en": "2026-12-01T18:03:38+00:00"
   }
 ]
