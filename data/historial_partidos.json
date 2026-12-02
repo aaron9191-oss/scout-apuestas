@@ -2188,5 +2188,203 @@
     "origen": "en_vivo",
     "firma": "e34d330af857b4d8",
     "registrado_en": "2026-12-02T10:39:13+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401878750|empate",
+    "partido_id": "espn:eng.1:401878750",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "mié 02/12/2026 15:15",
+    "kickoff_utc": "2026-12-02T20:15:00+00:00",
+    "local": "Brentford",
+    "visitante": "Arsenal",
+    "estadio": "Gtech Community Stadium, Brentford",
+    "cuotas": {
+      "local": 3.75,
+      "empate": 3.6,
+      "visitante": 2.0
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.44,
+    "probabilidades": {
+      "local": {
+        "implicita": 26.67,
+        "justa": 25.19,
+        "ajustada": 25.06
+      },
+      "empate": {
+        "implicita": 27.78,
+        "justa": 26.28,
+        "ajustada": 29.6
+      },
+      "visitante": {
+        "implicita": 50.0,
+        "justa": 48.53,
+        "ajustada": 45.35
+      }
+    },
+    "seleccion": "empate",
+    "mercado_sugerido": "1X2: X – Empate @ 3.60",
+    "cuota_seleccion": 3.6,
+    "cuota_justa": 3.379,
+    "edge_pp": 1.82,
+    "ev_pct": 6.55,
+    "kelly_pct": 0.63,
+    "alternativa_conservadora": "Doble oportunidad X2 (Arsenal o empate): probabilidad estimada 75.0%, cuota justa 1.33. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -2.56,
+      "empate": 12.94,
+      "visitante": -10.38
+    },
+    "context_score_seleccion": 12.94,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "dinamica_empates",
+        "nombre": "Dinámica de empates",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 2.7,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Ambos",
+        "impacto_seleccion": 2.25,
+        "a_favor": true
+      },
+      {
+        "codigo": "desgaste_racha_invicta",
+        "nombre": "Desconexión o desgaste tras racha invicta larga",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.8,
+        "a_favor": true
+      },
+      {
+        "codigo": "condiciones_cancha",
+        "nombre": "Condiciones de cancha o superficie",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.8,
+        "a_favor": true
+      },
+      {
+        "codigo": "partido_trampa",
+        "nombre": "Partido trampa / posible rotación",
+        "equipo": "Brentford",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "partido_trampa",
+        "nombre": "Partido trampa / posible rotación",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Brentford",
+        "impacto_seleccion": 1.2,
+        "a_favor": true
+      },
+      {
+        "codigo": "resaca_clasico",
+        "nombre": "Resaca post-clásico o partido clave",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 0.67,
+        "a_favor": true
+      },
+      {
+        "codigo": "localia_publico",
+        "nombre": "Localía fuerte con respaldo del público",
+        "equipo": "Brentford",
+        "impacto_seleccion": 0.0,
+        "a_favor": false
+      }
+    ],
+    "por_que": "Se eligió «1X2: X – Empate @ 3.60» porque 8 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Dinámica de empates] Arsenal encadena 3 empates seguidos (2-2 vs Manchester City (L), 1-1 vs Borussia Dortmund (L), 2-2 vs Newcastle United (V)). Es un equipo que vive partidos cerrados y trabados, con poca diferencia en el marcador; esa tendencia empuja la probabilidad del empate.\n• [Pelea directa por título o clasificación] Duelo directo de alta tensión: Brentford (6°, 20 pts) pelea por la clasificación y Arsenal (1°, 29 pts) por el título. Con tanto en juego para ambos, suelen ser partidos cerrados y de pocas concesiones.\n• [Desconexión o desgaste tras racha invicta larga] Arsenal suma 12 partidos sin perder. Rachas tan largas suelen traer exceso de confianza y desgaste acumulado, y el rival suele encarar el partido como una final para cortarla, más aún porque Brentford pelea por la clasificación.\n• [Condiciones de cancha o superficie] Se pronostican 4.0 mm de lluvia en Brentford alrededor del inicio: cancha pesada que frena el juego asociado y favorece partidos trabados, lo que tiende a nivelar fuerzas.\n• [Partido trampa / posible rotación] Brentford tiene en 3.0 días un compromiso de mayor peso: el duelo ante Manchester City (2° de la tabla). Es habitual que el técnico dosifique minutos o rote titulares, y que el plantel tenga la cabeza en ese partido.\n• [Partido trampa / posible rotación] Arsenal tiene en 3.8 días un compromiso de mayor peso: el clásico ante Tottenham Hotspur. Es habitual que el técnico dosifique minutos o rote titulares, y que el plantel tenga la cabeza en ese partido.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Brentford: «El entrenador de Brentford actualiza el estado de la lesion de Callum Wilson antes del partido contra el Arsenal. [Brentford FC]». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Resaca post-clásico o partido clave] Arsenal viene de disputar un partido clave por la parte alta ante el 2° de la tabla (2-2 vs Manchester City) hace 3 días. Ese tipo de partido deja un desgaste físico y emocional alto, y el siguiente compromiso suele jugarse con menos chispa.\nNúmeros: la cuota 3.60 (ESPN (DraftKings)) implica 27.8% con margen y 26.3% sin margen (margen de la casa 4.4%, método potencia). Con un Context Score de +12.9 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 29.6% (cuota justa 3.38). Edge +1.8 pp · Valor esperado +6.5% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "cef29924ea177a43",
+    "registrado_en": "2026-12-02T13:13:30+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401879213|visitante",
+    "partido_id": "espn:eng.1:401879213",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "sáb 05/12/2026 07:30",
+    "kickoff_utc": "2026-12-05T12:30:00+00:00",
+    "local": "Chelsea",
+    "visitante": "Liverpool",
+    "estadio": "Stamford Bridge, London",
+    "cuotas": {
+      "local": 3.15,
+      "empate": 3.85,
+      "visitante": 2.15
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.23,
+    "probabilidades": {
+      "local": {
+        "implicita": 31.75,
+        "justa": 30.31,
+        "ajustada": 26.85
+      },
+      "empate": {
+        "implicita": 25.97,
+        "justa": 24.6,
+        "ajustada": 24.53
+      },
+      "visitante": {
+        "implicita": 46.51,
+        "justa": 45.1,
+        "ajustada": 48.62
+      }
+    },
+    "seleccion": "visitante",
+    "mercado_sugerido": "1X2: 2 – Gana Liverpool @ 2.15",
+    "cuota_seleccion": 2.15,
+    "cuota_justa": 2.057,
+    "edge_pp": 2.1,
+    "ev_pct": 4.52,
+    "kelly_pct": 0.98,
+    "alternativa_conservadora": "Doble oportunidad X2 (Liverpool o empate): probabilidad estimada 73.2%, cuota justa 1.37. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -13.1,
+      "empate": 1.68,
+      "visitante": 11.42
+    },
+    "context_score_seleccion": 11.42,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "choque_estilos",
+        "nombre": "Choque de estilos",
+        "equipo": "Liverpool",
+        "impacto_seleccion": 5.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "vestuario_golpeado",
+        "nombre": "Vestuario golpeado / crisis tras mala racha",
+        "equipo": "Chelsea",
+        "impacto_seleccion": 3.92,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Liverpool",
+        "impacto_seleccion": 2.5,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: 2 – Gana Liverpool @ 2.15» porque 3 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Choque de estilos] Liverpool promedia 2.2 goles a favor en sus últimos partidos y Chelsea recibe 1.8 por encuentro: un equipo con vocación ofensiva y transiciones rápidas frente a una defensa que concede espacios, un cruce de estilos que lo potencia.\n• [Vestuario golpeado / crisis tras mala racha] Chelsea encadena 3 derrotas (2-3 vs Nottingham Forest (V), 1-4 vs Leeds United (L), 0-1 vs Sunderland (V)) recibiendo 2.7 goles por partido. Es el patrón típico de un vestuario golpeado: pierde confianza, se desordena tras el primer golpe y le cuesta remontar.\n• [Pelea directa por título o clasificación] Liverpool (4°, 22 pts) pelea por la clasificación con el 32% del torneo jugado, mientras su rival no está en esa pelea. La presión por el resultado es alta, pero suele traducirse en mayor concentración y en un once sin rotaciones.\nNúmeros: la cuota 2.15 (ESPN (DraftKings)) implica 46.5% con margen y 45.1% sin margen (margen de la casa 4.2%, método potencia). Con un Context Score de +11.4 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 48.6% (cuota justa 2.06). Edge +2.1 pp · Valor esperado +4.5% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "628846882d7793b3",
+    "registrado_en": "2026-12-02T13:13:30+00:00"
   }
 ]
