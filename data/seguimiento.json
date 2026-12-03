@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-03T21:09:43Z",
+  "actualizado": "2026-12-03T22:51:24Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -14,7 +14,7 @@
       "mercado": "1X2: 2 – Gana Liverpool @ 2.10",
       "cuota_alerta": 2.1,
       "cuota_ultima": 2.05,
-      "actualizaciones": 29,
+      "actualizaciones": 30,
       "ev_pct": 5.06,
       "edge_pp": 2.41,
       "contextos": [
@@ -208,6 +208,55 @@
       "marcador": "0-3",
       "ganancia_u": -1.0,
       "resuelta_en": "2026-12-03T05:15:16Z"
+    },
+    "espn:eng.1:401879209|empate": {
+      "alerta_id": "espn:eng.1:401879209|empate",
+      "partido_id": "espn:eng.1:401879209",
+      "event_id": "401879209",
+      "liga_codigo": "eng.1",
+      "liga": "Premier League (Inglaterra)",
+      "local": "Tottenham Hotspur",
+      "visitante": "Arsenal",
+      "kickoff_utc": "2026-12-06T16:30:00+00:00",
+      "seleccion": "empate",
+      "mercado": "1X2: X – Empate @ 3.50",
+      "cuota_alerta": 3.5,
+      "cuota_ultima": 3.5,
+      "actualizaciones": 0,
+      "ev_pct": 5.44,
+      "edge_pp": 1.55,
+      "contextos": [
+        {
+          "codigo": "dinamica_empates",
+          "nombre": "Dinámica de empates"
+        },
+        {
+          "codigo": "pelea_titulo_clasificacion",
+          "nombre": "Pelea directa por título o clasificación"
+        },
+        {
+          "codigo": "ambiente_hostil_sancion",
+          "nombre": "Ambiente hostil, sanción o estadio sin público"
+        },
+        {
+          "codigo": "desgaste_racha_invicta",
+          "nombre": "Desconexión o desgaste tras racha invicta larga"
+        },
+        {
+          "codigo": "partido_trampa",
+          "nombre": "Partido trampa / posible rotación"
+        },
+        {
+          "codigo": "baja_sensible",
+          "nombre": "Baja sensible o múltiples ausencias"
+        }
+      ],
+      "registrado_en": "2026-12-03T22:51:24Z",
+      "vigente": true,
+      "estado": "pendiente",
+      "marcador": null,
+      "ganancia_u": null,
+      "resuelta_en": null
     }
   }
 }
