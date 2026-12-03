@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-02T22:04:50Z",
+  "actualizado": "2026-12-03T00:01:27Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -14,7 +14,7 @@
       "mercado": "1X2: 2 – Gana Liverpool @ 2.10",
       "cuota_alerta": 2.1,
       "cuota_ultima": 2.05,
-      "actualizaciones": 20,
+      "actualizaciones": 21,
       "ev_pct": 5.06,
       "edge_pp": 2.41,
       "contextos": [
@@ -94,10 +94,10 @@
       ],
       "registrado_en": "2026-11-30T23:16:22Z",
       "vigente": false,
-      "estado": "pendiente",
-      "marcador": null,
-      "ganancia_u": null,
-      "resuelta_en": null
+      "estado": "ganada",
+      "marcador": "1-1",
+      "ganancia_u": 2.75,
+      "resuelta_en": "2026-12-03T00:01:27Z"
     },
     "espn:eng.1:401879222|empate": {
       "alerta_id": "espn:eng.1:401879222|empate",
@@ -160,8 +160,8 @@
       "seleccion": "empate",
       "mercado": "1X2: X – Empate @ 3.45",
       "cuota_alerta": 3.45,
-      "cuota_ultima": 3.5,
-      "actualizaciones": 2,
+      "cuota_ultima": 3.45,
+      "actualizaciones": 3,
       "ev_pct": 5.73,
       "edge_pp": 1.66,
       "contextos": [
