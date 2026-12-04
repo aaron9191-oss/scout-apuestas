@@ -3064,5 +3064,118 @@
     "origen": "en_vivo",
     "firma": "4138adba3b444780",
     "registrado_en": "2026-12-04T01:25:15+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401879209|empate",
+    "partido_id": "espn:eng.1:401879209",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "dom 06/12/2026 11:30",
+    "kickoff_utc": "2026-12-06T16:30:00+00:00",
+    "local": "Tottenham Hotspur",
+    "visitante": "Arsenal",
+    "estadio": "Tottenham Hotspur Stadium, London",
+    "cuotas": {
+      "local": 3.95,
+      "empate": 3.55,
+      "visitante": 1.952
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.71,
+    "probabilidades": {
+      "local": {
+        "implicita": 25.32,
+        "justa": 23.76,
+        "ajustada": 23.63
+      },
+      "empate": {
+        "implicita": 28.17,
+        "justa": 26.57,
+        "ajustada": 29.77
+      },
+      "visitante": {
+        "implicita": 51.23,
+        "justa": 49.67,
+        "ajustada": 46.6
+      }
+    },
+    "seleccion": "empate",
+    "mercado_sugerido": "1X2: X – Empate @ 3.55",
+    "cuota_seleccion": 3.55,
+    "cuota_justa": 3.359,
+    "edge_pp": 1.6,
+    "ev_pct": 5.69,
+    "kelly_pct": 0.56,
+    "alternativa_conservadora": "Doble oportunidad X2 (Arsenal o empate): probabilidad estimada 76.4%, cuota justa 1.31. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": -2.56,
+      "empate": 12.39,
+      "visitante": -9.82
+    },
+    "context_score_seleccion": 12.39,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "dinamica_empates",
+        "nombre": "Dinámica de empates",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 3.6,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Ambos",
+        "impacto_seleccion": 2.25,
+        "a_favor": true
+      },
+      {
+        "codigo": "ambiente_hostil_sancion",
+        "nombre": "Ambiente hostil, sanción o estadio sin público",
+        "equipo": "Ambos",
+        "impacto_seleccion": 2.16,
+        "a_favor": true
+      },
+      {
+        "codigo": "desgaste_racha_invicta",
+        "nombre": "Desconexión o desgaste tras racha invicta larga",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.92,
+        "a_favor": true
+      },
+      {
+        "codigo": "partido_trampa",
+        "nombre": "Partido trampa / posible rotación",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 1.26,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Tottenham Hotspur",
+        "impacto_seleccion": 1.2,
+        "a_favor": true
+      },
+      {
+        "codigo": "localia_publico",
+        "nombre": "Localía fuerte con respaldo del público",
+        "equipo": "Tottenham Hotspur",
+        "impacto_seleccion": 0.0,
+        "a_favor": false
+      },
+      {
+        "codigo": "regreso_figura",
+        "nombre": "Regreso de figura clave",
+        "equipo": "Arsenal",
+        "impacto_seleccion": 0.0,
+        "a_favor": false
+      }
+    ],
+    "por_que": "Se eligió «1X2: X – Empate @ 3.55» porque 6 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Dinámica de empates] Arsenal encadena 4 empates seguidos (1-1 vs Brentford (V), 2-2 vs Manchester City (L), 1-1 vs Borussia Dortmund (L), 2-2 vs Newcastle United (V)). Es un equipo que vive partidos cerrados y trabados, con poca diferencia en el marcador; esa tendencia empuja la probabilidad del empate.\n• [Pelea directa por título o clasificación] Duelo directo de alta tensión: Tottenham Hotspur (8°, 19 pts) pelea por la clasificación y Arsenal (1°, 30 pts) por el título. Con tanto en juego para ambos, suelen ser partidos cerrados y de pocas concesiones.\n• [Ambiente hostil, sanción o estadio sin público] Tottenham Hotspur vs Arsenal es un clásico de máxima rivalidad: ambiente hostil para el visitante, mucha fricción y tensión. Estos partidos suelen ser más cerrados de lo que dicen los papeles.\n• [Desconexión o desgaste tras racha invicta larga] Arsenal suma 13 partidos sin perder. Rachas tan largas suelen traer exceso de confianza y desgaste acumulado, y el rival suele encarar el partido como una final para cortarla, más aún porque Tottenham Hotspur pelea por la clasificación.\n• [Partido trampa / posible rotación] Arsenal tiene en 3.1 días un compromiso de mayor peso: UEFA Champions League ante Real Madrid. Es habitual que el técnico dosifique minutos o rote titulares, y que el plantel tenga la cabeza en ese partido.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Tottenham Hotspur: «Spurs held to draw by Fulham after goal controversially ruled out». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\nNúmeros: la cuota 3.55 (ESPN (DraftKings)) implica 28.2% con margen y 26.6% sin margen (margen de la casa 4.7%, método potencia). Con un Context Score de +12.4 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 29.8% (cuota justa 3.36). Edge +1.6 pp · Valor esperado +5.7% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "11468234b2b2010e",
+    "registrado_en": "2026-12-04T13:29:18+00:00"
   }
 ]
