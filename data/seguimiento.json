@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-05T14:09:08Z",
+  "actualizado": "2026-12-05T15:52:24Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -37,10 +37,10 @@
       ],
       "registrado_en": "2026-11-30T22:00:44Z",
       "vigente": false,
-      "estado": "pendiente",
-      "marcador": null,
-      "ganancia_u": null,
-      "resuelta_en": null
+      "estado": "perdida",
+      "marcador": "3-0",
+      "ganancia_u": -1.0,
+      "resuelta_en": "2026-12-05T15:52:23Z"
     },
     "espn:eng.1:401878750|empate": {
       "alerta_id": "espn:eng.1:401878750|empate",
@@ -222,7 +222,7 @@
       "mercado": "1X2: X – Empate @ 3.50",
       "cuota_alerta": 3.5,
       "cuota_ultima": 3.55,
-      "actualizaciones": 28,
+      "actualizaciones": 29,
       "ev_pct": 5.44,
       "edge_pp": 1.55,
       "contextos": [
@@ -252,7 +252,7 @@
         }
       ],
       "registrado_en": "2026-12-03T22:51:24Z",
-      "vigente": true,
+      "vigente": false,
       "estado": "pendiente",
       "marcador": null,
       "ganancia_u": null,
