@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-06T14:55:53Z",
+  "actualizado": "2026-12-06T15:48:02Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -221,8 +221,8 @@
       "seleccion": "empate",
       "mercado": "1X2: X – Empate @ 3.50",
       "cuota_alerta": 3.5,
-      "cuota_ultima": 3.5,
-      "actualizaciones": 50,
+      "cuota_ultima": 3.55,
+      "actualizaciones": 51,
       "ev_pct": 5.44,
       "edge_pp": 1.55,
       "contextos": [
