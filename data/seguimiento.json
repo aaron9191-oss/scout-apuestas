@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-06T18:56:11Z",
+  "actualizado": "2026-12-06T19:55:14Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -253,10 +253,10 @@
       ],
       "registrado_en": "2026-12-03T22:51:24Z",
       "vigente": false,
-      "estado": "pendiente",
-      "marcador": null,
-      "ganancia_u": null,
-      "resuelta_en": null
+      "estado": "ganada",
+      "marcador": "1-1",
+      "ganancia_u": 2.5,
+      "resuelta_en": "2026-12-06T19:55:13Z"
     }
   }
 }
