@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T13:19:12Z",
+  "actualizado": "2026-12-07T15:10:52Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -257,6 +257,51 @@
       "marcador": "1-1",
       "ganancia_u": 2.5,
       "resuelta_en": "2026-12-06T19:55:13Z"
+    },
+    "espn:fra.1:401876371|local": {
+      "alerta_id": "espn:fra.1:401876371|local",
+      "partido_id": "espn:fra.1:401876371",
+      "event_id": "401876371",
+      "liga_codigo": "fra.1",
+      "liga": "Ligue 1 (Francia)",
+      "local": "Nice",
+      "visitante": "Lens",
+      "kickoff_utc": "2026-12-12T19:45:00+00:00",
+      "seleccion": "local",
+      "mercado": "1X2: 1 – Gana Nice @ 2.35",
+      "cuota_alerta": 2.35,
+      "cuota_ultima": 2.35,
+      "actualizaciones": 0,
+      "ev_pct": 5.12,
+      "edge_pp": 2.18,
+      "contextos": [
+        {
+          "codigo": "choque_estilos",
+          "nombre": "Choque de estilos"
+        },
+        {
+          "codigo": "localia_publico",
+          "nombre": "Localía fuerte con respaldo del público"
+        },
+        {
+          "codigo": "baja_sensible",
+          "nombre": "Baja sensible o múltiples ausencias"
+        },
+        {
+          "codigo": "pelea_titulo_clasificacion",
+          "nombre": "Pelea directa por título o clasificación"
+        },
+        {
+          "codigo": "viaje_largo",
+          "nombre": "Viaje largo o pesado de visita"
+        }
+      ],
+      "registrado_en": "2026-12-07T15:10:52Z",
+      "vigente": true,
+      "estado": "pendiente",
+      "marcador": null,
+      "ganancia_u": null,
+      "resuelta_en": null
     }
   }
 }

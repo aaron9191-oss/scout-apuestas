@@ -3502,5 +3502,97 @@
     "origen": "en_vivo",
     "firma": "cd633e8977d8592c",
     "registrado_en": "2026-12-04T21:59:36+00:00"
+  },
+  {
+    "alerta_id": "espn:fra.1:401876371|local",
+    "partido_id": "espn:fra.1:401876371",
+    "liga": "Ligue 1 (Francia)",
+    "liga_codigo": "fra.1",
+    "fecha_hora_local": "sáb 12/12/2026 14:45",
+    "kickoff_utc": "2026-12-12T19:45:00+00:00",
+    "local": "Nice",
+    "visitante": "Lens",
+    "estadio": "Allianz Riviera, Nice",
+    "cuotas": {
+      "local": 2.35,
+      "empate": 3.45,
+      "visitante": 2.8
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 7.25,
+    "probabilidades": {
+      "local": {
+        "implicita": 42.55,
+        "justa": 40.12,
+        "ajustada": 44.73
+      },
+      "empate": {
+        "implicita": 28.99,
+        "justa": 26.61,
+        "ajustada": 26.64
+      },
+      "visitante": {
+        "implicita": 35.71,
+        "justa": 33.27,
+        "ajustada": 28.63
+      }
+    },
+    "seleccion": "local",
+    "mercado_sugerido": "1X2: 1 – Gana Nice @ 2.35",
+    "cuota_seleccion": 2.35,
+    "cuota_justa": 2.235,
+    "edge_pp": 2.18,
+    "ev_pct": 5.12,
+    "kelly_pct": 0.95,
+    "alternativa_conservadora": "Doble oportunidad 1X (Nice o empate): probabilidad estimada 71.4%, cuota justa 1.40. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": 15.29,
+      "empate": 1.8,
+      "visitante": -17.09
+    },
+    "context_score_seleccion": 15.29,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "choque_estilos",
+        "nombre": "Choque de estilos",
+        "equipo": "Nice",
+        "impacto_seleccion": 5.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "localia_publico",
+        "nombre": "Localía fuerte con respaldo del público",
+        "equipo": "Nice",
+        "impacto_seleccion": 3.6,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Lens",
+        "impacto_seleccion": 2.8,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Nice",
+        "impacto_seleccion": 2.5,
+        "a_favor": true
+      },
+      {
+        "codigo": "viaje_largo",
+        "nombre": "Viaje largo o pesado de visita",
+        "equipo": "Lens",
+        "impacto_seleccion": 1.39,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: 1 – Gana Nice @ 2.35» porque 5 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Choque de estilos] Nice promedia 2.5 goles a favor en sus últimos partidos y Lens recibe 3.0 por encuentro: un equipo con vocación ofensiva y transiciones rápidas frente a una defensa que concede espacios, un cruce de estilos que lo potencia.\n• [Localía fuerte con respaldo del público] Nice ganó 4 de sus últimos 5 partidos como local (4-1 vs Troyes (L), 2-3 vs Paris Saint-Germain (L), 5-2 vs Stade Rennais (L), 2-1 vs Strasbourg (L), 2-1 vs Lille (L)), una localía por encima de lo normal. El respaldo de su público y la familiaridad con el escenario son un plus real.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Lens: «Samson Baidoo está enfermo y Thorgan Hazard quedó fuera del equipo para el partido. [Yahoo Sports]». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Pelea directa por título o clasificación] Nice (8°, 20 pts) pelea por la clasificación con el 38% del torneo jugado, mientras su rival no está en esa pelea. La presión por el resultado es alta, pero suele traducirse en mayor concentración y en un once sin rotaciones.\n• [Viaje largo o pesado de visita] Lens debe trasladarse unos 820 km desde Lens hasta Nice. Un viaje así altera rutina, descanso y alimentación, y suele restar frescura al visitante.\nNúmeros: la cuota 2.35 (ESPN (DraftKings)) implica 42.5% con margen y 40.1% sin margen (margen de la casa 7.2%, método potencia). Con un Context Score de +15.3 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 44.7% (cuota justa 2.23). Edge +2.2 pp · Valor esperado +5.1% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "abac9f13f85e7457",
+    "registrado_en": "2026-12-07T15:10:52+00:00"
   }
 ]
