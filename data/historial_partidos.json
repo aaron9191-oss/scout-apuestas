@@ -3594,5 +3594,104 @@
     "origen": "en_vivo",
     "firma": "abac9f13f85e7457",
     "registrado_en": "2026-12-07T15:10:52+00:00"
+  },
+  {
+    "alerta_id": "espn:fra.1:401876371|local",
+    "partido_id": "espn:fra.1:401876371",
+    "liga": "Ligue 1 (Francia)",
+    "liga_codigo": "fra.1",
+    "fecha_hora_local": "sáb 12/12/2026 14:45",
+    "kickoff_utc": "2026-12-12T19:45:00+00:00",
+    "local": "Nice",
+    "visitante": "Lens",
+    "estadio": "Allianz Riviera, Nice",
+    "cuotas": {
+      "local": 2.4,
+      "empate": 3.6,
+      "visitante": 2.8
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 5.16,
+    "probabilidades": {
+      "local": {
+        "implicita": 41.67,
+        "justa": 39.93,
+        "ajustada": 43.32
+      },
+      "empate": {
+        "implicita": 27.78,
+        "justa": 26.1,
+        "ajustada": 26.56
+      },
+      "visitante": {
+        "implicita": 35.71,
+        "justa": 33.97,
+        "ajustada": 30.12
+      }
+    },
+    "seleccion": "local",
+    "mercado_sugerido": "1X2: 1 – Gana Nice @ 2.40",
+    "cuota_seleccion": 2.4,
+    "cuota_justa": 2.308,
+    "edge_pp": 1.66,
+    "ev_pct": 3.98,
+    "kelly_pct": 0.71,
+    "alternativa_conservadora": "Doble oportunidad 1X (Nice o empate): probabilidad estimada 69.9%, cuota justa 1.43. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": 11.09,
+      "empate": 3.06,
+      "visitante": -14.15
+    },
+    "context_score_seleccion": 11.09,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "choque_estilos",
+        "nombre": "Choque de estilos",
+        "equipo": "Nice",
+        "impacto_seleccion": 5.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "semana_convulsionada",
+        "nombre": "Semana convulsionada en el club",
+        "equipo": "Nice",
+        "impacto_seleccion": -4.2,
+        "a_favor": false
+      },
+      {
+        "codigo": "localia_publico",
+        "nombre": "Localía fuerte con respaldo del público",
+        "equipo": "Nice",
+        "impacto_seleccion": 3.6,
+        "a_favor": true
+      },
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Lens",
+        "impacto_seleccion": 2.8,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Nice",
+        "impacto_seleccion": 2.5,
+        "a_favor": true
+      },
+      {
+        "codigo": "viaje_largo",
+        "nombre": "Viaje largo o pesado de visita",
+        "equipo": "Lens",
+        "impacto_seleccion": 1.39,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: 1 – Gana Nice @ 2.40» porque 5 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Choque de estilos] Nice promedia 2.5 goles a favor en sus últimos partidos y Lens recibe 3.0 por encuentro: un equipo con vocación ofensiva y transiciones rápidas frente a una defensa que concede espacios, un cruce de estilos que lo potencia.\n• [Localía fuerte con respaldo del público] Nice ganó 4 de sus últimos 5 partidos como local (4-1 vs Troyes (L), 2-3 vs Paris Saint-Germain (L), 5-2 vs Stade Rennais (L), 2-1 vs Strasbourg (L), 2-1 vs Lille (L)), una localía por encima de lo normal. El respaldo de su público y la familiaridad con el escenario son un plus real.\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Lens: «Samson Baidoo está enfermo y Thorgan Hazard quedó fuera del equipo para el partido. [Yahoo Sports]». Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Pelea directa por título o clasificación] Nice (8°, 20 pts) pelea por la clasificación con el 38% del torneo jugado, mientras su rival no está en esa pelea. La presión por el resultado es alta, pero suele traducirse en mayor concentración y en un once sin rotaciones.\n• [Viaje largo o pesado de visita] Lens debe trasladarse unos 820 km desde Lens hasta Nice. Un viaje así altera rutina, descanso y alimentación, y suele restar frescura al visitante.\nContrapesos considerados (restan, pero no anulan la ventaja):\n• [Semana convulsionada en el club] Señal de noticias (heurística) sobre Nice: «El OGC Nice se separa de dos personas tras comentarios racistas. [Libération]» (y 5 titular(es) más en la misma línea). Problemas dirigenciales, de pagos o de disciplina suelen sacar el foco del plantel justo antes del partido.\nNúmeros: la cuota 2.40 (ESPN (DraftKings)) implica 41.7% con margen y 39.9% sin margen (margen de la casa 5.2%, método potencia). Con un Context Score de +11.1 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 43.3% (cuota justa 2.31). Edge +1.7 pp · Valor esperado +4.0% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "3b79687e58599c46",
+    "registrado_en": "2026-12-08T12:10:24+00:00"
   }
 ]
