@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-07T23:08:38Z",
+  "actualizado": "2026-12-08T00:01:04Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -271,7 +271,7 @@
       "mercado": "1X2: 1 – Gana Nice @ 2.35",
       "cuota_alerta": 2.35,
       "cuota_ultima": 2.4,
-      "actualizaciones": 6,
+      "actualizaciones": 7,
       "ev_pct": 5.12,
       "edge_pp": 2.18,
       "contextos": [
