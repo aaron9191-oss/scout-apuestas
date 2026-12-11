@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T09:56:43Z",
+  "actualizado": "2026-12-11T11:38:47Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -271,7 +271,7 @@
       "mercado": "1X2: 1 – Gana Nice @ 2.35",
       "cuota_alerta": 2.35,
       "cuota_ultima": 2.35,
-      "actualizaciones": 55,
+      "actualizaciones": 56,
       "ev_pct": 5.12,
       "edge_pp": 2.18,
       "contextos": [
@@ -316,7 +316,7 @@
       "mercado": "1X2: 1 – Gana Villarreal @ 1.67",
       "cuota_alerta": 1.667,
       "cuota_ultima": 1.667,
-      "actualizaciones": 4,
+      "actualizaciones": 5,
       "ev_pct": 3.2,
       "edge_pp": 1.92,
       "contextos": [
@@ -338,7 +338,7 @@
         }
       ],
       "registrado_en": "2026-12-11T01:40:42Z",
-      "vigente": true,
+      "vigente": false,
       "estado": "pendiente",
       "marcador": null,
       "ganancia_u": null,
@@ -356,8 +356,8 @@
       "seleccion": "local",
       "mercado": "1X2: 1 – Gana Crystal Palace @ 3.20",
       "cuota_alerta": 3.2,
-      "cuota_ultima": 3.2,
-      "actualizaciones": 1,
+      "cuota_ultima": 3.15,
+      "actualizaciones": 2,
       "ev_pct": 4.95,
       "edge_pp": 1.55,
       "contextos": [
