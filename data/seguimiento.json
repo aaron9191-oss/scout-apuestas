@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-10T23:27:11Z",
+  "actualizado": "2026-12-11T01:40:42Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -271,7 +271,7 @@
       "mercado": "1X2: 1 – Gana Nice @ 2.35",
       "cuota_alerta": 2.35,
       "cuota_ultima": 2.35,
-      "actualizaciones": 50,
+      "actualizaciones": 51,
       "ev_pct": 5.12,
       "edge_pp": 2.18,
       "contextos": [
@@ -298,6 +298,47 @@
       ],
       "registrado_en": "2026-12-07T15:10:52Z",
       "vigente": false,
+      "estado": "pendiente",
+      "marcador": null,
+      "ganancia_u": null,
+      "resuelta_en": null
+    },
+    "espn:esp.1:401882767|local": {
+      "alerta_id": "espn:esp.1:401882767|local",
+      "partido_id": "espn:esp.1:401882767",
+      "event_id": "401882767",
+      "liga_codigo": "esp.1",
+      "liga": "LaLiga (España)",
+      "local": "Villarreal",
+      "visitante": "Rayo Vallecano",
+      "kickoff_utc": "2026-12-12T15:15:00+00:00",
+      "seleccion": "local",
+      "mercado": "1X2: 1 – Gana Villarreal @ 1.67",
+      "cuota_alerta": 1.667,
+      "cuota_ultima": 1.667,
+      "actualizaciones": 0,
+      "ev_pct": 3.2,
+      "edge_pp": 1.92,
+      "contextos": [
+        {
+          "codigo": "choque_estilos",
+          "nombre": "Choque de estilos"
+        },
+        {
+          "codigo": "localia_publico",
+          "nombre": "Localía fuerte con respaldo del público"
+        },
+        {
+          "codigo": "pelea_titulo_clasificacion",
+          "nombre": "Pelea directa por título o clasificación"
+        },
+        {
+          "codigo": "reaccion_goleada",
+          "nombre": "Reacción tras goleada en contra"
+        }
+      ],
+      "registrado_en": "2026-12-11T01:40:42Z",
+      "vigente": true,
       "estado": "pendiente",
       "marcador": null,
       "ganancia_u": null,

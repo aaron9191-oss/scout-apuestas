@@ -3693,5 +3693,90 @@
     "origen": "en_vivo",
     "firma": "3b79687e58599c46",
     "registrado_en": "2026-12-08T12:10:24+00:00"
+  },
+  {
+    "alerta_id": "espn:esp.1:401882767|local",
+    "partido_id": "espn:esp.1:401882767",
+    "liga": "LaLiga (España)",
+    "liga_codigo": "esp.1",
+    "fecha_hora_local": "sáb 12/12/2026 10:15",
+    "kickoff_utc": "2026-12-12T15:15:00+00:00",
+    "local": "Villarreal",
+    "visitante": "Rayo Vallecano",
+    "estadio": "Estadio de la Cerámica, Villarreal",
+    "cuotas": {
+      "local": 1.667,
+      "empate": 4.2,
+      "visitante": 4.8
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.63,
+    "probabilidades": {
+      "local": {
+        "implicita": 59.99,
+        "justa": 58.51,
+        "ajustada": 61.91
+      },
+      "empate": {
+        "implicita": 23.81,
+        "justa": 22.2,
+        "ajustada": 21.44
+      },
+      "visitante": {
+        "implicita": 20.83,
+        "justa": 19.3,
+        "ajustada": 16.65
+      }
+    },
+    "seleccion": "local",
+    "mercado_sugerido": "1X2: 1 – Gana Villarreal @ 1.67",
+    "cuota_seleccion": 1.667,
+    "cuota_justa": 1.615,
+    "edge_pp": 1.92,
+    "ev_pct": 3.2,
+    "kelly_pct": 1.2,
+    "alternativa_conservadora": "Doble oportunidad 1X (Villarreal o empate): probabilidad estimada 83.3%, cuota justa 1.20. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": 12.3,
+      "empate": 0.9,
+      "visitante": -13.2
+    },
+    "context_score_seleccion": 12.3,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "choque_estilos",
+        "nombre": "Choque de estilos",
+        "equipo": "Villarreal",
+        "impacto_seleccion": 5.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "localia_publico",
+        "nombre": "Localía fuerte con respaldo del público",
+        "equipo": "Villarreal",
+        "impacto_seleccion": 2.7,
+        "a_favor": true
+      },
+      {
+        "codigo": "pelea_titulo_clasificacion",
+        "nombre": "Pelea directa por título o clasificación",
+        "equipo": "Villarreal",
+        "impacto_seleccion": 2.5,
+        "a_favor": true
+      },
+      {
+        "codigo": "reaccion_goleada",
+        "nombre": "Reacción tras goleada en contra",
+        "equipo": "Rayo Vallecano",
+        "impacto_seleccion": 2.1,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: 1 – Gana Villarreal @ 1.67» porque 4 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Choque de estilos] Villarreal promedia 2.3 goles a favor en sus últimos partidos y Rayo Vallecano recibe 2.0 por encuentro: un equipo con vocación ofensiva y transiciones rápidas frente a una defensa que concede espacios, un cruce de estilos que lo potencia.\n• [Localía fuerte con respaldo del público] Villarreal ganó 3 de sus últimos 5 partidos como local (4-2 vs Sabah FK (L), 3-1 vs Real Sociedad (L), 2-0 vs Getafe (L), 0-6 vs Paris Saint-Germain (L), 0-1 vs Espanyol (L)), una localía por encima de lo normal, y Rayo Vallecano solo ganó 1 de sus últimos 5 de visita. El respaldo de su público y la familiaridad con el escenario son un plus real.\n• [Pelea directa por título o clasificación] Villarreal (8°, 21 pts) pelea por la clasificación con el 39% del torneo jugado, mientras su rival no está en esa pelea. La presión por el resultado es alta, pero suele traducirse en mayor concentración y en un once sin rotaciones.\n• [Reacción tras goleada en contra] Rayo Vallecano viene de caer 0-5 ante Athletic Club hace 3 días. Con un plantel corto de recursos, una goleada así suele dejar secuelas: inseguridad defensiva y miedo a exponerse, por lo que se espera un equipo golpeado atrás.\nNúmeros: la cuota 1.67 (ESPN (DraftKings)) implica 60.0% con margen y 58.5% sin margen (margen de la casa 4.6%, método potencia). Con un Context Score de +12.3 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 61.9% (cuota justa 1.61). Edge +1.9 pp · Valor esperado +3.2% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "88d8a510ac6d1c90",
+    "registrado_en": "2026-12-11T01:40:42+00:00"
   }
 ]
