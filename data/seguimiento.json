@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-11T05:42:24Z",
+  "actualizado": "2026-12-11T07:52:07Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -271,7 +271,7 @@
       "mercado": "1X2: 1 – Gana Nice @ 2.35",
       "cuota_alerta": 2.35,
       "cuota_ultima": 2.35,
-      "actualizaciones": 53,
+      "actualizaciones": 54,
       "ev_pct": 5.12,
       "edge_pp": 2.18,
       "contextos": [
@@ -316,7 +316,7 @@
       "mercado": "1X2: 1 – Gana Villarreal @ 1.67",
       "cuota_alerta": 1.667,
       "cuota_ultima": 1.667,
-      "actualizaciones": 2,
+      "actualizaciones": 3,
       "ev_pct": 3.2,
       "edge_pp": 1.92,
       "contextos": [
@@ -338,6 +338,47 @@
         }
       ],
       "registrado_en": "2026-12-11T01:40:42Z",
+      "vigente": true,
+      "estado": "pendiente",
+      "marcador": null,
+      "ganancia_u": null,
+      "resuelta_en": null
+    },
+    "espn:eng.1:401879207|local": {
+      "alerta_id": "espn:eng.1:401879207|local",
+      "partido_id": "espn:eng.1:401879207",
+      "event_id": "401879207",
+      "liga_codigo": "eng.1",
+      "liga": "Premier League (Inglaterra)",
+      "local": "Crystal Palace",
+      "visitante": "Manchester United",
+      "kickoff_utc": "2026-12-13T19:00:00+00:00",
+      "seleccion": "local",
+      "mercado": "1X2: 1 – Gana Crystal Palace @ 3.20",
+      "cuota_alerta": 3.2,
+      "cuota_ultima": 3.2,
+      "actualizaciones": 0,
+      "ev_pct": 4.95,
+      "edge_pp": 1.55,
+      "contextos": [
+        {
+          "codigo": "baja_sensible",
+          "nombre": "Baja sensible o múltiples ausencias"
+        },
+        {
+          "codigo": "choque_estilos",
+          "nombre": "Choque de estilos"
+        },
+        {
+          "codigo": "urgencia_descenso",
+          "nombre": "Urgencia por descenso o permanencia"
+        },
+        {
+          "codigo": "semana_convulsionada",
+          "nombre": "Semana convulsionada en el club"
+        }
+      ],
+      "registrado_en": "2026-12-11T07:52:07Z",
       "vigente": true,
       "estado": "pendiente",
       "marcador": null,

@@ -3778,5 +3778,97 @@
     "origen": "en_vivo",
     "firma": "88d8a510ac6d1c90",
     "registrado_en": "2026-12-11T01:40:42+00:00"
+  },
+  {
+    "alerta_id": "espn:eng.1:401879207|local",
+    "partido_id": "espn:eng.1:401879207",
+    "liga": "Premier League (Inglaterra)",
+    "liga_codigo": "eng.1",
+    "fecha_hora_local": "dom 13/12/2026 14:00",
+    "kickoff_utc": "2026-12-13T19:00:00+00:00",
+    "local": "Crystal Palace",
+    "visitante": "Manchester United",
+    "estadio": "Selhurst Park, London",
+    "cuotas": {
+      "local": 3.2,
+      "empate": 3.85,
+      "visitante": 2.1
+    },
+    "fuente_cuotas": "ESPN (DraftKings)",
+    "overround_pct": 4.84,
+    "probabilidades": {
+      "local": {
+        "implicita": 31.25,
+        "justa": 29.6,
+        "ajustada": 32.8
+      },
+      "empate": {
+        "implicita": 25.97,
+        "justa": 24.39,
+        "ajustada": 26.2
+      },
+      "visitante": {
+        "implicita": 47.62,
+        "justa": 46.0,
+        "ajustada": 41.0
+      }
+    },
+    "seleccion": "local",
+    "mercado_sugerido": "1X2: 1 – Gana Crystal Palace @ 3.20",
+    "cuota_seleccion": 3.2,
+    "cuota_justa": 3.049,
+    "edge_pp": 1.55,
+    "ev_pct": 4.95,
+    "kelly_pct": 0.56,
+    "alternativa_conservadora": "Doble oportunidad 1X (Crystal Palace o empate): probabilidad estimada 59.0%, cuota justa 1.69. Solo tiene valor si tu casa paga por encima de esa cifra.",
+    "context_score": {
+      "local": 11.54,
+      "empate": 7.66,
+      "visitante": -19.2
+    },
+    "context_score_seleccion": 11.54,
+    "completitud_datos_pct": 100.0,
+    "contextos_activados": [
+      {
+        "codigo": "baja_sensible",
+        "nombre": "Baja sensible o múltiples ausencias",
+        "equipo": "Manchester United",
+        "impacto_seleccion": 5.6,
+        "a_favor": true
+      },
+      {
+        "codigo": "urgencia_descenso",
+        "nombre": "Urgencia por descenso o permanencia",
+        "equipo": "Manchester United",
+        "impacto_seleccion": -5.01,
+        "a_favor": false
+      },
+      {
+        "codigo": "choque_estilos",
+        "nombre": "Choque de estilos",
+        "equipo": "Crystal Palace",
+        "impacto_seleccion": 5.0,
+        "a_favor": true
+      },
+      {
+        "codigo": "urgencia_descenso",
+        "nombre": "Urgencia por descenso o permanencia",
+        "equipo": "Crystal Palace",
+        "impacto_seleccion": 3.01,
+        "a_favor": true
+      },
+      {
+        "codigo": "semana_convulsionada",
+        "nombre": "Semana convulsionada en el club",
+        "equipo": "Manchester United",
+        "impacto_seleccion": 2.94,
+        "a_favor": true
+      }
+    ],
+    "por_que": "Se eligió «1X2: 1 – Gana Crystal Palace @ 3.20» porque 4 contexto(s) previo(s) empujan en esa dirección y, al cruzarlos con la cuota referencial, aparece valor:\n• [Baja sensible o múltiples ausencias] Señal de noticias (heurística) sobre Manchester United: «Man United blame Leny Yoro injury on Premier League decision for short warm-up» (y 3 titular(es) más en la misma línea). Las bajas sensibles (goleador, armador, arquero titular) o varias ausencias juntas obligan a improvisar y restan jerarquía.\n• [Choque de estilos] Crystal Palace promedia 2.0 goles a favor en sus últimos partidos y Manchester United recibe 2.3 por encuentro: un equipo con vocación ofensiva y transiciones rápidas frente a una defensa que concede espacios, un cruce de estilos que lo potencia.\n• [Urgencia por descenso o permanencia] Crystal Palace está en zona de descenso (20° de 20, 8 pts) con el 37% del torneo jugado. Cada punto vale oro: equipos así suelen jugar con máxima entrega y priorizan no perder.\n• [Semana convulsionada en el club] Señal de noticias (heurística) sobre Manchester United: «Tottenham rising, Arsenal waning? PLUS: Man United win wasn't due to fan protest» (y 7 titular(es) más en la misma línea). Problemas dirigenciales, de pagos o de disciplina suelen sacar el foco del plantel justo antes del partido.\nContrapesos considerados (restan, pero no anulan la ventaja):\n• [Urgencia por descenso o permanencia] Manchester United está en zona de descenso (19° de 20, 11 pts) con el 37% del torneo jugado. Cada punto vale oro: equipos así suelen jugar con máxima entrega y priorizan no perder.\nNúmeros: la cuota 3.20 (ESPN (DraftKings)) implica 31.2% con margen y 29.6% sin margen (margen de la casa 4.8%, método potencia). Con un Context Score de +11.5 para este resultado, ponderado por una completitud de datos del 100% y con tope de ajuste, la probabilidad estimada sube a 32.8% (cuota justa 3.05). Edge +1.6 pp · Valor esperado +5.0% por unidad apostada.",
+    "modo_datos": "en_vivo",
+    "origen": "en_vivo",
+    "firma": "6d4c0e8c0877d098",
+    "registrado_en": "2026-12-11T07:52:07+00:00"
   }
 ]
