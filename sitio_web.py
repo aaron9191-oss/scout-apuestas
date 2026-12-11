@@ -43,6 +43,12 @@ section.panel{display:none;padding-bottom:20px}section.panel.on{display:block}
 .pick{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--acbg);border-radius:10px;padding:9px 14px;margin:6px 0 12px}
 .pick b{font-size:1.05rem;color:var(--ac)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:6px 0 10px}
 .kpi{border:1px solid var(--bd);border-radius:10px;padding:7px 10px}.kpi span{display:block;color:var(--mut);font-size:.76rem}.kpi strong{font-size:1.05rem}
+.simbox{border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:6px 0}.simhead{display:flex;flex-wrap:wrap;gap:8px}.simhead .kpi{display:block}
+td small{white-space:nowrap}.sbars{margin:8px 0 2px}.sb{display:flex;align-items:center;gap:8px;margin:4px 0}.sl{width:16px;font-weight:700}.sv{min-width:110px;font-size:.85rem}.sv small{color:var(--mut)}
+.sbar{position:relative;flex:1;height:12px;background:var(--bd);border-radius:6px;overflow:hidden}.sbar i{position:absolute;left:0;top:0;bottom:0;background:var(--mut);opacity:.55}
+.sb.sel .sbar i{background:var(--ac);opacity:.7}.sbar u{position:absolute;top:3px;height:6px;background:var(--tx);opacity:.55;border-radius:3px;text-decoration:none}
+.simrow{display:flex;flex-wrap:wrap;gap:18px;margin-top:8px}.simrow .tag{margin:2px 4px 2px 0}.hist{display:flex;align-items:flex-end;gap:6px;height:64px}
+.hc{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;font-size:.72rem;color:var(--mut)}.hc i{display:block;width:16px;background:var(--ac);opacity:.7;border-radius:3px 3px 0 0}
 .kpi.g strong{color:var(--ac)}.kpi.r strong{color:var(--bad)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.cx{font-size:.8rem;border:1px solid var(--bd);border-radius:999px;padding:1px 10px}
 .cx.p{border-color:var(--ac);color:var(--ac)}.cx.m{border-color:var(--bad);color:var(--bad)}
@@ -80,7 +86,7 @@ JS = """
   mostrar((location.hash||'').slice(1)||'selecciones');
 
   // filtros y orden
-  var lista=$('#lista'); if(lista){
+  var lista=$('#lista'); if(lista && $('#f-liga')){
     var cards=$$('.pick-card',lista), fl=$('#f-liga'), fd=$('#f-dias'), fo=$('#f-orden'), fq=$('#f-buscar'), cnt=$('#contador');
     function aplicar(){var ahora=Date.now(), lim=parseFloat(fd.value)*36e5, q=(fq.value||'').toLowerCase().trim(), n=0;
       var ord=fo.value; cards.sort(function(a,b){
@@ -115,6 +121,149 @@ def _url_segura(u):
 def _epoch_ms(iso):
     dt = parse_fecha(iso)
     return int(dt.timestamp() * 1000) if dt else 0
+
+
+def _miles(n):
+    return f"{int(n):,}".replace(",", ".")
+
+
+def _sim_html(f):
+    sim = f.get("simulacion")
+    if not sim:
+        return ""
+    s = sim["seleccion"]
+    rot = {"robusta": "Robusta", "moderada": "Moderada", "fragil": "Frágil"}[s["nivel"]]
+    cls = {"robusta": "g", "moderada": "", "fragil": "r"}[s["nivel"]]
+    pr = sim["probabilidades"]
+    et = {"local": "1", "empate": "X", "visitante": "2"}
+    barras = ""
+    for k in ("local", "empate", "visitante"):
+        p = pr[k]
+        sel = " sel" if k == f["seleccion"] else ""
+        barras += (f"<div class='sb{sel}'><span class='sl'>{et[k]}</span><span class='sbar'><i style='width:{min(100, p['media']):.1f}%'></i>"
+                   f"<u style='left:{p['p10']:.1f}%;width:{max(0.5, p['p90'] - p['p10']):.1f}%'></u></span>"
+                   f"<span class='sv'>{_num(p['media'],1)}% <small>({_num(p['p10'],0)}–{_num(p['p90'],0)})</small></span></div>")
+    marc = "".join(f"<span class='tag'>{E(x['marcador'])} · {_num(x['pct'],0)}%</span>" for x in sim["marcadores_probables"])
+    ge = sim["goles_esperados"]
+    dist = sim["distribucion_goles_pct"]
+    mx = max(dist) or 1
+    hist = "".join(f"<div class='hc'><i style='height:{max(3, 46 * v / mx):.0f}px' title='{v}%'></i><span>{n}</span></div>"
+                   for n, v in zip(("0", "1", "2", "3", "4", "5+"), dist))
+    extra = ""
+    if sim.get("remontada_pct") is not None:
+        extra += f"<span class='tag'>Remontada de la selección: {_num(sim['remontada_pct'],0)}%</span>"
+    extra += f"<span class='tag'>Con expulsión: {_num(sim['expulsion_pct'],0)}%</span>"
+    for nota in sim.get("notas_clima", []):
+        extra += f"<span class='tag'>{E(nota)}</span>"
+    acuerdo = {"confirma": "confirma el valor detectado por el ajuste por contexto",
+               "sin_valor": "estima una probabilidad parecida a la del ajuste por contexto, pero con esa cuota no queda valor",
+               "difiere": "difiere del ajuste por contexto: toma la selección con más cautela"}[s.get("veredicto", "difiere")]
+    return f"""
+    <h3>Simulación del partido ({_miles(sim['n_simulaciones'])} partidos en {sim['mundos']} escenarios)</h3>
+    <div class="simbox">
+      <div class="simhead"><span class="kpi {cls}"><span>Robustez</span><strong>{_num(s['robustez_pct'],0)}% · {rot}</strong></span>
+        <span class="kpi"><span>EV simulado</span><strong>{_num(s['ev_pct'],1,True)}%</strong></span>
+        <span class="kpi"><span>Goles esperados</span><strong>{_num(ge['local'],2)} – {_num(ge['visitante'],2)}</strong></span></div>
+      <p class="nota">En el {_num(s['robustez_pct'],0)}% de los escenarios simulados la selección sigue teniendo valor con la cuota de referencia
+      (necesita ≥ {_num(s['p_minima_pct'],1)}% de probabilidad real). La simulación {E(acuerdo)} ({_num(s['dif_vs_ajuste_pp'],1,True)} pp).</p>
+      <div class="sbars">{barras}</div>
+      <div class="nota">Barra = probabilidad media; franja = rango probable (p10–p90) según la incertidumbre de forma y contextos.</div>
+      <div class="simrow"><div><b>Marcadores más probables</b><div>{marc}</div></div>
+        <div><b>Goles totales</b><div class="hist">{hist}</div></div></div>
+      <div class="simrow"><div><b>Mercados de goles (orientativo, sin cuota de referencia)</b>
+        <div><span class="tag">Más de 2,5: {_num(sim['over_2_5_pct'],0)}%</span><span class="tag">Menos de 2,5: {_num(sim['under_2_5_pct'],0)}%</span>
+        <span class="tag">Ambos marcan: {_num(sim['ambos_marcan_pct'],0)}%</span>{extra}</div></div></div>
+    </div>"""
+
+
+def _chip_sim(f):
+    sim = f.get("simulacion")
+    if not sim:
+        return ""
+    s = sim["seleccion"]
+    cls = {"robusta": "p", "moderada": "", "fragil": "m"}[s["nivel"]]
+    rot = {"robusta": "robusta", "moderada": "moderada", "fragil": "frágil"}[s["nivel"]]
+    return f"<span class='cx {cls}'>Simulación: ventaja {rot} ({_num(s['robustez_pct'],0)}%)</span>"
+
+
+def _descartes_html(desc, cercanos=None):
+    out = ""
+    if cercanos:
+        et = {"local": "1", "empate": "X", "visitante": "2"}
+        filas = "".join(f"<tr><td>{E(c['partido'])}<br><small>{E(c['liga'])} · {E(c['fecha'])}</small></td><td>{et[c['resultado']]} @ {_num(c['cuota'])}</td>"
+                        f"<td class='n'>{_num(c['ev_pct'],1,True)}%</td><td>{E(str(c['motivo']))}</td></tr>" for c in cercanos)
+        out += ("<h3>Los más cercanos a tener valor (no cumplen los criterios)</h3><div class='sc'><table><thead><tr><th>Partido</th><th>Resultado</th>"
+                f"<th class='n'>EV</th><th>Por qué no</th></tr></thead><tbody>{filas}</tbody></table></div>"
+                "<p class='nota'>Son información, no recomendaciones: su ventaja es menor que el margen de la casa o no resiste la simulación.</p>")
+    if desc:
+        simulacion = [(k, v) for k, v in desc.items() if "simulaci" in str(v)]
+        if simulacion:
+            out += "<h3>Descartados por la simulación</h3><ul>" + "".join(f"<li><b>{E(k)}</b> — {E(str(v))}</li>" for k, v in simulacion[:10]) + "</ul>"
+    return out
+
+
+def _validacion_html():
+    try:
+        from storage_and_logger import DATA_DIR
+        with open(os.path.join(DATA_DIR, "informe_validacion.json"), "r", encoding="utf-8") as f:
+            inf = json.load(f)
+    except (OSError, ValueError):
+        return "<div class='card doc'><p>Aún no hay informe de validación. Ejecuta <code>python backtest.py</code> para generarlo.</p></div>"
+    mer, wf, ap = inf["mercado"], inf["walk_forward"], inf.get("apuestas_simuladas", {})
+    ligas = ", ".join(f"{k} ({v})" for k, v in inf["ligas"].items())
+    veredicto = ("Las señales de contexto medibles <b>sí</b> mejoran al mercado fuera de muestra." if wf["significativo"] else
+                 "Las señales de contexto medibles <b>no mejoran</b> la predicción del mercado fuera de muestra: el modelo validado usa el mercado tal cual.")
+    filas = "".join(
+        f"<tr><td>{E(s['senal'].replace('_', ' '))}</td><td class='n'>{_num(s['mejora_logloss']*1000,3,True)}</td>"
+        f"<td class='n'>[{_num(s['ic95'][0]*1000,3,True)}; {_num(s['ic95'][1]*1000,3,True)}]</td><td>{'aporta' if s['aporta'] else 'no aporta'}</td></tr>"
+        for s in inf.get("senales", []))
+    cal = "".join(f"<tr><td>{E(c['resultado'])}</td><td>{E(c['tramo'])}</td><td class='n'>{c['n']}</td><td class='n'>{_num(c['prob_mercado_pct'],1)}%</td><td class='n'>{_num(c['frecuencia_real_pct'],1)}%</td></tr>"
+                  for c in inf.get("calibracion_cierre", []))
+    tot = inf.get("totales")
+    tot_html = (f"<p>Más de 2,5 goles en {tot['partidos']} partidos: ocurrió {_num(tot['over25_real_pct'],1)}% y el mercado de Pinnacle daba {_num(tot['over25_mercado_pct'],1)}%.</p>" if tot else "")
+    return f"""
+<div class="card doc">
+<p><b>Qué se hizo:</b> {inf['partidos']} partidos de {E(ligas)}, temporadas {E(inf['temporadas'])}, con cuotas de Pinnacle (apertura y cierre). El modelo se entrenó con temporadas anteriores y se evaluó en la siguiente (walk-forward), sin ver el futuro.</p>
+<h3>1. El listón: qué tan bueno es el mercado</h3>
+<p>Error de predicción (log-loss, menor es mejor): cierre de Pinnacle <b>{_num(mer['cierre_logloss'],4)}</b>, apertura {_num(mer['apertura_logloss'],4)}. Margen medio de la casa en el cierre: {_num(mer['margen_medio_pct'],2)}%. Para aportar valor hay que bajar de esa cifra y, además, superar el margen.</p>
+<h3>2. ¿Mejoran las señales de contexto al mercado?</h3>
+<p>{veredicto} Mejora media del log-loss: {_num(wf['mejora_media']*1000,3,True)}×10⁻³ (IC 95%: {_num(wf['ic95'][0]*1000,3,True)} a {_num(wf['ic95'][1]*1000,3,True)}); escala aplicada en la app: {_num(wf['mejor_escala'] if wf['significativo'] else 0,2)} (0 = solo mercado).</p>
+<div class="sc"><table><thead><tr><th>Señal</th><th class="n">Mejora ×10⁻³</th><th class="n">IC 95%</th><th>Veredicto</th></tr></thead><tbody>{filas}</tbody></table></div>
+<p class="nota">Se probaron descanso, forma, diferencia de goles, rachas de derrotas, invicto y empates, y goleadas recibidas. Las reglas basadas en noticias, lesiones y estado anímico no existen en el histórico: no se pueden validar así y por eso pesan la mitad en la app (se juzgarán con el Seguimiento).</p>
+<h3>3. Apostar con el modelo sobre la apertura de Pinnacle</h3>
+<p>Criterio: {E(str(ap.get('criterio','')))}. Apuestas que lo cumplen: <b>{ap.get('n', 0)}</b>. {('ROI ' + _num(ap['roi_pct'],2,True) + '%, CLV medio ' + _num(ap['clv_medio_pct'],2,True) + '%.') if ap.get('n') else 'Ninguna apuesta alcanzó el umbral: el modelo no encontró valor frente al mercado.'} Apostar a ciegas a todos los partidos da {_num(ap.get('roi_ciego_pct', 0),2,True)}% por el margen.</p>
+<h3>4. Calibración del mercado (cierre de Pinnacle)</h3>
+<div class="sc"><table><thead><tr><th>Resultado</th><th>Tramo</th><th class="n">Partidos</th><th class="n">Prob. mercado</th><th class="n">Frecuencia real</th></tr></thead><tbody>{cal}</tbody></table></div>
+{tot_html}
+<p class="nota">Conclusión práctica: el mercado es muy eficiente. La app muestra una selección solo si sobrevive a la simulación (robustez) y la marca como confianza baja o media, nunca alta, hasta que el Seguimiento acumule resultados reales con CLV positivo.</p>
+</div>"""
+
+
+def _mercados_html(f):
+    sim = f.get("simulacion") or {}
+    filas = ""
+    for x in sim.get("mercados", []):
+        if x.get("cuota_ref"):
+            val = (f"<td class='n'>{_num(x['cuota_ref'])}</td><td class='n'>{_num(x['ev_pct'],1,True)}%</td><td class='n'>{_num(x['robustez_pct'],0)}%</td>")
+        else:
+            val = "<td class='n'>—</td><td class='n'>—</td><td class='n'>—</td>"
+        mk = f"{_num(x['prob_mercado_pct'],1)}%" if x.get("prob_mercado_pct") is not None else "—"
+        filas += (f"<tr><td>{E(x['nombre'])}</td><td class='n'>{_num(x['prob_pct'],1)}% <small>({_num(x['p10'],0)}–{_num(x['p90'],0)})</small></td>"
+                  f"<td class='n'>{mk}</td><td class='n'>{_num(x['cuota_justa'])}</td>{val}</tr>")
+    if not filas:
+        return ""
+    return f"""<h3>Otros mercados del partido (simulación)</h3>
+    <div class="sc"><table><thead><tr><th>Mercado</th><th class="n">Prob. simulada</th><th class="n">Prob. del mercado</th><th class="n">Cuota justa</th><th class="n">Cuota ref.</th><th class="n">EV</th><th class="n">Robustez</th></tr></thead><tbody>{filas}</tbody></table></div>
+    <p class="nota">Solo hay cuota de referencia (ESPN/DraftKings) para el total de goles y el hándicap; el resto muestra la cuota justa para que la compares con tu casa en la calculadora. Estos mercados <b>no están validados</b> con backtest propio: úsalos como información, no como selección. Si la probabilidad simulada y la del mercado difieren mucho, confía más en el mercado.</p>"""
+
+
+def _chip_conf(f):
+    c = f.get("confianza")
+    if not c:
+        return ""
+    txt = {"media": "Confianza media", "baja": "Confianza baja"}.get(c["nivel"], "")
+    cls = "p" if c["nivel"] == "media" else "m"
+    return f"<span class='cx {cls}' title='{E(c['motivo'], quote=True)}'>{txt}</span>" if txt else ""
 
 
 def _ficha_html(i, f):
@@ -162,11 +311,13 @@ def _ficha_html(i, f):
     <div class="kpi"><span>Kelly 1/4 (ref.)</span><strong>{_num(f['kelly_pct'],1)}% del bank</strong></div>
     <div class="kpi"><span>Datos completos</span><strong>{_num(f['completitud_datos_pct'],0)}%</strong></div>
   </div>
-  <div class="chips">{chips}</div>
+  <div class="chips">{_chip_conf(f)}{_chip_sim(f)}{chips}</div>
   <div class="calc"><label>Cuota de tu casa: <input type="text" inputmode="decimal" placeholder="{_num(f['cuota_seleccion'])}" aria-label="Cuota de tu casa"></label><span class="res"></span></div>
   <details><summary>Ver análisis completo</summary>
     <div class="sc"><table><thead><tr><th>Resultado</th><th class="n">Cuota</th><th class="n">Implícita</th><th class="n">Justa</th><th class="n">Ajustada</th></tr></thead><tbody>{filas}</tbody></table></div>
     <div class="meta" style="margin-top:6px">Cuotas de referencia: {E(str(f['fuente_cuotas']))} · margen de la casa {_num(f['overround_pct'],1)}% · Context Score → 1: {_num(cs['local'],1,True)} · X: {_num(cs['empate'],1,True)} · 2: {_num(cs['visitante'],1,True)}</div>
+    {_sim_html(f)}
+    {_mercados_html(f)}
     <h3>¿Por qué fue elegido?</h3><div class="por">{por}</div>
     <p><b>Alternativa conservadora:</b> {E(f['alternativa_conservadora'])}</p>
     <h3>Contextos activados</h3><ul class="ctx">{ctx}</ul>
@@ -264,12 +415,14 @@ METODOLOGIA = """
 <li><b>Probabilidad ajustada.</b> La probabilidad justa se mueve según el Context Score, con un tope de ±5 puntos porcentuales para no inventar ventajas.</li>
 <li><b>Valor.</b> <b>Edge</b> = probabilidad ajustada − probabilidad justa. <b>EV</b> = probabilidad ajustada × cuota − 1. Solo se muestran partidos con EV y edge mínimos, varios contextos a favor y datos suficientes.</li>
 <li><b>Noticias de todo el mundo.</b> Titulares de Google News y GDELT en varios idiomas; si hay clave de Gemini se leen con IA y se resumen en español, si no se leen por palabras clave.</li>
+<li><b>Simulación del partido.</b> Cada selección se juega decenas de miles de veces (Monte Carlo): se calibra al mercado sin margen y se perturba con los contextos activados, la incertidumbre sobre la forma real de cada equipo, la fiabilidad de cada fuente, el clima y la dinámica del juego (el que pierde arriesga, expulsiones, final abierto). Resultado: probabilidades con rango, marcadores probables, goles esperados y la <b>robustez</b> (en qué % de los escenarios la selección conserva valor).</li>
 <li><b>Seguimiento.</b> Cada selección se guarda una vez, se compara su cuota con la última vista (CLV) y, al terminar el partido, se calcula su resultado a los 90 minutos.</li>
 </ol>
 <h3>Glosario</h3>
 <ul>
 <li><b>Cuota justa</b>: 1 / probabilidad estimada. Si tu casa paga más, hay valor; si paga menos, no.</li>
 <li><b>Kelly 1/4</b>: fracción orientativa del bank según el edge. Es una referencia, no una instrucción.</li>
+<li><b>Robustez</b>: porcentaje de escenarios simulados donde la probabilidad real supera a la que exige la cuota. Alta (≥70%) = la ventaja aguanta la incertidumbre; frágil = depende de que todo salga a favor.</li>
 <li><b>CLV</b>: si la cuota a la que se avisó es mayor que la última cuota antes del partido, el mercado confirmó la selección.</li>
 <li><b>Muestra pequeña</b>: con pocas apuestas, el resultado depende de la suerte; no saques conclusiones.</li>
 </ul>
@@ -277,6 +430,7 @@ METODOLOGIA = """
 <ul>
 <li>Las cuotas son de referencia (no necesariamente las de tu casa). Usa la calculadora de cada tarjeta con la cuota real que veas.</li>
 <li>Las cuotas de partidos lejanos cambian mucho hasta el pitazo; los avisos con más de una semana de anticipación son menos fiables.</li>
+<li>La simulación no añade información nueva: recombina el mercado y los contextos con incertidumbre. Sirve para medir qué tan sólida es una ventaja; los mercados de goles (más/menos 2,5, ambos marcan) son orientativos porque no hay cuota de referencia.</li>
 <li>Las reglas y sus pesos son heurísticas, no un modelo entrenado; el apartado Rendimiento mostrará con el tiempo si funcionan.</li>
 <li>Esto no es asesoría financiera ni de apuestas. Juega solo dinero que puedas perder.</li>
 </ul>
@@ -310,7 +464,9 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None):
     else:
         filtros = ""
         lista = ("<div class='card vacio'><h2>Hoy ningún partido cumple todos los criterios</h2><p>El filtro es exigente a propósito: "
-                 "solo aparecen partidos con valor real (EV, edge y varios contextos a favor). Que no haya nada también es una respuesta.</p></div>")
+                 "solo aparecen partidos con valor real (EV, edge, varios contextos a favor y una ventaja que resista la simulación). "
+                 "Que no haya nada también es una respuesta: el backtest muestra que el mercado es muy eficiente y la mayoría de los días no hay ventaja medible.</p>"
+                 + _descartes_html(meta.get("descartados"), meta.get("cercanos")) + "</div>")
 
     fuentes = "".join(
         f"<tr><td>{E(r['fuente'])}</td><td class='n'>{r['ok']}</td><td class='n'>{r['cache']}</td><td class='n'>{r['fallos']}</td></tr>"
@@ -333,12 +489,13 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None):
   <span class="chip">Pendientes de resultado: {n_hist}</span>
   <span class="chip">Noticias: {E(estado_ia)}</span>
 </div>{aviso}
-<nav class="tabs" aria-label="Secciones"><button data-tab="selecciones" class="on">Selecciones ({len(fichas)})</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="metodologia">Metodología</button></nav>
+<nav class="tabs" aria-label="Secciones"><button data-tab="selecciones" class="on">Selecciones ({len(fichas)})</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
 </header>
 <main>
 <section class="panel on" id="p-selecciones">{filtros}<div id="lista">{lista}</div></section>
 <section class="panel" id="p-rendimiento"><h2 style="margin-bottom:0">Rendimiento de las selecciones</h2>{_rendimiento_html(seg_stats)}</section>
 <section class="panel" id="p-historial"><h2 style="margin-bottom:6px">Historial de selecciones</h2>{_historial_html(seg_hist)}</section>
+<section class="panel" id="p-validacion"><h2 style="margin-bottom:0">Validación con datos históricos</h2>{_validacion_html()}</section>
 <section class="panel" id="p-metodologia"><h2 style="margin-bottom:0">Metodología</h2>{METODOLOGIA}
 <details><summary>Fuentes consultadas en esta actualización</summary><div class="sc"><table><thead><tr><th>Fuente</th><th class="n">ok</th><th class="n">caché</th><th class="n">fallos</th></tr></thead><tbody>{fuentes}</tbody></table></div></details></section>
 </main>

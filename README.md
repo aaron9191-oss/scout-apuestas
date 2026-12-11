@@ -96,6 +96,26 @@ Códigos de liga: `eng.1 esp.1 ita.1 ger.1 fra.1 per.1 arg.1 bra.1 mex.1 uefa.ch
 - `reglas.<codigo>.peso` / `activa`: peso o apagado de cada contexto. `umbrales`: rachas, días, km, altura, etc.
 - `clasicos`, `estadios_sinteticos`, `ciudades_extra`, `palabras_clave`: personalización del entorno y de noticias.
 
+## Simulación de partidos (`simulacion` en `config.json`)
+Cada selección se simula decenas de miles de veces: se calibra al mercado sin margen y se perturba con los contextos
+activados (según la fiabilidad de su fuente), la incertidumbre de forma de cada equipo, el clima y la dinámica del juego
+(el que pierde arriesga, expulsiones, final abierto). La tarjeta muestra la **robustez**: en qué % de los escenarios la
+selección conserva valor. Por defecto solo informa. Para que **oculte** las selecciones frágiles pon
+`"simulacion": {"usar_como_filtro": true, "robustez_minima_pct": 55}`. Con `"activo": false` se apaga.
+Los resultados son reproducibles (misma semilla por partido). Los mercados de goles son orientativos: no hay cuota de referencia.
+
+## Validación con historia (`backtest.py`) — versión final
+`python backtest.py` baja 7 temporadas de 8 ligas (football-data.co.uk, cuotas de Pinnacle) y mide, sin ver el futuro
+(walk-forward por temporadas): el error del mercado (el listón), si las señales de contexto medibles lo mejoran, y qué
+escala aplicar. Escribe `data/modelo_validado.json` (lo usa la app) y `data/informe_validacion.json` (pestaña **Validación**).
+Resultado actual: ninguna señal mide mejor que la cuota de apertura de Pinnacle, así que el modelo validado usa el mercado
+tal cual y los contextos sin validar (noticias, lesiones, ánimo) pesan la mitad (`valor.peso_no_validado`).
+La simulación actúa como filtro (`simulacion.usar_como_filtro`: true) y cada selección lleva etiqueta de confianza
+(media o baja; «alta» solo cuando el Seguimiento acumule CLV positivo con muestra suficiente). Si un día no hay nada,
+la página lo dice y muestra los partidos más cercanos a tener valor.
+La tabla «Otros mercados» (doble oportunidad, más/menos 1,5/2,5/3,5, ambos marcan, hándicap ±0,5) sale de la simulación;
+solo total de goles y hándicap tienen cuota de referencia (ESPN) y **no están validados** con backtest propio.
+
 ## Datos que la fuente no publica
 Edita `data/contextos_manuales.json` (se crea en la primera corrida) para cargar lesiones, técnico nuevo,
 problemas de pagos, sanciones o la urgencia por la tabla acumulada (Perú y Argentina definen el descenso por
@@ -113,5 +133,7 @@ acumulado/promedios, que la fuente no trae).
 | `gemini_news.py` | Lectura opcional con Gemini (clave gratis): etiqueta y resume en español; elige solo el modelo disponible; caché de lecturas. |
 | `sitio_web.py` | Genera `docs/index.html` y `docs/datos.json` (pestañas, filtros, calculadora, rendimiento, historial, metodología). |
 | `seguimiento.py` | Registra cada selección, sigue su cuota (CLV), resuelve el resultado con ESPN y calcula aciertos/ROI por liga, resultado y contexto. |
+| `simulador.py` | Simulación Monte Carlo por partido seleccionado (30.000 partidos en 120 escenarios): 1X2 con rango, marcadores, más/menos 2,5, ambos marcan y robustez de la ventaja. Requiere `numpy`. |
+| `backtest.py` / `modelo_validado.py` | Validación walk-forward con cuotas históricas de Pinnacle; señales probadas y su escala (0 = solo mercado). |
 | `notificador.py` | Avisos opcionales por Telegram (secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`). |
 | `.github/workflows/actualizar.yml` | Programa de GitHub Actions: ejecuta, guarda historial y publica en GitHub Pages. |

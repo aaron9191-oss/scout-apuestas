@@ -82,6 +82,20 @@ def kelly(prob, cuota, fraccion=0.25, tope_pct=3.0):
     return round(max(0.0, min(f * fraccion * 100.0, tope_pct)), 2)
 
 
+_MODELO = {"cargado": False, "datos": None}
+
+
+def _modelo_validado():
+    if not _MODELO["cargado"]:
+        _MODELO["cargado"] = True
+        try:
+            import modelo_validado
+            _MODELO["datos"] = modelo_validado.cargar()
+        except Exception:  # noqa: BLE001
+            _MODELO["datos"] = None
+    return _MODELO["datos"]
+
+
 def calcular_valor(partido, evaluacion, cfg):
     """Devuelve el detalle de valor por resultado o None si no hay cuotas válidas."""
     cuotas = partido.get("cuotas")
@@ -91,7 +105,19 @@ def calcular_valor(partido, evaluacion, cfg):
     metodo = cfg_valor.get("metodo_margen", "potencia")
     imp = probabilidades_implicitas(cuotas)
     justas = quitar_margen(cuotas, metodo)
-    ajustadas, factor = ajustar_por_contexto(justas, evaluacion.get("scores", {}), evaluacion.get("completitud", 0), cfg_valor)
+    # 1) señales PROBADAS en el backtest (escala 0 si no aportan: entonces queda el mercado tal cual)
+    base, ajuste_val = justas, {r: 0.0 for r in RESULTADOS}
+    modelo = _modelo_validado()
+    if modelo and float(modelo.get("escala", 0)) > 0:
+        try:
+            import modelo_validado
+            base, ajuste_val = modelo_validado.ajustar(justas, modelo_validado.vector_en_vivo(partido), modelo)
+        except Exception:  # noqa: BLE001
+            base, ajuste_val = justas, {r: 0.0 for r in RESULTADOS}
+    # 2) contextos heurísticos SIN validar: pesan menos (peso_no_validado) hasta que el seguimiento los respalde
+    cfg_ctx = dict(cfg_valor)
+    cfg_ctx["beta_contexto"] = float(cfg_valor.get("beta_contexto", 0.6)) * float(cfg_valor.get("peso_no_validado", 0.5))
+    ajustadas, factor = ajustar_por_contexto(base, evaluacion.get("scores", {}), evaluacion.get("completitud", 0), cfg_ctx)
     resultados = {}
     for r in RESULTADOS:
         c = float(cuotas[r])
@@ -108,6 +134,7 @@ def calcular_valor(partido, evaluacion, cfg):
         }
     return {"overround_pct": round(overround(cuotas) * 100, 2), "metodo": metodo,
             "factor_completitud": round(factor, 3), "fuente": cuotas.get("fuente", "desconocida"),
+            "ajuste_validado_pp": ajuste_val, "modelo_validado_activo": bool(modelo and float(modelo.get("escala", 0)) > 0),
             "resultados": resultados}
 
 

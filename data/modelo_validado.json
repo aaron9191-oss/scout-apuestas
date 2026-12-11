@@ -1,0 +1,70 @@
+{
+  "nombres": [
+    "descanso_dif",
+    "poco_descanso_local",
+    "poco_descanso_visita",
+    "forma5_dif",
+    "dif_goles5_dif",
+    "racha_derrotas_local",
+    "racha_derrotas_visita",
+    "racha_invicta_local",
+    "racha_invicta_visita",
+    "goleada_en_contra_local",
+    "goleada_en_contra_visita",
+    "racha_empates_local",
+    "racha_empates_visita"
+  ],
+  "coef": [
+    [
+      -0.02159,
+      0.0378,
+      -0.05156,
+      -0.02715,
+      0.01233,
+      -0.0071,
+      0.0106,
+      -0.00521,
+      -0.06221,
+      -0.01336,
+      -0.0167,
+      -0.02144,
+      0.00811
+    ],
+    [
+      0.00281,
+      0.00542,
+      0.02391,
+      0.0117,
+      -0.00202,
+      -0.00303,
+      0.00932,
+      0.01662,
+      0.03523,
+      0.01246,
+      0.04957,
+      0.02307,
+      0.00365
+    ],
+    [
+      0.01878,
+      -0.04323,
+      0.02765,
+      0.01545,
+      -0.01031,
+      0.01013,
+      -0.01992,
+      -0.01141,
+      0.02697,
+      0.0009,
+      -0.03287,
+      -0.00163,
+      -0.01176
+    ]
+  ],
+  "escala": 0.0,
+  "lambda_l2": 400.0,
+  "generado": "2026-12-11",
+  "partidos_entrenamiento": 18271,
+  "mejora_logloss_fuera_de_muestra": 1e-05,
+  "significativo": false
+}

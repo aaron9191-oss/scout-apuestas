@@ -210,7 +210,16 @@ DEFAULT_CONFIG = {
         "metodo_margen": "potencia",     # "potencia" | "proporcional"
         "beta_contexto": 0.8,             # cuánto mueve el Context Score la probabilidad
         "max_ajuste_pp": 5.0,             # tope de ajuste por resultado, en puntos porcentuales
+        "peso_no_validado": 0.5,          # los contextos que el backtest no pudo validar pesan la mitad
         "fraccion_kelly": 0.25, "kelly_max_pct": 3.0,
+    },
+    "simulacion": {
+        "activo": True,                 # simula cada partido seleccionado (Monte Carlo)
+        "mundos": 120, "partidos_por_mundo": 250,   # 30.000 partidos simulados por selección
+        "sensibilidad_contexto": 0.005, "sigma_forma": 0.10, "sigma_ritmo": 0.12,
+        "prob_roja_equipo": 0.07, "efecto_marcador": 0.12,
+        "usar_como_filtro": True,       # True = oculta las selecciones frágiles según la simulación
+        "robustez_minima_pct": 55.0, "tolerancia_acuerdo_pp": 3.0,
     },
     "seleccion": {
         "ev_minimo_pct": 3.0, "edge_minimo_pp": 1.5, "context_score_minimo": 10.0,

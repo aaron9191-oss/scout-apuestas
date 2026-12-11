@@ -1,3 +1,4 @@
 requests>=2.31
 urllib3>=1.26
 tzdata>=2024.1  # zonas horarias en Windows (America/Lima, Europe/London)
+numpy>=1.24

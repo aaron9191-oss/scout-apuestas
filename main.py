@@ -32,6 +32,7 @@ from seguimiento import Seguimiento
 from scraper import Scraper, SourceTracker, parse_fecha
 from sitio_web import generar_sitio
 from storage_and_logger import HistoryStore, exportar_reporte, get_logger, nivel_consola
+from simulador import Simulador
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
 try:
@@ -83,6 +84,22 @@ def noticias_de_ficha(m, maximo=6):
     return [{"equipo": a["para"], "titular": a.get("titular"), "resumen_es": a.get("resumen_es", ""), "fuente": a.get("fuente"),
              "url": a.get("url"), "fecha": a.get("fecha"), "etiquetas": a.get("etiquetas", []), "idioma": a.get("idioma")}
             for a in arts[:maximo]]
+
+
+VEREDICTO_SIM = {"confirma": "confirma el valor", "sin_valor": "probabilidad parecida pero sin valor tras el margen",
+                 "difiere": "difiere del ajuste por contexto"}
+
+
+def calcular_confianza(sim, valor):
+    """Nunca 'alta': esa etiqueta exige que el Seguimiento acumule CLV positivo con muestra suficiente."""
+    if not sim:
+        return {"nivel": "baja", "motivo": "Sin simulación: no se pudo medir la robustez de la ventaja."}
+    s = sim["seleccion"]
+    if s["nivel"] == "robusta" and s["veredicto"] == "confirma":
+        base = "valida" if valor.get("modelo_validado_activo") else "no validada"
+        return {"nivel": "media", "motivo": f"La ventaja resiste la incertidumbre ({s['robustez_pct']:.0f}% de escenarios) y la simulación la confirma. "
+                                            f"Señales de contexto: {base} por backtest; aún sin historial propio suficiente."}
+    return {"nivel": "baja", "motivo": f"Robustez {s['robustez_pct']:.0f}% y veredicto «{s['veredicto']}»: la ventaja es fina frente al margen de la casa."}
 
 
 def construir_ficha(m, evaluacion, valor, seleccion, modo, tz):
@@ -145,6 +162,20 @@ def imprimir_ficha(i, f, repetida):
     print(f"   ► MERCADO SUGERIDO: {f['mercado_sugerido']}  (cuota justa {f['cuota_justa']:.2f})")
     print(f"     Edge {f['edge_pp']:+.1f} pp · EV {f['ev_pct']:+.1f}% · Kelly 1/4 referencial {f['kelly_pct']:.1f}% del bank")
     print(envolver("Alternativa conservadora: " + f["alternativa_conservadora"], "     ", "     "))
+    sim = f.get("simulacion")
+    if sim:
+        s = sim["seleccion"]
+        nivel = {"robusta": "ROBUSTA", "moderada": "MODERADA", "fragil": "FRÁGIL"}[s["nivel"]]
+        pr = sim["probabilidades"]
+        print(f"   Simulación ({sim['n_simulaciones']:,} partidos en {sim['mundos']} escenarios):".replace(",", "."))
+        print(f"      1X2 simulado: 1 {pr['local']['media']:.1f}% [{pr['local']['p10']:.0f}-{pr['local']['p90']:.0f}] · "
+              f"X {pr['empate']['media']:.1f}% · 2 {pr['visitante']['media']:.1f}% [{pr['visitante']['p10']:.0f}-{pr['visitante']['p90']:.0f}]")
+        print(f"      Robustez de la selección: {s['robustez_pct']:.0f}% de los escenarios mantienen valor → {nivel} "
+              f"(EV simulado {s['ev_pct']:+.1f}%, {VEREDICTO_SIM[s['veredicto']]}: {s['dif_vs_ajuste_pp']:+.1f} pp vs ajuste por contexto)")
+        ge = sim["goles_esperados"]
+        marc = ", ".join(f"{x['marcador']} ({x['pct']:.0f}%)" for x in sim["marcadores_probables"][:3])
+        print(f"      Goles esperados {ge['local']:.2f}–{ge['visitante']:.2f} · Más de 2,5: {sim['over_2_5_pct']:.0f}% · "
+              f"Ambos marcan: {sim['ambos_marcan_pct']:.0f}% · Marcadores: {marc}")
     print("   Contextos activados:")
     for ctx in f["contextos_activados"]:
         signo = "+" if ctx["a_favor"] else ("-" if ctx["impacto_seleccion"] < 0 else "·")
@@ -191,7 +222,9 @@ def ejecutar_ciclo(cfg, args, log, store):
         estado_ia = "datos de demostración"
 
     motor = ContextEngine(cfg, get_logger("contexto"))
-    fichas, sin_cuotas, descartes, cuotas_actuales = [], 0, {}, {}
+    simulador = Simulador(cfg, get_logger("simulador"))
+    descartes_sim = 0
+    fichas, sin_cuotas, descartes, cuotas_actuales, cercanos = [], 0, {}, {}, []
     for m in partidos:
         try:
             evaluacion = motor.evaluar(m)
@@ -203,8 +236,27 @@ def ejecutar_ciclo(cfg, args, log, store):
             seleccion, motivo = seleccionar(valor, evaluacion, cfg)
             if seleccion is None:
                 descartes[f"{m['local']['nombre']} vs {m['visitante']['nombre']}"] = motivo
+                mejor = max(RESULTADOS, key=lambda k: valor["resultados"][k]["ev_pct"])
+                rr = valor["resultados"][mejor]
+                cercanos.append({"partido": f"{m['local']['nombre']} vs {m['visitante']['nombre']}", "liga": m["liga_nombre"],
+                                 "fecha": fecha_local(m["kickoff_utc"], tz), "resultado": mejor, "cuota": rr["cuota"],
+                                 "ev_pct": rr["ev_pct"], "edge_pp": rr["edge_pp"],
+                                 "motivo": (f"cuota fuera de rango ({rr['cuota']:.2f})" if not (float(cfg['seleccion']['cuota_min']) <= rr['cuota'] <= float(cfg['seleccion']['cuota_max']))
+                                            else f"EV {rr['ev_pct']:+.1f}% y edge {rr['edge_pp']:+.1f} pp, por debajo del mínimo (EV {cfg['seleccion']['ev_minimo_pct']}%) o con pocos contextos a favor")})
                 continue
-            fichas.append(construir_ficha(m, evaluacion, valor, seleccion, modo, tz))
+            ficha = construir_ficha(m, evaluacion, valor, seleccion, modo, tz)
+            try:
+                ficha["simulacion"] = simulador.simular(m, evaluacion, valor, seleccion)
+            except Exception:  # noqa: BLE001
+                log.exception("Fallo la simulación de %s vs %s; se muestra sin ella", m["local"]["nombre"], m["visitante"]["nombre"])
+                ficha["simulacion"] = None
+            ficha["confianza"] = calcular_confianza(ficha["simulacion"], valor)
+            if not simulador.pasa_filtro(ficha["simulacion"]):
+                descartes[f"{m['local']['nombre']} vs {m['visitante']['nombre']}"] = (
+                    f"la simulación la considera frágil (robustez {ficha['simulacion']['seleccion']['robustez_pct']:.0f}%)")
+                descartes_sim += 1
+                continue
+            fichas.append(ficha)
         except Exception:  # noqa: BLE001
             log.exception("Error analizando %s vs %s", m.get("local", {}).get("nombre"), m.get("visitante", {}).get("nombre"))
     for partido, motivo in descartes.items():
@@ -255,7 +307,8 @@ def ejecutar_ciclo(cfg, args, log, store):
 
     meta = {"generado": ahora.isoformat(timespec="seconds"), "modo_datos": modo, "aviso": AVISOS_MODO.get(modo, modo),
             "partidos_analizados": len(partidos), "partidos_con_cuotas": con_cuotas, "seleccionados_total": len(fichas),
-            "alertas_nuevas": len(nuevas), "fuentes": tracker.resumen(), "descartados": descartes, "noticias": estado_ia}
+            "alertas_nuevas": len(nuevas), "fuentes": tracker.resumen(), "descartados": descartes, "noticias": estado_ia,
+            "cercanos": sorted(cercanos, key=lambda c: -c["ev_pct"])[:8]}
     try:
         exportar_reporte(fichas, meta, REPORTE_CSV, REPORTE_JSON)
         print(f"Reportes: {REPORTE_CSV} · {REPORTE_JSON}")

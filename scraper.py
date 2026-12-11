@@ -201,6 +201,57 @@ def parse_odds_espn(lista):
     return None
 
 
+def _dec_de(bloque):
+    """Cuota decimal de un bloque ESPN {'close': {'odds': '-135'}, 'open': ...}."""
+    for k in ("close", "current", "open"):
+        v = ((bloque or {}).get(k) or {}).get("odds")
+        if v is not None:
+            d = americana_a_decimal(v)
+            if d:
+                return d
+    return None
+
+
+def _linea_de(bloque):
+    for k in ("close", "current", "open"):
+        ln = ((bloque or {}).get(k) or {}).get("line")
+        if ln is not None:
+            try:
+                return float(str(ln).lower().replace("o", "").replace("u", "").replace("+", ""))
+            except ValueError:
+                continue
+    return None
+
+
+def parse_mercados_espn(lista):
+    """Otros mercados del mismo partido que publica ESPN: total de goles (más/menos) y hándicap.
+    Devuelve {'total': {linea, mas, menos}, 'handicap': {linea_local, local, visitante}} (lo que exista)."""
+    if isinstance(lista, dict):
+        lista = [lista]
+    for obj in lista or []:
+        if not isinstance(obj, dict):
+            continue
+        out = {}
+        tot = obj.get("total") if isinstance(obj.get("total"), dict) else {}
+        mas, menos = _dec_de(tot.get("over")), _dec_de(tot.get("under"))
+        linea = _linea_de(tot.get("over")) or obj.get("overUnder")
+        try:
+            linea = float(linea) if linea is not None else None
+        except (TypeError, ValueError):
+            linea = None
+        if mas and menos and linea and 1.05 <= mas <= 6 and 1.05 <= menos <= 6 and 0.95 <= 1 / mas + 1 / menos <= 1.2:
+            out["total"] = {"linea": linea, "mas": mas, "menos": menos}
+        ps = obj.get("pointSpread") if isinstance(obj.get("pointSpread"), dict) else {}
+        hl, hv = _linea_de(ps.get("home")), _dec_de(ps.get("home"))
+        av = _dec_de(ps.get("away"))
+        if hl is not None and hv and av and 1.05 <= hv <= 6 and 1.05 <= av <= 6 and 0.95 <= 1 / hv + 1 / av <= 1.2:
+            out["handicap"] = {"linea_local": hl, "local": hv, "visitante": av}
+        if out:
+            out["fuente"] = f"ESPN ({(obj.get('provider') or {}).get('name') or 'ESPN'})"
+            return out
+    return None
+
+
 _ciudades_norm = {}
 
 
@@ -276,10 +327,15 @@ class HttpClient:
         self.tracker = tracker
         self.log = logger
         self.session = requests.Session()
-        reintentos = Retry(total=int(cfg_red.get("reintentos", 3)), connect=int(cfg_red.get("reintentos", 3)),
-                           read=2, backoff_factor=float(cfg_red.get("backoff", 1.2)),
-                           status_forcelist=(429, 500, 502, 503, 504), allowed_methods=frozenset(["GET", "HEAD"]),
-                           respect_retry_after_header=True, raise_on_status=False)
+        # No se obedece 'Retry-After' (un servidor limitado puede pedir esperas de minutos u horas y colgar la corrida)
+        opciones = dict(total=int(cfg_red.get("reintentos", 3)), connect=int(cfg_red.get("reintentos", 3)),
+                        read=2, backoff_factor=float(cfg_red.get("backoff", 1.2)),
+                        status_forcelist=(429, 500, 502, 503, 504), allowed_methods=frozenset(["GET", "HEAD"]),
+                        respect_retry_after_header=False, raise_on_status=False)
+        try:
+            reintentos = Retry(backoff_max=10, **opciones)   # urllib3 >= 2.0: tope de espera entre reintentos
+        except TypeError:
+            reintentos = Retry(**opciones)
         adaptador = HTTPAdapter(max_retries=reintentos, pool_connections=10, pool_maxsize=10)
         self.session.mount("https://", adaptador)
         self.session.mount("http://", adaptador)
@@ -477,7 +533,8 @@ class Scraper:
             "liga_codigo": lg, "liga_nombre": info.get("nombre", lg), "es_copa": bool(info.get("copa")),
             "kickoff_utc": ev["fecha"], "local": ev["local"], "visitante": ev["visitante"],
             "estadio": ev["estadio"], "neutral": ev.get("neutral", False),
-            "cuotas": parse_odds_espn(ev.get("odds_raw")), "contexto": {}, "origen": "en_vivo",
+            "cuotas": parse_odds_espn(ev.get("odds_raw")), "mercados": parse_mercados_espn(ev.get("odds_raw")),
+            "contexto": {}, "origen": "en_vivo",
         }
 
     # -------------------------------------------------------------- ESPN
