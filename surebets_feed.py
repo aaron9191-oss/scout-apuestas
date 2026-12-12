@@ -20,7 +20,7 @@ import time
 
 import requests
 
-from surebet_api import (AMPLIA, DEPORTES, EXTRA, NOTAS_CASA, PERU, SHARPS, TOKEN_PRUEBA, UA, URL, _vari, _sim, _toks, efectiva,
+from surebet_api import (AMPLIA, DEPORTES, EXTRA, GRANDES, NOTAS_CASA, PERU, SHARPS, TOKEN_PRUEBA, UA, URL, _vari, _sim, _toks, efectiva,
                          enlace_evento, es_principal, etiqueta, nombre_casa)
 
 TOKEN_ENV = "SUREBET_API_TOKEN"
@@ -32,13 +32,10 @@ def casas_consulta():
     return list(dict.fromkeys(AMPLIA + EXTRA + PERU))
 
 
-def descargar(producto="surebets", log=None, max_paginas=12, pausa=0.6):
-    """Devuelve (registros, ok, modo_prueba)."""
-    token = os.environ.get(TOKEN_ENV, "").strip() or TOKEN_PRUEBA
-    ses = requests.Session()
-    ses.headers.update({"Authorization": f"Bearer {token}", "User-Agent": UA, "Accept": "application/json"})
-    params = {"product": producto, "source": "|".join(casas_consulta()), "sport": "|".join(DEPORTES), "limit": 100, "oddsFormat": "eu"}
-    regs, cursor, ok = [], None, True
+def _una_pasada(ses, producto, fuentes, log, max_paginas, pausa):
+    """Una consulta paginada. Devuelve (registros, ok)."""
+    params = {"product": producto, "source": "|".join(fuentes), "sport": "|".join(DEPORTES), "limit": 100, "oddsFormat": "eu"}
+    regs, cursor = [], None
     for _ in range(max_paginas):
         q = dict(params)
         if cursor:
@@ -53,7 +50,7 @@ def descargar(producto="surebets", log=None, max_paginas=12, pausa=0.6):
                 if r.status_code in (401, 403):
                     if log:
                         log.error("SureBet %s: HTTP %s (token, producto o casa no válidos)", producto, r.status_code)
-                    return regs, bool(regs), token == TOKEN_PRUEBA
+                    return regs, bool(regs)
                 r.raise_for_status()
                 d = r.json()
                 break
@@ -62,8 +59,7 @@ def descargar(producto="surebets", log=None, max_paginas=12, pausa=0.6):
                     log.warning("SureBet %s intento %d: %s", producto, intento + 1, exc)
                 time.sleep(1.5)
         if not d:
-            ok = bool(regs)
-            break
+            return regs, bool(regs)
         lote = d.get("records") or []
         regs += lote
         if not d.get("can_forward") or not lote:
@@ -71,7 +67,29 @@ def descargar(producto="surebets", log=None, max_paginas=12, pausa=0.6):
         u = lote[-1]
         cursor = f"{u.get('sort_by')}:{u.get('id')}"
         time.sleep(pausa)
-    return regs, ok, token == TOKEN_PRUEBA
+    return regs, True
+
+
+def pasadas_consulta():
+    """La API recorta las consultas grandes: una pasada general y otras centradas en Jokerbet/Betara (Totogaming) y tus casas."""
+    jb = list(dict.fromkeys(["jokerbet", "totogaming"] + SHARPS + GRANDES))
+    return [casas_consulta(), jb, list(dict.fromkeys(PERU + EXTRA))]
+
+
+def descargar(producto="surebets", log=None, max_paginas=12, pausa=0.6):
+    """Devuelve (registros sin repetir, ok, modo_prueba)."""
+    token = os.environ.get(TOKEN_ENV, "").strip() or TOKEN_PRUEBA
+    ses = requests.Session()
+    ses.headers.update({"Authorization": f"Bearer {token}", "User-Agent": UA, "Accept": "application/json"})
+    vistos, regs, ok_alguna = set(), [], False
+    for fuentes in pasadas_consulta():
+        lote, ok = _una_pasada(ses, producto, fuentes, log, max_paginas, pausa)
+        ok_alguna = ok_alguna or ok
+        for r in lote:
+            if r.get("id") not in vistos:
+                vistos.add(r.get("id"))
+                regs.append(r)
+    return regs, ok_alguna, token == TOKEN_PRUEBA
 
 
 def _pata(p):

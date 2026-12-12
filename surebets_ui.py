@@ -237,6 +237,7 @@ function chipsCasas(){var cnt={};R.forEach(function(r){if(!visible(r)||!pasa(r,'
   var ids=Object.keys(CAS).sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0)||casaN(a).localeCompare(casaN(b));});
   var sameP=S.casas&&PERU.length&&S.casas.length===PERU.length&&PERU.every(function(c){return S.casas.indexOf(c)>=0;});
   return '<button type="button" data-pre="peru" class="'+(sameP?'on':'')+'" title="Apuesta Total, Bet4, BetWarrior, Rushbet, Jokerbet y Betara (Totogaming)">🇵🇪 Mis casas Perú</button>'
+   +'<button type="button" data-pre="jb" title="Al menos una pata en Jokerbet o Betara (Totogaming) y beneficio de 1 % o más">🎯 Jokerbet/Betara ≥ 1 %</button>'
    +'<button type="button" data-pre="mis">Mis casas guardadas</button><button type="button" data-pre="todas" class="'+(!S.casas?'on':'')+'">Todas</button>'
    +ids.map(function(b){var on=S.casas&&S.casas.indexOf(b)>=0,n=cnt[b]||0;return '<button type="button" data-b="'+esc(b)+'" class="'+(on?'on':'')+(n?'':' off')+'">'+esc(casaN(b))+(CAS[b].s?' ★':'')+' <i>'+n+'</i></button>';}).join('');}
 function chipsDeps(){var cnt={};R.forEach(function(r){if(visible(r)&&pasa(r,'deps'))cnt[r.d]=(cnt[r.d]||0)+1;});
@@ -252,7 +253,7 @@ function render(){
   qq('.pg-prev').forEach(function(x){x.disabled=pag<=0;});qq('.pg-next').forEach(function(x){x.disabled=pag>=pages-1;});
   q('.casas').innerHTML=chipsCasas();q('.deps').innerHTML=chipsDeps();
   PG=L.slice(pag*PAGE,pag*PAGE+PAGE);
-  q('.tabla').innerHTML=PG.length?PG.map(blkHTML).join(''):'<div class="sbt-vacio"><b>Ninguna apuesta cumple estos filtros.</b><br>'+(R.length?'Prueba con «Restablecer filtros» o con «Al menos una pata» en vez de «Todas las patas en esas casas».':'La fuente no devolvió '+NOUN+' en esta lectura. Es normal: aparecen y desaparecen en minutos.')+'</div>';
+  q('.tabla').innerHTML=PG.length?PG.map(blkHTML).join(''):'<div class="sbt-vacio"><b>Ninguna apuesta cumple estos filtros.</b><br>'+(R.length?'Prueba con «Restablecer filtros» o con «Al menos una pata» en vez de «Todas las patas en esas casas».':'La fuente no devolvió '+NOUN+' en esta lectura. Es normal: aparecen y desaparecen en minutos.')+(D.prueba&&!MID&&S.bmin!==''&&+S.bmin>=1?'<br><br><b>Ojo:</b> con el token gratuito de SureBet el máximo que entrega es 0,98 %; por encima de 1 % hace falta un plan de pago (se activa con el secreto SUREBET_API_TOKEN, sin tocar nada más).':'')+'</div>';
   $$('.sbt-blk',q('.tabla')).forEach(function(bk,i){var r=PG[i];if(ABIERTAS[r.id])fillCalc($('.sbt-calc',bk),r);});
   qq('.xseg').forEach(function(sg){var id=sg.dataset.s;$$('button',sg).forEach(function(x){x.classList.toggle('on',String(S[id])===x.dataset.v);});});
   q('.play').textContent=S.auto?'Auto: sí':'Auto: no';q('.play').title=S.auto?'Pausar la actualización automática':'Reanudar la actualización automática';
@@ -265,6 +266,7 @@ function reset(){S=Object.assign({},DEF,{auto:S.auto});cargarUI();cambio();}
 
 root.addEventListener('click',function(ev){var t=ev.target;if(!t.closest)return;
   var pr=t.closest('button[data-pre]');if(pr){var p=pr.dataset.pre;
+    if(p==='jb'){S.casas=['jokerbet','totogaming'].filter(function(c){return CAS[c];});if(!S.casas.length)S.casas=['jokerbet','totogaming'];S.modo='alguna';S.bmin=1;S.bmax='';q('.bmin').value=1;q('.bmax').value='';cambio();return;}
     if(p==='peru')S.casas=PERU.length?PERU.slice():null;else if(p==='todas')S.casas=null;
     else{var m=lsGet('scout.vb.miscasas',null);if(m&&m.length){S.casas=m.filter(function(x){return CAS[x];});if(!S.casas.length)S.casas=null;}else{alert('Aún no guardaste «Mis casas»: elige tus casas y pulsa «Guardar como mis casas».');return;}}
     cambio();return;}
