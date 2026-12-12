@@ -55,6 +55,8 @@ CSS_VB = r"""
 .gC{background:var(--warnbg);color:var(--warn);border-color:var(--warn)}.gD{color:var(--mut)}
 .casa{display:inline-block;font-weight:700;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:1px 9px;font-size:.88rem}
 .casa.pe{border-color:var(--ac);color:var(--ac)}.sh{color:#b7791f;margin-left:4px;cursor:help}
+.go{color:var(--ac);text-decoration:none;font-weight:700}.go.ic{margin-left:6px;padding:0 5px;border:1px solid var(--ac);border-radius:6px;font-size:.8rem}.go.ic:hover,.go.btn:hover{background:var(--acbg)}
+.go.btn{display:inline-block;padding:7px 14px;border:1px solid var(--ac);border-radius:9px;font-size:.95rem}
 .odd{font-weight:800;font-size:1.3rem;line-height:1.1}.vr-num small{color:var(--mut);display:block;font-size:.76rem}
 .vr-x button{width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--bg);color:var(--tx);cursor:pointer;font-size:1rem;line-height:1}
 .vr.open .vr-x button{transform:rotate(180deg)}
@@ -94,6 +96,8 @@ var node=document.getElementById('vb-datos'); if(!node) return;
 var D; try{D=JSON.parse(node.textContent);}catch(e){return;}
 var R=D.r||[], CAS=D.casas||{}, DEP=D.deportes||{};
 function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+function url(r){var w=r&&r.w;return (typeof w==='string'&&/^https?:\/\//i.test(w))?w:'';}
+function goA(r,txt,cls){var u=url(r);return u?'<a class="'+(cls||'go')+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="Abrir este evento en '+esc((CAS[r.b]||{n:r.b}).n)+' (se abre en otra pestaña)">'+txt+'</a>':'';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
@@ -169,7 +173,7 @@ function rowHTML(r){
    +'<div class="vr-ev"><span class="ev '+evCls(r._ev)+'">'+sg(r._ev)+'%</span><br><span class="gr g'+r._g+'" title="'+esc(GTXT[r._g])+'">'+r._g+'</span></div>'
    +'<div class="vr-main"><div class="vr-evt">'+esc(r.h)+' – '+esc(r.a)+'</div><div class="vr-sub">'+(ICON[r.d]||'')+' '+esc(r.t)+' · '+esc(fecha(r.i))+' · <span class="cd" data-i2="'+r.i+'">'+rel(r.i)+'</span>'+chipsHTML(r)+'</div></div>'
    +'<div class="vr-mkt">'+esc(r.m)+(r.p?'':' <span class="tag">secundario</span>')+'</div>'
-   +'<div class="vr-casa"><span class="casa'+(c.pe?' pe':'')+'">'+esc(c.n)+'</span>'+(c.s?'<span class="sh" title="Casa de referencia (sharp): sus cuotas suelen ser las más precisas del mercado">★</span>':'')+'<br>'+dots(r.k)+'</div>'
+   +'<div class="vr-casa"><span class="casa'+(c.pe?' pe':'')+'">'+esc(c.n)+'</span>'+goA(r,'↗','go ic')+(c.s?'<span class="sh" title="Casa de referencia (sharp): sus cuotas suelen ser las más precisas del mercado">★</span>':'')+'<br>'+dots(r.k)+'</div>'
    +'<div class="vr-num"><span class="odd">'+f2(r.o)+'</span><small>justa '+f2(r._fair)+' · '+f1(r.q*100)+'%</small></div>'
    +'<div class="vr-x"><button type="button" aria-expanded="'+(open?'true':'false')+'" aria-label="Detalles">▾</button></div>'
    +'<div class="vr-det">'+(open?detHTML(r):'')+'</div></article>';}
@@ -177,9 +181,9 @@ function rowHTML(r){
 function detHTML(r){
   var otras=(POR[r._k]||[]).filter(function(x){return x!==r;}).sort(function(a,b){return b._ev-a._ev;}).slice(0,8);
   var tab=otras.length?'<table class="otras"><thead><tr><th>Casa</th><th class="n">Cuota</th><th class="n">EV</th></tr></thead><tbody>'+otras.map(function(x){
-    return '<tr><td>'+esc((CAS[x.b]||{n:x.b}).n)+'</td><td class="n">'+f2(x.o)+'</td><td class="n">'+sg(x._ev)+'%</td></tr>';}).join('')+'</tbody></table>':'<p class="nota">Ninguna otra casa marca valor en esta misma apuesta.</p>';
+    return '<tr><td>'+esc((CAS[x.b]||{n:x.b}).n)+' '+goA(x,'↗','go ic')+'</td><td class="n">'+f2(x.o)+'</td><td class="n">'+sg(x._ev)+'%</td></tr>';}).join('')+'</tbody></table>':'<p class="nota">Ninguna otra casa marca valor en esta misma apuesta.</p>';
   var dq=(r.q-r.q0)*100,tend=r.n<2?'primera lectura':(Math.abs(dq)<0.3?'estable':(dq>0?'la probabilidad justa subió '+f1(dq)+' pp (la señal se fortaleció)':'la probabilidad justa bajó '+f1(-dq)+' pp (la señal se debilitó)'));
-  return '<div class="det"><div><h4>Cálculo</h4>'
+  return '<div class="det"><div>'+(url(r)?'<p>'+goA(r,'Ir al evento en '+esc((CAS[r.b]||{n:r.b}).n)+' ↗','go btn')+'</p>':'<p class="nota">Esta casa no entregó enlace directo: búscalo en su sitio.</p>')+'<h4>Cálculo</h4>'
    +'<p>Cuota ofrecida <b>'+f2(r.o)+'</b> · cuota justa <b>'+f2(r._fair)+'</b> · prob. justa <b>'+f1(r.q*100)+'%</b>'+(r.c?' · comisión '+f1(r.c*100)+'%':'')+'</p>'
    +'<p>EV = '+f1(r.q*100)+'% × '+f2(efec(r.o,r.c))+' − 1 = <b>'+sg(r._ev,2)+'%</b></p>'
    +'<h4 style="margin-top:12px">Tu cuota real</h4><div class="calc"><input type="text" inputmode="decimal" class="calc-in" placeholder="ej. '+f2(r.o)+'" aria-label="Tu cuota"><span class="big res"></span></div>'
@@ -218,7 +222,7 @@ function renderChips(){
   function cuenta(key,omit,fn){var m={};R.forEach(function(r){if(pasa(r,omit)){var k=fn(r);m[k]=(m[k]||0)+1;}});return m;}
   var cc=cuenta('casas','casas',function(r){return r.b;}),cd=cuenta('deps','deps',function(r){return r.d;}),cv=cuenta('vars','vars',function(r){return r.v;});
   var ids=Object.keys(CAS).sort(function(a,b){return (cc[b]||0)-(cc[a]||0);});
-  var pres='<button type="button" class="pre'+(S.casas&&PERU.length&&sameSet(S.casas,PERU)?' on':'')+'" data-pre="peru">🇵🇪 Perú</button>'
+  var pres='<button type="button" class="pre'+(S.casas&&PERU.length&&sameSet(S.casas,PERU)?' on':'')+'" data-pre="peru" title="Apuesta Total, Bet4, BetWarrior, Rushbet y Jokerbet">🇵🇪 Perú + Jokerbet</button>'
    +'<button type="button" class="pre'+(S.casas&&sameSet(S.casas,SHARPS)?' on':'')+'" data-pre="sharp">★ Sharps</button>'
    +'<button type="button" class="pre" data-pre="mis">Mis casas</button><button type="button" class="pre'+(!S.casas?' on':'')+'" data-pre="todas">Todas</button>';
   $('#vb-casas').innerHTML=pres+ids.map(function(c){return chip('casas',c,CAS[c].n+(CAS[c].s?' ★':''),cc[c]||0,!S.casas||S.casas.indexOf(c)>-1);}).join('');
@@ -277,7 +281,7 @@ document.addEventListener('click',function(ev){
     else{var m=lsGet('scout.vb.miscasas',null);if(m&&m.length){S.casas=m.filter(function(x){return CAS[x];});if(!S.casas.length)S.casas=null;}else{alert('Aún no guardaste "Mis casas": elige tus casas y pulsa "Guardar como mis casas".');return;}}
     cambio();return;}
   var sgm=t.closest('.seg button');if(sgm){var par=sgm.parentNode.id;if(par==='vb-vista')S.vista=sgm.dataset.v;else if(par==='vb-cat')S.cat=sgm.dataset.v;cambio();return;}
-  var x=t.closest('.vr');if(x&&!t.closest('.vr-det')){var i=+x.dataset.i;OPEN[i]=!OPEN[i];x.classList.toggle('open',OPEN[i]);var b=$('.vr-x button',x);if(b)b.setAttribute('aria-expanded',OPEN[i]?'true':'false');
+  var x=t.closest('.vr');if(x&&!t.closest('.vr-det')&&!t.closest('a')){var i=+x.dataset.i;OPEN[i]=!OPEN[i];x.classList.toggle('open',OPEN[i]);var b=$('.vr-x button',x);if(b)b.setAttribute('aria-expanded',OPEN[i]?'true':'false');
     $('.vr-det',x).innerHTML=OPEN[i]?detHTML(R[i]):'';}
 });
 function on(id,evn,fn){var e=$(id);if(e)e.addEventListener(evn,fn);}
@@ -294,8 +298,8 @@ on('#vb-reset','click',reset);
 on('#vb-mas','click',function(){shown+=PAGE;render();});
 on('#vb-filtros-btn','click',function(){var p=$('#vb-fpanel'),a=!p.classList.contains('on');p.classList.toggle('on',a);lsSet('scout.vb.fabierto',a);});
 on('#vb-guardar','click',function(){if(!S.casas){alert('Primero elige tus casas (toca una o varias) y luego guarda.');return;}lsSet('scout.vb.miscasas',S.casas);this.textContent='✓ Guardadas';var b=this;setTimeout(function(){b.textContent='Guardar como mis casas';},1800);});
-on('#vb-csv','click',function(){var L=window._vbL||[];var rows=[['inicio_utc','deporte','torneo','local','visita','mercado','casa','cuota','prob_justa_pct','cuota_justa','ev_pct','cuotas_comparadas','referencias_confirman','calidad','contexto','nota_contexto','cambio_ev_pp','lecturas']];
-  L.forEach(function(r){rows.push([new Date(r.i).toISOString(),DEP[r.d]||r.d,r.t,r.h,r.a,r.m,(CAS[r.b]||{}).n||r.b,r.o,(r.q*100).toFixed(2),r._fair.toFixed(3),r._ev.toFixed(2),r.g,r.k,r._g,({F:'a favor',C:'en contra',N:'neutro'})[r.cv]||'sin datos',r.cn||'',r._mv.toFixed(2),r.n]);});
+on('#vb-csv','click',function(){var L=window._vbL||[];var rows=[['inicio_utc','deporte','torneo','local','visita','mercado','casa','cuota','prob_justa_pct','cuota_justa','ev_pct','cuotas_comparadas','referencias_confirman','calidad','contexto','nota_contexto','cambio_ev_pp','lecturas','enlace']];
+  L.forEach(function(r){rows.push([new Date(r.i).toISOString(),DEP[r.d]||r.d,r.t,r.h,r.a,r.m,(CAS[r.b]||{}).n||r.b,r.o,(r.q*100).toFixed(2),r._fair.toFixed(3),r._ev.toFixed(2),r.g,r.k,r._g,({F:'a favor',C:'en contra',N:'neutro'})[r.cv]||'sin datos',r.cn||'',r._mv.toFixed(2),r.n,url(r)]);});
   var csv=rows.map(function(a){return a.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='valuebets.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);});
 on('#vb-link','click',function(){var b=this;try{navigator.clipboard.writeText(location.href).then(function(){b.textContent='✓ Enlace copiado';setTimeout(function(){b.textContent='Copiar enlace con mis filtros';},1800);});}catch(e){prompt('Copia este enlace:',location.href);}});
@@ -337,6 +341,7 @@ def panel_html(web):
 <li><b>Calidad A–D</b> mide la <i>fiabilidad de la señal</i>, no la rentabilidad: tamaño del grupo comparado, cuántas referencias independientes la confirman (●●●), mercado principal y cuota razonable.</li>
 <li><b>Peru / ★</b>: las casas de Perú van resaltadas y ★ marca las casas "sharp" (Pinnacle, Betfair…), cuyas cuotas son la mejor referencia del mercado.</li>
 <li><b>Contexto 🌦 / ⚠</b>: para partidos de fútbol de las ligas que analizamos, se cruza la apuesta con clima, forma reciente, descanso, motivación y noticias. «A favor» la respalda, «en contra» la contradice; en las demás no hay datos. <b>▲ ▼</b> muestra si la señal se fortalece o se debilita desde que se vio por primera vez.</li>
+<li><b>↗</b> abre el evento directamente en la casa (otra pestaña). Los enlaces vienen de la fuente de datos sin parámetros de afiliado; si la casa te pide entrar a tu cuenta o usa otro dominio en tu país, localiza el partido manualmente.</li>
 <li>Toca una fila para ver el cálculo, apuesta sugerida y la misma apuesta en otras casas. <b>Confirma siempre la cuota real en tu casa</b>: cambia en segundos y los mercados secundarios tienen límites bajos.</li>
 <li>La pestaña <b>Fiabilidad</b> mide con datos reales (CLV) si estas señales baten al cierre del mercado. Mientras no lo demuestre, trátalas como información, no como dinero seguro.</li></ul></details>
 <div class="vb-fbar">

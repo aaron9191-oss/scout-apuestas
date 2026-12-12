@@ -28,6 +28,7 @@ import unicodedata
 from datetime import datetime
 
 import requests
+from urllib.parse import quote, urlencode
 
 from contexto_valuebets import veredicto
 
@@ -41,12 +42,13 @@ UA = "ScoutApuestas/2.0 (+https://github.com/aaron9191-oss/scout-apuestas)"
 MUESTRA_MINIMA = 100  # CLV con menos cierres que esto es ruido
 
 SHARPS = ["pinnaclesports", "betcris", "asianodds88", "betinasia", "sbobet", "bookmaker", "betfair"]
-PERU = ["apuestatotal", "bet4", "betwarrior", "rushbet_pe"]
+PERU = ["apuestatotal", "bet4", "betwarrior", "rushbet_pe", "jokerbet"]  # casas del usuario (preset "Perú + Jokerbet")
 GRANDES = ["pinnaclesports", "bet365", "betano", "betsson", "1xbet", "apuestatotal", "betwarrior", "22bet", "bwin", "betfair",
            "codere", "caliente", "melbet"]
 AMPLIA = list(dict.fromkeys(SHARPS + PERU + GRANDES + [
     "betfair_es", "betanopt", "betsson_es", "rushbet_co", "bet777_es", "betway", "888sport", "betclic", "betvictor", "betfred",
     "marathonbet", "10bet", "bet105", "betonline", "bovada_us", "boylesports", "cloudbet", "unibet_fr", "unibet_au", "marathonbet_it"]))
+EXTRA = ["teapuesto", "stake_pe", "1win", "betsafe", "rivalo"]  # casas adicionales (pasada propia)
 
 DEPORTES = {"Football": "Fútbol", "Basketball": "Baloncesto", "Tennis": "Tenis", "Hockey": "Hockey", "Volleyball": "Voleibol",
             "Handball": "Balonmano", "TableTennis": "Tenis de mesa", "AmericanFootball": "Fútbol americano"}
@@ -60,7 +62,8 @@ NOMBRES = {
     "888sport": "888sport", "betclic": "Betclic", "betvictor": "BetVictor", "betfred": "Betfred", "marathonbet": "Marathonbet",
     "10bet": "10Bet", "bet105": "Bet105", "betonline": "BetOnline", "bovada_us": "Bovada (US)", "boylesports": "BoyleSports",
     "cloudbet": "Cloudbet", "unibet_fr": "Unibet (FR)", "unibet_au": "Unibet (AU)", "marathonbet_it": "Marathonbet (IT)",
-    "bet777_es": "Bet777 (ES)",
+    "bet777_es": "Bet777 (ES)", "jokerbet": "Jokerbet", "teapuesto": "TeApuesto", "coolbet": "Coolbet", "stake_pe": "Stake (PE)",
+    "1win": "1win", "betsafe": "Betsafe", "rivalo": "Rivalo",
 }
 
 DEFECTO = {
@@ -71,6 +74,10 @@ DEFECTO = {
         {"nombre": "peru", "casas": SHARPS + PERU + ["betano", "betsson", "bet365", "1xbet", "22bet", "codere", "caliente", "melbet"], "min_group_size": 2},
         {"nombre": "mundo", "casas": GRANDES, "min_group_size": 3},
         {"nombre": "amplia", "casas": AMPLIA, "min_group_size": 3},
+        # pasada propia para TUS casas: en las pasadas grandes la API devuelve un tope de resultados y las casas blandas (p. ej. Jokerbet)
+        # quedan fuera. No cuenta como una referencia más (no infla el consenso): solo asegura que sus valuebets aparezcan.
+        {"nombre": "tus_casas", "casas": PERU, "min_group_size": 2, "cuenta": False},
+        {"nombre": "extra_casas", "casas": EXTRA, "min_group_size": 2, "cuenta": False},
     ],
     "limite": 100,
     "max_paginas": 25,
@@ -176,6 +183,35 @@ def puntos_calidad(e):
     p += 1 if e["cuota_ult"] <= 6 else 0
     p += 1 if e["prob_ult"] >= 0.15 else 0
     return p
+
+
+_TRACK = re.compile(r"^(btag|bt|affcode|aff\w*|utm_\w+|pid|bid|ref\w*|tag|partner|clickid|cid|wm|sub\d*|campaign\w*)$", re.I)
+_TRACK_FRAG = re.compile(r"[?&](?:a|aff\w*|btag|utm_\w+)=[^#&]*", re.I)
+
+
+def enlace_evento(r):
+    """URL directa al evento en la casa, a partir de preferred_nav de la API. Se quitan los parámetros de afiliado/seguimiento
+    y solo se aceptan http/https. Devuelve "" si no hay enlace utilizable."""
+    try:
+        nav = r.get("preferred_nav") or {}
+        enl = (nav.get("links") or [None])[0]["link"]
+        if str(enl.get("method", "GET")).upper() != "GET":
+            return ""
+        url, params = str(enl.get("url") or ""), [p for p in (enl.get("params") or []) if isinstance(p, (list, tuple)) and len(p) == 2]
+    except (AttributeError, IndexError, KeyError, TypeError):
+        return ""
+    for k, v in params:  # redirector de afiliados: nos quedamos con la página de destino
+        if str(k).lower() == "redirecturl" and str(v).startswith(("http://", "https://")):
+            url, params = str(v), []
+            break
+    if not url.startswith(("https://", "http://")):
+        return ""
+    base, sep, frag = url.partition("#")
+    frag = _TRACK_FRAG.sub("", frag).split("#")[0] if "?" in frag else frag
+    util = [(k, v) for k, v in params if not _TRACK.match(str(k))]
+    if util:
+        base += ("&" if "?" in base else "?") + urlencode(util, quote_via=quote)
+    return base + (sep + frag if frag else "")
 
 
 def _clave(r):
@@ -289,15 +325,24 @@ class SureBet:
             e.update({"tc": tp.get("type"), "cd": tp.get("condition"), "bs": tp.get("base"), "pe": tp.get("period"), "gm": tp.get("game"),
                       "vr": tp.get("variety")})
             e.update({"ult_ms": ahora, "cuota_ult": odds, "prob_ult": p, "grupo": int(r.get("similar_size") or 0),
-                      "consenso": len(pasadas), "pasadas": sorted(pasadas)})
+                      "consenso": max(1, len(pasadas - self._sin_cuenta())), "pasadas": sorted(pasadas)})
             e["n_obs"] += 1
+            lk = enlace_evento(r)
+            if lk:
+                e["lk"] = lk
         self.datos["ultima"] = {"ms": ahora, "leidas": sum(len(v) for v in por_pasada.values()), "validas": len(fusion), "nuevas": nuevas,
-                                "pasadas": len(por_pasada), "pasadas_config": len(self.c["pasadas"]), "modo_prueba": self.modo_prueba}
+                                "pasadas": len(set(por_pasada) - self._sin_cuenta()), "pasadas_config": len(self.c["pasadas"]) - len(self._sin_cuenta()), "modo_prueba": self.modo_prueba}
         self._podar(ahora)
         return nuevas
 
+    def _sin_cuenta(self):
+        return {p["nombre"] for p in self.c["pasadas"] if p.get("cuenta") is False}
+
     def _podar(self, ahora):
         ap = self.datos["apuestas"]
+        for e in ap.values():  # el enlace solo sirve antes del partido: no se arrastra en el historial
+            if e["inicio_ms"] < ahora:
+                e.pop("lk", None)
         limite = ahora - int(self.c["dias_conservar_cerrados"]) * 86400000
         for k in [k for k, e in ap.items() if e["inicio_ms"] < limite]:
             del ap[k]
@@ -376,6 +421,7 @@ class SureBet:
                          "m": e["mercado"], "v": e.get("variedad", ""), "p": 1 if e["principal"] else 0, "o": e["cuota_ult"],
                          "q": round(e["prob_ult"], 4), "c": round(e.get("com") or 0, 4), "g": e["grupo"], "k": e.get("consenso", 1),
                          "s": puntos_calidad(e), "n": e["n_obs"], "f": e["visto_ms"], "o0": e["cuota_alerta"], "q0": round(e["prob_alerta"], 4), "u": e.get("ult_ms", 0)}
+                    | ({"w": e["lk"]} if e.get("lk") else {})
                     | ({"cv": e["cv"], "cm": e.get("cm", 0), "cn": e.get("cn", ""), "cx": e["cx"]} if e.get("cv") else {}))
         regs.sort(key=lambda r: -(r["s"] * 10 + (r["q"] * efectiva(r["o"], r["c"]) - 1) * 100))
         regs = regs[: int(self.c["max_web"])]
