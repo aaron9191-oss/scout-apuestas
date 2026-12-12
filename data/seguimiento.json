@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12T09:26:43Z",
+  "actualizado": "2026-12-12T11:10:51Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -271,7 +271,7 @@
       "mercado": "1X2: 1 – Gana Nice @ 2.35",
       "cuota_alerta": 2.35,
       "cuota_ultima": 2.35,
-      "actualizaciones": 70,
+      "actualizaciones": 71,
       "ev_pct": 5.12,
       "edge_pp": 2.18,
       "contextos": [
@@ -316,7 +316,7 @@
       "mercado": "1X2: 1 – Gana Villarreal @ 1.67",
       "cuota_alerta": 1.667,
       "cuota_ultima": 1.667,
-      "actualizaciones": 19,
+      "actualizaciones": 20,
       "ev_pct": 3.2,
       "edge_pp": 1.92,
       "contextos": [
