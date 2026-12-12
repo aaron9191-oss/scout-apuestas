@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 
 from config import BASE_DIR
 from scraper import parse_fecha
+from valuebets_ui import CSS_VB, JS_VB, panel_html as vb_panel_html
 
 E = html.escape
 ETIQ_ES = {
@@ -21,12 +22,13 @@ RES_ES = {"local": "Local", "empate": "Empate", "visitante": "Visitante"}
 ESTADO_ES = {"pendiente": "Pendiente", "ganada": "Ganada", "perdida": "Perdida", "anulada": "Anulada", "revisar": "Revisar"}
 
 CSS = """
-:root{--bg:#f4f6f8;--card:#fff;--tx:#14202b;--mut:#5d6b78;--bd:#dde3e9;--ac:#0b6e4f;--acbg:#e3f4ed;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff3d6}
-@media(prefers-color-scheme:dark){:root{--bg:#10161c;--card:#18212a;--tx:#e8eef3;--mut:#9aa9b6;--bd:#2a3744;--ac:#4cc79b;--acbg:#12372b;--bad:#ff8a80;--badbg:#3a1f1c;--warn:#ffc857;--warnbg:#3a2f12}}
+:root{--bg:#f4f6f8;--card:#fff;--tx:#14202b;--mut:#5d6b78;--bd:#dde3e9;--ac:#0b6e4f;--acbg:#e3f4ed;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff3d6;color-scheme:light}
+:root[data-tema=oscuro]{--bg:#10161c;--card:#18212a;--tx:#e8eef3;--mut:#9aa9b6;--bd:#2a3744;--ac:#4cc79b;--acbg:#12372b;--bad:#ff8a80;--badbg:#3a1f1c;--warn:#ffc857;--warnbg:#3a2f12;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-tema=claro]){--bg:#10161c;--card:#18212a;--tx:#e8eef3;--mut:#9aa9b6;--bd:#2a3744;--ac:#4cc79b;--acbg:#12372b;--bad:#ff8a80;--badbg:#3a1f1c;--warn:#ffc857;--warnbg:#3a2f12;color-scheme:dark}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-header,main,footer{max-width:1000px;margin:0 auto;padding:0 16px}header{padding-top:22px}
+header,main,footer{max-width:1180px;margin:0 auto;padding:0 16px}header{padding-top:22px}
 h1{font-size:1.55rem;margin:0 0 2px}.sub{color:var(--mut);margin:0 0 12px;font-size:.95rem}
-.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.chip{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px 12px;font-size:.85rem}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.tema{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:1rem}.chip{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px 12px;font-size:.85rem}
 .chip.ok{background:var(--acbg);border-color:var(--ac);color:var(--ac)}.chip.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
 .aviso{border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--warnbg);color:var(--warn);border:1px solid var(--warn)}
 nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:14px 0 0;overflow-x:auto}
@@ -80,10 +82,15 @@ JS = """
 
   // pestañas
   function mostrar(id){var ok=false;$$('section.panel').forEach(function(p){var on=p.id==='p-'+id;p.classList.toggle('on',on);ok=ok||on});
-    if(!ok){id='selecciones';$('#p-selecciones').classList.add('on')}
+    if(!ok){id='valuebets';$('#p-valuebets').classList.add('on')}
     $$('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===id)});}
   $$('nav.tabs button').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.tab;mostrar(b.dataset.tab)})});
-  mostrar((location.hash||'').slice(1)||'selecciones');
+  mostrar((location.hash||'').slice(1)||'valuebets');
+  // tema claro / oscuro / automático
+  var TB=$('#tema'),TM=['auto','claro','oscuro'],tm='auto';try{tm=localStorage.getItem('scout.tema')||'auto'}catch(e){}
+  function aplicaTema(){var r=document.documentElement;if(tm==='auto')r.removeAttribute('data-tema');else r.setAttribute('data-tema',tm);
+    if(TB){TB.textContent=tm==='oscuro'?'🌙':(tm==='claro'?'☀️':'🌓');TB.title='Tema: '+tm+' (toca para cambiar)';}}
+  if(TB)TB.addEventListener('click',function(){tm=TM[(TM.indexOf(tm)+1)%3];try{localStorage.setItem('scout.tema',tm)}catch(e){}aplicaTema();});aplicaTema();
 
   // filtros y orden
   var lista=$('#lista'); if(lista && $('#f-liga')){
@@ -269,7 +276,7 @@ def _surebet_ficha(f):
             "<p class='nota'>Datos de la API de SureBet: probabilidad justa calculada comparando varias casas. Que dos métodos independientes coincidan es buena señal, pero no una garantía.</p>")
 
 
-def _surebet_html(st, vig):
+def _surebet_html(st, vig=None):
     if not st:
         return "<div class='card vacio'><p>La conexión con SureBet está desactivada o no respondió en esta actualización.</p></div>"
     t = st.get("total", {})
@@ -284,26 +291,15 @@ def _surebet_html(st, vig):
     else:
         clv = "<tr><td colspan='2'>Aún no hay partidos cerrados con lectura fiable de cierre (se acumulan solos cada hora).</td></tr>"
     sub = ""
-    for nombre, clave in (("Mercados principales (goles 1X2, totales, hándicap)", "principales"), ("Mercados secundarios (córners, tarjetas, remates…)", "secundarias")):
+    for nombre, clave in (("Mercados principales (1X2, totales, hándicap)", "principales"), ("Mercados secundarios (córners, tarjetas, remates…)", "secundarias"),
+                          ("Confirmadas por 2 o 3 referencias", "confirmadas")):
         r = st.get(clave, {})
         if r.get("n"):
             sub += (f"<tr><td>{E(nombre)}</td><td class='n'>{r['n']}</td><td class='n'>{_num(r['clv_medio_pct'],2,True)}%</td>"
                     f"<td class='n'>{_num(r['ic95_pct'][0],1,True)}% a {_num(r['ic95_pct'][1],1,True)}%</td></tr>")
     casas = "".join(f"<tr><td>{E(c)}</td><td class='n'>{r['n']}</td><td class='n'>{_num(r['clv_medio_pct'],2,True)}%</td>"
                     f"<td class='n'>{_num(r['ic95_pct'][0],1,True)}% a {_num(r['ic95_pct'][1],1,True)}%</td></tr>" for c, r in st.get("por_casa", {}).items())
-    filas = ""
-    for e in vig[:60]:
-        ini = datetime.fromtimestamp(e["inicio_ms"] / 1000, timezone.utc).strftime("%d/%m %H:%M")
-        ev = (e["prob_ult"] * (1 + (e["cuota_ult"] - 1) * (1 - (e.get("com") or 0))) - 1) * 100
-        filas += (f"<tr><td>{ini}</td><td>{E(e['local'])} – {E(e['visita'])}<br><small>{E(e['torneo'])}</small></td><td>{E(e['mercado'])}</td>"
-                  f"<td>{E(e['casa'])}</td><td class='n'>{_num(e['cuota_ult'])}</td><td class='n'>{_num(e['prob_ult']*100,1)}%</td>"
-                  f"<td class='n'>{_num(ev,1,True)}%</td><td class='n'>{e['grupo']}</td></tr>")
-    tabla = (f"<h3>Valuebets vigentes (primero los mercados principales)</h3><div class='sc'><table><thead><tr><th>Inicio (UTC)</th><th>Partido</th><th>Mercado</th>"
-             f"<th>Casa</th><th class='n'>Cuota</th><th class='n'>Prob. justa</th><th class='n'>EV</th><th class='n'>Cuotas comparadas</th></tr></thead><tbody>{filas}</tbody></table></div>"
-             if filas else "<p>No hay valuebets vigentes en este momento.</p>")
-    ts = ""
-    if ult.get("ms"):
-        ts = datetime.fromtimestamp(ult["ms"] / 1000, timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
+    ts = datetime.fromtimestamp(ult["ms"] / 1000, timezone.utc).strftime("%d/%m/%Y %H:%M UTC") if ult.get("ms") else "—"
     return f"""{prueba}
 <div class="card"><h3 style="margin-top:0">¿Las valuebets de SureBet baten al mercado? (CLV)</h3>
 <p><b>{E(st.get('veredicto',''))}</b></p>
@@ -311,14 +307,14 @@ def _surebet_html(st, vig):
 <tr><td>Valuebets registradas</td><td class="n">{_miles(st.get('registradas',0))}</td></tr>
 <tr><td>Ya cerradas / con cierre fiable</td><td class="n">{_miles(st.get('cerradas',0))} / {_miles(st.get('con_cierre_fiable',0))}</td></tr>
 {clv}</tbody></table></div>
-{('<h3>Por tipo de mercado</h3><div class="sc"><table><thead><tr><th>Tipo</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+sub+'</tbody></table></div>') if sub else ''}
+{('<h3>Por tipo de señal</h3><div class="sc"><table><thead><tr><th>Tipo</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+sub+'</tbody></table></div>') if sub else ''}
 {('<h3>Por casa de apuestas</h3><div class="sc"><table><thead><tr><th>Casa</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+casas+'</tbody></table></div>') if casas else ''}
-<p class="nota">CLV = cuota a la que apareció la valuebet × probabilidad justa vista por última vez antes del partido − 1. Si es positivo de forma sostenida y significativa,
-la señal tiene valor real (el mercado se movió hacia ella). Se necesitan al menos {st.get('muestra_minima',100)} cierres fiables antes de sacar conclusiones. Última lectura: {E(ts)}.
-Partidos del scout con valuebets de SureBet: {st.get('enlazadas',0)}.</p></div>
-{tabla}
-<p class="nota">Las cuotas de las casas cambian en segundos: comprueba siempre la cuota real en tu casa antes de apostar. Las valuebets de mercados exóticos (córners, tarjetas, remates)
-suelen tener límites de apuesta bajos y no están validadas por backtest propio.</p>"""
+<p class="nota"><b>Cómo se mide:</b> CLV = cuota a la que apareció la valuebet × probabilidad justa vista por última vez antes del partido − 1. Si es positivo de forma sostenida y significativa,
+la señal tiene valor real (el mercado se movió hacia ella); si es cero o negativo, el "valor" era ruido. Se necesitan al menos {st.get('muestra_minima',100)} cierres fiables antes de concluir.
+Un cierre es "fiable" si hubo al menos dos lecturas y la última fue como máximo 100 min antes del inicio. Última lectura: {E(ts)}. Partidos del scout con valuebets de SureBet: {st.get('enlazadas',0)}.</p></div>
+<div class="card doc"><h3 style="margin-top:0">¿Y si el CLV sale positivo?</h3>
+<p>Entonces el plan de API de SureBet tendría respaldo medido (100 € al mes por casa; elige solo las que usas) y la página quedaría lista para usarlo: basta con guardar el token como secreto <code>SUREBET_API_TOKEN</code> en GitHub y desaparece el límite del 5 %.
+Si sale cero o negativo, te ahorraste el pago.</p></div>"""
 
 
 def _chip_conf(f):
@@ -483,6 +479,15 @@ METODOLOGIA = """
 <li><b>Simulación del partido.</b> Cada selección se juega decenas de miles de veces (Monte Carlo): se calibra al mercado sin margen y se perturba con los contextos activados, la incertidumbre sobre la forma real de cada equipo, la fiabilidad de cada fuente, el clima y la dinámica del juego (el que pierde arriesga, expulsiones, final abierto). Resultado: probabilidades con rango, marcadores probables, goles esperados y la <b>robustez</b> (en qué % de los escenarios la selección conserva valor).</li>
 <li><b>Seguimiento.</b> Cada selección se guarda una vez, se compara su cuota con la última vista (CLV) y, al terminar el partido, se calcula su resultado a los 90 minutos.</li>
 </ol>
+<h3>Valuebets (pestaña Valuebets)</h3>
+<ul>
+<li><b>De dónde salen.</b> De la API oficial de SureBet.com. Una valuebet es una cuota de una casa mayor que la "justa", que se calcula con las cuotas de otras casas (sin su margen). SureBet no publica el algoritmo exacto: tómalo como una señal, no como un hecho.</li>
+<li><b>Tres referencias.</b> Cada lectura se hace con tres grupos de casas distintos (Perú + sharps; las grandes; 40 casas). Si la misma apuesta sale en 2 o 3, está confirmada por referencias distintas (●●●).</li>
+<li><b>Calidad A–D (0–9 puntos).</b> Mide la fiabilidad de la señal, no su rentabilidad: tamaño del grupo comparado (≥100: 3 pts, ≥50: 2, ≥20: 1), confirmación (3 referencias: 2 pts, 2: 1), mercado principal (+2), cuota ≤ 6 (+1) y probabilidad ≥ 15 % (+1). A ≥ 7, B 5–6, C 3–4, D &lt; 3.</li>
+<li><b>Comisión.</b> En exchanges (Betfair) el EV se calcula con la cuota neta de comisión. Las apuestas "lay" (en contra) no se muestran.</li>
+<li><b>Apuesta sugerida.</b> Kelly fraccionado (1/8, 1/4 o 1/2) con tope del 3 % de tu banca; el EV teórico es pequeño y muy incierto, así que la sugerencia es deliberadamente prudente.</li>
+<li><b>Honestidad.</b> El backtest propio (19 055 partidos) muestra que el mercado de Pinnacle es muy eficiente. Por eso la pestaña Fiabilidad mide el CLV real de estas señales antes de darles crédito.</li>
+</ul>
 <h3>Glosario</h3>
 <ul>
 <li><b>Cuota justa</b>: 1 / probabilidad estimada. Si tu casa paga más, hay valor; si paga menos, no.</li>
@@ -502,7 +507,7 @@ METODOLOGIA = """
 </div>"""
 
 
-def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_vig=None):
+def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_web=None):
     sitio = cfg.get("sitio", {})
     carpeta = os.path.join(BASE_DIR, sitio.get("carpeta", "docs"))
     os.makedirs(carpeta, exist_ok=True)
@@ -537,15 +542,16 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
         f"<tr><td>{E(r['fuente'])}</td><td class='n'>{r['ok']}</td><td class='n'>{r['cache']}</td><td class='n'>{r['fallos']}</td></tr>"
         for r in meta.get("fuentes", []))
     hora = E(meta.get("generado", ""))[:16].replace("T", " ")
+    nvb = f" ({len(sb_web['r'])})" if sb_web and sb_web.get("r") else ""
     n_hist = (seg_stats or {}).get("pendientes", 0)
     html_doc = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="Selecciones de valor 1X2 con contexto previo, noticias de todo el mundo y seguimiento de resultados.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b6e4f'/%3E%3Cpath d='M18 40l10-10 8 6 12-16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>{CSS}</style></head>
+<style>{CSS}{CSS_VB}</style></head>
 <body data-gen="{generado_utc}" data-refresco="{int(sitio.get('refresco_segundos', 600))}" data-vieja="{sitio.get('alerta_vieja_horas', 4)}">
-<header><h1>{E(titulo)}</h1>
-<p class="sub">Selecciones 1X2 con valor y contexto previo. Se actualiza sola desde internet; no depende de ninguna persona ni de Claude.</p>
+<header><div class="hd"><div><h1>{E(titulo)}</h1>
+<p class="sub">Valuebets de SureBet con filtros por casa y selecciones 1X2 con contexto previo. Se actualiza sola cada hora desde internet.</p></div><button class="tema" id="tema" type="button" aria-label="Cambiar tema">🌓</button></div>
 <div class="bar">
   <span class="chip ok">Actualizado <b id="edad">…</b></span>
   <span class="chip">{hora} (Lima)</span>
@@ -554,23 +560,27 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
   <span class="chip">Pendientes de resultado: {n_hist}</span>
   <span class="chip">Noticias: {E(estado_ia)}</span>
 </div>{aviso}
-<nav class="tabs" aria-label="Secciones"><button data-tab="selecciones" class="on">Selecciones ({len(fichas)})</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="surebet">SureBet</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
+<nav class="tabs" aria-label="Secciones"><button data-tab="valuebets" class="on">Valuebets{nvb}</button><button data-tab="selecciones">Selecciones 1X2 ({len(fichas)})</button><button data-tab="surebet">Fiabilidad</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
 </header>
 <main>
-<section class="panel on" id="p-selecciones">{filtros}<div id="lista">{lista}</div></section>
+<section class="panel on" id="p-valuebets">{vb_panel_html(sb_web)}</section>
+<section class="panel" id="p-selecciones">{filtros}<div id="lista">{lista}</div></section>
 <section class="panel" id="p-rendimiento"><h2 style="margin-bottom:0">Rendimiento de las selecciones</h2>{_rendimiento_html(seg_stats)}</section>
 <section class="panel" id="p-historial"><h2 style="margin-bottom:6px">Historial de selecciones</h2>{_historial_html(seg_hist)}</section>
-<section class="panel" id="p-surebet"><h2 style="margin-bottom:6px">Valuebets de SureBet y su CLV</h2>{_surebet_html(sb_stats, sb_vig or [])}</section>
+<section class="panel" id="p-surebet"><h2 style="margin-bottom:6px">Fiabilidad de las valuebets (CLV)</h2>{_surebet_html(sb_stats)}</section>
 <section class="panel" id="p-validacion"><h2 style="margin-bottom:0">Validación con datos históricos</h2>{_validacion_html()}</section>
 <section class="panel" id="p-metodologia"><h2 style="margin-bottom:0">Metodología</h2>{METODOLOGIA}
 <details><summary>Fuentes consultadas en esta actualización</summary><div class="sc"><table><thead><tr><th>Fuente</th><th class="n">ok</th><th class="n">caché</th><th class="n">fallos</th></tr></thead><tbody>{fuentes}</tbody></table></div></details></section>
 </main>
 <footer><p>Estimaciones heurísticas sobre cuotas referenciales; no garantizan resultados ni sustituyen tu criterio. Las cuotas de tu casa pueden ser distintas.
 Juego responsable: apuesta solo dinero que puedas perder. Si el juego deja de ser un entretenimiento, busca ayuda.</p></footer>
-<script>{JS}</script></body></html>"""
+<script>{JS}</script><script>{JS_VB}</script></body></html>"""
     with open(os.path.join(carpeta, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(html_doc)
     with open(os.path.join(carpeta, "datos.json"), "w", encoding="utf-8") as fh:
         json.dump({"generado": generado_utc, "meta": meta, "seleccionados": fichas, "rendimiento": seg_stats}, fh, ensure_ascii=False, indent=1)
+    if sb_web and sb_web.get("r"):
+        with open(os.path.join(carpeta, "valuebets.json"), "w", encoding="utf-8") as fh:
+            json.dump(sb_web, fh, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(carpeta, ".nojekyll"), "w").close()
     return carpeta

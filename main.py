@@ -272,10 +272,10 @@ def ejecutar_ciclo(cfg, args, log, store):
     ids_repetidas = {f["alerta_id"] for f in repetidas}
 
     # Valuebets de la API oficial de SureBet: historial con CLV y enlace con los partidos del scout
-    sb_stats, sb_vig = None, []
+    sb_stats, sb_web = None, None
     if modo == "en_vivo":
         try:
-            sb_stats, sb_vig = actualizar_surebet(cfg, get_logger("surebet"), fichas)
+            sb_stats, sb_web = actualizar_surebet(cfg, get_logger("surebet"), fichas)
         except Exception:  # noqa: BLE001
             log.exception("Fallo en la conexión con SureBet; se continúa sin ella")
 
@@ -327,7 +327,7 @@ def ejecutar_ciclo(cfg, args, log, store):
         try:
             # Los datos DEMO nunca se publican como si fueran reales.
             publicar = [] if modo == "respaldo_demo" else fichas
-            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_vig)
+            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_web)
             print(f"Página web generada en: {carpeta}/index.html")
         except Exception:  # noqa: BLE001
             log.exception("No se pudo generar la página web")

@@ -188,18 +188,20 @@ DEFAULT_CONFIG = {
         "activo": True, "modelo": "", "max_llamadas": 45, "segundos_entre_llamadas": 6.5, "max_titulares_por_equipo": 10,
     },
     # Página web estática (carpeta docs/) que se publica en GitHub Pages.
-    "sitio": {"carpeta": "docs", "titulo": "Scout de valor 1X2", "refresco_segundos": 600, "alerta_vieja_horas": 4,
+    "sitio": {"carpeta": "docs", "titulo": "Scout de valor", "refresco_segundos": 600, "alerta_vieja_horas": 4,
               "dias_adelante": 15},
     # Seguimiento de resultados (aciertos, ROI, CLV) y avisos opcionales por Telegram.
     "seguimiento": {"activo": True, "max_resolver_por_corrida": 40},
     "telegram": {"activo": True},
     # Valuebets de la API oficial de SureBet.com (token en el secreto SUREBET_API_TOKEN; sin él usa el token de prueba público).
     "surebet": {"activo": True},
-    "ligas_activas": ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "per.1", "arg.1", "bra.1", "mex.1"],
+    "ligas_activas": ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "per.1", "arg.1", "bra.1", "mex.1", "eng.2", "ned.1", "por.1", "tur.1", "bel.1", "sco.1",
+                      "usa.1", "col.1", "chi.1", "uru.1", "ecu.1", "jpn.1", "fra.2", "ita.2", "ger.2", "esp.2", "bra.2", "ksa.1", "aus.1",
+                      "uefa.champions", "uefa.europa", "conmebol.libertadores", "conmebol.sudamericana"],
     "ligas": LIGAS,
     "ventana_dias": 3,
     "minutos_minimos_antes_inicio": 20,
-    "max_partidos_por_corrida": 80,
+    "max_partidos_por_corrida": 120,
     "hilos": 4,
     "red": {
         "timeout_conexion": 6, "timeout_lectura": 15, "reintentos": 3, "backoff": 1.2,

@@ -4,17 +4,19 @@ surebet_api.py
 Conector con la API OFICIAL de SureBet.com (https://es.surebet.com/wiki/api_documentation).
 
 Qué hace:
-  1. Descarga las valuebets vigentes (JSON, con el token en la cabecera Authorization; nunca en el código).
-     SureBet calcula la probabilidad "justa" comparando las cuotas de las casas elegidas (campo similar_size).
-  2. Las guarda en data/valuebets_surebet.json con la cuota y la probabilidad de la PRIMERA vez que se vieron
-     y de la ÚLTIMA vez (la última antes de empezar el partido = cierre aproximado).
-  3. Calcula el CLV de cada una: cuota a la que apareció × probabilidad justa de cierre − 1.
-     Si el promedio sale positivo con muestra suficiente, las valuebets de SureBet baten al cierre del mercado.
-  4. Enlaza con los partidos del scout (por nombre de equipos y hora) para mostrar "SureBet también ve valor aquí".
+  1. Descarga las valuebets vigentes (JSON, token en la cabecera Authorization; nunca en el código) en VARIAS
+     pasadas, cada una con un grupo distinto de casas como referencia para la probabilidad justa:
+        · "peru"   = casas de Perú + casas "sharp" (Pinnacle, Betcris, AsianOdds, Betfair…): lo más útil para apostar en Perú.
+        · "mundo"  = las casas grandes de Europa/LatAm.
+        · "amplia" = 40 casas: referencia más ajustada, menos falsos positivos.
+     Una valuebet que aparece en 2 o 3 pasadas está "confirmada" por referencias distintas (señal de calidad).
+  2. Guarda cada una en data/valuebets_surebet.json con la cuota/probabilidad de la PRIMERA vez que se vio y de la ÚLTIMA
+     (la última antes de empezar = cierre aproximado) y calcula el CLV (¿se movió el mercado hacia ella?).
+  3. Exporta los datos compactos que usa el explorador de la página (filtros por casa, deporte, mercado…).
+  4. Enlaza con los partidos del scout (por nombre de equipos y hora).
 
-Token: variable SUREBET_API_TOKEN (secreto de GitHub). Si no existe se usa el token de PRUEBA que SureBet
-publica en su propia página (valuebets con sobrevaloración de 0 % a 5 %, datos con 1 min de retraso).
-Reglas de la API respetadas: máximo 2 peticiones por segundo y, en modo prueba, una ronda por minuto o menos.
+Token: variable SUREBET_API_TOKEN (secreto de GitHub). Sin ella se usa el token de PRUEBA que SureBet publica en su propia
+página (valuebets con sobrevaloración de 0 % a 5 %, 1 min de retraso). Se respeta el máximo de 2 peticiones por segundo.
 Un fallo aquí nunca detiene el análisis.
 """
 import json
@@ -23,7 +25,7 @@ import os
 import re
 import time
 import unicodedata
-from datetime import datetime, timezone
+from datetime import datetime
 
 import requests
 
@@ -33,68 +35,145 @@ from storage_and_logger import cargar_json
 URL = "https://api.apostasseguras.com/request"
 RUTA = os.path.join(BASE_DIR, "data", "valuebets_surebet.json")
 TOKEN_PRUEBA = "57cd1f13-fd58-4556-a5b9-05f2bcc2eab5"  # publicado por SureBet en https://es.surebet.com/site/xml
-UA = "ScoutApuestas/1.0 (+https://github.com/aaron9191-oss/scout-apuestas)"
+UA = "ScoutApuestas/2.0 (+https://github.com/aaron9191-oss/scout-apuestas)"
 MUESTRA_MINIMA = 100  # CLV con menos cierres que esto es ruido
+
+SHARPS = ["pinnaclesports", "betcris", "asianodds88", "betinasia", "sbobet", "bookmaker", "betfair"]
+PERU = ["apuestatotal", "bet4", "betwarrior", "rushbet_pe"]
+GRANDES = ["pinnaclesports", "bet365", "betano", "betsson", "1xbet", "apuestatotal", "betwarrior", "22bet", "bwin", "betfair",
+           "codere", "caliente", "melbet"]
+AMPLIA = list(dict.fromkeys(SHARPS + PERU + GRANDES + [
+    "betfair_es", "betanopt", "betsson_es", "rushbet_co", "bet777_es", "betway", "888sport", "betclic", "betvictor", "betfred",
+    "marathonbet", "10bet", "bet105", "betonline", "bovada_us", "boylesports", "cloudbet", "unibet_fr", "unibet_au", "marathonbet_it"]))
+
+DEPORTES = {"Football": "Fútbol", "Basketball": "Baloncesto", "Tennis": "Tenis", "Hockey": "Hockey", "Volleyball": "Voleibol",
+            "Handball": "Balonmano", "TableTennis": "Tenis de mesa", "AmericanFootball": "Fútbol americano"}
+
+NOMBRES = {
+    "pinnaclesports": "Pinnacle", "betfair": "Betfair Exchange", "betfair_es": "Betfair (ES)", "bet365": "bet365", "betano": "Betano",
+    "betanopt": "Betano (PT)", "betsson": "Betsson", "betsson_es": "Betsson (ES)", "1xbet": "1xBet", "22bet": "22Bet", "bwin": "bwin",
+    "apuestatotal": "Apuesta Total (PE)", "betwarrior": "BetWarrior (PE)", "bet4": "Bet4 (PE)", "rushbet_pe": "Rushbet (PE)",
+    "rushbet_co": "Rushbet (CO)", "caliente": "Caliente (MX)", "codere": "Codere", "melbet": "MelBet", "sbobet": "SBOBet",
+    "asianodds88": "AsianOdds", "betcris": "Betcris", "betinasia": "BetInAsia", "bookmaker": "BookMaker", "betway": "Betway",
+    "888sport": "888sport", "betclic": "Betclic", "betvictor": "BetVictor", "betfred": "Betfred", "marathonbet": "Marathonbet",
+    "10bet": "10Bet", "bet105": "Bet105", "betonline": "BetOnline", "bovada_us": "Bovada (US)", "boylesports": "BoyleSports",
+    "cloudbet": "Cloudbet", "unibet_fr": "Unibet (FR)", "unibet_au": "Unibet (AU)", "marathonbet_it": "Marathonbet (IT)",
+    "bet777_es": "Bet777 (ES)",
+}
 
 DEFECTO = {
     "activo": True,
     "token_env": "SUREBET_API_TOKEN",
-    # Pinnacle/Betcris/AsianOdds/Betfair son las casas "sharp": mejoran la probabilidad justa de referencia.
-    "casas": ["pinnaclesports", "bet365", "betano", "betsson", "1xbet", "apuestatotal", "betwarrior", "22bet", "bwin", "betfair"],
-    "deportes": ["Football"],
-    "min_group_size": 3,          # cuántas cuotas se usan como mínimo para estimar la probabilidad justa
+    "deportes": list(DEPORTES),
+    "pasadas": [
+        {"nombre": "peru", "casas": SHARPS + PERU + ["betano", "betsson", "bet365", "1xbet", "22bet", "codere", "caliente", "melbet"], "min_group_size": 2},
+        {"nombre": "mundo", "casas": GRANDES, "min_group_size": 3},
+        {"nombre": "amplia", "casas": AMPLIA, "min_group_size": 3},
+    ],
     "limite": 100,
-    "max_paginas": 10,
+    "max_paginas": 25,
     "segundos_entre_llamadas": 0.8,
-    "max_registros": 5000,        # historial máximo guardado
+    "max_registros": 9000,        # historial máximo guardado
     "dias_conservar_cerrados": 30,
     "enlazar_max_por_partido": 6,
+    "max_web": 4000,              # máximo de valuebets que se envían al explorador
 }
 
 VARIEDAD = {"goal": "Goles", "corner": "Córners", "card (booking)": "Tarjetas", "shot": "Remates", "shot on target": "Remates a puerta",
-            "penalty": "Penales", "foul": "Faltas", "qualify": "Clasifica", "offside": "Fuera de juego", "throw-in": "Saques de banda"}
+            "penalty": "Penales", "foul": "Faltas", "qualify": "Clasifica", "offside": "Fuera de juego", "throw-in": "Saques de banda",
+            "point": "Puntos", "set": "Sets", "game": "Juegos", "rebound": "Rebotes", "assist": "Asistencias", "three point": "Triples",
+            "goal assist": "Goles+asist.", "assist rebound": "Asist.+rebotes", "point assist": "Puntos+asist.", "face off": "Face-offs",
+            "scored free throw": "Tiros libres", "period": "Periodos",
+            "card (second_yellow_is_yellow_and_red_card)": "Tarjetas (2.ª amarilla = roja)", "card (red)": "Tarjetas rojas", "card (yellow)": "Tarjetas amarillas",
+            "card": "Tarjetas", "steal": "Robos", "block": "Tapones", "turnover": "Pérdidas", "save": "Paradas", "ace": "Aces", "double fault": "Dobles faltas"}
 BASE = {"overall": "", "home": "local", "away": "visita", "both": "ambos"}
 TIPO = {"win1": "Gana local", "win2": "Gana visita", "draw": "Empate", "win1RetX": "Local (empate no apuesta)",
-        "win2RetX": "Visita (empate no apuesta)", "winOnly1": "Pasa local", "winOnly2": "Pasa visita",
-        "yes": "Sí", "no": "No", "win1X": "Local o empate (1X)", "winX2": "Empate o visita (X2)", "win12": "Local o visita (12)"}
-PRINCIPALES = {"win1", "win2", "draw", "over", "under", "win1RetX", "win2RetX", "win1X", "winX2", "win12", "ah1", "ah2"}
+        "win2RetX": "Visita (empate no apuesta)", "winOnly1": "Gana local", "winOnly2": "Gana visita",
+        "yes": "Sí", "no": "No", "win1X": "Local o empate (1X)", "winX2": "Empate o visita (X2)", "win12": "Local o visita (12)",
+        "_1x": "Local o empate (1X)", "_x2": "Empate o visita (X2)", "_12": "Local o visita (12)", "ehx": "Hándicap europeo empate"}
+PRINCIPALES = {"win1", "win2", "draw", "over", "under", "win1RetX", "win2RetX", "win1X", "winX2", "win12", "ah1", "ah2",
+               "winOnly1", "winOnly2", "_1x", "_x2", "_12"}
+PERIODOS = {"period1": "1.er periodo", "period2": "2.º periodo", "period3": "3.er periodo", "period4": "4.º periodo", "half1": "1.ª mitad",
+            "half2": "2.ª mitad", "overtime": "incl. prórroga", "shootout": "tanda/shootout", "set1": "1.er set", "set2": "2.º set",
+            "HalfWithMost": "mitad con más"}
 
 
 def _periodo(p):
     if p in (None, "", "regularTime"):
         return ""
-    return {"period1": "1.er tiempo", "period2": "2.º tiempo"}.get(p, f"minutos {p.replace('To', '–').replace('Min', '')}" if "To" in p else p)
+    if p in PERIODOS:
+        return PERIODOS[p]
+    return f"minutos {p.replace('To', '–').replace('Min', '')}" if "To" in p else p
+
+
+def _vari(v):
+    """Nombre de la variedad; si no está traducida, se limpia el texto técnico."""
+    if v in VARIEDAD:
+        return VARIEDAD[v]
+    if (v or "").startswith("card"):
+        return "Tarjetas (variante)"
+    return (v or "").replace("_", " ").replace("(", "").replace(")", "").strip().capitalize()
 
 
 def etiqueta(tipo):
     """Texto legible del mercado a partir del objeto 'type' de la API."""
     t = tipo.get("type", "")
+    cond = tipo.get("condition")
     if t in ("over", "under"):
-        nom = ("Más de " if t == "over" else "Menos de ") + str(tipo.get("condition", ""))
+        nom = ("Más de " if t == "over" else "Menos de ") + str(cond if cond is not None else "")
     elif t in ("ah1", "ah2"):
-        nom = ("Hándicap local " if t == "ah1" else "Hándicap visita ") + str(tipo.get("condition", ""))
+        nom = ("Hándicap local " if t == "ah1" else "Hándicap visita ") + str(cond if cond is not None else "")
     elif t in ("eh1", "eh2"):
-        nom = ("Hándicap europeo local " if t == "eh1" else "Hándicap europeo visita ") + str(tipo.get("condition", ""))
+        nom = ("Hándicap europeo local " if t == "eh1" else "Hándicap europeo visita ") + str(cond if cond is not None else "")
     else:
         nom = TIPO.get(t, t)
-        if tipo.get("condition") not in (None, ""):
-            nom += f" ({tipo['condition']})"
-    partes = [VARIEDAD.get(tipo.get("variety"), tipo.get("variety", "")), BASE.get(tipo.get("base"), tipo.get("base", "")), nom, _periodo(tipo.get("period"))]
+        if cond not in (None, ""):
+            nom += f" ({cond})"
+    var = tipo.get("variety", "")
+    partes = [_vari(var), BASE.get(tipo.get("base"), tipo.get("base", "")), nom, _periodo(tipo.get("period"))]
+    g = tipo.get("game", "regular")
+    if g not in (None, "", "regular"):
+        partes.append(g.replace("regularTime", "").strip())
     if tipo.get("no"):
         partes.append("(no ocurre)")
-    if tipo.get("back") is False:
-        partes.append("(lay)")
     return " · ".join(p for p in partes if p)
 
 
 def es_principal(tipo):
-    return (tipo.get("variety") == "goal" and tipo.get("period") in (None, "regularTime") and tipo.get("base") in (None, "overall")
-            and tipo.get("game", "regular") == "regular" and tipo.get("type") in PRINCIPALES and tipo.get("back", True) is not False)
+    if tipo.get("back", True) is False or tipo.get("game", "regular") not in (None, "", "regular"):
+        return False
+    if tipo.get("base") not in (None, "overall") or tipo.get("type") not in PRINCIPALES:
+        return False
+    var, per = tipo.get("variety"), tipo.get("period")
+    if var in ("goal", "point"):
+        return per in (None, "regularTime", "overtime")
+    if var in ("set", "game"):
+        return per in (None, "regularTime")
+    return False
 
 
 def efectiva(cuota, comision):
     """Cuota neta tras la comisión de la casa (exchanges como Betfair cobran un % sobre la ganancia)."""
     return 1 + (cuota - 1) * (1 - (comision or 0))
+
+
+def nombre_casa(c):
+    if c in NOMBRES:
+        return NOMBRES[c]
+    m = re.match(r"^(.*?)(?:_([a-z]{2}))?$", c)
+    base = (m.group(1) if m else c).replace("_", " ").title()
+    return f"{base} ({m.group(2).upper()})" if m and m.group(2) else base
+
+
+def puntos_calidad(e):
+    """Puntuación 0–9 de FIABILIDAD de la señal (no de rentabilidad). Criterios explicados en la pestaña Metodología."""
+    g = e.get("grupo", 0)
+    p = 3 if g >= 100 else 2 if g >= 50 else 1 if g >= 20 else 0
+    p += {3: 2, 2: 1}.get(min(e.get("consenso", 1), 3), 0)
+    p += 2 if e.get("principal") else 0
+    p += 1 if e["cuota_ult"] <= 6 else 0
+    p += 1 if e["prob_ult"] >= 0.15 else 0
+    return p
 
 
 def _clave(r):
@@ -109,7 +188,7 @@ class SureBet:
         self.log = log
         self.token = os.environ.get(self.c["token_env"], "").strip() or TOKEN_PRUEBA
         self.modo_prueba = self.token == TOKEN_PRUEBA
-        self.datos = cargar_json(RUTA, None) or {"version": 1, "apuestas": {}, "ultima": {}}
+        self.datos = cargar_json(RUTA, None) or {"version": 2, "apuestas": {}, "ultima": {}}
         self.s = requests.Session()
         self.s.headers.update({"Authorization": f"Bearer {self.token}", "User-Agent": UA, "Accept": "application/json"})
 
@@ -118,32 +197,32 @@ class SureBet:
         return bool(self.c.get("activo", True))
 
     # ------------------------------------------------------------------ descarga
-    def descargar(self):
-        params = {"product": "valuebets", "source": "|".join(self.c["casas"]), "sport": "|".join(self.c["deportes"]),
-                  "limit": int(self.c["limite"]), "min_group_size": int(self.c["min_group_size"]), "oddsFormat": "eu"}
+    def _pasada(self, pas):
+        params = {"product": "valuebets", "source": "|".join(pas["casas"]), "sport": "|".join(self.c["deportes"]),
+                  "limit": int(self.c["limite"]), "min_group_size": int(pas.get("min_group_size", 3)), "oddsFormat": "eu"}
         registros, cursor = [], None
-        for pagina in range(int(self.c["max_paginas"])):
+        for _ in range(int(self.c["max_paginas"])):
             q = dict(params)
             if cursor:
                 q["cursor"] = cursor
             d = None
             for intento in range(3):
                 try:
-                    r = self.s.get(URL, params=q, timeout=40)
+                    r = self.s.get(URL, params=q, timeout=45)
                     if r.status_code == 429:
                         time.sleep(2.5 * (intento + 1))
                         continue
                     if r.status_code in (401, 403):
-                        self.log.error("SureBet API rechazó el token (HTTP %s)", r.status_code)
-                        return registros
+                        self.log.error("SureBet API rechazó la pasada '%s' (HTTP %s): token, casa o deporte no válidos", pas["nombre"], r.status_code)
+                        return registros, False
                     r.raise_for_status()
                     d = r.json()
                     break
                 except (requests.RequestException, ValueError) as exc:
-                    self.log.warning("SureBet API intento %d: %s", intento + 1, exc)
+                    self.log.warning("SureBet API (%s) intento %d: %s", pas["nombre"], intento + 1, exc)
                     time.sleep(1.5)
             if not d:
-                break
+                return registros, bool(registros)
             lote = d.get("records") or []
             registros += lote
             if not d.get("can_forward") or not lote:
@@ -151,38 +230,63 @@ class SureBet:
             u = lote[-1]
             cursor = f"{u.get('sort_by')}:{u.get('id')}"
             time.sleep(float(self.c["segundos_entre_llamadas"]))
-        return registros
+        return registros, True
+
+    def descargar(self):
+        """Devuelve {nombre_pasada: [registros]} solo de las pasadas que respondieron bien."""
+        out = {}
+        for pas in self.c["pasadas"]:
+            regs, ok = self._pasada(pas)
+            if ok and regs:
+                out[pas["nombre"]] = regs
+            self.log.info("SureBet pasada '%s': %d valuebets%s", pas["nombre"], len(regs), "" if ok else " (incompleta)")
+            time.sleep(float(self.c["segundos_entre_llamadas"]))
+        return out
 
     # ------------------------------------------------------------------ historial y CLV
-    def registrar(self, registros):
+    def registrar(self, por_pasada):
         ahora = int(time.time() * 1000)
         ap = self.datos["apuestas"]
-        vistas = nuevas = 0
-        for r in registros:
-            try:
-                odds, p, ov = float(r["value"]), float(r["probability"]), float(r["overvalue"])
-                inicio = int(r["time"])
-            except (KeyError, TypeError, ValueError):
-                continue
-            if p <= 0 or ov <= 0 or odds <= 1 or inicio < ahora:  # 0 = aún no calculado
-                continue
-            if (r.get("type") or {}).get("back") is False:  # apuestas "lay" (en contra): otra fórmula de pago, se excluyen
-                continue
+        fusion = {}
+        for nombre, regs in por_pasada.items():
+            for r in regs:
+                try:
+                    odds, p, ov, inicio = float(r["value"]), float(r["probability"]), float(r["overvalue"]), int(r["time"])
+                except (KeyError, TypeError, ValueError):
+                    continue
+                if p <= 0 or ov <= 0 or odds <= 1 or inicio < ahora:  # 0 = aún no calculado
+                    continue
+                if (r.get("type") or {}).get("back") is False:  # apuestas "lay" (en contra): otra fórmula de pago, se excluyen
+                    continue
+                k = _clave(r)
+                cur = fusion.get(k)
+                if cur is None:
+                    fusion[k] = [r, {nombre}]
+                else:
+                    cur[1].add(nombre)
+                    if int(r.get("similar_size") or 0) > int(cur[0].get("similar_size") or 0):
+                        cur[0] = r
+        nuevas = 0
+        for k, (r, pasadas) in fusion.items():
+            odds, p, inicio = float(r["value"]), float(r["probability"]), int(r["time"])
             com = float(r.get("commission") or 0)
-            k = _clave(r)
-            vistas += 1
             e = ap.get(k)
             if e is None:
+                tipo = r.get("type", {})
                 e = ap[k] = {
                     "local": (r.get("teams") or ["", ""])[0], "visita": (r.get("teams") or ["", ""])[-1], "torneo": r.get("tournament", ""),
-                    "casa": r.get("bk"), "deporte": r.get("sport_id"), "inicio_ms": inicio, "mercado": etiqueta(r.get("type", {})),
-                    "principal": es_principal(r.get("type", {})), "com": com,
+                    "casa": r.get("bk"), "deporte": r.get("sport_id"), "inicio_ms": inicio, "mercado": etiqueta(tipo),
+                    "variedad": _vari(tipo.get("variety", "")), "principal": es_principal(tipo), "com": com,
                     "visto_ms": ahora, "cuota_alerta": odds, "prob_alerta": p, "ev_alerta_pct": round((p * efectiva(odds, com) - 1) * 100, 2),
                     "n_obs": 0, "grupo": 0}
+                if e["deporte"] == "AmericanFootball":
+                    e["mercado"], e["variedad"] = e["mercado"].replace("Goles", "Puntos"), e["variedad"].replace("Goles", "Puntos")
                 nuevas += 1
-            e.update({"ult_ms": ahora, "cuota_ult": odds, "prob_ult": p, "grupo": max(int(r.get("similar_size") or 0), e.get("grupo", 0))})
+            e.update({"ult_ms": ahora, "cuota_ult": odds, "prob_ult": p, "grupo": int(r.get("similar_size") or 0),
+                      "consenso": len(pasadas), "pasadas": sorted(pasadas)})
             e["n_obs"] += 1
-        self.datos["ultima"] = {"ms": ahora, "leidas": len(registros), "validas": vistas, "nuevas": nuevas, "modo_prueba": self.modo_prueba}
+        self.datos["ultima"] = {"ms": ahora, "leidas": sum(len(v) for v in por_pasada.values()), "validas": len(fusion), "nuevas": nuevas,
+                                "pasadas": len(por_pasada), "pasadas_config": len(self.c["pasadas"]), "modo_prueba": self.modo_prueba}
         self._podar(ahora)
         return nuevas
 
@@ -207,8 +311,7 @@ class SureBet:
         cerrados, abiertos = [], []
         for e in self.datos["apuestas"].values():
             (cerrados if e["inicio_ms"] < ahora else abiertos).append(e)
-        fiables = [e for e in cerrados if e["inicio_ms"] - e.get("ult_ms", 0) <= 100 * 60000 and e["n_obs"] >= 1
-                   and e["ult_ms"] > e["visto_ms"]]  # al menos 2 lecturas, la última < 100 min antes del inicio
+        fiables = [e for e in cerrados if e["inicio_ms"] - e.get("ult_ms", 0) <= 100 * 60000 and e["ult_ms"] > e["visto_ms"]]
 
         def resumen(lista):
             n = len(lista)
@@ -226,13 +329,13 @@ class SureBet:
               "con_cierre_fiable": len(fiables), "total": resumen(fiables),
               "principales": resumen([e for e in fiables if e["principal"]]),
               "secundarias": resumen([e for e in fiables if not e["principal"]]),
+              "confirmadas": resumen([e for e in fiables if e.get("consenso", 1) >= 2]),
               "por_casa": {}, "muestra_minima": MUESTRA_MINIMA, "ultima": self.datos.get("ultima", {}),
               "modo_prueba": self.modo_prueba}
-        casas = sorted({e["casa"] for e in fiables})
-        for c in casas:
+        for c in sorted({e["casa"] for e in fiables}):
             r = resumen([e for e in fiables if e["casa"] == c])
             if r["n"] >= 5:
-                st["por_casa"][c] = r
+                st["por_casa"][nombre_casa(c)] = r
         t = st["total"]
         if t["n"] < MUESTRA_MINIMA:
             st["veredicto"] = f"Muestra insuficiente ({t['n']} de {MUESTRA_MINIMA} cierres fiables): todavía no se puede juzgar a SureBet."
@@ -245,12 +348,30 @@ class SureBet:
         return st
 
     def vigentes(self, solo_principales=False, maximo=60):
+        """Valuebets vistas en la ÚLTIMA lectura y que aún no empezaron."""
         ahora = int(time.time() * 1000)
-        recientes = ahora - 20 * 60000
-        lista = [e for e in self.datos["apuestas"].values() if e["inicio_ms"] > ahora and e.get("ult_ms", 0) >= recientes
+        ref = (self.datos.get("ultima") or {}).get("ms", 0) - 1000
+        lista = [e for e in self.datos["apuestas"].values() if e["inicio_ms"] > ahora and e.get("ult_ms", 0) >= ref
                  and (e["principal"] or not solo_principales)]
         lista.sort(key=lambda e: (not e["principal"], -(e["prob_ult"] * efectiva(e["cuota_ult"], e.get("com")))))
         return lista[:maximo]
+
+    def para_web(self):
+        """Datos compactos para el explorador de la página (se incrustan en el HTML y se guardan en docs/valuebets.json)."""
+        vig = self.vigentes(maximo=int(self.c["max_web"]) * 3)
+        regs = []
+        for e in vig:
+            regs.append({"i": e["inicio_ms"], "d": e.get("deporte") or "", "t": e["torneo"], "h": e["local"], "a": e["visita"], "b": e["casa"],
+                         "m": e["mercado"], "v": e.get("variedad", ""), "p": 1 if e["principal"] else 0, "o": e["cuota_ult"],
+                         "q": round(e["prob_ult"], 4), "c": round(e.get("com") or 0, 4), "g": e["grupo"], "k": e.get("consenso", 1),
+                         "s": puntos_calidad(e), "n": e["n_obs"], "f": e["visto_ms"], "o0": e["cuota_alerta"], "q0": round(e["prob_alerta"], 4)})
+        regs.sort(key=lambda r: -(r["s"] * 10 + (r["q"] * efectiva(r["o"], r["c"]) - 1) * 100))
+        regs = regs[: int(self.c["max_web"])]
+        casas = {r["b"] for r in regs}
+        ult = self.datos.get("ultima") or {}
+        return {"gen": ult.get("ms", 0), "prueba": self.modo_prueba, "pasadas": ult.get("pasadas", 0), "pasadas_config": ult.get("pasadas_config", 3),
+                "casas": {c: {"n": nombre_casa(c), "s": 1 if c in SHARPS else 0, "pe": 1 if c in PERU else 0} for c in sorted(casas)},
+                "deportes": {d: DEPORTES.get(d, d) for d in sorted({r["d"] for r in regs})}, "r": regs}
 
     def guardar(self):
         os.makedirs(os.path.dirname(RUTA), exist_ok=True)
@@ -262,7 +383,7 @@ class SureBet:
     # ------------------------------------------------------------------ enlace con el scout
     def enlazar(self, fichas):
         """Añade f['surebet'] con las valuebets vigentes del mismo partido (por nombre de equipos y hora)."""
-        vig = self.vigentes(maximo=2000)
+        vig = [e for e in self.vigentes(maximo=5000) if e.get("deporte") == "Football"]
         ind = [(_toks(e["local"]), _toks(e["visita"]), e) for e in vig]
         for f in fichas:
             try:
@@ -275,10 +396,10 @@ class SureBet:
             for a, b, e in ind:
                 if _sim(tl, a) >= 0.5 and _sim(tv, b) >= 0.5 and (ini_ms is None or abs(e["inicio_ms"] - ini_ms) <= 4 * 3600000):
                     hallados.append(e)
-            hallados.sort(key=lambda e: (not e["principal"], -(e["prob_ult"] * efectiva(e["cuota_ult"], e.get("com")))))
-            f["surebet"] = [{"casa": e["casa"], "mercado": e["mercado"], "cuota": e["cuota_ult"], "prob_pct": round(e["prob_ult"] * 100, 1),
-                             "ev_pct": round((e["prob_ult"] * efectiva(e["cuota_ult"], e.get("com")) - 1) * 100, 1), "grupo": e["grupo"], "principal": e["principal"]}
-                            for e in hallados[: int(self.c["enlazar_max_por_partido"])]]
+            hallados.sort(key=lambda e: (not e["principal"], -puntos_calidad(e), -(e["prob_ult"] * efectiva(e["cuota_ult"], e.get("com")))))
+            f["surebet"] = [{"casa": nombre_casa(e["casa"]), "mercado": e["mercado"], "cuota": e["cuota_ult"], "prob_pct": round(e["prob_ult"] * 100, 1),
+                             "ev_pct": round((e["prob_ult"] * efectiva(e["cuota_ult"], e.get("com")) - 1) * 100, 1), "grupo": e["grupo"],
+                             "principal": e["principal"]} for e in hallados[: int(self.c["enlazar_max_por_partido"])]]
         return sum(1 for f in fichas if f.get("surebet"))
 
 
@@ -298,18 +419,18 @@ def _sim(a, b):
 
 
 def actualizar(cfg, log, fichas=()):
-    """Punto de entrada: descarga, registra, enlaza y guarda. Devuelve (estadisticas, vigentes) o (None, [])."""
+    """Punto de entrada: descarga, registra, enlaza y guarda. Devuelve (estadisticas, datos_web) o (None, None)."""
     sb = SureBet(cfg, log)
     if not sb.activo:
-        return None, []
-    registros = sb.descargar()
-    if registros:
-        nuevas = sb.registrar(registros)
-        log.info("SureBet: %d valuebets leídas, %d nuevas en el historial", len(registros), nuevas)
+        return None, None
+    por_pasada = sb.descargar()
+    if por_pasada:
+        nuevas = sb.registrar(por_pasada)
+        log.info("SureBet: %d pasadas, %d valuebets únicas, %d nuevas en el historial", len(por_pasada), sb.datos["ultima"]["validas"], nuevas)
     else:
-        log.warning("SureBet: sin datos en esta corrida")
+        log.warning("SureBet: sin datos en esta corrida (se muestran las últimas lecturas guardadas)")
     enlazadas = sb.enlazar(list(fichas)) if fichas else 0
     sb.guardar()
     st = sb.estadisticas()
     st["enlazadas"] = enlazadas
-    return st, sb.vigentes(maximo=80)
+    return st, sb.para_web()
