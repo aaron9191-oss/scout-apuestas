@@ -193,6 +193,8 @@ DEFAULT_CONFIG = {
     # Seguimiento de resultados (aciertos, ROI, CLV) y avisos opcionales por Telegram.
     "seguimiento": {"activo": True, "max_resolver_por_corrida": 40},
     "telegram": {"activo": True},
+    # Valuebets de la API oficial de SureBet.com (token en el secreto SUREBET_API_TOKEN; sin él usa el token de prueba público).
+    "surebet": {"activo": True},
     "ligas_activas": ["eng.1", "esp.1", "ita.1", "ger.1", "fra.1", "per.1", "arg.1", "bra.1", "mex.1"],
     "ligas": LIGAS,
     "ventana_dias": 3,

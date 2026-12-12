@@ -257,6 +257,70 @@ def _mercados_html(f):
     <p class="nota">Solo hay cuota de referencia (ESPN/DraftKings) para el total de goles y el hándicap; el resto muestra la cuota justa para que la compares con tu casa en la calculadora. Estos mercados <b>no están validados</b> con backtest propio: úsalos como información, no como selección. Si la probabilidad simulada y la del mercado difieren mucho, confía más en el mercado.</p>"""
 
 
+def _surebet_ficha(f):
+    lst = f.get("surebet") or []
+    if not lst:
+        return ""
+    filas = "".join(
+        f"<tr><td>{E(x['casa'])}</td><td>{E(x['mercado'])}</td><td class='n'>{_num(x['cuota'])}</td><td class='n'>{_num(x['prob_pct'],1)}%</td>"
+        f"<td class='n'>{_num(x['ev_pct'],1,True)}%</td></tr>" for x in lst)
+    return (f"<h3>SureBet también marca valor en este partido</h3><div class='sc'><table><thead><tr><th>Casa</th><th>Mercado</th><th class='n'>Cuota</th>"
+            f"<th class='n'>Prob. justa</th><th class='n'>EV</th></tr></thead><tbody>{filas}</tbody></table></div>"
+            "<p class='nota'>Datos de la API de SureBet: probabilidad justa calculada comparando varias casas. Que dos métodos independientes coincidan es buena señal, pero no una garantía.</p>")
+
+
+def _surebet_html(st, vig):
+    if not st:
+        return "<div class='card vacio'><p>La conexión con SureBet está desactivada o no respondió en esta actualización.</p></div>"
+    t = st.get("total", {})
+    ult = st.get("ultima", {})
+    prueba = ("<div class='aviso'><b>Modo prueba:</b> SureBet solo entrega valuebets con sobrevaloración de 0 % a 5 % y con 1 minuto de retraso. "
+              "Sirve para medir si sus señales baten al cierre del mercado antes de pagar el plan de API.</div>") if st.get("modo_prueba") else ""
+    if t.get("n"):
+        clv = (f"<tr><td>CLV medio</td><td class='n'>{_num(t['clv_medio_pct'],2,True)}%</td></tr>"
+               f"<tr><td>Intervalo 95 %</td><td class='n'>{_num(t['ic95_pct'][0],2,True)}% a {_num(t['ic95_pct'][1],2,True)}%</td></tr>"
+               f"<tr><td>Con CLV positivo</td><td class='n'>{_num(t['positivos_pct'],1)}%</td></tr>"
+               f"<tr><td>EV medio al alertar</td><td class='n'>{_num(t['ev_alerta_medio_pct'],2,True)}%</td></tr>")
+    else:
+        clv = "<tr><td colspan='2'>Aún no hay partidos cerrados con lectura fiable de cierre (se acumulan solos cada hora).</td></tr>"
+    sub = ""
+    for nombre, clave in (("Mercados principales (goles 1X2, totales, hándicap)", "principales"), ("Mercados secundarios (córners, tarjetas, remates…)", "secundarias")):
+        r = st.get(clave, {})
+        if r.get("n"):
+            sub += (f"<tr><td>{E(nombre)}</td><td class='n'>{r['n']}</td><td class='n'>{_num(r['clv_medio_pct'],2,True)}%</td>"
+                    f"<td class='n'>{_num(r['ic95_pct'][0],1,True)}% a {_num(r['ic95_pct'][1],1,True)}%</td></tr>")
+    casas = "".join(f"<tr><td>{E(c)}</td><td class='n'>{r['n']}</td><td class='n'>{_num(r['clv_medio_pct'],2,True)}%</td>"
+                    f"<td class='n'>{_num(r['ic95_pct'][0],1,True)}% a {_num(r['ic95_pct'][1],1,True)}%</td></tr>" for c, r in st.get("por_casa", {}).items())
+    filas = ""
+    for e in vig[:60]:
+        ini = datetime.fromtimestamp(e["inicio_ms"] / 1000, timezone.utc).strftime("%d/%m %H:%M")
+        ev = (e["prob_ult"] * (1 + (e["cuota_ult"] - 1) * (1 - (e.get("com") or 0))) - 1) * 100
+        filas += (f"<tr><td>{ini}</td><td>{E(e['local'])} – {E(e['visita'])}<br><small>{E(e['torneo'])}</small></td><td>{E(e['mercado'])}</td>"
+                  f"<td>{E(e['casa'])}</td><td class='n'>{_num(e['cuota_ult'])}</td><td class='n'>{_num(e['prob_ult']*100,1)}%</td>"
+                  f"<td class='n'>{_num(ev,1,True)}%</td><td class='n'>{e['grupo']}</td></tr>")
+    tabla = (f"<h3>Valuebets vigentes (primero los mercados principales)</h3><div class='sc'><table><thead><tr><th>Inicio (UTC)</th><th>Partido</th><th>Mercado</th>"
+             f"<th>Casa</th><th class='n'>Cuota</th><th class='n'>Prob. justa</th><th class='n'>EV</th><th class='n'>Cuotas comparadas</th></tr></thead><tbody>{filas}</tbody></table></div>"
+             if filas else "<p>No hay valuebets vigentes en este momento.</p>")
+    ts = ""
+    if ult.get("ms"):
+        ts = datetime.fromtimestamp(ult["ms"] / 1000, timezone.utc).strftime("%d/%m/%Y %H:%M UTC")
+    return f"""{prueba}
+<div class="card"><h3 style="margin-top:0">¿Las valuebets de SureBet baten al mercado? (CLV)</h3>
+<p><b>{E(st.get('veredicto',''))}</b></p>
+<div class="sc"><table><tbody>
+<tr><td>Valuebets registradas</td><td class="n">{_miles(st.get('registradas',0))}</td></tr>
+<tr><td>Ya cerradas / con cierre fiable</td><td class="n">{_miles(st.get('cerradas',0))} / {_miles(st.get('con_cierre_fiable',0))}</td></tr>
+{clv}</tbody></table></div>
+{('<h3>Por tipo de mercado</h3><div class="sc"><table><thead><tr><th>Tipo</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+sub+'</tbody></table></div>') if sub else ''}
+{('<h3>Por casa de apuestas</h3><div class="sc"><table><thead><tr><th>Casa</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+casas+'</tbody></table></div>') if casas else ''}
+<p class="nota">CLV = cuota a la que apareció la valuebet × probabilidad justa vista por última vez antes del partido − 1. Si es positivo de forma sostenida y significativa,
+la señal tiene valor real (el mercado se movió hacia ella). Se necesitan al menos {st.get('muestra_minima',100)} cierres fiables antes de sacar conclusiones. Última lectura: {E(ts)}.
+Partidos del scout con valuebets de SureBet: {st.get('enlazadas',0)}.</p></div>
+{tabla}
+<p class="nota">Las cuotas de las casas cambian en segundos: comprueba siempre la cuota real en tu casa antes de apostar. Las valuebets de mercados exóticos (córners, tarjetas, remates)
+suelen tener límites de apuesta bajos y no están validadas por backtest propio.</p>"""
+
+
 def _chip_conf(f):
     c = f.get("confianza")
     if not c:
@@ -318,6 +382,7 @@ def _ficha_html(i, f):
     <div class="meta" style="margin-top:6px">Cuotas de referencia: {E(str(f['fuente_cuotas']))} · margen de la casa {_num(f['overround_pct'],1)}% · Context Score → 1: {_num(cs['local'],1,True)} · X: {_num(cs['empate'],1,True)} · 2: {_num(cs['visitante'],1,True)}</div>
     {_sim_html(f)}
     {_mercados_html(f)}
+    {_surebet_ficha(f)}
     <h3>¿Por qué fue elegido?</h3><div class="por">{por}</div>
     <p><b>Alternativa conservadora:</b> {E(f['alternativa_conservadora'])}</p>
     <h3>Contextos activados</h3><ul class="ctx">{ctx}</ul>
@@ -437,7 +502,7 @@ METODOLOGIA = """
 </div>"""
 
 
-def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None):
+def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_vig=None):
     sitio = cfg.get("sitio", {})
     carpeta = os.path.join(BASE_DIR, sitio.get("carpeta", "docs"))
     os.makedirs(carpeta, exist_ok=True)
@@ -489,12 +554,13 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None):
   <span class="chip">Pendientes de resultado: {n_hist}</span>
   <span class="chip">Noticias: {E(estado_ia)}</span>
 </div>{aviso}
-<nav class="tabs" aria-label="Secciones"><button data-tab="selecciones" class="on">Selecciones ({len(fichas)})</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
+<nav class="tabs" aria-label="Secciones"><button data-tab="selecciones" class="on">Selecciones ({len(fichas)})</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="surebet">SureBet</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
 </header>
 <main>
 <section class="panel on" id="p-selecciones">{filtros}<div id="lista">{lista}</div></section>
 <section class="panel" id="p-rendimiento"><h2 style="margin-bottom:0">Rendimiento de las selecciones</h2>{_rendimiento_html(seg_stats)}</section>
 <section class="panel" id="p-historial"><h2 style="margin-bottom:6px">Historial de selecciones</h2>{_historial_html(seg_hist)}</section>
+<section class="panel" id="p-surebet"><h2 style="margin-bottom:6px">Valuebets de SureBet y su CLV</h2>{_surebet_html(sb_stats, sb_vig or [])}</section>
 <section class="panel" id="p-validacion"><h2 style="margin-bottom:0">Validación con datos históricos</h2>{_validacion_html()}</section>
 <section class="panel" id="p-metodologia"><h2 style="margin-bottom:0">Metodología</h2>{METODOLOGIA}
 <details><summary>Fuentes consultadas en esta actualización</summary><div class="sc"><table><thead><tr><th>Fuente</th><th class="n">ok</th><th class="n">caché</th><th class="n">fallos</th></tr></thead><tbody>{fuentes}</tbody></table></div></details></section>

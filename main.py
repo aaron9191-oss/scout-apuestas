@@ -33,6 +33,7 @@ from scraper import Scraper, SourceTracker, parse_fecha
 from sitio_web import generar_sitio
 from storage_and_logger import HistoryStore, exportar_reporte, get_logger, nivel_consola
 from simulador import Simulador
+from surebet_api import actualizar as actualizar_surebet
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
 try:
@@ -270,6 +271,14 @@ def ejecutar_ciclo(cfg, args, log, store):
         nuevas, repetidas = store.registrar(fichas)
     ids_repetidas = {f["alerta_id"] for f in repetidas}
 
+    # Valuebets de la API oficial de SureBet: historial con CLV y enlace con los partidos del scout
+    sb_stats, sb_vig = None, []
+    if modo == "en_vivo":
+        try:
+            sb_stats, sb_vig = actualizar_surebet(cfg, get_logger("surebet"), fichas)
+        except Exception:  # noqa: BLE001
+            log.exception("Fallo en la conexión con SureBet; se continúa sin ella")
+
     # Seguimiento de rendimiento (solo con datos reales en vivo) y avisos opcionales
     seg_stats, seg_hist = None, []
     if args.web or cfg.get("seguimiento", {}).get("activo", True):
@@ -308,7 +317,7 @@ def ejecutar_ciclo(cfg, args, log, store):
     meta = {"generado": ahora.isoformat(timespec="seconds"), "modo_datos": modo, "aviso": AVISOS_MODO.get(modo, modo),
             "partidos_analizados": len(partidos), "partidos_con_cuotas": con_cuotas, "seleccionados_total": len(fichas),
             "alertas_nuevas": len(nuevas), "fuentes": tracker.resumen(), "descartados": descartes, "noticias": estado_ia,
-            "cercanos": sorted(cercanos, key=lambda c: -c["ev_pct"])[:8]}
+            "cercanos": sorted(cercanos, key=lambda c: -c["ev_pct"])[:8], "surebet": sb_stats}
     try:
         exportar_reporte(fichas, meta, REPORTE_CSV, REPORTE_JSON)
         print(f"Reportes: {REPORTE_CSV} · {REPORTE_JSON}")
@@ -318,7 +327,7 @@ def ejecutar_ciclo(cfg, args, log, store):
         try:
             # Los datos DEMO nunca se publican como si fueran reales.
             publicar = [] if modo == "respaldo_demo" else fichas
-            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist)
+            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_vig)
             print(f"Página web generada en: {carpeta}/index.html")
         except Exception:  # noqa: BLE001
             log.exception("No se pudo generar la página web")
