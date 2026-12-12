@@ -196,6 +196,17 @@ function ctxDet(r){
   if(cl)li.push('Clima en '+esc(cl.ci||'la sede')+': '+(cl.t!=null?Math.round(cl.t)+' °C':'—')+(cl.hu!=null?', humedad '+Math.round(cl.hu)+'%':'')+(cl.ll!=null?', lluvia '+cl.ll+' mm':'')+'.');
   else li.push('Clima: sin pronóstico para esta sede.');
   li.push('Forma (G ganó, E empató, P perdió; más reciente primero):<br>'+esc(c.h)+' '+formaHTML(fo.local)+(fo.local&&fo.local.d!=null?' · descansó '+fo.local.d+' d':'')+'<br>'+esc(c.a)+' '+formaHTML(fo.visitante)+(fo.visitante&&fo.visitante.d!=null?' · descansó '+fo.visitante.d+' d':''));
+  var ba=c.ba||{},al=c.al||{};
+  function bajasTxt(k,nom){var b=ba[k];if(!b)return '';if(!b.l.length)return '<li><b>'+esc(nom)+'</b>: sin bajas relevantes según FPL.</li>';
+    return '<li><b>Bajas '+esc(nom)+'</b> ('+b.n+'): '+b.l.map(function(x){return esc(x.n)+' ('+x.p+', '+x.s+(x.c!=null&&x.s==='duda'?' '+x.c+'%':'')+')';}).join(', ')+'.</li>';}
+  var bt=bajasTxt('l',c.h)+bajasTxt('v',c.a);
+  if(bt)li.push('<ul style="margin:2px 0 0;padding-left:16px">'+bt+'</ul>');
+  else if(c.lg&&/inglaterra|england|premier/i.test(c.lg+''))li.push('Bajas: sin datos de FPL para este equipo.');
+  else li.push('Bajas y lesiones: no hay fuente gratuita para esta liga (solo Premier League).');
+  function onceTxt(k,nom){var a=al[k];if(!a)return '';var rot=a.c==null?'':(a.c>=4?' <span class="l">· rotación: '+a.c+' cambios vs su once anterior</span>':' · '+a.c+' cambios vs su once anterior');
+    return esc(nom)+': '+esc(a.f||'formación n/d')+rot;}
+  var ot=[onceTxt('l',c.h),onceTxt('v',c.a)].filter(Boolean);
+  li.push(ot.length?'Once confirmado → '+ot.join(' | '):'Alineaciones: aún no confirmadas (salen ~1 h antes del partido).');
   var fx=(c.fx||[]).slice(0,4).map(function(x){return '<li><b>'+esc(x.n)+'</b> ('+esc(x.eq)+'): '+esc(x.x)+'</li>';}).join('');
   var nw=(c.nw||[]).map(function(n){return '<li class="nw">'+esc(n.eq)+': '+(n.u?'<a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+'</a>':esc(n.t))+'</li>';}).join('');
   return '<div class="cxd"><h4>Contexto del partido <span class="cxb cx'+(r.cv||'N')+'">'+((CXT[r.cv]||CXT.N)[0])+'</span></h4><p>'+esc(r.cn||'')+'</p><ul>'+li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'

@@ -742,8 +742,45 @@ class Scraper:
         noticias = self._noticias(lg) if p.get("fuente_partido") == "ESPN" else []
         ciudad = (p.get("estadio") or {}).get("ciudad") or local.get("ciudad_base")
         clima = self._clima(ciudad, kick)
+        try:
+            alineacion = self._alineacion(resumen, local, visita)
+        except Exception:  # noqa: BLE001
+            alineacion = None
         p["contexto"] = {"local": local, "visitante": visita, "h2h": h2h, "noticias": noticias,
-                         "clima": clima, "ciudad_partido": ciudad, "fuente_tabla": tabla.get("fuente")}
+                         "clima": clima, "ciudad_partido": ciudad, "fuente_tabla": tabla.get("fuente"), "alineacion": alineacion}
+
+    @staticmethod
+    def _once(roster):
+        ini = [a for a in (roster.get("roster") or []) if a.get("starter")]
+        if len(ini) != 11:
+            return None
+        return [(str((a.get("athlete") or {}).get("id")), (a.get("athlete") or {}).get("shortName") or (a.get("athlete") or {}).get("displayName") or "?") for a in ini]
+
+    def _alineacion(self, resumen, local, visita):
+        """Once inicial y formación si ya están confirmados (ESPN), y cuántos titulares cambian respecto al partido anterior del club."""
+        if not resumen:
+            return None
+        out = {}
+        for r in resumen.get("rosters") or []:
+            once = self._once(r)
+            if once:
+                out["local" if r.get("homeAway") == "home" else "visitante"] = {"formacion": r.get("formation"), "ids": [i for i, _ in once],
+                                                                              "nombres": [n for _, n in once], "cambios": None, "previo": None}
+        for lado, datos in out.items():
+            eq = local if lado == "local" else visita
+            for rec in eq.get("recientes") or []:
+                slug = str(rec.get("competicion") or "")
+                if re.match(r"^[a-z0-9]+\.[a-z0-9.]+$", slug):
+                    ant = self._espn_summary(slug, rec.get("event_id"))
+                    for r in (ant or {}).get("rosters") or []:
+                        if str((r.get("team") or {}).get("id")) == str(eq.get("id")):
+                            once = self._once(r)
+                            if once:
+                                previo = {i for i, _ in once}
+                                datos["cambios"] = len(set(datos["ids"]) - previo)
+                                datos["previo"] = rec.get("fecha")
+                    break
+        return out or None
 
     def _datos_equipo(self, lg, info, eq, kick, tabla, resumen, event_id_actual):
         tid, nombre = eq.get("id") or "", eq.get("nombre") or "?"

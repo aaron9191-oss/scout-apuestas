@@ -36,9 +36,25 @@ def _ms(iso):
         return None
 
 
-def resumen_partido(m, ev, forma):
-    """Resumen compacto de un partido analizado. `forma` = {'local': {...}, 'visitante': {...}} del motor de contexto."""
+def resumen_partido(m, ev, forma, bajas=None):
+    """Resumen compacto de un partido analizado. `forma` = {'local': {...}, 'visitante': {...}} del motor de contexto.
+    `bajas` = {'local': {...}|None, 'visitante': {...}|None} de disponibilidad.Disponibilidad (solo Premier League)."""
+    from disponibilidad import pts_rotacion
     ctx = m.get("contexto") or {}
+    al = ctx.get("alineacion") or {}
+    alin = {}
+    for lado, k in (("local", "l"), ("visitante", "v")):
+        d = al.get(lado)
+        if d:
+            alin[k] = {"f": d.get("formacion"), "c": d.get("cambios"), "x": [n for n in (d.get("nombres") or [])]}
+    ba = {}
+    for lado, k in (("local", "l"), ("visitante", "v")):
+        b = (bajas or {}).get(lado)
+        if b:
+            ba[k] = {"n": b["n"], "p": b["pts"], "l": b["lista"]}
+    pl = ba.get("l", {}).get("p", 0) + pts_rotacion((alin.get("l") or {}).get("c"))
+    pv = ba.get("v", {}).get("p", 0) + pts_rotacion((alin.get("v") or {}).get("c"))
+    aj = round(pl - pv, 1)  # positivo: el local llega en mejores condiciones de plantilla
     cl = ctx.get("clima") or {}
     clima = None
     if cl and (cl.get("temperatura") is not None or cl.get("lluvia_mm") is not None):
@@ -59,7 +75,8 @@ def resumen_partido(m, ev, forma):
         if len(nws) >= 3:
             break
     return {"h": m["local"]["nombre"], "a": m["visitante"]["nombre"], "ko": _ms(m.get("kickoff_utc")), "lg": m.get("liga_nombre"),
-            "cl": clima, "sc": ev["scores"], "fo": forma, "fx": fx, "cp": round(ev["completitud"] * 100), "nw": nws}
+            "cl": clima, "sc": ev["scores"], "fo": forma, "fx": fx, "cp": round(ev["completitud"] * 100), "nw": nws,
+            "ba": ba, "al": alin, "aj": aj}
 
 
 def _xg(fo):
@@ -79,13 +96,15 @@ def veredicto(e, c):
     cl = c.get("cl") or {}
     lluvia = cl.get("ll") or 0
     if tc in LADOS:
-        sc = c["sc"]
+        aj = c.get("aj") or 0
+        sc = {"local": c["sc"].get("local", 0) + aj, "empate": c["sc"].get("empate", 0), "visitante": c["sc"].get("visitante", 0) - aj}
+        extra = f"; bajas y rotación: {aj:+.1f} para el local" if abs(aj) >= 1 else ""
         imp = round(sum(sc.get(o, 0) for o in LADOS[tc]), 1)
         quien = "/".join(ETIQ[o] for o in sorted(LADOS[tc]))
         if imp >= UMBRAL_RESULTADO:
-            return "F", imp, f"El contexto favorece a {quien} (+{imp:.1f} pts en el Context Score)."
+            return "F", imp, f"El contexto favorece a {quien} (+{imp:.1f} pts en el Context Score{extra})."
         if imp <= -UMBRAL_RESULTADO:
-            return "C", imp, f"El contexto juega en contra de {quien} ({imp:.1f} pts en el Context Score)."
+            return "C", imp, f"El contexto juega en contra de {quien} ({imp:.1f} pts en el Context Score{extra})."
         return "N", imp, f"Contexto neutro para {quien} ({imp:+.1f} pts)."
     if tc in ("over", "under") and cond not in (None, ""):
         try:
