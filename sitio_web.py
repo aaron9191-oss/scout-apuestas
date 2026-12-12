@@ -83,10 +83,10 @@ JS = """
 
   // pestañas
   function mostrar(id){var ok=false;$$('section.panel').forEach(function(p){var on=p.id==='p-'+id;p.classList.toggle('on',on);ok=ok||on});
-    if(!ok){id='valuebets';$('#p-valuebets').classList.add('on')}
+    if(!ok){id='surebets';$('#p-surebets').classList.add('on')}
     $$('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===id)});}
   $$('nav.tabs button').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.tab;mostrar(b.dataset.tab)})});
-  mostrar((location.hash||'').slice(1)||'valuebets');
+  mostrar((location.hash||'').slice(1)||'surebets');
   // tema claro / oscuro / automático
   var TB=$('#tema'),TM=['auto','claro','oscuro'],tm='auto';try{tm=localStorage.getItem('scout.tema')||'auto'}catch(e){}
   function aplicaTema(){var r=document.documentElement;if(tm==='auto')r.removeAttribute('data-tema');else r.setAttribute('data-tema',tm);
@@ -514,7 +514,7 @@ METODOLOGIA = """
 </div>"""
 
 
-def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_web=None, sb_arb=None):
+def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_web=None, sb_arb=None, sb_mid=None):
     sitio = cfg.get("sitio", {})
     carpeta = os.path.join(BASE_DIR, sitio.get("carpeta", "docs"))
     os.makedirs(carpeta, exist_ok=True)
@@ -551,6 +551,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
     hora = E(meta.get("generado", ""))[:16].replace("T", " ")
     nvb = f" ({len(sb_web['r'])})" if sb_web and sb_web.get("r") else ""
     nsb = f" ({len(sb_arb['r'])})" if sb_arb and sb_arb.get("r") else ""
+    nmd = f" ({len(sb_mid['r'])})" if sb_mid and sb_mid.get("r") else ""
     n_hist = (seg_stats or {}).get("pendientes", 0)
     html_doc = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -568,11 +569,12 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
   <span class="chip">Pendientes de resultado: {n_hist}</span>
   <span class="chip">Noticias: {E(estado_ia)}</span>
 </div>{aviso}
-<nav class="tabs" aria-label="Secciones"><button data-tab="valuebets" class="on">Valuebets{nvb}</button><button data-tab="surebets">Surebets{nsb}</button><button data-tab="selecciones">Selecciones 1X2 ({len(fichas)})</button><button data-tab="surebet">Fiabilidad</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
+<nav class="tabs" aria-label="Secciones"><button data-tab="surebets" class="on">Apuestas seguras{nsb}</button><button data-tab="middles">Apuestas al medio{nmd}</button><button data-tab="valuebets">Apuestas de valor{nvb}</button><button data-tab="selecciones">Selecciones 1X2 ({len(fichas)})</button><button data-tab="surebet">Fiabilidad</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
 </header>
 <main>
-<section class="panel on" id="p-valuebets">{vb_panel_html(sb_web)}</section>
-<section class="panel" id="p-surebets">{sb_panel_html(sb_arb)}</section>
+<section class="panel on" id="p-surebets">{sb_panel_html(sb_arb, "surebets")}</section>
+<section class="panel" id="p-middles">{sb_panel_html(sb_mid, "middles")}</section>
+<section class="panel" id="p-valuebets">{vb_panel_html(sb_web)}</section>
 <section class="panel" id="p-selecciones">{filtros}<div id="lista">{lista}</div></section>
 <section class="panel" id="p-rendimiento"><h2 style="margin-bottom:0">Rendimiento de las selecciones</h2>{_rendimiento_html(seg_stats)}</section>
 <section class="panel" id="p-historial"><h2 style="margin-bottom:6px">Historial de selecciones</h2>{_historial_html(seg_hist)}</section>
@@ -591,8 +593,9 @@ Juego responsable: apuesta solo dinero que puedas perder. Si el juego deja de se
     if sb_web and sb_web.get("r"):
         with open(os.path.join(carpeta, "valuebets.json"), "w", encoding="utf-8") as fh:
             json.dump(sb_web, fh, ensure_ascii=False, separators=(",", ":"))
-    if sb_arb is not None:
-        with open(os.path.join(carpeta, "surebets.json"), "w", encoding="utf-8") as fh:
-            json.dump(sb_arb, fh, ensure_ascii=False, separators=(",", ":"))
+    for nombre, dato in (("surebets.json", sb_arb), ("middles.json", sb_mid)):
+        if dato is not None:
+            with open(os.path.join(carpeta, nombre), "w", encoding="utf-8") as fh:
+                json.dump(dato, fh, ensure_ascii=False, separators=(",", ":"))
     open(os.path.join(carpeta, ".nojekyll"), "w").close()
     return carpeta

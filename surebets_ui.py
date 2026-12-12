@@ -1,240 +1,387 @@
 # -*- coding: utf-8 -*-
 """
-Panel «Surebets» de la página: arbitraje PREMATCH de SureBet con filtros por casa, deporte, beneficio, mercado, frescura y hora,
-reparto de la apuesta por pata con tu banca y tus cuotas reales, enlace directo al evento en cada casa.
-En vivo NO está disponible (la fuente no lo entrega). Los datos se recargan solos cada minuto desde surebets.json
+Paneles «Apuestas seguras» y «Apuestas al medio». Mismo esquema que la página de SureBet: barra de herramientas, título con el número
+encontrado y «« anteriores / siguientes »», tabla ▼Beneficio · Casa de apuestas · ▲▼ fecha · Evento · Mercado · Cuota, un bloque por
+apuesta con una fila por pata, calculadora, ocultar (papelera), fijar y menú ⋮. Tema oscuro propio.
+
+Solo prematch: la fuente no entrega en vivo. Los datos se recargan solos cada minuto desde surebets.json / middles.json
 (que un proceso rápido de GitHub Actions regenera cada ~10 min).
 """
 import json
 
 CSS_SB = r"""
-.sb-card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.sb-card.viejo{opacity:.62}
-.sb-top{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap}
-.sb-pf{background:var(--acbg);color:var(--ac);border:1px solid var(--ac);border-radius:10px;padding:4px 10px;font-weight:800;font-size:1.2rem;min-width:84px;text-align:center}
-.sb-pf small{display:block;font-weight:500;font-size:.68rem;color:var(--mut)}
-.sb-tit{flex:1 1 240px;min-width:0}.sb-tit b{font-size:1.02rem}.sb-sub{color:var(--mut);font-size:.84rem;margin-top:2px}
-.sb-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
-.sb-chip{font-size:.76rem;border:1px solid var(--bd);border-radius:999px;padding:1px 9px;background:var(--bg);color:var(--mut)}
-.sb-chip.w{border-color:var(--warn);color:var(--warn);background:var(--warnbg)}.sb-chip.g{border-color:var(--ac);color:var(--ac);background:var(--acbg)}
-.sb-legs{width:100%;border-collapse:collapse;margin-top:10px;font-size:.9rem}
-.sb-legs th{font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);text-align:left;padding:3px 6px;font-weight:700}
-.sb-legs td{padding:6px;border-top:1px solid var(--bd);vertical-align:middle}.sb-legs td.n,.sb-legs th.n{text-align:right;white-space:nowrap}
-.sb-legs input{width:78px;text-align:right;background:var(--bg);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:4px 6px;font:inherit}
-.sb-res{margin-top:8px;font-weight:700}.sb-res.no{color:var(--warn)}.sb-res small{font-weight:400;color:var(--mut)}
-.sb-nota{color:var(--mut);font-size:.82rem;margin:4px 0 0}
-@media(max-width:620px){.sb-legs .mk{display:none}.sb-legs input{width:64px}}
+.sbt{--t-bg:#5b5b5b;--t-r1:#666;--t-r2:#5f5f5f;--t-tx:#f6f6f6;--t-mut:#d3d3d3;--t-ln:#7c7c7c;--t-bar:#33448c;--t-g:#7be08a;--t-r:#ff9a9a;--t-w:#ffd479;
+  background:var(--t-bg);color:var(--t-tx);border-radius:12px;margin:12px 0;overflow:hidden;font-size:.92rem}
+.sbt *{box-sizing:border-box}
+.sbt a{color:var(--t-tx);text-decoration:none}.sbt a:hover{text-decoration:underline}
+.sbt-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--t-bar);padding:8px 10px}
+.sbt-bar .sp{flex:1}
+.sbt button.tb,.sbt-bar select{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.28);border-radius:8px;padding:6px 10px;font:inherit;font-size:.9rem;cursor:pointer}
+.sbt button.tb:hover{background:rgba(255,255,255,.26)}.sbt button.tb.on{background:#fff;color:var(--t-bar);font-weight:700}
+.sbt-bar select option{color:#222}
+.sbt-bar input[type=search]{background:rgba(0,0,0,.28);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:6px 10px;font:inherit;min-width:160px;flex:1 1 260px}
+.sbt-bar input::placeholder{color:#cfd6f3}
+.sbt .xnb{display:inline-block;min-width:18px;text-align:center;background:#fff;color:var(--t-bar);border-radius:9px;font-size:.74rem;padding:0 5px;margin-left:4px;font-weight:700}
+.sbt-fp{display:none;background:#505050;border-bottom:1px solid var(--t-ln);padding:12px 14px}.sbt-fp.on{display:block}
+.sbt-fp h4{margin:10px 0 6px;font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--t-mut)}.sbt-fp h4:first-child{margin-top:0}
+.sbt-fp .xchx{display:flex;flex-wrap:wrap;gap:6px}
+.sbt-fp .xchx button,.sbt-fp .xseg button{background:#6a6a6a;color:#fff;border:1px solid #858585;border-radius:999px;padding:4px 11px;font:inherit;font-size:.84rem;cursor:pointer}
+.sbt-fp .xchx button i{color:#d6d6d6;font-style:normal;font-size:.78rem}
+.sbt-fp .xchx button.on,.sbt-fp .xseg button.on{background:#fff;color:#2a3a78;border-color:#fff}.sbt-fp .xchx button.on i{color:#2a3a78}.sbt-fp .xchx button.off{opacity:.45}
+.sbt-fp .xseg{display:inline-flex;flex-wrap:wrap;gap:6px}
+.sbt-fp input[type=number],.sbt-fp select{background:#6a6a6a;color:#fff;border:1px solid #858585;border-radius:8px;padding:6px 8px;font:inherit;width:100%}
+.sbt-fp .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 18px;margin-top:12px}
+.sbt-fp label{display:block;font-size:.76rem;color:var(--t-mut);text-transform:uppercase;letter-spacing:.04em;margin-bottom:3px}
+.sbt-fp label.ck{text-transform:none;letter-spacing:0;font-size:.9rem;color:#fff;margin:3px 0}
+.sbt-fp .two{display:flex;gap:6px}.sbt-fp input[type=range]{width:100%;accent-color:#9fb4ff}
+.sbt-av{margin:10px 12px;border-radius:10px;padding:9px 12px;background:#d9ecf2;color:#17394a;font-size:.88rem}
+.sbt-av.w{background:#fff0c9;color:#5c4200}.sbt-av b{font-weight:700}
+.sbt-av details summary{cursor:pointer;font-weight:700;color:#17394a}.sbt-av ul{margin:6px 0 2px;padding-left:20px}.sbt-av li{margin:4px 0}
+.sbt-h{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;justify-content:space-between;padding:10px 12px 4px}
+.sbt-h h2{margin:0;font-size:1.25rem;font-weight:500;color:#ededed}.sbt-h small{display:block;color:var(--t-mut);font-size:.82rem;margin-top:2px;font-weight:400}
+.sbt-pag{display:flex;gap:8px;justify-content:flex-end}
+.sbt-pag button{background:#6c6c6c;color:#fff;border:1px solid #8a8a8a;border-radius:7px;padding:3px 10px;font:inherit;cursor:pointer}
+.sbt-pag button:disabled{opacity:.4;cursor:default}
+.sbt-th,.sbt-leg{display:grid;grid-template-columns:minmax(0,1.15fr) 66px minmax(0,1.9fr) minmax(0,1.3fr) 104px 22px;gap:0 8px;align-items:center}
+.sbt-th{padding:8px 12px 8px calc(12px + 14%);border-bottom:1px solid var(--t-ln);font-weight:700;font-size:.9rem;position:relative}
+.sbt-th span{cursor:default;color:#fff}.sbt-th .r{text-align:right}.sbt-th .th-pf{position:absolute;left:12px;cursor:pointer}.sbt-th .th-f{cursor:pointer}
+.sbt-blk{display:grid;grid-template-columns:14% minmax(0,1fr);border-bottom:1px solid var(--t-ln);padding:6px 12px;background:var(--t-r1)}
+.sbt-blk:nth-child(even){background:var(--t-r2)}
+.sbt-blk.fij{outline:2px solid #ffd479;outline-offset:-2px}.sbt-blk.cad{opacity:.65}
+.sbt-pf{padding:6px 8px 6px 0}
+.sbt-pf .pf{font-size:1.12rem;font-weight:600}.sbt-pf .pf.neg{color:var(--t-r)}
+.sbt-pf .s2{font-size:.82rem;color:var(--t-mut);white-space:nowrap}.sbt-pf .s2.neg{color:#ffb3b3}.sbt-pf .s2.pos{color:#bff0c6}
+.sbt-pf .ag{font-size:.78rem;color:var(--t-mut);margin-top:2px}
+.sbt-ic{display:flex;gap:2px;margin-top:6px;align-items:center;flex-wrap:wrap}
+.sbt-ic>button,.sbt-ic summary{background:none;border:0;color:#fff;font-size:1.02rem;cursor:pointer;padding:2px 4px;border-radius:6px;list-style:none}
+.sbt-ic>button:hover,.sbt-ic summary:hover{background:rgba(255,255,255,.2)}.sbt-ic summary::-webkit-details-marker{display:none}
+.sbt-ic details{position:relative}.sbt-ic .menu{position:absolute;left:0;top:100%;z-index:6;background:#2b2b2b;border:1px solid #888;border-radius:8px;min-width:230px;padding:4px}
+.sbt-ic .menu button{display:block;width:100%;text-align:left;font-size:.85rem;padding:6px 8px;background:none;border:0;color:#fff;cursor:pointer;border-radius:6px}
+.sbt-ic .menu button:hover{background:rgba(255,255,255,.18)}
+.sbt-legs{min-width:0}
+.sbt-leg{padding:6px 0;border-top:1px solid rgba(255,255,255,.1)}.sbt-legs>.sbt-leg:first-of-type{border-top:0}
+.sbt-leg .cs b{font-weight:600;font-size:1rem}.sbt-leg small{display:block;color:var(--t-mut);font-size:.78rem;line-height:1.25}
+.sbt-leg .cs .xtag{display:inline-block;border:1px solid #9a9a9a;border-radius:5px;font-size:.68rem;padding:0 4px;margin-left:4px;color:var(--t-mut)}
+.sbt-leg .fh{line-height:1.2;text-align:center;font-size:.86rem}
+.sbt-leg .xev{min-width:0}.sbt-leg .xev b{font-weight:500;line-height:1.25;display:block}.sbt-leg .xev small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sbt-leg .mk{font-weight:500}
+.sbt-leg .od{text-align:right;font-weight:700;font-size:1.04rem}.sbt-leg .od small{font-weight:400}.sbt-leg .od .up{color:var(--t-g)}.sbt-leg .od .dn{color:var(--t-r)}
+.sbt-leg .xgo{margin-left:4px;font-size:.8rem;border:1px solid #bbb;border-radius:5px;padding:0 4px}.sbt-leg .xgo:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.sbt-leg .ar{text-align:center;cursor:pointer;color:#ddd;font-size:1.2rem;background:none;border:0;padding:0}
+.sbt-foot{grid-column:2;text-align:right;font-size:.8rem;color:#e6e6e6;padding:2px 0}
+.sbt-foot a{cursor:pointer;text-decoration:underline}
+.sbt-fl{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}
+.sbt-fl span{font-size:.74rem;border:1px solid var(--t-w);color:var(--t-w);border-radius:999px;padding:0 8px}
+.sbt-fl span.i{border-color:#bbb;color:#e3e3e3}.sbt-fl span.g{border-color:#9be5a6;color:#9be5a6}
+.sbt-calc{grid-column:1 / -1;background:#4d4d4d;border-radius:10px;margin:6px 0 4px;padding:10px 12px;display:none}.sbt-calc.on{display:block}
+.sbt-calc table{width:100%;border-collapse:collapse;font-size:.88rem}.sbt-calc th{font-size:.72rem;text-transform:uppercase;color:var(--t-mut);text-align:left;padding:3px 6px}
+.sbt-calc td{padding:5px 6px;border-top:1px solid rgba(255,255,255,.12)}.sbt-calc td.n,.sbt-calc th.n{text-align:right;white-space:nowrap}
+.sbt-calc input{width:84px;text-align:right;background:#666;color:#fff;border:1px solid #909090;border-radius:7px;padding:4px 6px;font:inherit}
+.sbt-calc .xres{margin-top:8px;font-weight:700}.sbt-calc .xres.no{color:var(--t-r)}.sbt-calc .xres small{font-weight:400;color:var(--t-mut)}
+.sbt-calc .bk{display:flex;gap:12px;align-items:center;margin-bottom:8px;flex-wrap:wrap}.sbt-calc .bk label{font-size:.85rem}.sbt-calc .bk input{width:100px}
+.sbt-vacio{padding:26px 16px;text-align:center;color:#ececec}
+.sbt-pie{padding:8px 12px 12px}
+@media(max-width:860px){
+  .sbt-th{display:none}
+  .sbt-blk{grid-template-columns:1fr;padding:8px 10px}.sbt-foot{grid-column:1}
+  .sbt-pf{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;padding:0 0 4px}.sbt-ic{margin-top:0}
+  .sbt-leg{grid-template-columns:minmax(0,1fr) auto 22px;grid-template-areas:"cs od ar" "ev ev ev" "mk mk fh";gap:2px 8px}
+  .sbt-leg .cs{grid-area:cs}.sbt-leg .od{grid-area:od}.sbt-leg .ar{grid-area:ar}.sbt-leg .xev{grid-area:ev}.sbt-leg .mk{grid-area:mk}.sbt-leg .fh{grid-area:fh;text-align:right}
+}
 """
 
 JS_SB = r"""
 (function(){
 'use strict';
-var node=document.getElementById('sb-datos'); if(!node) return;
-var D; try{D=JSON.parse(node.textContent);}catch(e){return;}
 function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
-function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
-function f1(x){return (Math.round(x*10)/10).toFixed(1).replace('.',',');} function f2(x){return (Math.round(x*100)/100).toFixed(2).replace('.',',');}
+function nf(x,d){return (Math.round(x*Math.pow(10,d))/Math.pow(10,d)).toFixed(d).replace('.',',');}
+function pct(x,d){return nf(x,d==null?2:d)+' %';}
+function money(x){return x.toLocaleString('es-PE',{minimumFractionDigits:2,maximumFractionDigits:2});}
 var ICON={Football:'⚽',Basketball:'🏀',Tennis:'🎾',Hockey:'🏒',Volleyball:'🏐',Handball:'🤾',TableTennis:'🏓',AmericanFootball:'🏈'};
-var DEF={casas:null,modo:'todas',deps:null,pmin:0,patas:'',cat:'todos',simple:0,noesp:0,fresh:0,vent:0,q:'',orden:'profit'};
-var S=Object.assign({},DEF,lsGet('scout.sb.estado',{}));
-var BANCA=Object.assign({banca:100,moneda:'S/'},lsGet('scout.sb.banca',{}));
-var PAGE=25, shown=PAGE, R=[], CAS={}, DEP={}, GEN=0, PERU=[], SHARPS=[];
-var DOM=lsGet('scout.dominios',{});
-function guardar(){lsSet('scout.sb.estado',S);}
+var SPN={Football:'Fútbol',Basketball:'Baloncesto',Tennis:'Tenis',Hockey:'Hockey',Volleyball:'Voleibol',Handball:'Balonmano',TableTennis:'Tenis de mesa',AmericanFootball:'Fútbol americano'};
+var FLAGS={comp:['Compuesta','Incluye líneas parciales o reembolsos: el reparto simple no aplica. Confirma las reglas de cada casa.'],
+  esp:['Mercado especial','Corners, tarjetas, etc.: cada casa liquida con sus propias reglas (qué cuenta, anulaciones).'],
+  per:['Periodos distintos','Una pata incluye prórroga y la otra no: revisa que cubran todos los resultados.'],
+  nom:['Nombres distintos','Las casas escriben distinto el nombre del equipo: confirma que es el mismo partido.']};
+var PAGE=20;
 
+function iniciar(k){
+var root=document.getElementById(k); if(!root) return;
+var node=document.getElementById(k+'-datos'); if(!node) return;
+var D; try{D=JSON.parse(node.textContent);}catch(e){return;}
+var MID=(D.tipo==='middles'), NOUN=MID?'apuestas al medio':'apuestas seguras';
+function q(s){return $(s,root);} function qq(s){return $$(s,root);}
+var DEF={casas:null,modo:'todas',deps:null,bmin:'',bmax:'',patas:'',cat:'todos',simple:0,noesp:0,nolay:0,fresh:0,vent:0,q:'',orden:'pf_d',pmmin:0,fumax:0,auto:1};
+var S=Object.assign({},DEF,lsGet('scout.'+k+'.estado',{}));
+var BANCA=Object.assign({banca:100,moneda:'S/'},lsGet('scout.sb.banca',{}));
+var OCULTAS=lsGet('scout.'+k+'.ocultas',[]), FIJAS=lsGet('scout.'+k+'.fijadas',{});
+var DOM=lsGet('scout.dominios',{});
+var R=[],CAS={},DEP={},GEN=0,PERU=[],EVC={},pag=0,ABIERTAS={};
+function guardar(){lsSet('scout.'+k+'.estado',S);lsSet('scout.'+k+'.ocultas',OCULTAS.slice(-600));lsSet('scout.'+k+'.fijadas',FIJAS);}
+function casaN(b){return (CAS[b]||{n:b}).n;}
 function destino(l){var u=l&&l.w;if(typeof u!=='string'||!/^https?:\/\//i.test(u))return '';
   var h=DOM[l.b];if(h){h=String(h).replace(/^https?:\/\//i,'').replace(/[\/?#].*$/,'').trim();
-    if(/^[a-z0-9.-]+$/i.test(h)){try{var x=new URL(u);x.hostname=h;return x.toString();}catch(e){}}}
-  return u;}
-function casaN(b){return (CAS[b]||{n:b}).n;}
-function go(l,txt,cls){var u=destino(l);return u?'<a class="'+(cls||'go')+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="Abrir el evento en '+esc(casaN(l.b))+' (otra pestaña)">'+txt+'</a>':'<span class="sb-chip" title="Esta casa no dio enlace directo">sin enlace</span>';}
-function efec(o,c){return 1+(o-1)*(1-(c||0));}
-
+    if(/^[a-z0-9.-]+$/i.test(h)){try{var x=new URL(u);x.hostname=h;return x.toString();}catch(e){}}}return u;}
+function efec(l,odd){ // cuota efectiva (con comisión). Pata «contra»: odd = cuota contra real; si no, odd = cuota a favor
+  if(l.ly){var lo=odd||l.lo;return lo>1?1+(1-(l.cm||0))/(lo-1):l.e;}
+  return 1+(odd-1)*(1-(l.cm||0));}
 function cargar(d){
+  var prev={};R.forEach(function(r){r.l.forEach(function(l,j){prev[r.id+'|'+j]=l.o;});});
   D=d;R=d.r||[];CAS=d.casas||{};DEP=d.deportes||{};GEN=d.gen||0;
-  PERU=Object.keys(CAS).filter(function(c){return CAS[c].pe;});SHARPS=Object.keys(CAS).filter(function(c){return CAS[c].s;});
-  R.forEach(function(r,i){r._i=i;r._h=r.i;r._age=Math.max(0,GEN-(r.s||GEN));
-    r._x=norm([r.h,r.a,r.t,(DEP[r.d]||r.d)].concat(r.l.map(function(l){return casaN(l.b)+' '+l.m;})).join(' '));
-    r._p=r.l.every(function(l){return l.p;});r._f=r.f||[];});
+  PERU=Object.keys(CAS).filter(function(c){return CAS[c].pe;});
+  var ev={};
+  R.forEach(function(r,i){r._i=i;r._age=Math.max(0,GEN-(r.s||GEN));
+    r._x=norm([r.h,r.a,r.t,(SPN[r.d]||r.d)].concat(r.l.map(function(l){return casaN(l.b)+' '+l.m+' '+l.n;})).join(' '));
+    r._p=r.l.every(function(l){return l.p;});r._f=r.f||[];r._k=r.i+'|'+r.h+'|'+r.a;ev[r._k]=(ev[r._k]||0)+1;
+    r._b=MID?r.ev:r.pf;
+    r.l.forEach(function(l,j){var o=prev[r.id+'|'+j];l._d=(o!=null&&Math.abs(o-l.o)>1e-9)?(l.o>o?1:-1):0;});});
+  EVC=ev;
 }
 cargar(D);
 
+function visible(r){return OCULTAS.indexOf(r.id)<0;}
 function pasa(r,omit){
   var bs=r.l.map(function(l){return l.b;});
   if(omit!=='casas'&&S.casas){var ok=S.modo==='alguna'?bs.some(function(b){return S.casas.indexOf(b)>=0;}):bs.every(function(b){return S.casas.indexOf(b)>=0;});if(!ok)return false;}
   if(omit!=='deps'&&S.deps&&S.deps.indexOf(r.d)<0)return false;
-  if(r.pf<S.pmin)return false;
+  if(S.bmin!==''&&r._b<+S.bmin)return false; if(S.bmax!==''&&r._b>+S.bmax)return false;
   if(S.patas==='2'&&r.l.length!==2)return false; if(S.patas==='3'&&r.l.length<3)return false;
   if(S.cat==='principal'&&!r._p)return false;
   if(S.simple&&!r.ok)return false;
   if(S.noesp&&r._f.indexOf('esp')>=0)return false;
+  if(S.nolay&&r.l.some(function(l){return l.ly;}))return false;
   if(S.fresh&&r._age>S.fresh*60000)return false;
   if(S.vent){var h=(r.i-Date.now())/36e5;if(h>S.vent)return false;}
+  if(MID){if(r.pm*100<S.pmmin)return false;if(S.fumax&&r.fu<-S.fumax)return false;}
   if(S.q&&r._x.indexOf(norm(S.q))<0)return false;
   return true;}
-function lista(){var L=R.filter(function(r){return pasa(r);});
-  L.sort(S.orden==='pronto'?function(a,b){return a.i-b.i;}:(S.orden==='fresco'?function(a,b){return a._age-b._age;}:function(a,b){return b.pf-a.pf;}));return L;}
+function lista(){
+  var L=R.filter(function(r){return visible(r)&&pasa(r);});
+  var o=S.orden;
+  L.sort(o==='pf_a'?function(a,b){return a._b-b._b;}:o==='f_a'?function(a,b){return a.i-b.i;}:o==='f_d'?function(a,b){return b.i-a.i;}:o==='fresco'?function(a,b){return a._age-b._age;}:function(a,b){return b._b-a._b;});
+  var ids={};
+  var fij=Object.keys(FIJAS).map(function(id){var r=R.filter(function(x){return String(x.id)===id;})[0];if(r){ids[r.id]=1;return r;}
+    var c=FIJAS[id].r;c._cad=1;c._i=-1;c._age=1e12;c._k=c.i+'|'+c.h+'|'+c.a;c._f=c.f||[];c.l.forEach(function(l){l._d=0;});ids[c.id]=1;return c;});
+  return fij.concat(L.filter(function(r){return !ids[r.id];}));}
 
-function fecha(ms){var d=new Date(ms);return d.toLocaleString('es-PE',{weekday:'short',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false});}
-function rel(ms){var m=Math.round((ms-Date.now())/60000);if(m<0)return 'empezó';if(m<60)return 'en '+m+' min';var h=Math.floor(m/60);return h<24?'en '+h+' h '+(m%60)+' min':'en '+Math.floor(h/24)+' d '+(h%24)+' h';}
+function fecha(ms){var d=new Date(ms),p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'/'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes());}
+function dur(ms){var m=Math.max(0,Math.round(ms/60000));if(m<60)return m+'min';var h=Math.floor(m/60);return h<48?h+'h':Math.floor(h/24)+'d';}
 function haceMin(ms){var m=Math.max(0,Math.round((Date.now()-ms)/60000));return m<1?'hace <1 min':(m<60?'hace '+m+' min':'hace '+Math.floor(m/60)+' h '+(m%60)+' min');}
 
-// reparto con cuotas editables: stake_i = B·(1/o_i)/Σ(1/o_j)
-function calc(r,odds){var w=0,i,e=[];for(i=0;i<r.l.length;i++){e[i]=efec(odds[i],r.l[i].c);w+=1/e[i];}
-  var B=BANCA.banca,ret=B/w;return {pct:(1/w-1)*100,ret:ret,gan:ret-B,st:e.map(function(x){return B*(1/x)/w;})};}
-var FLAGS={comp:['Compuesta','Incluye líneas parciales o reembolsos: el reparto simple no aplica. Calcula con la calculadora de SureBet y confirma las reglas de cada casa.',1],
-  esp:['Mercado especial','Corners, tarjetas, etc.: cada casa liquida con sus propias reglas (qué cuenta, anulaciones). Riesgo de que una pata se anule y la otra no.',1],
-  per:['Periodos distintos','Una pata incluye prórroga y la otra no: revisa que realmente cubran todos los resultados.',1],
-  nom:['Nombres distintos','Las casas escriben distinto el nombre del equipo: confirma que es el mismo partido.',1]};
-function chips(r){var h='';r._f.forEach(function(f){if(FLAGS[f])h+='<span class="sb-chip w" title="'+esc(FLAGS[f][1])+'">⚠ '+FLAGS[f][0]+'</span>';});
-  var mine=PERU.length&&r.l.every(function(l){return PERU.indexOf(l.b)>=0;});if(mine)h+='<span class="sb-chip g" title="Todas las patas están en casas de Perú o Jokerbet">🇵🇪 tus casas</span>';
-  var sh=r.l.some(function(l){return CAS[l.b]&&CAS[l.b].s;});if(sh)h+='<span class="sb-chip" title="Alguna pata está en una casa sharp (Pinnacle, Betfair, Asian…), que suele limitar rápido o cambiar la cuota">★ casa sharp</span>';
-  r.l.forEach(function(l){if(l.lm)h+='<span class="sb-chip" title="Límite máximo de apuesta informado por la casa">límite '+esc(casaN(l.b))+' '+l.lm+' '+esc(l.mo)+'</span>';});
-  return h;}
-function legsHTML(r){var odds=r.l.map(function(l){return l.o;}),k=calc(r,odds);
-  var rows=r.l.map(function(l,j){
-    var nt=CAS[l.b]&&CAS[l.b].nt?' <span class="sb-chip" title="'+esc(CAS[l.b].nt)+'">ℹ</span>':'';
-    return '<tr><td><b>'+esc(casaN(l.b))+'</b> '+go(l,'↗','go ic')+nt+'</td><td class="mk">'+esc(l.m)+(l.n&&l.n!==(r.h+' – '+r.a)?'<br><small class="sb-nota">'+esc(l.n)+'</small>':'')+'</td>'
-     +'<td class="n"><input type="text" inputmode="decimal" class="sb-o" data-j="'+j+'" value="'+f2(l.o).replace(',','.')+'" aria-label="Tu cuota en '+esc(casaN(l.b))+'"></td>'
-     +'<td class="n sb-st" data-j="'+j+'">'+(r.ok?BANCA.moneda+' '+k.st[j].toFixed(2):'—')+'</td></tr>';}).join('');
-  return '<table class="sb-legs"><thead><tr><th>Casa</th><th class="mk">Mercado</th><th class="n">Tu cuota</th><th class="n">Apostar</th></tr></thead><tbody>'+rows+'</tbody></table>'
-   +'<div class="sb-res" data-res></div>';}
-function resTxt(r,k){if(!r.ok)return {t:'Compuesta: el beneficio ('+f2(r.pf)+' %) lo calcula SureBet con reembolsos parciales; no reparto la apuesta aquí.',c:''};
-  if(k.pct<=0)return {t:'Con tus cuotas ya no hay surebet ('+f2(k.pct)+' %). No la juegues.',c:'no'};
-  return {t:'Beneficio garantizado '+f2(k.pct)+' %: apostando '+BANCA.moneda+' '+BANCA.banca+' recuperas '+BANCA.moneda+' '+k.ret.toFixed(2)+' (ganancia '+BANCA.moneda+' '+k.gan.toFixed(2)+').',c:''};}
-function cardHTML(r){var viejo=r._age>30*60000;
-  return '<article class="sb-card'+(viejo?' viejo':'')+'" data-i="'+r._i+'"><div class="sb-top"><div class="sb-pf">+'+f2(r.pf)+'%<small>beneficio</small></div>'
-   +'<div class="sb-tit"><b>'+esc(r.h)+' – '+esc(r.a)+'</b><div class="sb-sub">'+(ICON[r.d]||'')+' '+esc(r.t)+' · '+esc(fecha(r.i))+' · '+rel(r.i)+' · lectura '+haceMin(GEN-r._age)+'</div>'
-   +'<div class="sb-chips">'+chips(r)+'</div></div></div>'+legsHTML(r)+'</article>';}
+// ---------- cálculo (apuestas repartidas para que, si gana solo una pata, cobres lo mismo)
+function calc(r,odds){var n=r.l.length,e=[],w=0,i;for(i=0;i<n;i++){e[i]=efec(r.l[i],odds[i]);w+=1/e[i];}
+  var B=BANCA.banca,R1=1/w,cap=e.map(function(x){return B*(1/x)/w;});
+  if(MID){var pm=r.pm;return {cap:cap,fu:R1-1,me:2*R1-1,ev:R1*(1+pm)-1};}
+  return {cap:cap,pct:R1-1,ret:B*R1,gan:B*R1-B};}
+function oddsInicial(r){return r.l.map(function(l){return l.ly?l.lo:l.o;});}
 
-function chipsCasas(){var cnt={},cnt2={};R.forEach(function(r){if(!pasa(r,'casas'))return;var seen={};r.l.forEach(function(l){seen[l.b]=1;});Object.keys(seen).forEach(function(b){cnt[b]=(cnt[b]||0)+1;});});
+// ---------- HTML
+function legHTML(r,l){
+  var u=destino(l),c=casaN(l.b);
+  var parts=String(l.m).split(' · '),main=parts.length>1?parts[1]:parts[0],minor=(parts.length>1?[parts[0]].concat(parts.slice(2)):[]).join(' · ');
+  var lim=l.lm?money(+l.lm)+' '+(l.mo==='USD'?'$':l.mo==='GBP'?'£':l.mo==='EUR'?'€':esc(l.mo)):'';
+  var arrow=l._d>0?' <span class="up" title="La cuota subió desde la lectura anterior de esta página">▲</span>':(l._d<0?' <span class="dn" title="La cuota bajó desde la lectura anterior de esta página">▼</span>':'');
+  var sub=(l.ly?'contra '+l.lo+' · ':'')+(l.cm?'('+nf(l.cm*100,1)+' %) ':'')+(lim?'<br>'+esc(lim):'');
+  var nt=(CAS[l.b]&&CAS[l.b].nt)?'<span class="xtag" title="'+esc(CAS[l.b].nt)+'">ℹ</span>':'';
+  return '<div class="sbt-leg"><div class="cs"><b>'+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="Abrir el evento en '+esc(c)+' (otra pestaña)">'+esc(c)+'</a>':esc(c))+'</b>'+(u?' <a class="xgo" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="Abrir el evento en '+esc(c)+'">↗</a>':'')+nt+'<small>'+(ICON[r.d]||'')+' '+esc(SPN[r.d]||r.d)+'</small></div>'
+   +'<div class="fh">'+esc(fecha(r.i)).replace(' ','<br>')+'</div>'
+   +'<div class="xev"><b>'+esc(l.n)+'</b><small>'+esc(l.x)+'</small></div>'
+   +'<div class="mk">'+esc(main)+(minor?'<small>'+esc(minor)+'</small>':'')+'</div>'
+   +'<div class="od">'+String(l.o)+arrow+(sub?'<small>'+sub+'</small>':'')+'</div>'
+   +'<button class="ar" type="button" data-act="calc" aria-label="Calculadora">›</button></div>';}
+function pfHTML(r){
+  if(MID){return '<div class="pf'+(r.ev<0?' neg':'')+'" title="Valor esperado: lo que ganas de media por cada unidad apostada si las probabilidades justas de la fuente son correctas">'+pct(r.ev)+'</div>'
+     +'<div class="s2 pos" title="Si el resultado cae en el medio ganas las dos patas: beneficio / probabilidad">'+nf(r.me,1)+' % / '+nf(r.pm*100,1)+' %</div>'
+     +'<div class="s2 '+(r.fu<0?'neg':'pos')+'" title="Si cae fuera del medio ganas una pata y pierdes la otra: resultado / probabilidad">'+nf(r.fu,1)+' % / '+nf((1-r.pm)*100,1)+' %</div>';}
+  return '<div class="pf">'+pct(r.pf)+'</div>';}
+function iconos(){return '<div class="sbt-ic"><button type="button" data-act="calc" title="Calculadora">🧮</button><button type="button" data-act="hide" title="Ocultar esta apuesta">🗑</button>'
+  +'<button type="button" data-act="pin" title="Fijar arriba, aunque desaparezca">📌</button>'
+  +'<details><summary title="Más">⋮</summary><div class="menu"><button type="button" data-act="hidecasa">Quitar las casas de esta apuesta del filtro</button><button type="button" data-act="hideev">Ocultar este evento</button><button type="button" data-act="copy">Copiar resumen</button></div></details></div>';}
+function flags(r){var h='';r._f.forEach(function(f){if(FLAGS[f])h+='<span title="'+esc(FLAGS[f][1])+'">⚠ '+FLAGS[f][0]+'</span>';});
+  if(PERU.length&&r.l.every(function(l){return PERU.indexOf(l.b)>=0;}))h+='<span class="g" title="Todas las patas están en tus casas (Perú, Jokerbet, Betara)">🇵🇪 tus casas</span>';
+  if(MID&&r.z)h+='<span class="i" title="Zona en la que ganas las dos patas">medio: '+esc(r.z)+'</span>';
+  if(r.l.some(function(l){return l.ly;}))h+='<span class="i" title="Hay una pata «contra» en un exchange: lo que desembolsas es la responsabilidad">contra en exchange</span>';
+  if(r._cad)h+='<span title="Ya no aparece en la fuente">caducada</span>';
+  return h?'<div class="sbt-fl">'+h+'</div>':'';}
+function calcHTML(r){var od=oddsInicial(r);
+  var rows=r.l.map(function(l,j){return '<tr><td><b>'+esc(casaN(l.b))+'</b>'+(l.ly?' <small>(contra)</small>':'')+'</td><td class="n"><input type="text" inputmode="decimal" class="o" data-j="'+j+'" value="'+String(od[j])+'" aria-label="Tu cuota"></td>'
+    +'<td class="n st" data-j="'+j+'"></td></tr>';}).join('');
+  return '<div class="bk"><label>Total a repartir <input type="number" class="bn" min="1" step="10" value="'+BANCA.banca+'"></label><label>Moneda <input type="text" class="mn" maxlength="4" value="'+esc(BANCA.moneda)+'" style="width:60px"></label></div>'
+   +'<table><thead><tr><th>Casa</th><th class="n">Tu cuota</th><th class="n">Apostar</th></tr></thead><tbody>'+rows+'</tbody></table><div class="xres"></div>';}
+function blkHTML(r){
+  var n=EVC[r._k]||1;
+  return '<div class="sbt-blk'+(FIJAS[r.id]?' fij':'')+(r._cad?' cad':'')+'" data-id="'+esc(r.id)+'"><div class="sbt-pf">'+pfHTML(r)+'<div class="ag" title="Creada hace / última lectura hace">'+dur(GEN-(r.cr||GEN))+' / '+dur(GEN-(r.u||GEN))+'</div>'+iconos()+'</div>'
+   +'<div class="sbt-legs">'+flags(r)+r.l.map(function(l){return legHTML(r,l);}).join('')+'</div>'
+   +(n>1?'<div class="sbt-foot"><a data-act="ev">'+n+' '+NOUN+' para este evento</a></div>':'')
+   +'<div class="sbt-calc'+(ABIERTAS[r.id]?' on':'')+'">'+(ABIERTAS[r.id]?calcHTML(r):'')+'</div></div>';}
+
+function fillCalc(c,r){
+  if(!r)return;var ins=$$('input.o',c),od=ins.map(function(i,j){var v=parseFloat(String(i.value).replace(',','.'));return v>1?v:oddsInicial(r)[j];});
+  var x=calc(r,od);
+  $$('.st',c).forEach(function(td){var j=+td.dataset.j,l=r.l[j],cap=x.cap[j];
+    td.textContent=l.ly?BANCA.moneda+' '+money(cap/(od[j]-1))+' contra (resp. '+BANCA.moneda+' '+money(cap)+')':BANCA.moneda+' '+money(cap);});
+  var res=$('.xres',c);
+  if(MID&&!r.ok){res.className='xres';res.innerHTML='Compuesta (línea entera con reembolso): el valor esperado de la fuente es <b>'+pct(r.ev)+'</b>. Aquí no reparto la apuesta; revisa las reglas de cada casa.';}
+  else if(MID){res.className='xres'+(x.ev<0?' no':'');
+    res.innerHTML='Si cae en el medio ('+nf(r.pm*100,1)+' %): <b>'+(x.me>=0?'+':'')+BANCA.moneda+' '+money(x.me*BANCA.banca)+'</b> ('+pct(x.me*100,1)+')<br>Si cae fuera: <b>'+(x.fu>=0?'+':'')+BANCA.moneda+' '+money(x.fu*BANCA.banca)+'</b> ('+pct(x.fu*100,1)+')<br>Valor esperado: <b>'+pct(x.ev*100)+'</b> <small>(supone que las probabilidades justas de la fuente son correctas)</small>';}
+  else if(!r.ok){res.className='xres';res.innerHTML='Compuesta: el beneficio ('+pct(r.pf)+') lo calcula la fuente con reembolsos parciales; aquí no reparto la apuesta.';}
+  else if(x.pct<=0){res.className='xres no';res.textContent='Con tus cuotas ya no hay apuesta segura ('+pct(x.pct*100)+'). No la juegues.';}
+  else{res.className='xres';res.innerHTML='Beneficio garantizado <b>'+pct(x.pct*100)+'</b>: apostando '+BANCA.moneda+' '+money(BANCA.banca)+' recuperas '+BANCA.moneda+' '+money(x.ret)+' (ganancia '+BANCA.moneda+' '+money(x.gan)+').';}}
+
+// ---------- filtros UI
+function chipsCasas(){var cnt={};R.forEach(function(r){if(!visible(r)||!pasa(r,'casas'))return;var seen={};r.l.forEach(function(l){seen[l.b]=1;});Object.keys(seen).forEach(function(b){cnt[b]=(cnt[b]||0)+1;});});
   var ids=Object.keys(CAS).sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0)||casaN(a).localeCompare(casaN(b));});
-  var pres='<button type="button" class="pre'+(S.casas&&PERU.length&&S.casas.length===PERU.length&&PERU.every(function(c){return S.casas.indexOf(c)>=0;})?' on':'')+'" data-pre="peru" title="Apuesta Total, Bet4, BetWarrior, Rushbet y Jokerbet">🇵🇪 Perú + Jokerbet</button>'
-   +'<button type="button" class="pre" data-pre="mis">Mis casas</button><button type="button" class="pre'+(!S.casas?' on':'')+'" data-pre="todas">Todas</button>';
-  return pres+ids.map(function(b){var on=S.casas&&S.casas.indexOf(b)>=0,n=cnt[b]||0;
-    return '<button type="button" data-b="'+esc(b)+'" class="'+(on?'on':'')+(n?'':' off')+'">'+esc(casaN(b))+(CAS[b].s?' ★':'')+' <i>'+n+'</i></button>';}).join('');}
-function chipsDeps(){var cnt={};R.forEach(function(r){if(pasa(r,'deps'))cnt[r.d]=(cnt[r.d]||0)+1;});
-  return Object.keys(DEP).sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0);}).map(function(d){var on=S.deps&&S.deps.indexOf(d)>=0;
-    return '<button type="button" data-d="'+esc(d)+'" class="'+(on?'on':'')+((cnt[d]||0)?'':' off')+'">'+(ICON[d]||'')+' '+esc(DEP[d])+' <i>'+(cnt[d]||0)+'</i></button>';}).join('');}
+  var sameP=S.casas&&PERU.length&&S.casas.length===PERU.length&&PERU.every(function(c){return S.casas.indexOf(c)>=0;});
+  return '<button type="button" data-pre="peru" class="'+(sameP?'on':'')+'" title="Apuesta Total, Bet4, BetWarrior, Rushbet, Jokerbet y Betara (Totogaming)">🇵🇪 Mis casas Perú</button>'
+   +'<button type="button" data-pre="mis">Mis casas guardadas</button><button type="button" data-pre="todas" class="'+(!S.casas?'on':'')+'">Todas</button>'
+   +ids.map(function(b){var on=S.casas&&S.casas.indexOf(b)>=0,n=cnt[b]||0;return '<button type="button" data-b="'+esc(b)+'" class="'+(on?'on':'')+(n?'':' off')+'">'+esc(casaN(b))+(CAS[b].s?' ★':'')+' <i>'+n+'</i></button>';}).join('');}
+function chipsDeps(){var cnt={};R.forEach(function(r){if(visible(r)&&pasa(r,'deps'))cnt[r.d]=(cnt[r.d]||0)+1;});
+  return Object.keys(DEP).sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0);}).map(function(d){var on=S.deps&&S.deps.indexOf(d)>=0;return '<button type="button" data-d="'+esc(d)+'" class="'+(on?'on':'')+((cnt[d]||0)?'':' off')+'">'+(ICON[d]||'')+' '+esc(DEP[d])+' <i>'+(cnt[d]||0)+'</i></button>';}).join('');}
+function nFiltros(){var n=0;if(S.casas)n++;if(S.deps)n++;if(S.bmin!==''||S.bmax!=='')n++;if(S.patas)n++;if(S.cat!=='todos')n++;if(S.simple)n++;if(S.noesp)n++;if(S.nolay)n++;if(S.fresh)n++;if(S.vent)n++;if(S.q)n++;if(S.pmmin)n++;if(S.fumax)n++;return n;}
 
-function hero(L){var best=L.length?L[0].pf:0;if(S.orden!=='profit'&&L.length)best=Math.max.apply(null,L.map(function(r){return r.pf;}));
-  var mine=R.filter(function(r){return PERU.length&&r.l.every(function(l){return PERU.indexOf(l.b)>=0;});}).length;
-  $('#sb-hero').innerHTML='<div class="vb-stat hi"><span>Surebets que cumplen</span><strong>'+L.length+'</strong><small>de '+R.length+' en total</small></div>'
-   +'<div class="vb-stat"><span>Mejor beneficio</span><strong>'+(L.length?f2(best)+'%':'—')+'</strong></div>'
-   +'<div class="vb-stat"><span>Con solo tus casas</span><strong>'+mine+'</strong><small>Perú + Jokerbet</small></div>'
-   +'<div class="vb-stat"><span>Datos</span><strong id="sb-edad">'+haceMin(GEN).replace('hace ','')+'</strong><small>se recargan solos cada minuto</small></div>';}
-function nFiltros(){var n=0;if(S.casas)n++;if(S.deps)n++;if(S.pmin>0)n++;if(S.patas)n++;if(S.cat!=='todos')n++;if(S.simple)n++;if(S.noesp)n++;if(S.fresh)n++;if(S.vent)n++;if(S.q)n++;return n;}
-
+var PG=[];
 function render(){
-  var L=lista();hero(L);
-  var nf=nFiltros(),b=$('#sb-nf');b.style.display=nf?'':'none';b.textContent=nf;
-  $('#sb-casas').innerHTML=chipsCasas();$('#sb-deps').innerHTML=chipsDeps();
-  $('#sb-cnt').textContent=L.length+' surebets que cumplen tus filtros'+(L.length>shown?' · mostrando '+shown:'');
-  $('#sb-fresh').textContent='Datos '+haceMin(GEN)+(Date.now()-GEN>30*60000?' · probablemente caducados':'');
-  $('#sb-lista').innerHTML=L.length?L.slice(0,shown).map(cardHTML).join('')
-    :'<div class="card vacio"><h3>Ninguna surebet cumple estos filtros</h3><p>'+(R.length?'Prueba a quitar filtros (botón «Restablecer») o a elegir «alguna pata» en vez de «todas las patas» en las casas.':'La fuente no devolvió surebets en esta lectura. Es normal: aparecen y desaparecen en minutos.')+'</p></div>';
-  $('#sb-mas').style.display=L.length>shown?'':'none';
-  $$('#sb-lista .sb-card').forEach(function(a){fill(a);});
-  $$('#sb-modo button').forEach(function(x){x.classList.toggle('on',x.dataset.v===S.modo);});
-  $$('#sb-cat button').forEach(function(x){x.classList.toggle('on',x.dataset.v===S.cat);});
-  $$('#sb-patas button').forEach(function(x){x.classList.toggle('on',x.dataset.v===S.patas);});
+  var L=lista(),total=L.length,pages=Math.max(1,Math.ceil(total/PAGE));if(pag>=pages)pag=pages-1;if(pag<0)pag=0;
+  var nf_=nFiltros(),b=q('.fbtn .xnb');b.style.display=nf_?'':'none';b.textContent=nf_;
+  q('.noc').textContent=OCULTAS.length?OCULTAS.length:'';
+  q('.titulo').innerHTML='Se han encontrado '+total.toLocaleString('es-PE')+' '+NOUN+'<small>'+(total<R.length?'de '+R.length+' en total · ':'')+'lectura '+haceMin(GEN)+(Date.now()-GEN>30*60000?' · probablemente caducada':'')+'</small>';
+  qq('.pg-prev').forEach(function(x){x.disabled=pag<=0;});qq('.pg-next').forEach(function(x){x.disabled=pag>=pages-1;});
+  q('.casas').innerHTML=chipsCasas();q('.deps').innerHTML=chipsDeps();
+  PG=L.slice(pag*PAGE,pag*PAGE+PAGE);
+  q('.tabla').innerHTML=PG.length?PG.map(blkHTML).join(''):'<div class="sbt-vacio"><b>Ninguna apuesta cumple estos filtros.</b><br>'+(R.length?'Prueba con «Restablecer filtros» o con «Al menos una pata» en vez de «Todas las patas en esas casas».':'La fuente no devolvió '+NOUN+' en esta lectura. Es normal: aparecen y desaparecen en minutos.')+'</div>';
+  $$('.sbt-blk',q('.tabla')).forEach(function(bk,i){var r=PG[i];if(ABIERTAS[r.id])fillCalc($('.sbt-calc',bk),r);});
+  qq('.xseg').forEach(function(sg){var id=sg.dataset.s;$$('button',sg).forEach(function(x){x.classList.toggle('on',String(S[id])===x.dataset.v);});});
+  q('.play').textContent=S.auto?'Auto: sí':'Auto: no';q('.play').title=S.auto?'Pausar la actualización automática':'Reanudar la actualización automática';
 }
-function fill(a){var r=R[+a.dataset.i],odds=$$('.sb-o',a).map(function(i){var v=parseFloat(String(i.value).replace(',','.'));return v>1?v:r.l[+i.dataset.j].o;});
-  var k=calc(r,odds);if(r.ok)$$('.sb-st',a).forEach(function(c){c.textContent=BANCA.moneda+' '+k.st[+c.dataset.j].toFixed(2);});
-  var t=resTxt(r,k),e=$('[data-res]',a);e.textContent=t.t;e.className='sb-res '+t.c;}
-function cambio(){shown=PAGE;guardar();render();}
-function on(sel,ev,fn){var e=$(sel);if(e)e.addEventListener(ev,fn);}
+function cargarUI(){q('.q').value=S.q;q('.orden').value=S.orden;q('.bmin').value=S.bmin;q('.bmax').value=S.bmax;q('.fresh').value=S.fresh;q('.vent').value=S.vent;
+  var e=q('.simple');if(e)e.checked=!!S.simple;q('.noesp').checked=!!S.noesp;q('.nolay').checked=!!S.nolay;
+  if(MID){q('.pmmin').value=S.pmmin;q('.pmminv').textContent=S.pmmin+' %';q('.fumax').value=S.fumax;}}
+function cambio(){pag=0;guardar();render();}
+function reset(){S=Object.assign({},DEF,{auto:S.auto});cargarUI();cambio();}
 
-function reset(){S=Object.assign({},DEF);$('#sb-q').value='';cargarUI();cambio();}
-function cargarUI(){$('#sb-q').value=S.q;$('#sb-orden').value=S.orden;$('#sb-pmin').value=S.pmin;$('#sb-pminv').textContent=f1(S.pmin)+'%';
-  $('#sb-fresh-s').value=S.fresh;$('#sb-vent').value=S.vent;$('#sb-simple').checked=!!S.simple;$('#sb-noesp').checked=!!S.noesp;
-  $('#sb-banca').value=BANCA.banca;$('#sb-moneda').value=BANCA.moneda;}
-document.addEventListener('click',function(ev){var t=ev.target;if(!t.closest||!$('#sb')||!$('#sb').contains(t))return;
+root.addEventListener('click',function(ev){var t=ev.target;if(!t.closest)return;
   var pr=t.closest('button[data-pre]');if(pr){var p=pr.dataset.pre;
     if(p==='peru')S.casas=PERU.length?PERU.slice():null;else if(p==='todas')S.casas=null;
     else{var m=lsGet('scout.vb.miscasas',null);if(m&&m.length){S.casas=m.filter(function(x){return CAS[x];});if(!S.casas.length)S.casas=null;}else{alert('Aún no guardaste «Mis casas»: elige tus casas y pulsa «Guardar como mis casas».');return;}}
     cambio();return;}
-  var bb=t.closest('#sb-casas button[data-b]');if(bb){var b=bb.dataset.b;if(!S.casas)S.casas=[b];else{var i=S.casas.indexOf(b);if(i>=0)S.casas.splice(i,1);else S.casas.push(b);if(!S.casas.length)S.casas=null;}cambio();return;}
-  var bd=t.closest('#sb-deps button[data-d]');if(bd){var d=bd.dataset.d;if(!S.deps)S.deps=[d];else{var j=S.deps.indexOf(d);if(j>=0)S.deps.splice(j,1);else S.deps.push(d);if(!S.deps.length)S.deps=null;}cambio();return;}
-  var sg=t.closest('.seg button');if(sg){var par=sg.parentNode.id;if(par==='sb-modo')S.modo=sg.dataset.v;else if(par==='sb-cat')S.cat=sg.dataset.v;else if(par==='sb-patas')S.patas=sg.dataset.v;cambio();return;}
+  var bb=t.closest('.casas button[data-b]');if(bb){var b=bb.dataset.b;if(!S.casas)S.casas=[b];else{var i=S.casas.indexOf(b);if(i>=0)S.casas.splice(i,1);else S.casas.push(b);if(!S.casas.length)S.casas=null;}cambio();return;}
+  var bd=t.closest('.deps button[data-d]');if(bd){var d=bd.dataset.d;if(!S.deps)S.deps=[d];else{var j=S.deps.indexOf(d);if(j>=0)S.deps.splice(j,1);else S.deps.push(d);if(!S.deps.length)S.deps=null;}cambio();return;}
+  var sg=t.closest('.xseg button');if(sg){var id=sg.parentNode.dataset.s;S[id]=sg.dataset.v;cambio();return;}
+  var a=t.closest('[data-act]');if(!a)return;var act=a.dataset.act,bk=a.closest('.sbt-blk');
+  if(!bk)return;var r=PG[$$('.sbt-blk',q('.tabla')).indexOf(bk)];if(!r)return;
+  if(act==='ev'){S.q=r.h;q('.q').value=S.q;cambio();return;}
+  if(act==='calc'){ABIERTAS[r.id]=!ABIERTAS[r.id];var c=$('.sbt-calc',bk);c.classList.toggle('on',!!ABIERTAS[r.id]);if(ABIERTAS[r.id]){c.innerHTML=calcHTML(r);fillCalc(c,r);}return;}
+  if(act==='hide'){OCULTAS.push(r.id);cambio();return;}
+  if(act==='hidecasa'){var base=S.casas||Object.keys(CAS);S.casas=base.filter(function(x){return !r.l.some(function(l){return l.b===x;});});if(!S.casas.length)S.casas=null;cambio();return;}
+  if(act==='hideev'){R.forEach(function(x){if(x._k===r._k)OCULTAS.push(x.id);});cambio();return;}
+  if(act==='pin'){if(FIJAS[r.id])delete FIJAS[r.id];else{var cp=JSON.parse(JSON.stringify(r));FIJAS[r.id]={r:cp,ts:Date.now()};var ks=Object.keys(FIJAS);if(ks.length>20)delete FIJAS[ks[0]];}guardar();render();return;}
+  if(act==='copy'){var tx=(r.h+' – '+r.a+' · '+fecha(r.i)+' · '+(MID?'EV '+pct(r.ev):pct(r.pf))+'\n'+r.l.map(function(l){return casaN(l.b)+' · '+l.m+' @ '+l.o;}).join('\n'));
+    try{navigator.clipboard.writeText(tx);a.textContent='✓ Copiado';}catch(e){prompt('Copia:',tx);}return;}
 });
-on('#sb-q','input',function(){S.q=this.value;cambio();});
-on('#sb-orden','change',function(){S.orden=this.value;cambio();});
-on('#sb-pmin','input',function(){S.pmin=+this.value;$('#sb-pminv').textContent=f1(S.pmin)+'%';cambio();});
-on('#sb-fresh-s','change',function(){S.fresh=+this.value;cambio();});
-on('#sb-vent','change',function(){S.vent=+this.value;cambio();});
-on('#sb-simple','change',function(){S.simple=this.checked?1:0;cambio();});
-on('#sb-noesp','change',function(){S.noesp=this.checked?1:0;cambio();});
-on('#sb-reset','click',reset);
-on('#sb-mas','click',function(){shown+=PAGE;render();});
-on('#sb-filtros-btn','click',function(){var p=$('#sb-fpanel'),a=!p.classList.contains('on');p.classList.toggle('on',a);lsSet('scout.sb.fabierto',a);});
-on('#sb-guardar','click',function(){if(!S.casas){alert('Primero elige tus casas y luego guarda.');return;}lsSet('scout.vb.miscasas',S.casas);var b=this;b.textContent='✓ Guardadas';setTimeout(function(){b.textContent='Guardar como mis casas';},1800);});
-on('#sb-banca','change',function(){var v=parseFloat(this.value);if(v>0){BANCA.banca=v;lsSet('scout.sb.banca',BANCA);render();}});
-on('#sb-moneda','change',function(){BANCA.moneda=(this.value||'S/').slice(0,4);lsSet('scout.sb.banca',BANCA);render();});
-document.addEventListener('input',function(ev){var t=ev.target;if(!t.classList||!t.classList.contains('sb-o'))return;fill(t.closest('.sb-card'));});
+root.addEventListener('input',function(ev){var t=ev.target;var c=t.closest&&t.closest('.sbt-calc');if(!c)return;var bk=c.closest('.sbt-blk'),r=PG[$$('.sbt-blk',q('.tabla')).indexOf(bk)];
+  if(t.classList.contains('bn')){var v=parseFloat(t.value);if(v>0){BANCA.banca=v;lsSet('scout.sb.banca',BANCA);}}
+  else if(t.classList.contains('mn')){BANCA.moneda=(t.value||'S/').slice(0,4);lsSet('scout.sb.banca',BANCA);}
+  fillCalc(c,r);});
+function on(sel,ev,fn){var e=q(sel);if(e)e.addEventListener(ev,fn);}
+on('.q','input',function(){S.q=this.value;cambio();});
+on('.orden','change',function(){S.orden=this.value;cambio();});
+on('.bmin','change',function(){S.bmin=this.value;cambio();});on('.bmax','change',function(){S.bmax=this.value;cambio();});
+on('.fresh','change',function(){S.fresh=+this.value;cambio();});on('.vent','change',function(){S.vent=+this.value;cambio();});
+on('.simple','change',function(){S.simple=this.checked?1:0;cambio();});on('.noesp','change',function(){S.noesp=this.checked?1:0;cambio();});on('.nolay','change',function(){S.nolay=this.checked?1:0;cambio();});
+if(MID){on('.pmmin','input',function(){S.pmmin=+this.value;q('.pmminv').textContent=S.pmmin+' %';cambio();});on('.fumax','change',function(){S.fumax=+this.value;cambio();});}
+on('.reset','click',reset);
+on('.fbtn','click',function(){var p=q('.fp'),a=!p.classList.contains('on');p.classList.toggle('on',a);this.classList.toggle('on',a);lsSet('scout.'+k+'.fabierto',a);});
+on('.guardar','click',function(){if(!S.casas){alert('Primero elige tus casas y luego guarda.');return;}lsSet('scout.vb.miscasas',S.casas);var b=this;b.textContent='✓ Guardadas';setTimeout(function(){b.textContent='Guardar como mis casas';},1800);});
+on('.clear','click',function(){if(!OCULTAS.length)return;OCULTAS=[];cambio();});
+on('.play','click',function(){S.auto=S.auto?0:1;guardar();render();});
+qq('.pg-prev').forEach(function(x){x.addEventListener('click',function(){if(pag>0){pag--;render();root.scrollIntoView();}});});
+qq('.pg-next').forEach(function(x){x.addEventListener('click',function(){pag++;render();root.scrollIntoView();});});
+on('.th-pf','click',function(){S.orden=S.orden==='pf_d'?'pf_a':'pf_d';q('.orden').value=S.orden;cambio();});
+on('.th-f','click',function(){S.orden=S.orden==='f_a'?'f_d':'f_a';q('.orden').value=S.orden;cambio();});
 document.addEventListener('scout-dom',function(){DOM=lsGet('scout.dominios',{});render();});
-if(lsGet('scout.sb.fabierto',false))$('#sb-fpanel').classList.add('on');
+if(lsGet('scout.'+k+'.fabierto',false)){q('.fp').classList.add('on');q('.fbtn').classList.add('on');}
 cargarUI();render();
 
-// recarga automática: surebets.json lo regenera un proceso rápido cada ~10 min; la página lo consulta cada minuto
-function recargar(){var p=document.getElementById('p-surebets');if(!p||!p.classList.contains('on')||document.hidden)return;
+// recarga automática: el proceso rápido regenera el JSON cada ~10 min; la página lo consulta cada minuto mientras la pestaña esté a la vista
+var archivo=MID?'middles.json':'surebets.json';
+function recargar(){var p=document.getElementById('p-'+(MID?'middles':'surebets'));if(!S.auto||!p||!p.classList.contains('on')||document.hidden)return;
   if(!/^https?:$/.test(location.protocol))return;
-  fetch('surebets.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
+  fetch(archivo+'?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){
     if(d&&d.r&&d.gen&&d.gen>GEN){cargar(d);render();}}).catch(function(){});}
 setInterval(recargar,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)recargar();});
-var tabs=document.querySelector('nav.tabs');if(tabs)tabs.addEventListener('click',function(e){if(e.target.dataset&&e.target.dataset.tab==='surebets')setTimeout(recargar,50);});
-setInterval(function(){var e=$('#sb-edad');if(e)e.textContent=haceMin(GEN).replace('hace ','');var f=$('#sb-fresh');if(f)f.textContent='Datos '+haceMin(GEN)+(Date.now()-GEN>30*60000?' · probablemente caducados':'');},30000);
+var tabs=document.querySelector('nav.tabs');if(tabs)tabs.addEventListener('click',function(e){if(e.target.dataset&&e.target.dataset.tab===(MID?'middles':'surebets'))setTimeout(recargar,50);});
+}
+iniciar('sb');iniciar('md');
 })();
 """
 
+_ORDEN_SB = ('<option value="pf_d">Mayor beneficio</option><option value="pf_a">Menor beneficio</option><option value="f_a">Más próximas</option>'
+             '<option value="f_d">Más lejanas</option><option value="fresco">Lectura más reciente</option>')
+_ORDEN_MD = ('<option value="pf_d">Mayor valor esperado</option><option value="pf_a">Menor valor esperado</option><option value="f_a">Más próximas</option>'
+             '<option value="f_d">Más lejanas</option><option value="fresco">Lectura más reciente</option>')
 
-def panel_html(web):
-    """Cuerpo del panel «Surebets». `web` es el dict de surebets_feed.para_web() (o None)."""
-    web = web or {"gen": 0, "prueba": True, "vivo": False, "casas": {}, "deportes": {}, "r": []}
+
+def panel_html(web, tipo="surebets"):
+    """Cuerpo del panel. `web` es el dict de surebets_feed.para_web(tipo) (o None)."""
+    mid = tipo == "middles"
+    k = "md" if mid else "sb"
+    web = web or {"gen": 0, "prueba": True, "vivo": False, "tipo": tipo, "casas": {}, "deportes": {}, "r": []}
     datos = json.dumps(web, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    prueba = ("<div class='aviso'><b>Modo prueba:</b> con el token público de SureBet se observan surebets de hasta ~1 % de beneficio. "
-              "Un plan de pago entrega más volumen y márgenes mayores; el panel funciona igual.</div>") if web.get("prueba") else ""
-    return f"""<div class="vb sbx" id="sb">
-<div class="aviso" style="margin-top:12px"><b>Solo prematch.</b> El arbitraje <b>en vivo</b> no está disponible: la fuente de datos (SureBet) no lo entrega
-(probé todas las opciones de su API y solo devuelve partidos que no han empezado). No muestro nada en vivo para no inventarlo.</div>
-{prueba}
-<div class="vb-hero" id="sb-hero"></div>
-<details class="vb-note" open><summary>Léelo antes de apostar</summary><ul>
-<li>Una <b>surebet</b> son dos o tres apuestas en casas distintas que, juntas, garantizan ganancia sea cual sea el resultado. Aquí te digo cuánto apostar en cada pata con tu banca; puedes escribir <b>tu cuota real</b> y se recalcula.</li>
-<li><b>Duran minutos.</b> La mayoría son cuotas viejas o errores que la casa corrige. Mira «lectura hace X min»: si pasa de 10–15 min, probablemente ya no existe. Los datos se recargan solos cada minuto, pero la fuente se actualiza cada ~10 min.</li>
-<li><b>Riesgos reales:</b> que una pata cambie antes de apostar la otra, límites bajos, mercados que cada casa liquida con reglas distintas (⚠ especial / periodos) y que las casas limiten cuentas que hacen arbitraje. Confirma siempre las cuotas y las reglas en cada casa.</li>
-<li>«Compuesta» = incluye líneas con reembolso parcial; el beneficio lo calcula SureBet y aquí no reparto la apuesta.</li></ul></details>
-<div class="vb-fbar">
-  <input type="search" id="sb-q" placeholder="Buscar equipo, liga, casa o mercado…" aria-label="Buscar">
-  <select id="sb-orden" aria-label="Ordenar"><option value="profit">Mayor beneficio</option><option value="pronto">Más próximas</option><option value="fresco">Más recientes</option></select>
-  <button class="bt" type="button" id="sb-filtros-btn">⚙ Filtros <span class="nb" id="sb-nf" style="display:none"></span></button>
-  <button class="bt" type="button" id="sb-reset">Restablecer</button>
+    prueba = ("<div class='sbt-av w'><b>Modo prueba:</b> con el token público de SureBet entran pocas apuestas y con márgenes pequeños. "
+              "Un plan de pago entrega más volumen; el panel funciona igual.</div>") if web.get("prueba") else ""
+    benef = "Valor esperado (EV)" if mid else "Beneficio"
+    if mid:
+        info = """<li>Una <b>apuesta al medio</b> son dos apuestas con líneas que se solapan en casas distintas (por ejemplo «más de 2,5» y «menos de 3,5»). Si el resultado cae en el <b>medio</b> ganas las dos; si cae fuera ganas una y pierdes la otra.</li>
+<li>La cifra grande es el <b>valor esperado (EV)</b>: lo que ganas de media por unidad apostada si las probabilidades justas de la fuente son correctas. Debajo: «resultado si cae en el medio / probabilidad» y «resultado si cae fuera / probabilidad». Las apuestas se reparten para que, fuera del medio, cobres lo mismo gane la pata que gane.</li>
+<li><b>No es dinero seguro:</b> un EV pequeño puede perderse muchas veces seguidas. Mira siempre la pérdida de «fuera del medio» antes de apostar. Las patas «contra» de exchanges (Betfair, Smarkets) se pagan con responsabilidad, no con la apuesta.</li>"""
+    else:
+        info = """<li>Una <b>apuesta segura</b> son dos o tres apuestas en casas distintas que, juntas, garantizan ganancia sea cual sea el resultado. En la calculadora (🧮) escribes <b>tu cuota real</b> y se recalcula el reparto.</li>
+<li><b>Duran minutos.</b> La mayoría son cuotas viejas o errores que la casa corrige. Mira «creada / última lectura»: si pasa de 10–15 min, probablemente ya no existe.</li>
+<li><b>Riesgos reales:</b> que una pata cambie antes de apostar la otra, límites bajos, mercados que cada casa liquida con reglas distintas (⚠ especial / periodos) y que las casas limiten cuentas que hacen arbitraje. «Compuesta» = incluye líneas con reembolso parcial: el beneficio lo calcula la fuente y aquí no se reparte la apuesta.</li>"""
+    sel_pm = ("""<div><label>Probabilidad mínima del medio <span class="pmminv" style="float:right">0 %</span></label><input type="range" class="pmmin" min="0" max="90" step="5" value="0"></div>
+<div><label>Pérdida máxima fuera del medio</label><select class="fumax"><option value="0">Cualquiera</option><option value="1">Hasta −1 %</option><option value="5">Hasta −5 %</option><option value="10">Hasta −10 %</option><option value="25">Hasta −25 %</option></select></div>""") if mid else ""
+    sel_patas = "" if mid else """<div><label>Número de patas</label><span class="xseg" data-s="patas"><button type="button" data-v="">Todas</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3 o más</button></span></div>"""
+    chk_simple = "" if mid else """<label class="ck"><input type="checkbox" class="simple"> Solo con reparto simple (sin «compuestas»)</label>"""
+    return f"""<div class="sbt" id="{k}">
+<div class="sbt-bar">
+  <button class="tb fbtn" type="button" title="Filtros">☰ Filtros <span class="xnb" style="display:none"></span></button>
+  <button class="tb clear" type="button" title="Mostrar de nuevo las apuestas ocultadas con la papelera">🗑 <span class="noc"></span></button>
+  <button class="tb play" type="button">Auto: sí</button>
+  <input class="q" type="search" placeholder="Buscar equipo, liga, casa o mercado…" aria-label="Buscar">
+  <span class="sp"></span>
+  <select class="orden" aria-label="Ordenar">{_ORDEN_MD if mid else _ORDEN_SB}</select>
+  <button class="tb reset" type="button">Restablecer filtros</button>
 </div>
-<div class="vb-fpanel" id="sb-fpanel">
-  <div class="fg"><div class="fl">Casas de apuestas <small>toca una para ver solo esa; toca más para sumar</small></div><div class="chx" id="sb-casas"></div>
-    <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="seg" id="sb-modo"><button type="button" data-v="todas">Todas las patas en esas casas</button><button type="button" data-v="alguna">Al menos una pata</button></span>
-    <button class="bt" type="button" id="sb-guardar">Guardar como mis casas</button></div></div>
-  <div class="fg"><div class="fl">Deporte</div><div class="chx" id="sb-deps"></div></div>
-  <div class="fg"><div class="fl">Tipo de mercado</div><span class="seg" id="sb-cat"><button type="button" data-v="todos">Todos</button><button type="button" data-v="principal">Solo principales (1X2, totales, hándicap)</button></span></div>
-  <div class="fgrid">
-    <div><label for="sb-pmin">Beneficio mínimo <span class="rv" id="sb-pminv">0%</span></label><input type="range" id="sb-pmin" min="0" max="10" step="0.1" value="0"></div>
-    <div><label>Número de patas</label><span class="seg" id="sb-patas"><button type="button" data-v="">Todas</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3 o más</button></span></div>
-    <div><label for="sb-fresh-s">Lectura de la fuente</label><select id="sb-fresh-s"><option value="0">Cualquiera</option><option value="5">Menos de 5 min</option><option value="15">Menos de 15 min</option><option value="30">Menos de 30 min</option></select></div>
-    <div><label for="sb-vent">Empieza en</label><select id="sb-vent"><option value="0">Cualquier momento</option><option value="3">Próximas 3 h</option><option value="12">Próximas 12 h</option><option value="24">Próximas 24 h</option><option value="72">Próximos 3 días</option></select></div>
-    <div><label>Calidad del cálculo</label><label style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--tx)"><input type="checkbox" id="sb-simple"> Solo con reparto simple (sin «compuestas»)</label>
-      <label style="text-transform:none;letter-spacing:0;font-weight:500;color:var(--tx);margin-top:4px"><input type="checkbox" id="sb-noesp"> Ocultar mercados especiales (corners, tarjetas…)</label></div>
+<div class="sbt-fp fp">
+  <h4>Casas de apuestas <small style="text-transform:none;letter-spacing:0">toca una para ver solo esa; toca más para sumar</small></h4>
+  <div class="xchx casas"></div>
+  <div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center"><span class="xseg" data-s="modo"><button type="button" data-v="todas">Todas las patas en esas casas</button><button type="button" data-v="alguna">Al menos una pata</button></span>
+  <button class="tb guardar" type="button">Guardar como mis casas</button></div>
+  <h4>Deporte</h4><div class="xchx deps"></div>
+  <h4>Mercado</h4><span class="xseg" data-s="cat"><button type="button" data-v="todos">Todos</button><button type="button" data-v="principal">Solo principales (1X2, totales, hándicap)</button></span>
+  <div class="g">
+    <div><label>{benef} (mín – máx, %)</label><div class="two"><input type="number" class="bmin" step="0.1" placeholder="mín"><input type="number" class="bmax" step="0.1" placeholder="máx"></div></div>
+    {sel_patas}{sel_pm}
+    <div><label>Lectura de la fuente</label><select class="fresh"><option value="0">Cualquiera</option><option value="5">Menos de 5 min</option><option value="15">Menos de 15 min</option><option value="30">Menos de 30 min</option></select></div>
+    <div><label>Empieza en</label><select class="vent"><option value="0">Cualquier momento</option><option value="3">Próximas 3 h</option><option value="12">Próximas 12 h</option><option value="24">Próximas 24 h</option><option value="72">Próximos 3 días</option></select></div>
+    <div><label>Calidad del cálculo</label>{chk_simple}
+      <label class="ck"><input type="checkbox" class="noesp"> Ocultar mercados especiales (corners, tarjetas…)</label>
+      <label class="ck"><input type="checkbox" class="nolay"> Ocultar patas «contra» de exchanges</label></div>
   </div>
 </div>
-<div class="vb-tool"><span class="vb-cnt" id="sb-cnt"></span><span class="chip" id="sb-fresh"></span></div>
-<div id="sb-lista"></div>
-<button class="bt vb-mas" type="button" id="sb-mas">Mostrar más</button>
-<details class="vb-banca"><summary>Banca para repartir la apuesta</summary><div class="fgrid">
-  <div><label for="sb-banca">Total a repartir entre las patas</label><input type="number" id="sb-banca" min="1" step="10"></div>
-  <div><label for="sb-moneda">Moneda</label><input type="text" id="sb-moneda" maxlength="4"></div></div>
-  <p class="nota">Se guarda solo en tu navegador. El reparto iguala lo que cobras sea cual sea el resultado (con comisión si la casa es un exchange). Si tu casa usa otro dominio, cámbialo en la pestaña Valuebets → «Dominio de mis casas».</p></details>
-<script id="sb-datos" type="application/json">{datos}</script>
+<div class="sbt-av w"><b>Solo prematch.</b> Lo <b>en vivo</b> no está disponible: la fuente (SureBet) no lo entrega; probé todas las opciones de su API y solo devuelve partidos que no han empezado.</div>
+{prueba}
+<div class="sbt-av"><details><summary>Cómo leer esta tabla</summary><ul>{info}
+<li>Toca el nombre de la casa o ↗ para abrir el evento en esa casa; 🧮 abre la calculadora; 🗑 oculta; 📌 fija arriba aunque desaparezca; ⋮ más opciones. La flecha ▲▼ junto a la cuota marca cambios desde la lectura anterior de esta página.</li>
+<li>Los datos se recargan solos cada minuto (botón «Auto» para pausar), pero la fuente se actualiza cada ~10 min. Confirma siempre las cuotas y las reglas en cada casa.</li></ul></details></div>
+<div class="sbt-h"><h2 class="titulo"></h2><div class="sbt-pag"><button class="pg-prev" type="button">« anteriores</button><button class="pg-next" type="button">siguientes »</button></div></div>
+<div class="sbt-th"><span class="th-pf">▼ {benef}</span><span>Casa de apuestas</span><span class="th-f">▲▼ fecha</span><span>Evento</span><span>Mercado</span><span class="r">Cuota</span><span></span></div>
+<div class="tabla"></div>
+<div class="sbt-pie"><div class="sbt-pag"><button class="pg-prev" type="button">« anteriores</button><button class="pg-next" type="button">siguientes »</button></div></div>
+<script id="{k}-datos" type="application/json">{datos}</script>
 </div>"""

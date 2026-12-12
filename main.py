@@ -287,12 +287,16 @@ def ejecutar_ciclo(cfg, args, log, store):
             sb_stats, sb_web = actualizar_surebet(cfg, get_logger("surebet"), fichas, ctx_partidos)
         except Exception:  # noqa: BLE001
             log.exception("Fallo en la conexión con SureBet; se continúa sin ella")
-    sb_arb = None
+    sb_arb, sb_mid = None, None
     if modo == "en_vivo" and (cfg.get("surebet") or {}).get("activo", True):
         try:
-            sb_arb = surebets_feed.para_web(get_logger("surebets"))
+            sb_arb = surebets_feed.para_web("surebets", get_logger("surebets"))
         except Exception:  # noqa: BLE001
             log.exception("Fallo al leer surebets; se continúa sin ellas")
+        try:
+            sb_mid = surebets_feed.para_web("middles", get_logger("surebets"))
+        except Exception:  # noqa: BLE001
+            log.exception("Fallo al leer apuestas al medio; se continúa sin ellas")
 
     # Seguimiento de rendimiento (solo con datos reales en vivo) y avisos opcionales
     seg_stats, seg_hist = None, []
@@ -342,7 +346,7 @@ def ejecutar_ciclo(cfg, args, log, store):
         try:
             # Los datos DEMO nunca se publican como si fueran reales.
             publicar = [] if modo == "respaldo_demo" else fichas
-            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_web, sb_arb)
+            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_web, sb_arb, sb_mid)
             print(f"Página web generada en: {carpeta}/index.html")
         except Exception:  # noqa: BLE001
             log.exception("No se pudo generar la página web")

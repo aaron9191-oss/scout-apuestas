@@ -225,7 +225,7 @@ function renderChips(){
   function cuenta(key,omit,fn){var m={};R.forEach(function(r){if(pasa(r,omit)){var k=fn(r);m[k]=(m[k]||0)+1;}});return m;}
   var cc=cuenta('casas','casas',function(r){return r.b;}),cd=cuenta('deps','deps',function(r){return r.d;}),cv=cuenta('vars','vars',function(r){return r.v;});
   var ids=Object.keys(CAS).sort(function(a,b){return (cc[b]||0)-(cc[a]||0);});
-  var pres='<button type="button" class="pre'+(S.casas&&PERU.length&&sameSet(S.casas,PERU)?' on':'')+'" data-pre="peru" title="Apuesta Total, Bet4, BetWarrior, Rushbet y Jokerbet">🇵🇪 Perú + Jokerbet</button>'
+  var pres='<button type="button" class="pre'+(S.casas&&PERU.length&&sameSet(S.casas,PERU)?' on':'')+'" data-pre="peru" title="Apuesta Total, Bet4, BetWarrior, Rushbet, Jokerbet y Betara (Totogaming)">🇵🇪 Perú + Jokerbet + Betara</button>'
    +'<button type="button" class="pre'+(S.casas&&sameSet(S.casas,SHARPS)?' on':'')+'" data-pre="sharp">★ Sharps</button>'
    +'<button type="button" class="pre" data-pre="mis">Mis casas</button><button type="button" class="pre'+(!S.casas?' on':'')+'" data-pre="todas">Todas</button>';
   $('#vb-casas').innerHTML=pres+ids.map(function(c){return chip('casas',c,CAS[c].n+(CAS[c].s?' ★':''),cc[c]||0,!S.casas||S.casas.indexOf(c)>-1);}).join('');
@@ -392,7 +392,7 @@ def panel_html(web):
   <div><label for="vb-kelly">Fracción de Kelly</label><select id="vb-kelly"><option value="0.125">1/8 (prudente)</option><option value="0.25">1/4 (recomendada)</option><option value="0.5">1/2 (agresiva)</option></select></div>
 </div><p class="nota">Se guarda solo en tu navegador. La apuesta sugerida usa el criterio de Kelly fraccionado con tope del 3 % de la banca por apuesta; con EV teórico pequeño y mucha incertidumbre, apostar menos casi siempre es mejor.</p></details>
 <details class="vb-banca"><summary>Dominio de mis casas (para los enlaces ↗)</summary>
-  <p class="nota">Los enlaces vienen con el dominio que usa la fuente de datos. Si tu casa usa otro dominio (por ejemplo tu espejo de Pinnacle), escríbelo aquí y todos los enlaces ↗ lo usarán. Solo se cambia el dominio: si tu casa usa otra ruta, puede abrir la portada en vez del partido. <b>Escríbelo tú a mano y solo si estás seguro de que es el sitio oficial</b>: al probar <i>pinnacle.pe</i> vi que redirige por una cadena de afiliados a un sitio no verificado con una falsa verificación «no soy un robot», así que no lo uso por defecto.</p>
+  <p class="nota">Los enlaces vienen con el dominio que usa la fuente de datos. Si tu casa usa otro dominio (por ejemplo otro dominio de Pinnacle o de Betara), escríbelo aquí y todos los enlaces ↗ lo usarán. Solo se cambia el dominio: si tu casa usa otra ruta, puede abrir la portada en vez del partido. <b>Escríbelo tú a mano y solo si estás seguro de que es el sitio oficial</b>: al probar <i>pinnacle.pe</i> vi que redirige por una cadena de afiliados a un sitio no verificado con una falsa verificación «no soy un robot», así que no lo uso por defecto.</p>
   <div class="fgrid" id="vb-dom"></div></details>
 <script id="vb-datos" type="application/json">{datos}</script>
 </div>"""

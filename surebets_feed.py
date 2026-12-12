@@ -1,38 +1,43 @@
 # -*- coding: utf-8 -*-
 """
-Surebets (arbitraje) de la API oficial de SureBet. SOLO PREMATCH.
+Apuestas seguras (surebets) y apuestas al medio (middles) de la API oficial de SureBet. SOLO PREMATCH.
 
 Verificado contra la API: ningún parámetro (live, inplay, mode…) devuelve partidos ya iniciados; todo lo que entrega es prematch.
 SureBet retiró el arbitraje en vivo de su producto, así que aquí no hay datos en vivo y no se inventan.
 
-Cada surebet trae varias "patas" (prongs) en casas distintas. `profit` de la API es el beneficio garantizado en %. Cuando las patas son
-complementarias simples (1X2, más/menos, hándicap opuesto) el beneficio coincide con 1/Σ(1/cuota efectiva) − 1 y se pueden repartir
-apuestas; con líneas parciales o reembolsos (p. ej. «exacto 3» + «más de 3,25») la API usa otro cálculo y aquí se marca como compuesta.
+Surebet: varias patas (prongs) en casas distintas. `profit` de la API es el beneficio garantizado en %. Si las patas son complementarias simples
+(1X2, más/menos, hándicap opuesto) coincide con 1/Σ(1/cuota efectiva) − 1 y se puede repartir la apuesta; con líneas parciales o reembolsos
+la API usa otro cálculo y se marca como «compuesta».
 
-Uso: `descargar()` → registros crudos; `para_web()` → dict compacto para la página (docs/surebets.json).
+Apuesta al medio: dos patas con líneas que se solapan (p. ej. «más de 2,5» en una casa y «menos de 3,5» en otra). Si el resultado cae en el
+medio ganas las dos; si cae fuera ganas una y pierdes la otra (pérdida pequeña o nula si las cuotas son buenas). La probabilidad del medio sale
+de las probabilidades justas de cada pata: P(medio) = pA + pB − 1.
+
+Patas «contra» (lay) de exchanges: `value` es la cuota equivalente SIN comisión (= 1 + 1/(cuota contra − 1)); se aplica la comisión aparte. Lo que se desembolsa es la responsabilidad.
 """
 import os
 import time
 
 import requests
 
-from surebet_api import (AMPLIA, DEPORTES, EXTRA, NOTAS_CASA, PERU, SHARPS, TOKEN_PRUEBA, UA, URL, _vari, efectiva, enlace_evento,
-                         es_principal, etiqueta, nombre_casa, _sim, _toks)
+from surebet_api import (AMPLIA, DEPORTES, EXTRA, NOTAS_CASA, PERU, SHARPS, TOKEN_PRUEBA, UA, URL, _vari, _sim, _toks, efectiva,
+                         enlace_evento, es_principal, etiqueta, nombre_casa)
 
 TOKEN_ENV = "SUREBET_API_TOKEN"
 ESPECIALES = ("corner", "card", "booking", "shot", "foul", "offside", "throw", "penalt")  # mercados que algunas casas liquidan por reglas propias
+PRODUCTOS = {"surebets": "surebets.json", "middles": "middles.json"}
 
 
 def casas_consulta():
     return list(dict.fromkeys(AMPLIA + EXTRA + PERU))
 
 
-def descargar(log=None, max_paginas=12, pausa=0.6):
+def descargar(producto="surebets", log=None, max_paginas=12, pausa=0.6):
     """Devuelve (registros, ok, modo_prueba)."""
     token = os.environ.get(TOKEN_ENV, "").strip() or TOKEN_PRUEBA
     ses = requests.Session()
     ses.headers.update({"Authorization": f"Bearer {token}", "User-Agent": UA, "Accept": "application/json"})
-    params = {"product": "surebets", "source": "|".join(casas_consulta()), "sport": "|".join(DEPORTES), "limit": 100, "oddsFormat": "eu"}
+    params = {"product": producto, "source": "|".join(casas_consulta()), "sport": "|".join(DEPORTES), "limit": 100, "oddsFormat": "eu"}
     regs, cursor, ok = [], None, True
     for _ in range(max_paginas):
         q = dict(params)
@@ -47,14 +52,14 @@ def descargar(log=None, max_paginas=12, pausa=0.6):
                     continue
                 if r.status_code in (401, 403):
                     if log:
-                        log.error("SureBet surebets: HTTP %s (token o casa no válidos)", r.status_code)
-                    return regs, False, token == TOKEN_PRUEBA
+                        log.error("SureBet %s: HTTP %s (token, producto o casa no válidos)", producto, r.status_code)
+                    return regs, bool(regs), token == TOKEN_PRUEBA
                 r.raise_for_status()
                 d = r.json()
                 break
             except (requests.RequestException, ValueError) as exc:
                 if log:
-                    log.warning("SureBet surebets intento %d: %s", intento + 1, exc)
+                    log.warning("SureBet %s intento %d: %s", producto, intento + 1, exc)
                 time.sleep(1.5)
         if not d:
             ok = bool(regs)
@@ -71,64 +76,126 @@ def descargar(log=None, max_paginas=12, pausa=0.6):
 
 def _pata(p):
     t = p.get("type") or {}
+    lay = t.get("back") is False
     com = float(p.get("commission") or 0)
-    var = _vari(t.get("variety", ""))
     m = etiqueta(t)
     if p.get("sport_id") == "AmericanFootball":
         m = m.replace("Goles", "Puntos")
-    return {"b": p.get("bk"), "o": float(p["value"]), "c": round(com, 4), "m": m, "p": 1 if es_principal(t) else 0, "w": enlace_evento(p),
-            "n": " – ".join(((p.get("teams") or ["", ""])[0], (p.get("teams") or ["", ""])[-1])), "x": p.get("tournament", ""),
-            "lm": p.get("limit") or 0, "mo": p.get("currency") or "", "s": int(p.get("scan_time") or 0), "v": var,
-            "e": 1 if any(k in (t.get("variety") or "").lower() for k in ESPECIALES) or any(k in (p.get("tournament") or "").lower() for k in ("corners", "cards", "bookings", "shots", "fouls")) else 0,
-            "pe": t.get("period") or ""}
+    val = float(p["value"])
+    mk = (p.get("preferred_nav") or {}).get("markers") or {}
+    try:
+        lo = float(mk.get("inValue")) if lay else 0.0   # cuota «contra» real en el exchange
+    except (TypeError, ValueError):
+        lo = 0.0
+    # cuota efectiva (con comisión). Verificado contra el `ev` que calcula la API: en «contra» `value` NO incluye la comisión,
+    # la cuota equivalente es 1 + (1 − comisión)/(cuota contra − 1)
+    if lay and lo <= 1:
+        lo = 1 + 1 / (val - 1) if val > 1 else 0.0
+    ef = (1 + (1 - com) / (lo - 1)) if (lay and lo > 1) else efectiva(val, com)
+    tn = (p.get("tournament") or "").lower()
+    return {"b": p.get("bk"), "o": val, "e": round(ef, 5), "cm": round(com, 4), "ly": 1 if lay else 0, "lo": lo, "m": m,
+            "p": 1 if es_principal(t) else 0, "w": enlace_evento(p), "n": " – ".join(((p.get("teams") or ["", ""])[0], (p.get("teams") or ["", ""])[-1])),
+            "x": p.get("tournament", ""), "lm": p.get("limit") or 0, "mo": p.get("currency") or "", "s": int(p.get("scan_time") or 0),
+            "v": _vari(t.get("variety", "")),
+            "es": 1 if any(k in (t.get("variety") or "").lower() for k in ESPECIALES) or any(k in tn for k in ("corners", "cards", "bookings", "shots", "fouls")) else 0,
+            "pe": t.get("period") or "", "pr": round(float(p.get("probability") or 0), 4), "tp": t.get("type") or "", "cd": t.get("condition")}
 
 
-def normalizar(recs, ahora_ms):
+def _banderas(ls, pf, calc):
+    f = []
+    if pf is not None and abs(calc - pf) > 0.15:
+        f.append("comp")      # compuesta: líneas parciales / reembolsos, el reparto simple no aplica
+    if any(x["es"] for x in ls):
+        f.append("esp")       # corners/tarjetas/…: cada casa liquida con sus reglas
+    if len({x["pe"] for x in ls}) > 1:
+        f.append("per")       # periodos distintos (p. ej. con y sin prórroga)
+    ref = _toks(ls[0]["n"])
+    if any(_sim(ref, _toks(x["n"])) < 0.5 for x in ls[1:]):
+        f.append("nom")       # nombres de equipo distintos entre casas
+    return f
+
+
+def normalizar_surebets(recs, ahora_ms):
     out = []
     for r in recs:
         try:
             patas = r["prongs"]
-            if len(patas) < 2 or any((p.get("type") or {}).get("back") is False for p in patas):  # lay: otra fórmula, se excluyen
-                continue
             pf = float(r["profit"])
             inicio = int(r["time"])
-            if not (0 < pf < 100) or inicio < ahora_ms:
+            if len(patas) < 2 or not (0 < pf < 100) or inicio < ahora_ms:
                 continue
             ls = [_pata(p) for p in patas]
-            w = sum(1 / efectiva(x["o"], x["c"]) for x in ls)
-            calc = (1 / w - 1) * 100
+            calc = (1 / sum(1 / x["e"] for x in ls) - 1) * 100
             p0 = patas[0]
-            flags = []
-            if abs(calc - pf) > 0.15:
-                flags.append("comp")          # compuesta: líneas parciales / reembolsos, el reparto simple no aplica
-            if any(x["e"] for x in ls):
-                flags.append("esp")           # corners/tarjetas/…: cada casa liquida con sus reglas
-            if len({x["pe"] for x in ls}) > 1:
-                flags.append("per")           # periodos distintos (p. ej. con y sin prórroga)
-            if len({x["b"] for x in ls}) < len(ls):
-                flags.append("mis")           # varias patas en la misma casa
-            ref = _toks(ls[0]["n"])
-            if any(_sim(ref, _toks(x["n"])) < 0.5 for x in ls[1:]):
-                flags.append("nom")           # nombres de equipo distintos entre casas: verifica que es el mismo partido
+            fl = _banderas(ls, pf, calc)
             out.append({"id": r.get("id"), "i": inicio, "d": p0.get("sport_id") or "", "t": p0.get("tournament", ""),
                         "h": (p0.get("teams") or ["", ""])[0], "a": (p0.get("teams") or ["", ""])[-1],
-                        "pf": round(pf, 3), "ok": 0 if "comp" in flags else 1, "f": flags, "l": ls, "s": min(x["s"] for x in ls) or 0})
+                        "pf": round(pf, 3), "ok": 0 if "comp" in fl else 1, "f": fl, "l": ls, "s": min(x["s"] for x in ls) or 0,
+                        "cr": int(r.get("created") or 0), "u": max(x["s"] for x in ls) or 0})
         except (KeyError, TypeError, ValueError, ZeroDivisionError):
             continue
     out.sort(key=lambda z: -z["pf"])
     return out
 
 
-def para_web(log=None):
+def _zona(a, b):
+    """Descripción del «medio» para totales y hándicaps simples (None si no se puede expresar)."""
+    try:
+        ta, tb = a["tp"], b["tp"]
+        ca, cb = float(a["cd"]), float(b["cd"])
+        if {ta, tb} == {"over", "under"}:
+            o, u = (ca, cb) if ta == "over" else (cb, ca)
+            return f"total entre {o:g} y {u:g}" if u > o else None
+        if {ta, tb} == {"ah1", "ah2"}:
+            c1, c2 = (ca, cb) if ta == "ah1" else (cb, ca)
+            lo, hi = -c1, c2
+            return f"margen (local − visita) entre {lo:g} y {hi:g}" if hi > lo else None
+    except (TypeError, ValueError):
+        return None
+    return None
+
+
+def normalizar_middles(recs, ahora_ms):
+    out = []
+    for r in recs:
+        try:
+            patas = r["prongs"]
+            inicio = int(r["time"])
+            if len(patas) != 2 or inicio < ahora_ms:
+                continue
+            ls = [_pata(p) for p in patas]
+            pa, pb = ls[0]["pr"], ls[1]["pr"]
+            if not (0 < pa < 1 and 0 < pb < 1):
+                continue
+            pm = max(0.0, min(1.0, pa + pb - 1))        # prob. de que caiga en el medio (ambas ganan)
+            R = 1 / (1 / ls[0]["e"] + 1 / ls[1]["e"])   # cobro por unidad apostada si gana solo una pata (apuestas repartidas para igualarlo)
+            ev = R * (1 + pm) - 1
+            ev_api = r.get("ev")
+            comp = ev_api is not None and abs(ev * 100 - float(ev_api) * 100) > 0.15   # línea entera con reembolso (push): el cálculo simple no aplica
+            if ev_api is not None:
+                ev = float(ev_api)                      # el EV de la fuente es el de referencia (incluye reembolsos)
+            p0 = patas[0]
+            out.append({"id": r.get("id"), "i": inicio, "d": p0.get("sport_id") or "", "t": p0.get("tournament", ""),
+                        "h": (p0.get("teams") or ["", ""])[0], "a": (p0.get("teams") or ["", ""])[-1],
+                        "ev": round(ev * 100, 3), "fu": round((R - 1) * 100, 3), "me": round((2 * R - 1) * 100, 3), "pm": round(pm, 4),
+                        "z": _zona(ls[0], ls[1]) or "", "f": _banderas(ls, None, 0) + (["comp"] if comp else []), "l": ls, "s": min(x["s"] for x in ls) or 0,
+                        "cr": int(r.get("created") or 0), "u": max(x["s"] for x in ls) or 0, "ok": 0 if comp else 1})
+        except (KeyError, TypeError, ValueError, ZeroDivisionError):
+            continue
+    out.sort(key=lambda z: -z["ev"])
+    return out
+
+
+def para_web(producto="surebets", log=None):
     """Descarga y devuelve el dict de la página, o None si la fuente no respondió y no hay nada que mostrar."""
     ahora = int(time.time() * 1000)
-    regs, ok, prueba = descargar(log)
-    lista = normalizar(regs, ahora)
+    regs, ok, prueba = descargar(producto, log)
+    lista = (normalizar_surebets if producto == "surebets" else normalizar_middles)(regs, ahora)
     if log:
-        log.info("Surebets: %d leídas, %d válidas%s", len(regs), len(lista), "" if ok else " (descarga incompleta)")
+        log.info("%s: %d leídas, %d válidas%s", producto, len(regs), len(lista), "" if ok else " (descarga incompleta)")
     if not ok and not lista:
         return None
     casas = {c: {"n": nombre_casa(c), "s": 1 if c in SHARPS else 0, "pe": 1 if c in PERU else 0} | ({"nt": NOTAS_CASA[c]} if c in NOTAS_CASA else {})
              for c in sorted(set(SHARPS + PERU) | {x["b"] for z in lista for x in z["l"]})}
-    return {"gen": ahora, "prueba": prueba, "vivo": False, "casas": casas, "deportes": {d: DEPORTES.get(d, d) for d in sorted({z["d"] for z in lista})},
-            "r": lista}
+    return {"gen": ahora, "prueba": prueba, "vivo": False, "tipo": producto, "casas": casas,
+            "deportes": {d: DEPORTES.get(d, d) for d in sorted({z["d"] for z in lista})}, "r": lista}

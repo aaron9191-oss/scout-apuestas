@@ -41,6 +41,9 @@ jobs:
           for f in index.html datos.json valuebets.json; do
             curl -fsSL --retry 3 --max-time 60 "$BASE/$f" -o "docs/$f"
           done
+          for f in surebets.json middles.json; do   # si aún no existen, el paso siguiente los crea
+            curl -fsSL --retry 3 --max-time 60 "$BASE/$f" -o "docs/$f" || rm -f "docs/$f"
+          done
           grep -q 'id="p-surebets"' docs/index.html   # la versión publicada ya incluye la pestaña Surebets
           touch docs/.nojekyll
 

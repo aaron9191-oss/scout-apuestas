@@ -42,7 +42,7 @@ UA = "ScoutApuestas/2.0 (+https://github.com/aaron9191-oss/scout-apuestas)"
 MUESTRA_MINIMA = 100  # CLV con menos cierres que esto es ruido
 
 SHARPS = ["pinnaclesports", "betcris", "asianodds88", "betinasia", "sbobet", "bookmaker", "betfair"]
-PERU = ["apuestatotal", "bet4", "betwarrior", "rushbet_pe", "jokerbet"]  # casas del usuario (preset "Perú + Jokerbet")
+PERU = ["apuestatotal", "bet4", "betwarrior", "rushbet_pe", "jokerbet", "totogaming"]  # casas del usuario (Totogaming = clon de Betara)
 GRANDES = ["pinnaclesports", "bet365", "betano", "betsson", "1xbet", "apuestatotal", "betwarrior", "22bet", "bwin", "betfair",
            "codere", "caliente", "melbet"]
 AMPLIA = list(dict.fromkeys(SHARPS + PERU + GRANDES + [
@@ -63,7 +63,7 @@ NOMBRES = {
     "10bet": "10Bet", "bet105": "Bet105", "betonline": "BetOnline", "bovada_us": "Bovada (US)", "boylesports": "BoyleSports",
     "cloudbet": "Cloudbet", "unibet_fr": "Unibet (FR)", "unibet_au": "Unibet (AU)", "marathonbet_it": "Marathonbet (IT)",
     "bet777_es": "Bet777 (ES)", "jokerbet": "Jokerbet", "teapuesto": "TeApuesto", "coolbet": "Coolbet", "stake_pe": "Stake (PE)",
-    "1win": "1win", "betsafe": "Betsafe", "rivalo": "Rivalo",
+    "1win": "1win", "betsafe": "Betsafe", "rivalo": "Rivalo", "totogaming": "Betara (vía Totogaming)",
 }
 
 DEFECTO = {
@@ -185,10 +185,29 @@ def puntos_calidad(e):
     return p
 
 
-# La fuente lee Jokerbet de jokerbet.es; el usuario juega en jokerbet.pe (misma ruta /apuestas-deportivas.html). Pinnacle NO se reescribe:
-# el dominio pinnacle.pe redirige por una cadena de afiliados a un sitio no verificado; el usuario puede poner su dominio en la página.
+# Reescrituras de enlace a los dominios que usa el usuario (verificadas donde se indica):
+#  - Jokerbet: la fuente lee jokerbet.es; el usuario juega en jokerbet.pe (misma ruta /apuestas-deportivas.html).
+#  - Betara es un clon de Totogaming: la ruta /sport/event-details/... de sport.totogaming.am abre el mismo partido en betara.com/es/sport/...
+#    (verificado abriendo un evento real). Gana Express es otro clon, pero la fuente no lo trae.
+#  - Pinnacle: la fuente da pinnacle888.com/en/standard/...; el usuario usa www.pinnacle.com (/en/<deporte>/<liga>/<partido>/<id>/).
+#    No se pudo abrir pinnacle.com desde el entorno de pruebas: el formato es el público de Pinnacle; si falla se puede cambiar el dominio en la página.
+#  - pinnacle.pe NO se usa: redirige por una cadena de afiliados a un sitio no verificado.
 HOST_USUARIO = {"jokerbet": {"www.jokerbet.es": "www.jokerbet.pe", "jokerbet.es": "www.jokerbet.pe"}}
-NOTAS_CASA = {"jokerbet": "La fuente lee las cuotas de jokerbet.es (España). En jokerbet.pe pueden diferir: confirma la cuota antes de apostar."}
+NOTAS_CASA = {"jokerbet": "La fuente lee las cuotas de jokerbet.es (España). En jokerbet.pe pueden diferir: confirma la cuota antes de apostar.",
+              "totogaming": "Betara y Totogaming comparten plataforma y partidos; la fuente lee las cuotas de Totogaming. En betara.com pueden diferir: confirma la cuota antes de apostar.",
+              "pinnaclesports": "El enlace abre pinnacle.com. Si usas otro dominio de Pinnacle, cámbialo en «Dominio de mis casas»."}
+
+
+def _reescribir(bk, url):
+    if bk == "pinnaclesports":
+        m = re.match(r"^https://(?:www\.)?pinnacle888\.com/(?:en|es)/(?:standard/)?(.+?)/?$", url)
+        if m:
+            return "https://www.pinnacle.com/en/" + m.group(1) + "/"
+    elif bk == "totogaming":
+        if url.startswith("https://sport.totogaming.am/sport/"):
+            return "https://betara.com/es/sport/" + url[len("https://sport.totogaming.am/sport/"):]
+    return url
+
 
 _TRACK = re.compile(r"^(btag|bt|affcode|aff\w*|utm_\w+|pid|bid|ref\w*|tag|partner|clickid|cid|wm|sub\d*|campaign\w*)$", re.I)
 _TRACK_FRAG = re.compile(r"[?&](?:a|aff\w*|btag|utm_\w+)=[^#&]*", re.I)
@@ -211,6 +230,11 @@ def enlace_evento(r):
             break
     if not url.startswith(("https://", "http://")):
         return ""
+    base, sep, frag = url.partition("#")
+    if str(r.get("bk")) == "pinnaclesports":
+        frag = ""                                   # el "#all?a=…" de Pinnacle888 lleva código de afiliado
+        url = base
+    url = _reescribir(str(r.get("bk")), url)
     for viejo, nuevo in (HOST_USUARIO.get(str(r.get("bk")), {})).items():
         if url.startswith("https://" + viejo + "/"):
             url = "https://" + nuevo + url[len("https://" + viejo):]
