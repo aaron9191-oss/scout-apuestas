@@ -96,7 +96,10 @@ var node=document.getElementById('vb-datos'); if(!node) return;
 var D; try{D=JSON.parse(node.textContent);}catch(e){return;}
 var R=D.r||[], CAS=D.casas||{}, DEP=D.deportes||{};
 function $(s,r){return (r||document).querySelector(s);} function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
-function url(r){var w=r&&r.w;return (typeof w==='string'&&/^https?:\/\//i.test(w))?w:'';}
+var DOM=lsGet('scout.dominios',{});
+function url(r){var w=r&&r.w;if(!(typeof w==='string'&&/^https?:\/\//i.test(w)))return '';
+  var h=DOM[r.b];if(h){h=String(h).replace(/^https?:\/\//i,'').replace(/[\/?#].*$/,'').trim();if(/^[a-z0-9.-]+$/i.test(h)){try{var x=new URL(w);x.hostname=h;return x.toString();}catch(e){}}}
+  return w;}
 function goA(r,txt,cls){var u=url(r);return u?'<a class="'+(cls||'go')+'" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer" title="Abrir este evento en '+esc((CAS[r.b]||{n:r.b}).n)+' (se abre en otra pestaña)">'+txt+'</a>':'';}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
@@ -183,7 +186,7 @@ function detHTML(r){
   var tab=otras.length?'<table class="otras"><thead><tr><th>Casa</th><th class="n">Cuota</th><th class="n">EV</th></tr></thead><tbody>'+otras.map(function(x){
     return '<tr><td>'+esc((CAS[x.b]||{n:x.b}).n)+' '+goA(x,'↗','go ic')+'</td><td class="n">'+f2(x.o)+'</td><td class="n">'+sg(x._ev)+'%</td></tr>';}).join('')+'</tbody></table>':'<p class="nota">Ninguna otra casa marca valor en esta misma apuesta.</p>';
   var dq=(r.q-r.q0)*100,tend=r.n<2?'primera lectura':(Math.abs(dq)<0.3?'estable':(dq>0?'la probabilidad justa subió '+f1(dq)+' pp (la señal se fortaleció)':'la probabilidad justa bajó '+f1(-dq)+' pp (la señal se debilitó)'));
-  return '<div class="det"><div>'+(url(r)?'<p>'+goA(r,'Ir al evento en '+esc((CAS[r.b]||{n:r.b}).n)+' ↗','go btn')+'</p>':'<p class="nota">Esta casa no entregó enlace directo: búscalo en su sitio.</p>')+'<h4>Cálculo</h4>'
+  return '<div class="det"><div>'+(url(r)?'<p>'+goA(r,'Ir al evento en '+esc((CAS[r.b]||{n:r.b}).n)+' ↗','go btn')+'</p>'+((CAS[r.b]||{}).nt?'<p class="nota">ℹ '+esc(CAS[r.b].nt)+'</p>':''):'<p class="nota">Esta casa no entregó enlace directo: búscalo en su sitio.</p>')+'<h4>Cálculo</h4>'
    +'<p>Cuota ofrecida <b>'+f2(r.o)+'</b> · cuota justa <b>'+f2(r._fair)+'</b> · prob. justa <b>'+f1(r.q*100)+'%</b>'+(r.c?' · comisión '+f1(r.c*100)+'%':'')+'</p>'
    +'<p>EV = '+f1(r.q*100)+'% × '+f2(efec(r.o,r.c))+' − 1 = <b>'+sg(r._ev,2)+'%</b></p>'
    +'<h4 style="margin-top:12px">Tu cuota real</h4><div class="calc"><input type="text" inputmode="decimal" class="calc-in" placeholder="ej. '+f2(r.o)+'" aria-label="Tu cuota"><span class="big res"></span></div>'
@@ -303,6 +306,13 @@ on('#vb-csv','click',function(){var L=window._vbL||[];var rows=[['inicio_utc','d
   var csv=rows.map(function(a){return a.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='valuebets.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);});
 on('#vb-link','click',function(){var b=this;try{navigator.clipboard.writeText(location.href).then(function(){b.textContent='✓ Enlace copiado';setTimeout(function(){b.textContent='Copiar enlace con mis filtros';},1800);});}catch(e){prompt('Copia este enlace:',location.href);}});
+// dominios de mis casas
+(function(){var box=$('#vb-dom');if(!box)return;
+  var ids=Object.keys(CAS).filter(function(c){return CAS[c].pe||CAS[c].s||['betano','bet365','betsson','1xbet','22bet'].indexOf(c)>=0;});
+  box.innerHTML=ids.map(function(c){return '<div><label for="dom-'+esc(c)+'">'+esc(CAS[c].n)+'</label><input type="text" id="dom-'+esc(c)+'" data-b="'+esc(c)+'" placeholder="dominio, ej. '+(c==='jokerbet'?'www.jokerbet.pe':'miweb.com')+'" value="'+esc(DOM[c]||'')+'"></div>';}).join('');
+  box.addEventListener('change',function(ev){var t=ev.target;if(!t.dataset||!t.dataset.b)return;var v=t.value.trim();if(v)DOM[t.dataset.b]=v;else delete DOM[t.dataset.b];lsSet('scout.dominios',DOM);document.dispatchEvent(new Event('scout-dom'));});
+  document.addEventListener('scout-dom',function(){DOM=lsGet('scout.dominios',{});render();});
+})();
 // calculadora de cuota propia
 document.addEventListener('input',function(ev){var t=ev.target;if(!t.classList||!t.classList.contains('calc-in'))return;
   var art=t.closest('.vr'),r=R[+art.dataset.i],o=parseFloat(t.value.replace(',','.')),res=$('.res',art),sk=$('.stk',art);
@@ -381,5 +391,8 @@ def panel_html(web):
   <div><label for="vb-moneda">Moneda</label><input type="text" id="vb-moneda" maxlength="4"></div>
   <div><label for="vb-kelly">Fracción de Kelly</label><select id="vb-kelly"><option value="0.125">1/8 (prudente)</option><option value="0.25">1/4 (recomendada)</option><option value="0.5">1/2 (agresiva)</option></select></div>
 </div><p class="nota">Se guarda solo en tu navegador. La apuesta sugerida usa el criterio de Kelly fraccionado con tope del 3 % de la banca por apuesta; con EV teórico pequeño y mucha incertidumbre, apostar menos casi siempre es mejor.</p></details>
+<details class="vb-banca"><summary>Dominio de mis casas (para los enlaces ↗)</summary>
+  <p class="nota">Los enlaces vienen con el dominio que usa la fuente de datos. Si tu casa usa otro dominio (por ejemplo tu espejo de Pinnacle), escríbelo aquí y todos los enlaces ↗ lo usarán. Solo se cambia el dominio: si tu casa usa otra ruta, puede abrir la portada en vez del partido. <b>Escríbelo tú a mano y solo si estás seguro de que es el sitio oficial</b>: al probar <i>pinnacle.pe</i> vi que redirige por una cadena de afiliados a un sitio no verificado con una falsa verificación «no soy un robot», así que no lo uso por defecto.</p>
+  <div class="fgrid" id="vb-dom"></div></details>
 <script id="vb-datos" type="application/json">{datos}</script>
 </div>"""

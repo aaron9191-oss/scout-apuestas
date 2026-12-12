@@ -1,0 +1,57 @@
+name: Surebets rápido
+
+# Refresca SOLO surebets.json (30 s) y vuelve a publicar la página con el resto de archivos tal como están.
+# La actualización completa (actualizar.yml, cada hora) sigue haciendo todo el análisis.
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pagina
+  cancel-in-progress: false
+
+jobs:
+  rapido:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Recuperar la página publicada (sin ella no se despliega nada)
+        env:
+          BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+        run: |
+          mkdir -p docs
+          for f in index.html datos.json valuebets.json; do
+            curl -fsSL --retry 3 --max-time 60 "$BASE/$f" -o "docs/$f"
+          done
+          grep -q 'id="p-surebets"' docs/index.html   # la versión publicada ya incluye la pestaña Surebets
+          touch docs/.nojekyll
+
+      - name: Descargar surebets
+        env:
+          SUREBET_API_TOKEN: ${{ secrets.SUREBET_API_TOKEN }}
+        run: python surebets_rapido.py
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - id: deploy
+        uses: actions/deploy-pages@v4

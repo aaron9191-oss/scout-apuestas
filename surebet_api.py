@@ -185,6 +185,11 @@ def puntos_calidad(e):
     return p
 
 
+# La fuente lee Jokerbet de jokerbet.es; el usuario juega en jokerbet.pe (misma ruta /apuestas-deportivas.html). Pinnacle NO se reescribe:
+# el dominio pinnacle.pe redirige por una cadena de afiliados a un sitio no verificado; el usuario puede poner su dominio en la página.
+HOST_USUARIO = {"jokerbet": {"www.jokerbet.es": "www.jokerbet.pe", "jokerbet.es": "www.jokerbet.pe"}}
+NOTAS_CASA = {"jokerbet": "La fuente lee las cuotas de jokerbet.es (España). En jokerbet.pe pueden diferir: confirma la cuota antes de apostar."}
+
 _TRACK = re.compile(r"^(btag|bt|affcode|aff\w*|utm_\w+|pid|bid|ref\w*|tag|partner|clickid|cid|wm|sub\d*|campaign\w*)$", re.I)
 _TRACK_FRAG = re.compile(r"[?&](?:a|aff\w*|btag|utm_\w+)=[^#&]*", re.I)
 
@@ -206,6 +211,10 @@ def enlace_evento(r):
             break
     if not url.startswith(("https://", "http://")):
         return ""
+    for viejo, nuevo in (HOST_USUARIO.get(str(r.get("bk")), {})).items():
+        if url.startswith("https://" + viejo + "/"):
+            url = "https://" + nuevo + url[len("https://" + viejo):]
+            break
     base, sep, frag = url.partition("#")
     frag = _TRACK_FRAG.sub("", frag).split("#")[0] if "?" in frag else frag
     util = [(k, v) for k, v in params if not _TRACK.match(str(k))]
@@ -435,7 +444,8 @@ class SureBet:
         casas = {r["b"] for r in regs}
         ult = self.datos.get("ultima") or {}
         return {"gen": ult.get("ms", 0), "prueba": self.modo_prueba, "pasadas": ult.get("pasadas", 0), "pasadas_config": ult.get("pasadas_config", 3),
-                "casas": {c: {"n": nombre_casa(c), "s": 1 if c in SHARPS else 0, "pe": 1 if c in PERU else 0} for c in sorted(casas)},
+                "casas": {c: {"n": nombre_casa(c), "s": 1 if c in SHARPS else 0, "pe": 1 if c in PERU else 0} | ({"nt": NOTAS_CASA[c]} if c in NOTAS_CASA else {})
+                  for c in sorted(casas)},
                 "deportes": {d: DEPORTES.get(d, d) for d in sorted({r["d"] for r in regs})}, "r": regs,
                 "ctx": self._ctx_web, "ctx_total": getattr(self, "_ctx_total", 0)}
 
