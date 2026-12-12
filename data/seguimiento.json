@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12T14:59:30Z",
+  "actualizado": "2026-12-12T16:12:53Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -271,7 +271,7 @@
       "mercado": "1X2: 1 – Gana Nice @ 2.35",
       "cuota_alerta": 2.35,
       "cuota_ultima": 2.35,
-      "actualizaciones": 74,
+      "actualizaciones": 75,
       "ev_pct": 5.12,
       "edge_pp": 2.18,
       "contextos": [
@@ -357,7 +357,7 @@
       "mercado": "1X2: 1 – Gana Crystal Palace @ 3.20",
       "cuota_alerta": 3.2,
       "cuota_ultima": 3.15,
-      "actualizaciones": 17,
+      "actualizaciones": 18,
       "ev_pct": 4.95,
       "edge_pp": 1.55,
       "contextos": [
