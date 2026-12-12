@@ -68,6 +68,11 @@ CSS_VB = r"""
 .otras{width:100%;font-size:.86rem}.otras td,.otras th{padding:3px 6px}
 .vg{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin:16px 0 4px;padding:0 2px}
 .vg h3{margin:0;font-size:1.02rem}.vg span{color:var(--mut);font-size:.84rem}
+.cxb{display:inline-block;font-size:.74rem;font-weight:700;border-radius:6px;padding:0 6px;margin-left:6px;border:1px solid var(--bd);cursor:help;white-space:nowrap}
+.cxF{background:var(--acbg);color:var(--ac);border-color:var(--ac)}.cxC{background:var(--badbg);color:var(--bad);border-color:var(--bad)}.cxN{color:var(--mut)}
+.mv{font-size:.76rem;font-weight:700;margin-left:6px;white-space:nowrap}.mv.up{color:var(--ac)}.mv.dn{color:var(--bad)}
+.cxd .frm{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:2px;font-weight:700}.cxd li{margin:5px 0}
+.cxd .w{color:var(--ac)}.cxd .l{color:var(--bad)}.cxd .e{color:var(--mut)}.cxd .nw a{color:inherit}
 .vb-mas{display:block;margin:14px auto}
 .vb-vacio{text-align:center;color:var(--mut);padding:36px 12px;border:1px dashed var(--bd);border-radius:14px;margin:12px 0}
 .vb-banca{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:14px 0}
@@ -94,7 +99,7 @@ function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 var ICON={Football:'⚽',Basketball:'🏀',Tennis:'🎾',Hockey:'🏒',Volleyball:'🏐',Handball:'🤾',TableTennis:'🏓',AmericanFootball:'🏈'};
-var DEF={casas:null,deps:null,vars:null,cat:'todos',ev:0,cmin:'',cmax:'',pmin:0,gmin:0,kmin:1,smin:0,vent:0,q:'',orden:'rec',vista:'lista'};
+var DEF={cx:'',tend:'',nobs:1,casas:null,deps:null,vars:null,cat:'todos',ev:0,cmin:'',cmax:'',pmin:0,gmin:0,kmin:1,smin:0,vent:0,q:'',orden:'rec',vista:'lista'};
 var PAGE=60, shown=PAGE, OPEN={}, NOW=Date.now();
 var PERU=Object.keys(CAS).filter(function(c){return CAS[c].pe;}), SHARPS=Object.keys(CAS).filter(function(c){return CAS[c].s;});
 
@@ -111,8 +116,8 @@ function guardar(){lsSet('scout.vb.estado',S);
 
 // ---------- cálculos por apuesta
 function efec(o,c){return 1+(o-1)*(1-(c||0));}
-R.forEach(function(r,i){r._i=i;r._ev=(r.q*efec(r.o,r.c)-1)*100;r._fair=1/r.q;r._g=r.s>=7?'A':(r.s>=5?'B':(r.s>=3?'C':'D'));
-  r._x=norm([r.h,r.a,r.t,r.m,(CAS[r.b]||{}).n||r.b,DEP[r.d]||r.d].join(' '));r._k=r.h+'|'+r.a+'|'+r.i+'|'+r.m;});
+R.forEach(function(r,i){r._i=i;r._c=(r.cx!=null&&r.cx>=0)?(D.ctx||[])[r.cx]:null;r._ev0=(r.q0*efec(r.o0,r.c)-1)*100;r._ev=(r.q*efec(r.o,r.c)-1)*100;r._fair=1/r.q;r._g=r.s>=7?'A':(r.s>=5?'B':(r.s>=3?'C':'D'));
+  r._mv=r._ev-r._ev0;r._x=norm([r.h,r.a,r.t,r.m,(CAS[r.b]||{}).n||r.b,DEP[r.d]||r.d].join(' '));r._k=r.h+'|'+r.a+'|'+r.i+'|'+r.m;});
 var POR={};R.forEach(function(r){(POR[r._k]=POR[r._k]||[]).push(r);});
 var GTXT={A:'Muy fiable: grupo de comparación grande, confirmada por las 3 referencias, mercado principal.',B:'Fiable: buena base de comparación.',C:'Fiabilidad media: pocos datos o mercado secundario.',D:'Poco fiable: grupo pequeño, mercado exótico o cuota muy alta.'};
 
@@ -124,11 +129,17 @@ function pasa(r,omit){
   if(S.cat==='principal'&&!r.p)return false; if(S.cat==='secundario'&&r.p)return false;
   if(r._ev<S.ev)return false;
   if(S.cmin!==''&&r.o<+S.cmin)return false; if(S.cmax!==''&&r.o>+S.cmax)return false;
-  if(r.q*100<S.pmin||r.g<S.gmin||r.k<S.kmin||r.s<S.smin)return false;
+  if(r.q*100<S.pmin||r.g<S.gmin||r.k<S.kmin||r.s<S.smin||r.n<S.nobs)return false;
+  if(S.cx){var v=r.cv||'-';
+    if(S.cx==='datos'&&'FCN'.indexOf(v)<0)return false; if(S.cx==='favor'&&v!=='F')return false;
+    if(S.cx==='nocontra'&&v==='C')return false; if(S.cx==='contra'&&v!=='C')return false;}
+  if(S.tend){var m=r.n>=2?r._mv:0;
+    if(S.tend==='sube'&&!(m>=0.5))return false; if(S.tend==='nobaja'&&m<=-0.5)return false; if(S.tend==='baja'&&!(m<=-0.5))return false;}
   if(S.vent&&(r.i-NOW)>S.vent*36e5)return false;
   if(S.q){var t=norm(S.q).split(/\s+/);for(var j=0;j<t.length;j++){if(t[j]&&r._x.indexOf(t[j])<0)return false;}}
   return true;}
-var ORD={rec:function(a,b){return (b.s-a.s)||(b._ev-a._ev);},ev:function(a,b){return b._ev-a._ev;},fecha:function(a,b){return a.i-b.i||b._ev-a._ev;},
+function cr(r){return r.cv==='F'?1:(r.cv==='C'?-1:0);}
+var ORD={rec:function(a,b){return (b.s-a.s)||(cr(b)-cr(a))||(b._ev-a._ev);},ctx:function(a,b){return (cr(b)-cr(a))||(b.s-a.s)||(b._ev-a._ev);},ev:function(a,b){return b._ev-a._ev;},fecha:function(a,b){return a.i-b.i||b._ev-a._ev;},
   cuota:function(a,b){return b.o-a.o;},prob:function(a,b){return b.q-a.q;},grupo:function(a,b){return b.g-a.g;},calidad:function(a,b){return (b.s-a.s)||(b.k-a.k);}};
 
 // ---------- formato
@@ -146,11 +157,17 @@ function stake(r,cuota){var o=efec(cuota||r.o,r.c),p=r.q,f=(p*o-1)/(o-1);if(!(f>
 function money(x){return BANCA.moneda+' '+x.toFixed(x>=100?0:2);}
 
 // ---------- vistas
+var CXT={F:['🌦 a favor','El contexto del partido respalda esta apuesta.'],C:['⚠ en contra','El contexto del partido contradice esta apuesta.'],N:['contexto neutro','El contexto no inclina la balanza.']};
+function chipsHTML(r){
+  var h='';
+  if(r.cv&&CXT[r.cv])h+='<span class="cxb cx'+r.cv+'" title="'+esc(CXT[r.cv][1]+' '+(r.cn||''))+'">'+CXT[r.cv][0]+'</span>';
+  if(r.n>=2&&Math.abs(r._mv)>=0.5)h+='<span class="mv '+(r._mv>0?'up':'dn')+'" title="EV al verla por primera vez: '+sg(r._ev0)+'%. Ahora: '+sg(r._ev)+'%.">'+(r._mv>0?'▲':'▼')+' '+sg(r._mv)+' pp</span>';
+  return h;}
 function rowHTML(r){
   var c=CAS[r.b]||{n:r.b},open=OPEN[r._i];
   return '<article class="vr'+(open?' open':'')+'" data-i="'+r._i+'">'
    +'<div class="vr-ev"><span class="ev '+evCls(r._ev)+'">'+sg(r._ev)+'%</span><br><span class="gr g'+r._g+'" title="'+esc(GTXT[r._g])+'">'+r._g+'</span></div>'
-   +'<div class="vr-main"><div class="vr-evt">'+esc(r.h)+' – '+esc(r.a)+'</div><div class="vr-sub">'+(ICON[r.d]||'')+' '+esc(r.t)+' · '+esc(fecha(r.i))+' · <span class="cd" data-i2="'+r.i+'">'+rel(r.i)+'</span></div></div>'
+   +'<div class="vr-main"><div class="vr-evt">'+esc(r.h)+' – '+esc(r.a)+'</div><div class="vr-sub">'+(ICON[r.d]||'')+' '+esc(r.t)+' · '+esc(fecha(r.i))+' · <span class="cd" data-i2="'+r.i+'">'+rel(r.i)+'</span>'+chipsHTML(r)+'</div></div>'
    +'<div class="vr-mkt">'+esc(r.m)+(r.p?'':' <span class="tag">secundario</span>')+'</div>'
    +'<div class="vr-casa"><span class="casa'+(c.pe?' pe':'')+'">'+esc(c.n)+'</span>'+(c.s?'<span class="sh" title="Casa de referencia (sharp): sus cuotas suelen ser las más precisas del mercado">★</span>':'')+'<br>'+dots(r.k)+'</div>'
    +'<div class="vr-num"><span class="odd">'+f2(r.o)+'</span><small>justa '+f2(r._fair)+' · '+f1(r.q*100)+'%</small></div>'
@@ -170,7 +187,20 @@ function detHTML(r){
    +'<div><h4>Qué tan fiable es</h4><ul><li>Calidad <b>'+r._g+'</b> ('+r.s+'/9). '+esc(GTXT[r._g])+'</li><li>Comparada con <b>'+r.g+'</b> cuotas de otras casas.</li>'
    +'<li>Confirmada por <b>'+r.k+' de '+(D.pasadas_config||3)+'</b> referencias distintas.</li><li>Vista por primera vez hace '+hace(r.f)+' (cuota '+f2(r.o0)+', prob. '+f1(r.q0*100)+'%); '+tend+'.</li>'
    +'<li>'+(r.p?'Mercado principal.':'Mercado secundario: límites de apuesta bajos y sin validación propia.')+'</li></ul></div>'
-   +'<div><h4>Misma apuesta en otras casas</h4>'+tab+'</div></div>';}
+   +'<div><h4>Misma apuesta en otras casas</h4>'+tab+'</div>'+ctxDet(r)+'</div>';}
+function formaHTML(f){if(!f||!f.r)return '<span class="e">sin datos</span>';return '<span class="frm">'+f.r.split('').map(function(x){return '<span class="'+(x==='G'?'w':(x==='P'?'l':'e'))+'">'+x+'</span>';}).join('')+'</span>';}
+function ctxDet(r){
+  var c=r._c;
+  if(!c)return '<div class="cxd"><h4>Contexto del partido</h4><p class="nota">'+esc(r.cn||'Sin datos de contexto: esta valuebet se juzga solo por cuotas.')+'</p></div>';
+  var fo=c.fo||{},cl=c.cl,li=[];
+  if(cl)li.push('Clima en '+esc(cl.ci||'la sede')+': '+(cl.t!=null?Math.round(cl.t)+' °C':'—')+(cl.hu!=null?', humedad '+Math.round(cl.hu)+'%':'')+(cl.ll!=null?', lluvia '+cl.ll+' mm':'')+'.');
+  else li.push('Clima: sin pronóstico para esta sede.');
+  li.push('Forma (G ganó, E empató, P perdió; más reciente primero):<br>'+esc(c.h)+' '+formaHTML(fo.local)+(fo.local&&fo.local.d!=null?' · descansó '+fo.local.d+' d':'')+'<br>'+esc(c.a)+' '+formaHTML(fo.visitante)+(fo.visitante&&fo.visitante.d!=null?' · descansó '+fo.visitante.d+' d':''));
+  var fx=(c.fx||[]).slice(0,4).map(function(x){return '<li><b>'+esc(x.n)+'</b> ('+esc(x.eq)+'): '+esc(x.x)+'</li>';}).join('');
+  var nw=(c.nw||[]).map(function(n){return '<li class="nw">'+esc(n.eq)+': '+(n.u?'<a href="'+esc(n.u)+'" target="_blank" rel="noopener">'+esc(n.t)+'</a>':esc(n.t))+'</li>';}).join('');
+  return '<div class="cxd"><h4>Contexto del partido <span class="cxb cx'+(r.cv||'N')+'">'+((CXT[r.cv]||CXT.N)[0])+'</span></h4><p>'+esc(r.cn||'')+'</p><ul>'+li.map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul>'
+   +(fx?'<h4 style="margin-top:10px">Factores activos</h4><ul>'+fx+'</ul>':'')+(nw?'<h4 style="margin-top:10px">Noticias leídas</h4><ul>'+nw+'</ul>':'')
+   +'<p class="nota">Datos del '+c.cp+'% de las fuentes. Aviso: el backtest no pudo demostrar que el contexto mejore las predicciones; úsalo para descartar apuestas dudosas.</p></div>';}
 
 function chip(g,id,label,cnt,on,extra){return '<button type="button" data-g="'+g+'" data-v="'+esc(id)+'" class="'+(on?'on':'')+(cnt===0?' off':'')+(extra||'')+'">'+esc(label)+(cnt!=null?' <i>'+cnt+'</i>':'')+'</button>';}
 function renderChips(){
@@ -193,7 +223,8 @@ function stats(L){
   var cas={},par={},a=0;L.forEach(function(r){cas[r.b]=1;par[r._k.split('|').slice(0,3).join('|')]=1;if(r._g==='A')a++;});
   function c(t,v,s,h){return '<div class="vb-stat'+(h?' hi':'')+'"><span>'+t+'</span><strong>'+v+'</strong>'+(s?'<small>'+s+'</small>':'')+'</div>';}
   $('#vb-hero').innerHTML=c('Valuebets',n,'de '+R.filter(function(r){return r.i>NOW;}).length+' vigentes')+c('Mejor EV',n?sg(mx)+'%':'—','teórico, según el consenso',true)
-   +c('EV medio',n?sg(av)+'%':'—','')+c('Partidos',Object.keys(par).length,Object.keys(cas).length+' casas')+c('Calidad A',a,'las más fiables',a>0);}
+   +c('EV medio',n?sg(av)+'%':'—','')+c('Partidos',Object.keys(par).length,Object.keys(cas).length+' casas')+c('Calidad A',a,'las más fiables',a>0)
+   +c('Contexto a favor',L.filter(function(r){return r.cv==='F';}).length,'de '+L.filter(function(r){return 'FCN'.indexOf(r.cv||'-')>-1;}).length+' con datos');}
 
 function render(){
   NOW=Date.now();var L=R.filter(function(r){return pasa(r);}).sort(ORD[S.orden]||ORD.rec);
@@ -219,7 +250,7 @@ function render(){
 function cambio(){shown=PAGE;guardar();render();}
 function reset(){var o=S.orden,v=S.vista;S=Object.assign({},DEF,{orden:o,vista:v});syncInputs();cambio();}
 function syncInputs(){$('#vb-q').value=S.q;$('#vb-ev').value=S.ev;$('#vb-evv').textContent=sg(+S.ev,1)+'%';$('#vb-pmin').value=S.pmin;$('#vb-pminv').textContent=S.pmin+'%';
-  $('#vb-cmin').value=S.cmin;$('#vb-cmax').value=S.cmax;$('#vb-gmin').value=S.gmin;$('#vb-kmin').value=S.kmin;$('#vb-smin').value=S.smin;$('#vb-vent').value=S.vent;}
+  $('#vb-cmin').value=S.cmin;$('#vb-cmax').value=S.cmax;$('#vb-gmin').value=S.gmin;$('#vb-kmin').value=S.kmin;$('#vb-smin').value=S.smin;$('#vb-vent').value=S.vent;$('#vb-cx').value=S.cx;$('#vb-tend').value=S.tend;$('#vb-nobs').value=S.nobs;}
 
 // ---------- eventos
 function alternar(key,id){
@@ -247,12 +278,13 @@ on('#vb-cmin','input',function(){S.cmin=this.value===''?'':+this.value;cambio();
 on('#vb-cmax','input',function(){S.cmax=this.value===''?'':+this.value;cambio();});
 on('#vb-gmin','change',function(){S.gmin=+this.value;cambio();});on('#vb-kmin','change',function(){S.kmin=+this.value;cambio();});
 on('#vb-smin','change',function(){S.smin=+this.value;cambio();});on('#vb-vent','change',function(){S.vent=+this.value;cambio();});
+on('#vb-cx','change',function(){S.cx=this.value;cambio();});on('#vb-tend','change',function(){S.tend=this.value;cambio();});on('#vb-nobs','change',function(){S.nobs=+this.value;cambio();});
 on('#vb-reset','click',reset);
 on('#vb-mas','click',function(){shown+=PAGE;render();});
 on('#vb-filtros-btn','click',function(){var p=$('#vb-fpanel'),a=!p.classList.contains('on');p.classList.toggle('on',a);lsSet('scout.vb.fabierto',a);});
 on('#vb-guardar','click',function(){if(!S.casas){alert('Primero elige tus casas (toca una o varias) y luego guarda.');return;}lsSet('scout.vb.miscasas',S.casas);this.textContent='✓ Guardadas';var b=this;setTimeout(function(){b.textContent='Guardar como mis casas';},1800);});
-on('#vb-csv','click',function(){var L=window._vbL||[];var rows=[['inicio_utc','deporte','torneo','local','visita','mercado','casa','cuota','prob_justa_pct','cuota_justa','ev_pct','cuotas_comparadas','referencias_confirman','calidad']];
-  L.forEach(function(r){rows.push([new Date(r.i).toISOString(),DEP[r.d]||r.d,r.t,r.h,r.a,r.m,(CAS[r.b]||{}).n||r.b,r.o,(r.q*100).toFixed(2),r._fair.toFixed(3),r._ev.toFixed(2),r.g,r.k,r._g]);});
+on('#vb-csv','click',function(){var L=window._vbL||[];var rows=[['inicio_utc','deporte','torneo','local','visita','mercado','casa','cuota','prob_justa_pct','cuota_justa','ev_pct','cuotas_comparadas','referencias_confirman','calidad','contexto','nota_contexto','cambio_ev_pp','lecturas']];
+  L.forEach(function(r){rows.push([new Date(r.i).toISOString(),DEP[r.d]||r.d,r.t,r.h,r.a,r.m,(CAS[r.b]||{}).n||r.b,r.o,(r.q*100).toFixed(2),r._fair.toFixed(3),r._ev.toFixed(2),r.g,r.k,r._g,({F:'a favor',C:'en contra',N:'neutro'})[r.cv]||'sin datos',r.cn||'',r._mv.toFixed(2),r.n]);});
   var csv=rows.map(function(a){return a.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\n');
   var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+csv],{type:'text/csv;charset=utf-8'}));a.download='valuebets.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},500);});
 on('#vb-link','click',function(){var b=this;try{navigator.clipboard.writeText(location.href).then(function(){b.textContent='✓ Enlace copiado';setTimeout(function(){b.textContent='Copiar enlace con mis filtros';},1800);});}catch(e){prompt('Copia este enlace:',location.href);}});
@@ -293,11 +325,12 @@ def panel_html(web):
 <li><b>EV</b> es la ventaja <i>teórica</i>: cuánto paga la casa por encima de la cuota "justa" que sale del consenso de otras casas. No es una garantía: el backtest propio muestra que el mercado es muy eficiente.</li>
 <li><b>Calidad A–D</b> mide la <i>fiabilidad de la señal</i>, no la rentabilidad: tamaño del grupo comparado, cuántas referencias independientes la confirman (●●●), mercado principal y cuota razonable.</li>
 <li><b>Peru / ★</b>: las casas de Perú van resaltadas y ★ marca las casas "sharp" (Pinnacle, Betfair…), cuyas cuotas son la mejor referencia del mercado.</li>
+<li><b>Contexto 🌦 / ⚠</b>: para partidos de fútbol de las ligas que analizamos, se cruza la apuesta con clima, forma reciente, descanso, motivación y noticias. «A favor» la respalda, «en contra» la contradice; en las demás no hay datos. <b>▲ ▼</b> muestra si la señal se fortalece o se debilita desde que se vio por primera vez.</li>
 <li>Toca una fila para ver el cálculo, apuesta sugerida y la misma apuesta en otras casas. <b>Confirma siempre la cuota real en tu casa</b>: cambia en segundos y los mercados secundarios tienen límites bajos.</li>
 <li>La pestaña <b>Fiabilidad</b> mide con datos reales (CLV) si estas señales baten al cierre del mercado. Mientras no lo demuestre, trátalas como información, no como dinero seguro.</li></ul></details>
 <div class="vb-fbar">
   <input type="search" id="vb-q" placeholder="Buscar equipo, liga, casa o mercado…" aria-label="Buscar">
-  <select id="vb-orden" aria-label="Ordenar"><option value="rec">Recomendado (calidad y EV)</option><option value="ev">Mayor EV</option><option value="fecha">Más próximos</option><option value="cuota">Mayor cuota</option><option value="prob">Mayor probabilidad</option><option value="grupo">Más cuotas comparadas</option><option value="calidad">Mayor calidad</option></select>
+  <select id="vb-orden" aria-label="Ordenar"><option value="rec">Recomendado (calidad y EV)</option><option value="ev">Mayor EV</option><option value="fecha">Más próximos</option><option value="cuota">Mayor cuota</option><option value="prob">Mayor probabilidad</option><option value="grupo">Más cuotas comparadas</option><option value="calidad">Mayor calidad</option><option value="ctx">Contexto a favor primero</option></select>
   <button class="bt" type="button" id="vb-filtros-btn">⚙ Filtros <span class="nb" id="vb-nf" style="display:none"></span></button>
   <button class="bt" type="button" id="vb-reset">Restablecer</button>
 </div>
@@ -315,6 +348,9 @@ def panel_html(web):
     <div><label for="vb-smin">Calidad mínima</label><select id="vb-smin"><option value="0">Cualquiera (A–D)</option><option value="3">C o mejor</option><option value="5">B o mejor</option><option value="7">Solo A</option></select></div>
     <div><label for="vb-kmin">Referencias que la confirman</label><select id="vb-kmin"><option value="1">Cualquiera</option><option value="2">2 o más</option><option value="3">Las 3</option></select></div>
     <div><label for="vb-gmin">Cuotas comparadas</label><select id="vb-gmin"><option value="0">Cualquiera</option><option value="20">20 o más</option><option value="50">50 o más</option><option value="100">100 o más</option></select></div>
+    <div><label for="vb-cx">Contexto del partido</label><select id="vb-cx"><option value="">Cualquiera</option><option value="datos">Solo con datos de contexto</option><option value="favor">A favor</option><option value="nocontra">A favor o neutro (descarta en contra)</option><option value="contra">En contra</option></select></div>
+    <div><label for="vb-tend">Movimiento desde que se vio</label><select id="vb-tend"><option value="">Cualquiera</option><option value="sube">Señal fortaleciéndose</option><option value="nobaja">No se debilita</option><option value="baja">Debilitándose</option></select></div>
+    <div><label for="vb-nobs">Lecturas mínimas (persistencia)</label><select id="vb-nobs"><option value="1">Cualquiera</option><option value="2">2 o más</option><option value="3">3 o más</option><option value="6">6 o más</option></select></div>
     <div><label for="vb-vent">Empieza en</label><select id="vb-vent"><option value="0">Cualquier momento</option><option value="3">Próximas 3 h</option><option value="12">Próximas 12 h</option><option value="24">Próximas 24 h</option><option value="72">Próximos 3 días</option></select></div>
   </div>
 </div>

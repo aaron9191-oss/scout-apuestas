@@ -297,6 +297,8 @@ def _surebet_html(st, vig=None):
         if r.get("n"):
             sub += (f"<tr><td>{E(nombre)}</td><td class='n'>{r['n']}</td><td class='n'>{_num(r['clv_medio_pct'],2,True)}%</td>"
                     f"<td class='n'>{_num(r['ic95_pct'][0],1,True)}% a {_num(r['ic95_pct'][1],1,True)}%</td></tr>")
+    ctxt = "".join(f"<tr><td>{E(c)}</td><td class='n'>{r['n']}</td><td class='n'>{_num(r['clv_medio_pct'],2,True)}%</td>"
+                   f"<td class='n'>{_num(r['ic95_pct'][0],1,True)}% a {_num(r['ic95_pct'][1],1,True)}%</td></tr>" for c, r in st.get("por_contexto", {}).items())
     casas = "".join(f"<tr><td>{E(c)}</td><td class='n'>{r['n']}</td><td class='n'>{_num(r['clv_medio_pct'],2,True)}%</td>"
                     f"<td class='n'>{_num(r['ic95_pct'][0],1,True)}% a {_num(r['ic95_pct'][1],1,True)}%</td></tr>" for c, r in st.get("por_casa", {}).items())
     ts = datetime.fromtimestamp(ult["ms"] / 1000, timezone.utc).strftime("%d/%m/%Y %H:%M UTC") if ult.get("ms") else "—"
@@ -308,6 +310,7 @@ def _surebet_html(st, vig=None):
 <tr><td>Ya cerradas / con cierre fiable</td><td class="n">{_miles(st.get('cerradas',0))} / {_miles(st.get('con_cierre_fiable',0))}</td></tr>
 {clv}</tbody></table></div>
 {('<h3>Por tipo de señal</h3><div class="sc"><table><thead><tr><th>Tipo</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+sub+'</tbody></table></div>') if sub else ''}
+{('<h3>¿Sirve el contexto? (clima, forma, descanso, motivación)</h3><div class="sc"><table><thead><tr><th>Veredicto de contexto</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+ctxt+'</tbody></table></div><p class="nota">Si «a favor» no supera de forma sostenida a «en contra», el contexto no aporta y la página lo mostrará aquí con datos, no con opiniones.</p>') if ctxt else ''}
 {('<h3>Por casa de apuestas</h3><div class="sc"><table><thead><tr><th>Casa</th><th class="n">Cierres</th><th class="n">CLV medio</th><th class="n">IC 95 %</th></tr></thead><tbody>'+casas+'</tbody></table></div>') if casas else ''}
 <p class="nota"><b>Cómo se mide:</b> CLV = cuota a la que apareció la valuebet × probabilidad justa vista por última vez antes del partido − 1. Si es positivo de forma sostenida y significativa,
 la señal tiene valor real (el mercado se movió hacia ella); si es cero o negativo, el "valor" era ruido. Se necesitan al menos {st.get('muestra_minima',100)} cierres fiables antes de concluir.
@@ -484,6 +487,8 @@ METODOLOGIA = """
 <li><b>De dónde salen.</b> De la API oficial de SureBet.com. Una valuebet es una cuota de una casa mayor que la "justa", que se calcula con las cuotas de otras casas (sin su margen). SureBet no publica el algoritmo exacto: tómalo como una señal, no como un hecho.</li>
 <li><b>Tres referencias.</b> Cada lectura se hace con tres grupos de casas distintos (Perú + sharps; las grandes; 40 casas). Si la misma apuesta sale en 2 o 3, está confirmada por referencias distintas (●●●).</li>
 <li><b>Calidad A–D (0–9 puntos).</b> Mide la fiabilidad de la señal, no su rentabilidad: tamaño del grupo comparado (≥100: 3 pts, ≥50: 2, ≥20: 1), confirmación (3 referencias: 2 pts, 2: 1), mercado principal (+2), cuota ≤ 6 (+1) y probabilidad ≥ 15 % (+1). A ≥ 7, B 5–6, C 3–4, D &lt; 3.</li>
+<li><b>Contexto.</b> Para fútbol de las ligas analizadas se cruza cada valuebet con el motor de contexto: en resultados (1X2, doble oportunidad, hándicap) se suma el Context Score de los resultados que cubre la apuesta (≥ +5 puntos: a favor; ≤ −5: en contra); en totales de goles se compara el ritmo esperado por la forma reciente (goles a favor y en contra de los últimos 6 partidos, con ajuste por lluvia) con la línea. Los demás mercados y deportes quedan «sin datos». Es una ayuda para descartar, no una garantía: el backtest no halló señales significativas, y la pestaña Fiabilidad mide el resultado real de cada veredicto.</li>
+<li><b>Movimiento.</b> ▲/▼ compara el EV de ahora con el de la primera lectura. Una señal que se debilita suele ser un error de cuota ya corregido; una que se mantiene en varias lecturas es más creíble.</li>
 <li><b>Comisión.</b> En exchanges (Betfair) el EV se calcula con la cuota neta de comisión. Las apuestas "lay" (en contra) no se muestran.</li>
 <li><b>Apuesta sugerida.</b> Kelly fraccionado (1/8, 1/4 o 1/2) con tope del 3 % de tu banca; el EV teórico es pequeño y muy incierto, así que la sugerencia es deliberadamente prudente.</li>
 <li><b>Honestidad.</b> El backtest propio (19 055 partidos) muestra que el mercado de Pinnacle es muy eficiente. Por eso la pestaña Fiabilidad mide el CLV real de estas señales antes de darles crédito.</li>

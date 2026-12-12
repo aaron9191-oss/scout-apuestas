@@ -29,6 +29,8 @@ from datetime import datetime
 
 import requests
 
+from contexto_valuebets import veredicto
+
 from config import BASE_DIR
 from storage_and_logger import cargar_json
 
@@ -189,6 +191,7 @@ class SureBet:
         self.token = os.environ.get(self.c["token_env"], "").strip() or TOKEN_PRUEBA
         self.modo_prueba = self.token == TOKEN_PRUEBA
         self.datos = cargar_json(RUTA, None) or {"version": 2, "apuestas": {}, "ultima": {}}
+        self._ctx_lista, self._ctx_web, self._ctx_total = [], [], 0
         self.s = requests.Session()
         self.s.headers.update({"Authorization": f"Bearer {self.token}", "User-Agent": UA, "Accept": "application/json"})
 
@@ -282,6 +285,9 @@ class SureBet:
                 if e["deporte"] == "AmericanFootball":
                     e["mercado"], e["variedad"] = e["mercado"].replace("Goles", "Puntos"), e["variedad"].replace("Goles", "Puntos")
                 nuevas += 1
+            tp = r.get("type") or {}
+            e.update({"tc": tp.get("type"), "cd": tp.get("condition"), "bs": tp.get("base"), "pe": tp.get("period"), "gm": tp.get("game"),
+                      "vr": tp.get("variety")})
             e.update({"ult_ms": ahora, "cuota_ult": odds, "prob_ult": p, "grupo": int(r.get("similar_size") or 0),
                       "consenso": len(pasadas), "pasadas": sorted(pasadas)})
             e["n_obs"] += 1
@@ -332,6 +338,11 @@ class SureBet:
               "confirmadas": resumen([e for e in fiables if e.get("consenso", 1) >= 2]),
               "por_casa": {}, "muestra_minima": MUESTRA_MINIMA, "ultima": self.datos.get("ultima", {}),
               "modo_prueba": self.modo_prueba}
+        st["por_contexto"] = {}
+        for cod, nom in (("F", "Contexto a favor"), ("N", "Contexto neutro"), ("C", "Contexto en contra"), ("-", "Sin datos de contexto")):
+            r = resumen([e for e in fiables if (e.get("cv") or "-") == cod])
+            if r["n"]:
+                st["por_contexto"][nom] = r
         for c in sorted({e["casa"] for e in fiables}):
             r = resumen([e for e in fiables if e["casa"] == c])
             if r["n"] >= 5:
@@ -364,14 +375,47 @@ class SureBet:
             regs.append({"i": e["inicio_ms"], "d": e.get("deporte") or "", "t": e["torneo"], "h": e["local"], "a": e["visita"], "b": e["casa"],
                          "m": e["mercado"], "v": e.get("variedad", ""), "p": 1 if e["principal"] else 0, "o": e["cuota_ult"],
                          "q": round(e["prob_ult"], 4), "c": round(e.get("com") or 0, 4), "g": e["grupo"], "k": e.get("consenso", 1),
-                         "s": puntos_calidad(e), "n": e["n_obs"], "f": e["visto_ms"], "o0": e["cuota_alerta"], "q0": round(e["prob_alerta"], 4)})
+                         "s": puntos_calidad(e), "n": e["n_obs"], "f": e["visto_ms"], "o0": e["cuota_alerta"], "q0": round(e["prob_alerta"], 4), "u": e.get("ult_ms", 0)}
+                    | ({"cv": e["cv"], "cm": e.get("cm", 0), "cn": e.get("cn", ""), "cx": e["cx"]} if e.get("cv") else {}))
         regs.sort(key=lambda r: -(r["s"] * 10 + (r["q"] * efectiva(r["o"], r["c"]) - 1) * 100))
         regs = regs[: int(self.c["max_web"])]
+        # solo viajan los contextos que alguna valuebet usa; se reindexan
+        usados = sorted({r["cx"] for r in regs if r.get("cx") is not None and r["cx"] >= 0})
+        mapa = {old: i for i, old in enumerate(usados)}
+        self._ctx_web = [self._ctx_lista[i] for i in usados]
+        for r in regs:
+            if r.get("cx") is not None and r["cx"] >= 0:
+                r["cx"] = mapa[r["cx"]]
         casas = {r["b"] for r in regs}
         ult = self.datos.get("ultima") or {}
         return {"gen": ult.get("ms", 0), "prueba": self.modo_prueba, "pasadas": ult.get("pasadas", 0), "pasadas_config": ult.get("pasadas_config", 3),
                 "casas": {c: {"n": nombre_casa(c), "s": 1 if c in SHARPS else 0, "pe": 1 if c in PERU else 0} for c in sorted(casas)},
-                "deportes": {d: DEPORTES.get(d, d) for d in sorted({r["d"] for r in regs})}, "r": regs}
+                "deportes": {d: DEPORTES.get(d, d) for d in sorted({r["d"] for r in regs})}, "r": regs,
+                "ctx": self._ctx_web, "ctx_total": getattr(self, "_ctx_total", 0)}
+
+    # ------------------------------------------------------------------ contexto del partido
+    def aplicar_contexto(self, ctxs):
+        """Compara cada valuebet de fútbol vigente con el contexto del partido (si existe) y guarda el veredicto F/C/N/-."""
+        self._ctx_lista = list(ctxs or [])
+        self._ctx_total = len(self._ctx_lista)
+        ind = [(_toks(c["h"]), _toks(c["a"]), c.get("ko"), i) for i, c in enumerate(self._ctx_lista)]
+        n = 0
+        for e in self.vigentes(maximo=100000):
+            if e.get("deporte") != "Football":
+                continue
+            tl, tv = _toks(e["local"]), _toks(e["visita"])
+            hit = None
+            for a, b, ko, i in ind:
+                if _sim(tl, a) >= 0.5 and _sim(tv, b) >= 0.5 and (ko is None or abs(e["inicio_ms"] - ko) <= 4 * 3600000):
+                    hit = i
+                    break
+            if hit is None:
+                e["cv"], e["cm"], e["cn"], e["cx"] = "-", 0, "Sin datos de contexto de este partido (liga fuera de las que se analizan).", -1
+            else:
+                cod, mag, nota = veredicto(e, self._ctx_lista[hit])
+                e["cv"], e["cm"], e["cn"], e["cx"] = cod, mag, nota, hit
+                n += 1
+        return n
 
     def guardar(self):
         os.makedirs(os.path.dirname(RUTA), exist_ok=True)
@@ -418,7 +462,7 @@ def _sim(a, b):
     return inter / min(len(a), len(b)) if inter else 0.0
 
 
-def actualizar(cfg, log, fichas=()):
+def actualizar(cfg, log, fichas=(), ctx_partidos=()):
     """Punto de entrada: descarga, registra, enlaza y guarda. Devuelve (estadisticas, datos_web) o (None, None)."""
     sb = SureBet(cfg, log)
     if not sb.activo:
@@ -430,7 +474,10 @@ def actualizar(cfg, log, fichas=()):
     else:
         log.warning("SureBet: sin datos en esta corrida (se muestran las últimas lecturas guardadas)")
     enlazadas = sb.enlazar(list(fichas)) if fichas else 0
+    con_ctx = sb.aplicar_contexto(ctx_partidos)
+    log.info("SureBet: %d valuebets de fútbol con contexto (de %d partidos analizados)", con_ctx, len(ctx_partidos or []))
     sb.guardar()
     st = sb.estadisticas()
     st["enlazadas"] = enlazadas
+    st["con_contexto"] = con_ctx
     return st, sb.para_web()

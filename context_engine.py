@@ -153,7 +153,11 @@ class ContextEngine:
         acts = self._aplicar_manuales(m, loc, vis, kick, acts)
         scores = {r: round(sum(a["deltas"].get(r, 0.0) for a in acts), 2) for r in RESULTADOS}
         completitud, detalle = self._completitud(m, ctx, st_l, st_v)
-        return {"activaciones": acts, "scores": scores, "completitud": completitud, "detalle_datos": detalle}
+        def _forma(st):
+            return {"n": st["n"], "r": "".join(st["res"][:5]), "d": round(st["dias"], 1) if st.get("dias") is not None else None,
+                    "gf": round(st["gf6"], 2), "gc": round(st["gc6"], 2)}
+        return {"activaciones": acts, "scores": scores, "completitud": completitud, "detalle_datos": detalle,
+                "forma": {"local": _forma(st_l), "visitante": _forma(st_v)}}
 
     # ============================================================ utilidades
     def _ejecutar(self, regla, e, acts):

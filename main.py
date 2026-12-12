@@ -34,6 +34,7 @@ from sitio_web import generar_sitio
 from storage_and_logger import HistoryStore, exportar_reporte, get_logger, nivel_consola
 from simulador import Simulador
 from surebet_api import actualizar as actualizar_surebet
+from contexto_valuebets import resumen_partido
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
 try:
@@ -226,9 +227,14 @@ def ejecutar_ciclo(cfg, args, log, store):
     simulador = Simulador(cfg, get_logger("simulador"))
     descartes_sim = 0
     fichas, sin_cuotas, descartes, cuotas_actuales, cercanos = [], 0, {}, {}, []
+    ctx_partidos = []
     for m in partidos:
         try:
             evaluacion = motor.evaluar(m)
+            try:
+                ctx_partidos.append(resumen_partido(m, evaluacion, evaluacion.get("forma")))
+            except Exception:  # noqa: BLE001
+                log.exception("No se pudo resumir el contexto de %s", m.get("id"))
             valor = calcular_valor(m, evaluacion, cfg)
             if valor is None:
                 sin_cuotas += 1
@@ -275,7 +281,7 @@ def ejecutar_ciclo(cfg, args, log, store):
     sb_stats, sb_web = None, None
     if modo == "en_vivo":
         try:
-            sb_stats, sb_web = actualizar_surebet(cfg, get_logger("surebet"), fichas)
+            sb_stats, sb_web = actualizar_surebet(cfg, get_logger("surebet"), fichas, ctx_partidos)
         except Exception:  # noqa: BLE001
             log.exception("Fallo en la conexión con SureBet; se continúa sin ella")
 
