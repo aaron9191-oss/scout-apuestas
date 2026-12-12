@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12T21:09:33Z",
+  "actualizado": "2026-12-12T22:17:41Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -298,10 +298,10 @@
       ],
       "registrado_en": "2026-12-07T15:10:52Z",
       "vigente": false,
-      "estado": "pendiente",
-      "marcador": null,
-      "ganancia_u": null,
-      "resuelta_en": null
+      "estado": "perdida",
+      "marcador": "1-2",
+      "ganancia_u": -1.0,
+      "resuelta_en": "2026-12-12T22:17:41Z"
     },
     "espn:esp.1:401882767|local": {
       "alerta_id": "espn:esp.1:401882767|local",
@@ -357,7 +357,7 @@
       "mercado": "1X2: 1 – Gana Crystal Palace @ 3.20",
       "cuota_alerta": 3.2,
       "cuota_ultima": 3.15,
-      "actualizaciones": 23,
+      "actualizaciones": 24,
       "ev_pct": 4.95,
       "edge_pp": 1.55,
       "contextos": [
