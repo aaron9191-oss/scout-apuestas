@@ -1,0 +1,1369 @@
+{
+  "generado": "2026-12-13",
+  "partidos": 19061,
+  "ligas": [
+    "Premier League",
+    "Championship",
+    "LaLiga",
+    "Bundesliga",
+    "Serie A",
+    "Ligue 1",
+    "Eredivisie",
+    "Primeira Liga"
+  ],
+  "temporadas": "1920-2526",
+  "temporadas_prueba": "2425-2526",
+  "senales": [
+    {
+      "codigo": "momento_alto",
+      "categoria": "Momento",
+      "nombre": "Venir en racha (forma ponderada alta)",
+      "hipotesis": "El equipo viene ganando: confianza, ritmo, afición a favor.",
+      "n": 7340,
+      "n_prueba": 1705,
+      "resultados": {
+        "gana": {
+          "real_pct": 52.41,
+          "mercado_pct": 52.62,
+          "dif_pp": -0.21,
+          "z": -0.39,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.21,
+          "z_prueba": -0.2,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 23.12,
+          "mercado_pct": 22.28,
+          "dif_pp": 0.84,
+          "z": 1.74,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.45,
+          "z_prueba": 1.43,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 24.47,
+          "mercado_pct": 25.1,
+          "dif_pp": -0.63,
+          "z": -1.37,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.24,
+          "z_prueba": -1.33,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -0.56,
+        "ic95": [
+          -3.37,
+          2.24
+        ],
+        "n": 7340
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 1.74
+      }
+    },
+    {
+      "codigo": "momento_bajo",
+      "categoria": "Momento",
+      "nombre": "Venir en mala racha (forma ponderada baja)",
+      "hipotesis": "Dudas, críticas, presión de la hinchada.",
+      "n": 7354,
+      "n_prueba": 1746,
+      "resultados": {
+        "gana": {
+          "real_pct": 28.31,
+          "mercado_pct": 28.35,
+          "dif_pp": -0.04,
+          "z": -0.08,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.97,
+          "z_prueba": -0.96,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.93,
+          "mercado_pct": 25.14,
+          "dif_pp": 0.8,
+          "z": 1.57,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.9,
+          "z_prueba": 1.8,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 45.76,
+          "mercado_pct": 46.52,
+          "dif_pp": -0.76,
+          "z": -1.39,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.93,
+          "z_prueba": -0.83,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -3.0,
+        "ic95": [
+          -7.33,
+          1.33
+        ],
+        "n": 7354
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 1.57
+      }
+    },
+    {
+      "codigo": "suerte_alta",
+      "categoria": "Sesgo de recencia",
+      "nombre": "Rindió por encima de lo esperado (suerte acumulada)",
+      "hipotesis": "Ganó más de lo que el mercado esperaba: ¿el mercado lo sobrevalora ahora?",
+      "n": 7339,
+      "n_prueba": 1693,
+      "resultados": {
+        "gana": {
+          "real_pct": 39.86,
+          "mercado_pct": 40.59,
+          "dif_pp": -0.73,
+          "z": -1.4,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.17,
+          "z_prueba": -1.1,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.59,
+          "mercado_pct": 24.67,
+          "dif_pp": 0.91,
+          "z": 1.81,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.92,
+          "z_prueba": 0.87,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 34.56,
+          "mercado_pct": 34.74,
+          "dif_pp": -0.18,
+          "z": -0.36,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.25,
+          "z_prueba": 0.24,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -3.94,
+        "ic95": [
+          -7.41,
+          -0.47
+        ],
+        "n": 7339
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 1.81
+      }
+    },
+    {
+      "codigo": "suerte_baja",
+      "categoria": "Sesgo de recencia",
+      "nombre": "Rindió por debajo de lo esperado (mala suerte acumulada)",
+      "hipotesis": "Perdió más de lo esperado: ¿el mercado lo castiga de más (regresión a la media)?",
+      "n": 7339,
+      "n_prueba": 1697,
+      "resultados": {
+        "gana": {
+          "real_pct": 35.71,
+          "mercado_pct": 35.43,
+          "dif_pp": 0.28,
+          "z": 0.54,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.15,
+          "z_prueba": -1.1,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 24.99,
+          "mercado_pct": 24.75,
+          "dif_pp": 0.24,
+          "z": 0.47,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 2.18,
+          "z_prueba": 2.05,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 39.3,
+          "mercado_pct": 39.82,
+          "dif_pp": -0.52,
+          "z": -0.99,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.03,
+          "z_prueba": -0.95,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -0.61,
+        "ic95": [
+          -4.52,
+          3.31
+        ],
+        "n": 7339
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "pierde",
+        "z": -0.99
+      }
+    },
+    {
+      "codigo": "shock_positivo",
+      "categoria": "Impacto emocional",
+      "nombre": "Sorpresa enorme a favor en el último partido",
+      "hipotesis": "Ganó siendo claro underdog: euforia o relajación.",
+      "n": 5373,
+      "n_prueba": 1248,
+      "resultados": {
+        "gana": {
+          "real_pct": 32.98,
+          "mercado_pct": 34.52,
+          "dif_pp": -1.54,
+          "z": -2.57,
+          "p_ajustado": 0.4856,
+          "dif_prueba_pp": -0.57,
+          "z_prueba": -0.46,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 26.37,
+          "mercado_pct": 25.4,
+          "dif_pp": 0.98,
+          "z": 1.63,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.86,
+          "z_prueba": -0.71,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 40.65,
+          "mercado_pct": 40.08,
+          "dif_pp": 0.57,
+          "z": 0.91,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.42,
+          "z_prueba": 1.11,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -7.21,
+        "ic95": [
+          -11.63,
+          -2.78
+        ],
+        "n": 5373
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "gana",
+        "z": -2.57
+      }
+    },
+    {
+      "codigo": "shock_negativo",
+      "categoria": "Impacto emocional",
+      "nombre": "Sorpresa enorme en contra en el último partido",
+      "hipotesis": "Perdió siendo claro favorito: golpe anímico o reacción de orgullo.",
+      "n": 2926,
+      "n_prueba": 664,
+      "resultados": {
+        "gana": {
+          "real_pct": 42.79,
+          "mercado_pct": 41.24,
+          "dif_pp": 1.55,
+          "z": 1.86,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.32,
+          "z_prueba": -0.19,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 24.78,
+          "mercado_pct": 24.03,
+          "dif_pp": 0.74,
+          "z": 0.94,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 3.93,
+          "z_prueba": 2.27,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 32.43,
+          "mercado_pct": 34.72,
+          "dif_pp": -2.29,
+          "z": -2.9,
+          "p_ajustado": 0.1814,
+          "dif_prueba_pp": -3.6,
+          "z_prueba": -2.14,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": 2.07,
+        "ic95": [
+          -3.32,
+          7.46
+        ],
+        "n": 2926
+      },
+      "confirmada": false,
+      "en_observacion": true,
+      "resultados_observados": [
+        "pierde"
+      ],
+      "veredicto": "en_observacion",
+      "mayor_desvio": {
+        "resultado": "pierde",
+        "z": -2.9
+      }
+    },
+    {
+      "codigo": "goleada_favor",
+      "categoria": "Impacto emocional",
+      "nombre": "Venía de ganar por 3+ goles",
+      "hipotesis": "Euforia; ¿se relaja o sube la confianza?",
+      "n": 2934,
+      "n_prueba": 667,
+      "resultados": {
+        "gana": {
+          "real_pct": 47.58,
+          "mercado_pct": 48.12,
+          "dif_pp": -0.54,
+          "z": -0.66,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.25,
+          "z_prueba": -0.72,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 22.97,
+          "mercado_pct": 22.45,
+          "dif_pp": 0.53,
+          "z": 0.68,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.81,
+          "z_prueba": 0.5,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 29.45,
+          "mercado_pct": 29.43,
+          "dif_pp": 0.02,
+          "z": 0.02,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.44,
+          "z_prueba": 0.27,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -3.39,
+        "ic95": [
+          -8.25,
+          1.47
+        ],
+        "n": 2934
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 0.68
+      }
+    },
+    {
+      "codigo": "goleada_contra",
+      "categoria": "Impacto emocional",
+      "nombre": "Venía de perder por 3+ goles",
+      "hipotesis": "Vestuario golpeado o reacción de orgullo.",
+      "n": 2876,
+      "n_prueba": 656,
+      "resultados": {
+        "gana": {
+          "real_pct": 31.36,
+          "mercado_pct": 32.73,
+          "dif_pp": -1.37,
+          "z": -1.7,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.18,
+          "z_prueba": 0.7,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 27.05,
+          "mercado_pct": 25.14,
+          "dif_pp": 1.91,
+          "z": 2.33,
+          "p_ajustado": 0.9512,
+          "dif_prueba_pp": -0.32,
+          "z_prueba": -0.19,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 41.59,
+          "mercado_pct": 42.13,
+          "dif_pp": -0.55,
+          "z": -0.64,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.86,
+          "z_prueba": -0.48,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -7.44,
+        "ic95": [
+          -13.8,
+          -1.09
+        ],
+        "n": 2876
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 2.33
+      }
+    },
+    {
+      "codigo": "roja_previa",
+      "categoria": "Impacto emocional",
+      "nombre": "Expulsión propia en el partido anterior",
+      "hipotesis": "Sanciones, dudas tácticas, tensión.",
+      "n": 3222,
+      "n_prueba": 736,
+      "resultados": {
+        "gana": {
+          "real_pct": 35.79,
+          "mercado_pct": 36.41,
+          "dif_pp": -0.63,
+          "z": -0.81,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.84,
+          "z_prueba": 0.51,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.76,
+          "mercado_pct": 24.78,
+          "dif_pp": 0.98,
+          "z": 1.28,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.91,
+          "z_prueba": 1.18,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 38.45,
+          "mercado_pct": 38.81,
+          "dif_pp": -0.35,
+          "z": -0.45,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -2.75,
+          "z_prueba": -1.69,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -3.1,
+        "ic95": [
+          -8.97,
+          2.76
+        ],
+        "n": 3222
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 1.28
+      }
+    },
+    {
+      "codigo": "invicto_largo",
+      "categoria": "Momento",
+      "nombre": "8+ partidos sin perder",
+      "hipotesis": "Racha larga: ¿presión por no romperla o inercia?",
+      "n": 2271,
+      "n_prueba": 581,
+      "resultados": {
+        "gana": {
+          "real_pct": 58.17,
+          "mercado_pct": 57.7,
+          "dif_pp": 0.47,
+          "z": 0.51,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.52,
+          "z_prueba": -0.28,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 22.68,
+          "mercado_pct": 21.05,
+          "dif_pp": 1.63,
+          "z": 1.89,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 3.08,
+          "z_prueba": 1.78,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 19.15,
+          "mercado_pct": 21.26,
+          "dif_pp": -2.1,
+          "z": -2.77,
+          "p_ajustado": 0.2695,
+          "dif_prueba_pp": -2.57,
+          "z_prueba": -1.79,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -1.45,
+        "ic95": [
+          -5.53,
+          2.63
+        ],
+        "n": 2271
+      },
+      "confirmada": false,
+      "en_observacion": true,
+      "resultados_observados": [
+        "pierde"
+      ],
+      "veredicto": "en_observacion",
+      "mayor_desvio": {
+        "resultado": "pierde",
+        "z": -2.77
+      }
+    },
+    {
+      "codigo": "derrotas_3",
+      "categoria": "Momento",
+      "nombre": "3+ derrotas seguidas",
+      "hipotesis": "Crisis: ¿rebote por presión o hundimiento?",
+      "n": 2362,
+      "n_prueba": 547,
+      "resultados": {
+        "gana": {
+          "real_pct": 27.77,
+          "mercado_pct": 28.61,
+          "dif_pp": -0.84,
+          "z": -0.96,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -2.79,
+          "z_prueba": -1.57,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.57,
+          "mercado_pct": 25.01,
+          "dif_pp": 0.56,
+          "z": 0.63,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.79,
+          "z_prueba": 0.95,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 46.66,
+          "mercado_pct": 46.38,
+          "dif_pp": 0.28,
+          "z": 0.29,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.0,
+          "z_prueba": 0.49,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -6.93,
+        "ic95": [
+          -14.27,
+          0.4
+        ],
+        "n": 2362
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "gana",
+        "z": -0.96
+      }
+    },
+    {
+      "codigo": "poco_descanso",
+      "categoria": "Fatiga",
+      "nombre": "3 días o menos de descanso",
+      "hipotesis": "Piernas cargadas / rotaciones.",
+      "n": 4710,
+      "n_prueba": 843,
+      "resultados": {
+        "gana": {
+          "real_pct": 38.81,
+          "mercado_pct": 38.1,
+          "dif_pp": 0.71,
+          "z": 1.07,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.18,
+          "z_prueba": -0.11,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 26.33,
+          "mercado_pct": 25.25,
+          "dif_pp": 1.08,
+          "z": 1.69,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 4.36,
+          "z_prueba": 2.76,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 34.86,
+          "mercado_pct": 36.65,
+          "dif_pp": -1.79,
+          "z": -2.76,
+          "p_ajustado": 0.2747,
+          "dif_prueba_pp": -4.19,
+          "z_prueba": -2.75,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": 1.63,
+        "ic95": [
+          -2.89,
+          6.15
+        ],
+        "n": 4710
+      },
+      "confirmada": false,
+      "en_observacion": true,
+      "resultados_observados": [
+        "pierde"
+      ],
+      "veredicto": "en_observacion",
+      "mayor_desvio": {
+        "resultado": "pierde",
+        "z": -2.76
+      }
+    },
+    {
+      "codigo": "paron_largo",
+      "categoria": "Fatiga",
+      "nombre": "10+ días sin jugar",
+      "hipotesis": "Falta de ritmo o frescura.",
+      "n": 6622,
+      "n_prueba": 1788,
+      "resultados": {
+        "gana": {
+          "real_pct": 37.6,
+          "mercado_pct": 38.22,
+          "dif_pp": -0.61,
+          "z": -1.13,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.17,
+          "z_prueba": -0.17,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.52,
+          "mercado_pct": 24.58,
+          "dif_pp": 0.94,
+          "z": 1.77,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.11,
+          "z_prueba": 0.11,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 36.88,
+          "mercado_pct": 37.2,
+          "dif_pp": -0.32,
+          "z": -0.6,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.06,
+          "z_prueba": 0.06,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -5.35,
+        "ic95": [
+          -9.04,
+          -1.65
+        ],
+        "n": 6622
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 1.77
+      }
+    },
+    {
+      "codigo": "presion_descenso",
+      "categoria": "Presión",
+      "nombre": "En zona de descenso (60%+ de temporada jugada)",
+      "hipotesis": "Miedo a caer: urgencia máxima, tensión.",
+      "n": 2875,
+      "n_prueba": 481,
+      "resultados": {
+        "gana": {
+          "real_pct": 26.57,
+          "mercado_pct": 26.07,
+          "dif_pp": 0.5,
+          "z": 0.64,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.31,
+          "z_prueba": -0.17,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 23.97,
+          "mercado_pct": 24.53,
+          "dif_pp": -0.57,
+          "z": -0.72,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.43,
+          "z_prueba": 0.22,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 49.46,
+          "mercado_pct": 49.39,
+          "dif_pp": 0.07,
+          "z": 0.08,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.12,
+          "z_prueba": -0.06,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -2.42,
+        "ic95": [
+          -9.63,
+          4.79
+        ],
+        "n": 2875
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": -0.72
+      }
+    },
+    {
+      "codigo": "nada_en_juego",
+      "categoria": "Presión",
+      "nombre": "Sin nada en juego (zona media, 75%+ jugada)",
+      "hipotesis": "Motivación baja; ¿se relaja el equipo?",
+      "n": 3050,
+      "n_prueba": 457,
+      "resultados": {
+        "gana": {
+          "real_pct": 34.89,
+          "mercado_pct": 35.47,
+          "dif_pp": -0.59,
+          "z": -0.72,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.23,
+          "z_prueba": -0.58,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.34,
+          "mercado_pct": 25.33,
+          "dif_pp": 0.02,
+          "z": 0.02,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -2.87,
+          "z_prueba": -1.46,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 39.77,
+          "mercado_pct": 39.2,
+          "dif_pp": 0.57,
+          "z": 0.68,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 4.1,
+          "z_prueba": 1.87,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -0.97,
+        "ic95": [
+          -7.04,
+          5.1
+        ],
+        "n": 3050
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "gana",
+        "z": -0.72
+      }
+    },
+    {
+      "codigo": "pelea_titulo",
+      "categoria": "Presión",
+      "nombre": "Peleando el título (a 4 pts del líder, 60%+ jugada)",
+      "hipotesis": "Presión por ganar cada partido.",
+      "n": 854,
+      "n_prueba": 166,
+      "resultados": {
+        "gana": {
+          "real_pct": 65.93,
+          "mercado_pct": 64.94,
+          "dif_pp": 0.98,
+          "z": 0.65,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.49,
+          "z_prueba": -0.14,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 19.44,
+          "mercado_pct": 19.23,
+          "dif_pp": 0.21,
+          "z": 0.16,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 4.8,
+          "z_prueba": 1.47,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 14.64,
+          "mercado_pct": 15.83,
+          "dif_pp": -1.19,
+          "z": -1.04,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -4.3,
+          "z_prueba": -1.79,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": 1.97,
+        "ic95": [
+          -3.64,
+          7.58
+        ],
+        "n": 854
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "pierde",
+        "z": -1.04
+      }
+    }
+  ],
+  "goles": [
+    {
+      "codigo": "momento_alto",
+      "categoria": "Momento",
+      "nombre": "Venir en racha (forma ponderada alta)",
+      "n": 6531,
+      "real_over_pct": 55.21,
+      "mercado_over_pct": 55.41,
+      "dif_pp": -0.2,
+      "z": -0.33,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 0.37,
+      "z_prueba": 0.3,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "momento_bajo",
+      "categoria": "Momento",
+      "nombre": "Venir en mala racha (forma ponderada baja)",
+      "n": 6578,
+      "real_over_pct": 50.68,
+      "mercado_over_pct": 51.04,
+      "dif_pp": -0.36,
+      "z": -0.59,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -0.66,
+      "z_prueba": -0.53,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "suerte_alta",
+      "categoria": "Sesgo de recencia",
+      "nombre": "Rindió por encima de lo esperado (suerte acumulada)",
+      "n": 6601,
+      "real_over_pct": 50.72,
+      "mercado_over_pct": 51.84,
+      "dif_pp": -1.12,
+      "z": -1.85,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -1.73,
+      "z_prueba": -1.37,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "suerte_baja",
+      "categoria": "Sesgo de recencia",
+      "nombre": "Rindió por debajo de lo esperado (mala suerte acumulada)",
+      "n": 6593,
+      "real_over_pct": 51.3,
+      "mercado_over_pct": 51.68,
+      "dif_pp": -0.39,
+      "z": -0.64,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 0.28,
+      "z_prueba": 0.22,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "shock_positivo",
+      "categoria": "Impacto emocional",
+      "nombre": "Sorpresa enorme a favor en el último partido",
+      "n": 4995,
+      "real_over_pct": 50.35,
+      "mercado_over_pct": 50.72,
+      "dif_pp": -0.37,
+      "z": -0.53,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 1.17,
+      "z_prueba": 0.8,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "shock_negativo",
+      "categoria": "Impacto emocional",
+      "nombre": "Sorpresa enorme en contra en el último partido",
+      "n": 2797,
+      "real_over_pct": 54.92,
+      "mercado_over_pct": 53.19,
+      "dif_pp": 1.73,
+      "z": 1.87,
+      "p_ajustado": 0.9831,
+      "dif_prueba_pp": 0.69,
+      "z_prueba": 0.35,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "goleada_favor",
+      "categoria": "Impacto emocional",
+      "nombre": "Venía de ganar por 3+ goles",
+      "n": 2782,
+      "real_over_pct": 57.19,
+      "mercado_over_pct": 55.81,
+      "dif_pp": 1.38,
+      "z": 1.5,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -0.06,
+      "z_prueba": -0.03,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "goleada_contra",
+      "categoria": "Impacto emocional",
+      "nombre": "Venía de perder por 3+ goles",
+      "n": 2750,
+      "real_over_pct": 50.73,
+      "mercado_over_pct": 51.76,
+      "dif_pp": -1.03,
+      "z": -1.11,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -1.99,
+      "z_prueba": -1.01,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "roja_previa",
+      "categoria": "Impacto emocional",
+      "nombre": "Expulsión propia en el partido anterior",
+      "n": 3068,
+      "real_over_pct": 51.24,
+      "mercado_over_pct": 51.38,
+      "dif_pp": -0.14,
+      "z": -0.16,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -0.28,
+      "z_prueba": -0.15,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "invicto_largo",
+      "categoria": "Momento",
+      "nombre": "8+ partidos sin perder",
+      "n": 2171,
+      "real_over_pct": 55.64,
+      "mercado_over_pct": 56.5,
+      "dif_pp": -0.86,
+      "z": -0.82,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 0.66,
+      "z_prueba": 0.32,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "derrotas_3",
+      "categoria": "Momento",
+      "nombre": "3+ derrotas seguidas",
+      "n": 2255,
+      "real_over_pct": 50.78,
+      "mercado_over_pct": 51.24,
+      "dif_pp": -0.47,
+      "z": -0.45,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -2.87,
+      "z_prueba": -1.32,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "poco_descanso",
+      "categoria": "Fatiga",
+      "nombre": "3 días o menos de descanso",
+      "n": 3202,
+      "real_over_pct": 50.66,
+      "mercado_over_pct": 50.78,
+      "dif_pp": -0.12,
+      "z": -0.14,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 0.85,
+      "z_prueba": 0.41,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "paron_largo",
+      "categoria": "Fatiga",
+      "nombre": "10+ días sin jugar",
+      "n": 3686,
+      "real_over_pct": 51.28,
+      "mercado_over_pct": 51.86,
+      "dif_pp": -0.58,
+      "z": -0.72,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 0.2,
+      "z_prueba": 0.13,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "presion_descenso",
+      "categoria": "Presión",
+      "nombre": "En zona de descenso (60%+ de temporada jugada)",
+      "n": 2602,
+      "real_over_pct": 51.04,
+      "mercado_over_pct": 51.32,
+      "dif_pp": -0.29,
+      "z": -0.3,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -3.65,
+      "z_prueba": -1.57,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "nada_en_juego",
+      "categoria": "Presión",
+      "nombre": "Sin nada en juego (zona media, 75%+ jugada)",
+      "n": 2480,
+      "real_over_pct": 54.19,
+      "mercado_over_pct": 51.69,
+      "dif_pp": 2.5,
+      "z": 2.55,
+      "p_ajustado": 0.1717,
+      "dif_prueba_pp": 0.65,
+      "z_prueba": 0.26,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "pelea_titulo",
+      "categoria": "Presión",
+      "nombre": "Peleando el título (a 4 pts del líder, 60%+ jugada)",
+      "n": 822,
+      "real_over_pct": 59.0,
+      "mercado_over_pct": 58.75,
+      "dif_pp": 0.25,
+      "z": 0.15,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 2.75,
+      "z_prueba": 0.73,
+      "confirmada": false,
+      "en_observacion": false
+    }
+  ],
+  "calibracion": [
+    {
+      "resultado": "Local",
+      "rango_pct": [
+        0,
+        15
+      ],
+      "n": 1055,
+      "mercado_pct": 10.86,
+      "real_pct": 10.14,
+      "dif_pp": -0.72,
+      "z": -0.78
+    },
+    {
+      "resultado": "Local",
+      "rango_pct": [
+        15,
+        25
+      ],
+      "n": 1975,
+      "mercado_pct": 20.3,
+      "real_pct": 18.58,
+      "dif_pp": -1.72,
+      "z": -1.97
+    },
+    {
+      "resultado": "Local",
+      "rango_pct": [
+        25,
+        35
+      ],
+      "n": 3245,
+      "mercado_pct": 30.43,
+      "real_pct": 28.91,
+      "dif_pp": -1.52,
+      "z": -1.92
+    },
+    {
+      "resultado": "Local",
+      "rango_pct": [
+        35,
+        50
+      ],
+      "n": 6244,
+      "mercado_pct": 42.25,
+      "real_pct": 41.75,
+      "dif_pp": -0.49,
+      "z": -0.8
+    },
+    {
+      "resultado": "Local",
+      "rango_pct": [
+        50,
+        65
+      ],
+      "n": 3741,
+      "mercado_pct": 56.79,
+      "real_pct": 55.89,
+      "dif_pp": -0.9,
+      "z": -1.11
+    },
+    {
+      "resultado": "Local",
+      "rango_pct": [
+        65,
+        80
+      ],
+      "n": 2018,
+      "mercado_pct": 71.68,
+      "real_pct": 72.05,
+      "dif_pp": 0.37,
+      "z": 0.37
+    },
+    {
+      "resultado": "Local",
+      "rango_pct": [
+        80,
+        100
+      ],
+      "n": 783,
+      "mercado_pct": 85.11,
+      "real_pct": 85.44,
+      "dif_pp": 0.33,
+      "z": 0.26
+    },
+    {
+      "resultado": "Empate",
+      "rango_pct": [
+        0,
+        15
+      ],
+      "n": 1342,
+      "mercado_pct": 11.43,
+      "real_pct": 11.4,
+      "dif_pp": -0.03,
+      "z": -0.03
+    },
+    {
+      "resultado": "Empate",
+      "rango_pct": [
+        15,
+        25
+      ],
+      "n": 6476,
+      "mercado_pct": 21.3,
+      "real_pct": 21.8,
+      "dif_pp": 0.51,
+      "z": 0.99
+    },
+    {
+      "resultado": "Empate",
+      "rango_pct": [
+        25,
+        35
+      ],
+      "n": 11233,
+      "mercado_pct": 28.19,
+      "real_pct": 28.84,
+      "dif_pp": 0.65,
+      "z": 1.52
+    },
+    {
+      "resultado": "Visitante",
+      "rango_pct": [
+        0,
+        15
+      ],
+      "n": 3168,
+      "mercado_pct": 9.62,
+      "real_pct": 8.59,
+      "dif_pp": -1.03,
+      "z": -2.08
+    },
+    {
+      "resultado": "Visitante",
+      "rango_pct": [
+        15,
+        25
+      ],
+      "n": 4298,
+      "mercado_pct": 20.3,
+      "real_pct": 20.27,
+      "dif_pp": -0.04,
+      "z": -0.06
+    },
+    {
+      "resultado": "Visitante",
+      "rango_pct": [
+        25,
+        35
+      ],
+      "n": 4913,
+      "mercado_pct": 29.77,
+      "real_pct": 29.78,
+      "dif_pp": 0.0,
+      "z": 0.01
+    },
+    {
+      "resultado": "Visitante",
+      "rango_pct": [
+        35,
+        50
+      ],
+      "n": 3889,
+      "mercado_pct": 41.29,
+      "real_pct": 42.17,
+      "dif_pp": 0.88,
+      "z": 1.12
+    },
+    {
+      "resultado": "Visitante",
+      "rango_pct": [
+        50,
+        65
+      ],
+      "n": 1840,
+      "mercado_pct": 56.65,
+      "real_pct": 58.37,
+      "dif_pp": 1.72,
+      "z": 1.51
+    },
+    {
+      "resultado": "Visitante",
+      "rango_pct": [
+        65,
+        80
+      ],
+      "n": 840,
+      "mercado_pct": 71.12,
+      "real_pct": 72.5,
+      "dif_pp": 1.38,
+      "z": 0.9
+    },
+    {
+      "resultado": "Visitante",
+      "rango_pct": [
+        80,
+        100
+      ],
+      "n": 113,
+      "mercado_pct": 83.33,
+      "real_pct": 82.3,
+      "dif_pp": -1.02,
+      "z": -0.28
+    }
+  ],
+  "nota": "Se compara la frecuencia real contra la probabilidad de Pinnacle (apertura, sin margen). «Confirmada» exige significancia con corrección por pruebas múltiples y el mismo signo con |z|>1,5 en las temporadas de prueba, no usadas para descubrirla."
+}

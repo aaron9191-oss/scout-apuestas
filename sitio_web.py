@@ -13,6 +13,8 @@ from config import BASE_DIR
 from scraper import parse_fecha
 from valuebets_ui import CSS_VB, JS_VB, panel_html as vb_panel_html
 from surebets_ui import CSS_SB, JS_SB, panel_html as sb_panel_html
+from humano_ui import CSS_HU, JS_HU, panel_html as hu_panel_html
+import factor_humano
 
 E = html.escape
 ETIQ_ES = {
@@ -514,7 +516,7 @@ METODOLOGIA = """
 </div>"""
 
 
-def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_web=None, sb_arb=None, sb_mid=None):
+def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_web=None, sb_arb=None, sb_mid=None, humano=None):
     sitio = cfg.get("sitio", {})
     carpeta = os.path.join(BASE_DIR, sitio.get("carpeta", "docs"))
     os.makedirs(carpeta, exist_ok=True)
@@ -552,12 +554,15 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
     nvb = f" ({len(sb_web['r'])})" if sb_web and sb_web.get("r") else ""
     nsb = f" ({len(sb_arb['r'])})" if sb_arb and sb_arb.get("r") else ""
     nmd = f" ({len(sb_mid['r'])})" if sb_mid and sb_mid.get("r") else ""
+    hum = humano or {"perfiles": [], "sesgos": None}
+    nhu = f" ({len(hum['perfiles'])})" if hum["perfiles"] else ""
+    hu_html = hu_panel_html(hum["perfiles"], hum["sesgos"], factor_humano.resumen_global(hum["perfiles"], hum["sesgos"]))
     n_hist = (seg_stats or {}).get("pendientes", 0)
     html_doc = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="Selecciones de valor 1X2 con contexto previo, noticias de todo el mundo y seguimiento de resultados.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b6e4f'/%3E%3Cpath d='M18 40l10-10 8 6 12-16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>{CSS}{CSS_VB}{CSS_SB}</style></head>
+<style>{CSS}{CSS_VB}{CSS_SB}{CSS_HU}</style></head>
 <body data-gen="{generado_utc}" data-refresco="{int(sitio.get('refresco_segundos', 600))}" data-vieja="{sitio.get('alerta_vieja_horas', 4)}">
 <header><div class="hd"><div><h1>{E(titulo)}</h1>
 <p class="sub">Valuebets de SureBet con filtros por casa y selecciones 1X2 con contexto previo. Se actualiza sola cada hora desde internet.</p></div><button class="tema" id="tema" type="button" aria-label="Cambiar tema">🌓</button></div>
@@ -569,12 +574,13 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
   <span class="chip">Pendientes de resultado: {n_hist}</span>
   <span class="chip">Noticias: {E(estado_ia)}</span>
 </div>{aviso}
-<nav class="tabs" aria-label="Secciones"><button data-tab="surebets" class="on">Apuestas seguras{nsb}</button><button data-tab="middles">Apuestas al medio{nmd}</button><button data-tab="valuebets">Apuestas de valor{nvb}</button><button data-tab="selecciones">Selecciones 1X2 ({len(fichas)})</button><button data-tab="surebet">Fiabilidad</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
+<nav class="tabs" aria-label="Secciones"><button data-tab="surebets" class="on">Apuestas seguras{nsb}</button><button data-tab="middles">Apuestas al medio{nmd}</button><button data-tab="valuebets">Apuestas de valor{nvb}</button><button data-tab="humano">Factor humano{nhu}</button><button data-tab="selecciones">Selecciones 1X2 ({len(fichas)})</button><button data-tab="surebet">Fiabilidad</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
 </header>
 <main>
 <section class="panel on" id="p-surebets">{sb_panel_html(sb_arb, "surebets")}</section>
 <section class="panel" id="p-middles">{sb_panel_html(sb_mid, "middles")}</section>
 <section class="panel" id="p-valuebets">{vb_panel_html(sb_web)}</section>
+<section class="panel" id="p-humano">{hu_html}</section>
 <section class="panel" id="p-selecciones">{filtros}<div id="lista">{lista}</div></section>
 <section class="panel" id="p-rendimiento"><h2 style="margin-bottom:0">Rendimiento de las selecciones</h2>{_rendimiento_html(seg_stats)}</section>
 <section class="panel" id="p-historial"><h2 style="margin-bottom:6px">Historial de selecciones</h2>{_historial_html(seg_hist)}</section>
@@ -585,7 +591,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
 </main>
 <footer><p>Estimaciones heurísticas sobre cuotas referenciales; no garantizan resultados ni sustituyen tu criterio. Las cuotas de tu casa pueden ser distintas.
 Juego responsable: apuesta solo dinero que puedas perder. Si el juego deja de ser un entretenimiento, busca ayuda.</p></footer>
-<script>{JS}</script><script>{JS_VB}</script><script>{JS_SB}</script></body></html>"""
+<script>{JS}</script><script>{JS_VB}</script><script>{JS_SB}</script><script>{JS_HU}</script></body></html>"""
     with open(os.path.join(carpeta, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(html_doc)
     with open(os.path.join(carpeta, "datos.json"), "w", encoding="utf-8") as fh:

@@ -36,6 +36,7 @@ from simulador import Simulador
 from surebet_api import actualizar as actualizar_surebet
 import surebets_feed
 from contexto_valuebets import resumen_partido
+import factor_humano
 from disponibilidad import Disponibilidad
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
@@ -230,6 +231,8 @@ def ejecutar_ciclo(cfg, args, log, store):
     descartes_sim = 0
     fichas, sin_cuotas, descartes, cuotas_actuales, cercanos = [], 0, {}, {}, []
     ctx_partidos = []
+    perfiles_humanos = []
+    sesgos_h = factor_humano.cargar_sesgos()
     disp = Disponibilidad(get_logger("disponibilidad"))
     for m in partidos:
         try:
@@ -239,6 +242,10 @@ def ejecutar_ciclo(cfg, args, log, store):
             except Exception:  # noqa: BLE001
                 log.exception("No se pudo resumir el contexto de %s", m.get("id"))
             valor = calcular_valor(m, evaluacion, cfg)
+            try:
+                perfiles_humanos.append(factor_humano.perfil(m, evaluacion, valor, sesgos_h))
+            except Exception:  # noqa: BLE001
+                log.exception("No se pudo construir el perfil humano de %s", m.get("id"))
             if valor is None:
                 sin_cuotas += 1
                 continue
@@ -346,7 +353,8 @@ def ejecutar_ciclo(cfg, args, log, store):
         try:
             # Los datos DEMO nunca se publican como si fueran reales.
             publicar = [] if modo == "respaldo_demo" else fichas
-            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_web, sb_arb, sb_mid)
+            carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_web, sb_arb, sb_mid,
+                                   humano={"perfiles": [] if modo == "respaldo_demo" else perfiles_humanos, "sesgos": sesgos_h})
             print(f"Página web generada en: {carpeta}/index.html")
         except Exception:  # noqa: BLE001
             log.exception("No se pudo generar la página web")

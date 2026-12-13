@@ -44,6 +44,26 @@ jobs:
           key: cache-${{ github.run_id }}
           restore-keys: cache-
 
+      - name: Renovar la medición de factores humanos (1 vez por semana)
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json, os, datetime as dt
+          ruta = "data/sesgos_humanos.json"
+          vieja = True
+          try:
+              g = json.load(open(ruta, encoding="utf-8")).get("generado", "")[:10]
+              vieja = (dt.date.today() - dt.date.fromisoformat(g)).days >= 7
+          except Exception:
+              pass
+          if vieja:
+              import sesgos_humanos
+              sesgos_humanos.main()
+              print("Medición renovada")
+          else:
+              print("Medición vigente (menos de 7 días)")
+          PY
+
       - name: Analizar partidos y generar la página
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}            # opcional
@@ -58,7 +78,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/semana.txt
-          for f in data/seguimiento.json data/historial_partidos.json data/historial_partidos.csv; do
+          for f in data/seguimiento.json data/historial_partidos.json data/historial_partidos.csv data/sesgos_humanos.json; do
             git add "$f" 2>/dev/null || true
           done
           # El historial de valuebets pesa más: se sube cada 6 h (entre una hora y otra viaja en la caché de Actions)
