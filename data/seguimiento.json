@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-12T22:17:41Z",
+  "actualizado": "2026-12-13T00:11:36Z",
   "alertas": {
     "espn:eng.1:401879213|visitante": {
       "alerta_id": "espn:eng.1:401879213|visitante",
@@ -357,7 +357,7 @@
       "mercado": "1X2: 1 – Gana Crystal Palace @ 3.20",
       "cuota_alerta": 3.2,
       "cuota_ultima": 3.15,
-      "actualizaciones": 24,
+      "actualizaciones": 25,
       "ev_pct": 4.95,
       "edge_pp": 1.55,
       "contextos": [
