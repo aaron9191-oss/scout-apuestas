@@ -1768,5 +1768,227 @@
   "Royal Charleroi SC": {
     "coach": null,
     "consultado": "2026-12-16"
+  },
+  "SC Cambuur": {
+    "coach": "Johan Plat",
+    "desde": "2026-07-01",
+    "wd": "Q875120",
+    "consultado": "2026-12-16"
+  },
+  "SC Freiburg": {
+    "coach": "Julian Schuster",
+    "desde": "2024-07-01",
+    "wd": "Q106394",
+    "consultado": "2026-12-16"
+  },
+  "SC Paderborn 07": {
+    "coach": "Ralf Kettemann",
+    "desde": "2025-07-01",
+    "wd": "Q160532",
+    "consultado": "2026-12-16"
+  },
+  "SK Brann": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "SV Darmstadt 98": {
+    "coach": "Florian Kohfeldt",
+    "desde": "2024-09-07",
+    "wd": "Q479351",
+    "consultado": "2026-12-16"
+  },
+  "SV Elversberg": {
+    "coach": "Horst Steffen",
+    "desde": null,
+    "wd": "Q692691",
+    "consultado": "2026-12-16"
+  },
+  "Sampdoria": {
+    "coach": "Luca D'Angelo",
+    "desde": "2026-10-22",
+    "wd": "Q1457",
+    "consultado": "2026-12-16"
+  },
+  "Samsunspor": {
+    "coach": "Thorsten Fink",
+    "desde": "2026-02-16",
+    "wd": "Q430107",
+    "consultado": "2026-12-16"
+  },
+  "Sanfrecce Hiroshima": {
+    "coach": "Hiroshi Jofuku",
+    "desde": null,
+    "wd": "Q630279",
+    "consultado": "2026-12-16"
+  },
+  "Santa Clara": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Sassuolo": {
+    "coach": "posición no ocupada",
+    "desde": null,
+    "wd": "Q8603",
+    "consultado": "2026-12-16"
+  },
+  "Schalke 04": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Sekhukhune United FC": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Sevilla": {
+    "coach": "Luis García Plaza",
+    "desde": "2026-03-25",
+    "wd": "Q10329",
+    "consultado": "2026-12-16"
+  },
+  "Sheffield United": {
+    "coach": "Chris Wilder",
+    "desde": "2025-09-15",
+    "wd": "Q19607",
+    "consultado": "2026-12-16"
+  },
+  "Sheffield Wednesday": {
+    "coach": "Dave Challinor",
+    "desde": "2026-11-01",
+    "wd": "Q19498",
+    "consultado": "2026-12-16"
+  },
+  "Shimizu S-Pulse": {
+    "coach": "Takayuki Yoshida",
+    "desde": "2026-07-01",
+    "wd": "Q823384",
+    "consultado": "2026-12-16"
+  },
+  "Sint-Truidense": {
+    "coach": "Frédéric de Meyer",
+    "desde": "2026-07-01",
+    "wd": "Q138248",
+    "consultado": "2026-12-16"
+  },
+  "Siwelele": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Southampton": {
+    "coach": "Tonda Eckert",
+    "desde": "2025-11-03",
+    "wd": "Q18732",
+    "consultado": "2026-12-16"
+  },
+  "SpVgg Greuther Fürth": {
+    "coach": "Thomas Kleine",
+    "desde": "2025-05-05",
+    "wd": "Q153539",
+    "consultado": "2026-12-16"
+  },
+  "Sparta Rotterdam": {
+    "coach": "Rogier Meijer",
+    "desde": "2026-07-01",
+    "wd": "Q209895",
+    "consultado": "2026-12-16"
+  },
+  "Sporting CP": {
+    "coach": "Manuel Fernandes",
+    "desde": null,
+    "wd": "Q3494112",
+    "consultado": "2026-12-16"
+  },
+  "Sporting Club Delhi": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Sporting Gijón": {
+    "coach": "Borja Jiménez Sáez",
+    "desde": "2025-10-08",
+    "wd": "Q12278",
+    "consultado": "2026-12-16"
+  },
+  "Sporting San José": {
+    "coach": "Randall Row",
+    "desde": "2016-06-24",
+    "wd": "Q24828730",
+    "consultado": "2026-12-16"
+  },
+  "St Johnstone": {
+    "coach": "Simo Valakari",
+    "desde": "2024-10-01",
+    "wd": "Q268776",
+    "consultado": "2026-12-16"
+  },
+  "St Mirren": {
+    "coach": "Steve Robinson",
+    "desde": "2022-02-22",
+    "wd": "Q319136",
+    "consultado": "2026-12-16"
+  },
+  "St. Pauli": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Standard Liege": {
+    "coach": "Vincent Euvrard",
+    "desde": "2025-08-27",
+    "wd": "Q190561",
+    "consultado": "2026-12-16"
+  },
+  "Stellenbosch": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Stenhousemuir": {
+    "coach": "Martyn Corrigan",
+    "desde": null,
+    "wd": "Q1140392",
+    "consultado": "2026-12-16"
+  },
+  "Stevenage": {
+    "coach": "Alex Revell",
+    "desde": "2024-04-17",
+    "wd": "Q9426",
+    "consultado": "2026-12-16"
+  },
+  "Stockport County": {
+    "coach": "Dave Challinor",
+    "desde": "2021-11-02",
+    "wd": "Q18526",
+    "consultado": "2026-12-16"
+  },
+  "Stoke City": {
+    "coach": "Mark Robins",
+    "desde": "2025-01-01",
+    "wd": "Q18736",
+    "consultado": "2026-12-16"
+  },
+  "Sudtirol": {
+    "coach": "Stefano Vecchi",
+    "desde": "2019-07-01",
+    "wd": "Q1387710",
+    "consultado": "2026-12-16"
+  },
+  "Sunderland": {
+    "coach": "Régis Le Bris",
+    "desde": "2024-07-01",
+    "wd": "Q18739",
+    "consultado": "2026-12-16"
+  },
+  "Swansea City": {
+    "coach": "Freyr Alexandersson",
+    "desde": "2026-12-01",
+    "wd": "Q18659",
+    "consultado": "2026-12-16"
+  },
+  "Sydney FC": {
+    "coach": "Ufuk Talay",
+    "desde": null,
+    "wd": "Q330143",
+    "consultado": "2026-12-16"
+  },
+  "TS Galaxy FC": {
+    "coach": null,
+    "consultado": "2026-12-16"
   }
 }
