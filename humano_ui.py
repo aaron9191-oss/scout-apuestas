@@ -58,67 +58,7 @@ CSS_HU = r"""
 @media(max-width:700px){.hu .pm>summary{grid-template-columns:1fr;gap:6px}.hu .tens{text-align:left}}
 """
 
-JS_HU = r"""
-(function(){
-'use strict';
-var root=document.getElementById('hu');if(!root)return;
-var node=document.getElementById('hu-datos');if(!node)return;
-var D;try{D=JSON.parse(node.textContent);}catch(e){return;}
-function $(s,r){return (r||root).querySelector(s);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
-function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
-function pc(x,d){return x==null?'–':(x*100).toFixed(d==null?0:d).replace('.',',')+' %';}
-function sg(x,d){var v=(Math.round(x*Math.pow(10,d||1))/Math.pow(10,d||1)).toFixed(d||1).replace('.',',');return (x>0?'+':'')+v;}
-var TIER={confirmada:'Confirmada',en_observacion:'En observación',sin_evidencia:'Sin evidencia',sin_historial:'Sin historial medible',muestra_insuficiente:'Muestra insuficiente'};
-function tier(t){return '<span class="tier '+esc(t)+'" title="'+esc(({confirmada:'Significativa con corrección por pruebas múltiples y repetida en temporadas de prueba.',en_observacion:'Llamativa pero puede ser azar: se aplica con la mitad de su efecto.',sin_evidencia:'Se midió y el mercado ya lo tenía en el precio.',sin_historial:'No hay historia con la que medirlo (altura, noticias, bajas…): se muestra como contexto, sin peso en la probabilidad.',muestra_insuficiente:'Pocos casos para medir.'})[t]||'')+'">'+esc(TIER[t]||t)+'</span>';}
-var DIMN={mo:'Momento',fa:'Frescura',pr:'Motivación',en:'Entorno y plantel'};
-var DIMT={mo:'Forma ponderada de los últimos 8 partidos (los recientes pesan más).',fa:'Días de descanso desde el último partido y carga de calendario.',pr:'Lo que se juega en la tabla (descenso, título, nada en juego).',en:'Localía, viaje, clima, bajas, técnico y noticias.'};
-function ixHTML(i){var h='';['mo','fa','pr','en'].forEach(function(k){var v=i[k];
-  if(v==null){h+='<div class="ixr" title="'+esc(DIMT[k])+'"><span>'+DIMN[k]+'</span><div class="ixb"></div><em>–</em></div>';return;}
-  var w=Math.abs(v)/2,left=v>=0?50:50-w;
-  h+='<div class="ixr" title="'+esc(DIMT[k])+'"><span>'+DIMN[k]+'</span><div class="ixb"><i style="left:'+left+'%;width:'+w+'%;background:'+(v>=0?'var(--ac)':'var(--bad)')+'"></i></div><em class="'+(v>=0?'pos':'neg')+'">'+(v>0?'+':'')+v+'</em></div>';});return h;}
-function barra(p){if(!p)return '<div class="mt">sin cuotas 1X2</div>';
-  return '<div class="bar3" title="Local / Empate / Visita"><i class="l" style="width:'+p.l*100+'%"></i><i class="e" style="width:'+p.e*100+'%"></i><i class="v" style="width:'+p.v*100+'%"></i></div><div class="pl"><span>'+pc(p.l)+'</span><span>'+pc(p.e)+'</span><span>'+pc(p.v)+'</span></div>';}
-function fecha(iso){var d=new Date(iso);if(isNaN(d))return '';var p=function(n){return (n<10?'0':'')+n;};return p(d.getDate())+'/'+p(d.getMonth()+1)+' '+p(d.getHours())+':'+p(d.getMinutes());}
-function fxHTML(r,lado){var L=r.fx.filter(function(f){return f.lado===lado;});if(!L.length)return '<small>Sin factores activos para este equipo.</small>';
-  return '<ul class="fxl">'+L.map(function(f){return '<li><b>'+esc(f.n)+'</b> '+tier(f.t)+'<br><small>'+esc(f.x)+'</small></li>';}).join('')+'</ul>';}
-function detalle(r){
-  var pm=r.pm,pc_=r.pc,ph=r.ph,q=r.q;
-  var tab='';
-  if(pm){tab='<table class="pr"><thead><tr><th></th><th>Cuota</th><th>Mercado</th><th>Con contexto</th><th>Señales respaldadas</th><th>EV (señales)</th></tr></thead><tbody>'+
-    [['l','Local: '+r.h],['e','Empate'],['v','Visita: '+r.a]].map(function(x){var k=x[0];var ev=r.ev?r.ev[({l:'local',e:'empate',v:'visitante'})[k]]:null;
-      return '<tr><td>'+esc(x[1])+'</td><td>'+(q?q[({l:'local',e:'empate',v:'visitante'})[k]].toFixed(2):'–')+'</td><td>'+pc(pm[k],1)+'</td><td>'+pc(pc_[k],1)+'</td><td><b>'+pc(ph[k],1)+'</b></td><td class="'+(ev>0?'pos':'neg')+'">'+(ev==null?'–':sg(ev,1)+' %')+'</td></tr>';}).join('')+'</tbody></table>'+
-    '<div class="mt" style="margin-top:4px">Margen de la casa: '+(r.ov!=null?r.ov.toFixed(1).replace('.',',')+' %':'–')+'. «Con contexto» = ajuste de las 30 reglas (sin respaldo estadístico). «Señales respaldadas» = mercado + solo factores confirmados o en observación (a media fuerza)'+
-    (r.us&&r.us.length?': aquí actúan '+r.us.map(function(u){return esc(u.c.replace(/_/g,' '))+' ('+(u.eq==='local'?'local':'visita')+', '+(u.t==='confirmada'?'confirmada':'en observación')+')';}).join(', '):': hoy no se activa ninguna, por eso coincide con el mercado')+'.</div>';
-    if(r.sm&&r.sm.length)tab+='<div class="mt" style="margin-top:6px">⚖ Sesgo medido del propio mercado en este rango: '+r.sm.map(function(s){return ({local:'local',empate:'empate',visitante:'visita'})[s.r]+' '+s.rg[0]+'–'+s.rg[1]+' %: la realidad queda '+sg(s.d,1)+' pp frente al precio (z='+s.z+', n='+s.n+')';}).join(' · ')+'. Es débil y no supera el margen de la casa.</div>';
-  }else tab='<div class="mt">Sin cuotas 1X2 públicas: se muestra el perfil humano pero no hay probabilidades.</div>';
-  var nw=r.nw&&r.nw.length?'<h4 style="margin:12px 0 4px;font-size:.95rem">Noticias leídas</h4><ul class="fxl">'+r.nw.map(function(n){return '<li><b>'+esc(n.eq)+':</b> '+(n.u?'<a href="'+esc(n.u)+'" target="_blank" rel="noopener noreferrer">'+esc(n.t)+'</a>':esc(n.t))+(n.r?'<br><small>'+esc(n.r)+'</small>':'')+'</li>';}).join('')+'</ul>':'';
-  return '<div class="cu">'+tab+'<div class="cols"><div class="eqbox"><h4>🏠 '+esc(r.h)+' <small class="mt">forma: '+esc(r.fo.l||'–')+'</small></h4>'+ixHTML(r.ix.l)+fxHTML(r,'local')+'</div>'+
-    '<div class="eqbox"><h4>✈ '+esc(r.a)+' <small class="mt">forma: '+esc(r.fo.v||'–')+'</small></h4>'+ixHTML(r.ix.v)+fxHTML(r,'visitante')+'</div></div>'+
-    (r.fx.filter(function(f){return f.lado==='partido';}).length?'<h4 style="margin:12px 0 4px;font-size:.95rem">Del partido</h4><ul class="fxl">'+r.fx.filter(function(f){return f.lado==='partido';}).map(function(f){return '<li><b>'+esc(f.n)+'</b> '+tier(f.t)+'<br><small>'+esc(f.x)+'</small></li>';}).join('')+'</ul>':'')+nw+
-    '<div class="mt" style="margin-top:8px">Datos disponibles: '+r.cp+' %. Índices: +100 muy favorable, −100 muy desfavorable. Son descriptivos, no probabilidades.</div></div>';}
-var S={q:'',lg:'',orden:'ko',solo:0,cuotas:0};
-var R=D.r||[];
-function pasa(r){if(S.lg&&r.lg!==S.lg)return false;if(S.cuotas&&!r.q)return false;if(S.solo&&!(r.fx.length||(r.us&&r.us.length)))return false;
-  if(S.q&&norm(r.h+' '+r.a+' '+r.lg).indexOf(norm(S.q))<0)return false;return true;}
-function diverg(r){if(!r.pm||!r.ph)return 0;return Math.abs(r.ph.l-r.pm.l)+Math.abs(r.ph.e-r.pm.e)+Math.abs(r.ph.v-r.pm.v);}
-function render(){var L=R.filter(pasa);
-  L.sort(S.orden==='tn'?function(a,b){return b.tn-a.tn;}:S.orden==='div'?function(a,b){return diverg(b)-diverg(a)||b.tn-a.tn;}:function(a,b){return String(a.ko).localeCompare(String(b.ko));});
-  $('.cnt').textContent=L.length+' de '+R.length+' partidos';
-  var shown=L.slice(0,80);
-  $('.lista').innerHTML=shown.length?shown.map(function(r,i){
-    return '<details class="pm" data-i="'+R.indexOf(r)+'"><summary><div><div class="tt">'+esc(r.h)+' – '+esc(r.a)+'</div><div class="mt">'+esc(r.lg||'')+' · '+esc(fecha(r.ko))+'</div></div><div>'+barra(r.ph||r.pm)+'</div><div class="tens"><b>'+r.tn+'</b><small>tensión</small></div></summary><div class="cu-slot"></div></details>';}).join('')+(L.length>shown.length?'<div class="vacio">Mostrando 80: afina con los filtros.</div>':''):'<div class="vacio">Ningún partido cumple estos filtros.</div>';}
-root.addEventListener('toggle',function(e){var d=e.target;if(!d.classList||!d.classList.contains('pm')||!d.open)return;var slot=d.querySelector('.cu-slot');if(slot&&!slot.innerHTML)slot.innerHTML=detalle(R[+d.dataset.i]);},true);
-var lgs={};R.forEach(function(r){if(r.lg)lgs[r.lg]=(lgs[r.lg]||0)+1;});
-$('.f-lg').innerHTML='<option value="">Todas las ligas</option>'+Object.keys(lgs).sort().map(function(l){return '<option value="'+esc(l)+'">'+esc(l)+' ('+lgs[l]+')</option>';}).join('');
-$('.f-q').addEventListener('input',function(){S.q=this.value;render();});
-$('.f-lg').addEventListener('change',function(){S.lg=this.value;render();});
-$('.f-o').addEventListener('change',function(){S.orden=this.value;render();});
-$('.f-s').addEventListener('change',function(){S.solo=this.checked?1:0;render();});
-$('.f-c').addEventListener('change',function(){S.cuotas=this.checked?1:0;render();});
-render();
-})();
-"""
+JS_HU = ""
 
 SESGOS_APOSTADOR = [
     ("Sesgo de recencia", "Sobrevalorar lo último que pasó (la goleada de ayer, la racha de 3).",
@@ -182,7 +122,6 @@ def _tabla_goles(sesgos):
 
 def panel_html(perfiles, sesgos, resumen):
     """`perfiles`: lista de factor_humano.perfil(); `sesgos`: data/sesgos_humanos.json (o None)."""
-    datos = json.dumps({"r": perfiles}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     if sesgos:
         npart = f"{sesgos['partidos']:,}".replace(",", ".")
         nconf, nobs, ns = resumen["confirmadas"], resumen["observacion"], resumen["senales"]
@@ -215,16 +154,9 @@ def panel_html(perfiles, sesgos, resumen):
         medicion = ""
     apostador = "".join(f"<li><b>{t}:</b> {d} <br><small>{a}</small></li>" for t, d, a in SESGOS_APOSTADOR)
     return f"""<div class="hu" id="hu">
-<p class="hu-sub" style="margin-top:10px">Lo que casi nadie mide al analizar partidos: momento, presión, fatiga, entorno y sesgos. Cada factor lleva su <b>nivel de evidencia</b>; solo los respaldados por la historia pueden mover una probabilidad.</p>
+<p class="hu-sub" style="margin-top:10px">Aquí está la <b>prueba científica</b> de los factores humanos que usa el análisis de cada partido (momento, presión, fatiga…). Cada factor lleva su <b>nivel de evidencia</b>; solo los respaldados por la historia pueden mover una probabilidad. El detalle partido a partido está en <i>Análisis de partidos</i>.</p>
 {hero}{veredicto}{medicion}
-<h3>Partidos</h3>
-<p class="hu-sub">Todos los partidos analizados (hasta 15 días). Toca uno para ver los índices por equipo, los factores activos con su evidencia y las probabilidades. «Tensión» (0–100) = cuánta presión psicológica hay en juego; es descriptiva, no predice el resultado.</p>
-<div class="hu-fbar"><input class="f-q" type="search" placeholder="Buscar equipo o liga…" aria-label="Buscar"><select class="f-lg" aria-label="Liga"></select>
-<select class="f-o" aria-label="Ordenar"><option value="ko">Por fecha</option><option value="tn">Mayor tensión</option><option value="div">Mayor diferencia con el mercado</option></select>
-<label class="ck"><input type="checkbox" class="f-c"> Solo con cuotas</label><label class="ck"><input type="checkbox" class="f-s"> Solo con factores activos</label></div>
-<div class="cnt"></div><div class="lista"></div>
 <h3>Sesgos del apostador</h3>
 <p class="hu-sub">Los sesgos del mercado ya los mide y corrige Pinnacle. Los que sí puedes controlar son los tuyos:</p>
 <details class="hu-note" open><summary>Siete trampas y su antídoto</summary><ul>{apostador}</ul></details>
-<script id="hu-datos" type="application/json">{datos}</script>
 </div>"""

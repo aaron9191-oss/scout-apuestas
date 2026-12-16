@@ -1,0 +1,350 @@
+# -*- coding: utf-8 -*-
+"""
+analisis_ui.py
+--------------
+Pestaña principal «Análisis de partidos»: una tarjeta por partido con el contexto, la psicología, el momento, la presión, la fatiga,
+el entorno, las noticias y la simulación, más las probabilidades frente a la cuota. Se renderiza en el servidor (HTML estático)
+y un poco de JS filtra y ordena.
+"""
+import html
+import re
+
+from analisis_partido import CAT_AYUDA, CAT_ICONO, CAT_ORDEN, ETIQ, R3, etiqueta_tension
+
+E = html.escape
+
+TIER_TXT = {"confirmada": "Respaldo estadístico", "en_observacion": "Respaldo débil", "sin_evidencia": "El mercado ya lo descuenta",
+            "sin_historial": "Contexto (no medible)"}
+TIER_AYUDA = {
+    "confirmada": "Medido en miles de partidos: este factor sí se asocia a resultados distintos de lo que dice el mercado.",
+    "en_observacion": "Se vio algo en la historia, pero puede ser azar: se aplica solo a media fuerza.",
+    "sin_evidencia": "Se midió contra Pinnacle en 19 mil partidos y el precio ya lo contenía: no aporta ventaja.",
+    "sin_historial": "No hay historia con la que medirlo (noticias, técnico, bajas, clima…). Se muestra para entender el partido, no mueve la probabilidad.",
+}
+V_TXT = {"seleccion": ("✅ Selección", "ok"), "valor_fino": ("🟡 Valor fino", "warn"), "sin_valor": ("Sin valor", ""), "sin_cuotas": ("Sin cuotas", "mut")}
+DIMN = (("mo", "Momento", "Forma de los últimos partidos (lo reciente pesa más)."),
+        ("fa", "Frescura", "Descanso y carga de calendario."),
+        ("pr", "Motivación", "Lo que se juega en la tabla."),
+        ("en", "Entorno y plantel", "Localía, viaje, clima, bajas, técnico y noticias."))
+
+CSS_AN = r"""
+.an .an-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 8px}
+.an .an-stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px}
+.an .an-stat span{display:block;color:var(--mut);font-size:.76rem}.an .an-stat strong{font-size:1.45rem;line-height:1.2}
+.an .an-nota{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.92rem}
+.an .an-nota summary{font-weight:600}
+.an .an-leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;font-size:.85rem;color:var(--mut)}
+.an .an-bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--bd)}
+.an .an-fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 8px}
+.an .an-fila:last-child{margin:0}
+.an .an-fila input,.an .an-fila select{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font:inherit;font-size:.95rem}
+.an .an-fila input[type=search]{flex:1 1 220px;min-width:140px}
+.an .an-pills{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.an .an-pills b{font-size:.78rem;color:var(--mut);font-weight:600;margin-right:2px}
+.an .an-pill{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:6px 13px;font:inherit;font-size:.88rem;cursor:pointer}
+.an .an-pill.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:600}
+.an .an-cnt{color:var(--mut);font-size:.88rem;margin:10px 0 2px}
+.an details.an-c{background:var(--card);border:1px solid var(--bd);border-radius:14px;margin:10px 0;overflow:hidden}
+.an details.an-c[open]{border-color:var(--ac)}
+.an details.an-c>summary{list-style:none;cursor:pointer;padding:12px 16px;color:var(--tx);font-weight:400;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.5fr) auto;gap:12px;align-items:center}
+.an details.an-c>summary::-webkit-details-marker{display:none}
+.an .an-tt{font-weight:700;font-size:1.02rem;color:var(--tx)}.an .an-mt{color:var(--mut);font-size:.84rem}
+.an .an-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.an .an-chip{font-size:.76rem;border:1px solid var(--bd);border-radius:999px;padding:1px 9px;color:var(--mut)}
+.an .an-chip.pos{border-color:var(--ac);color:var(--ac)}.an .an-chip.neg{border-color:var(--bad);color:var(--bad)}
+.an .an-b3{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--bd)}.an .an-b3 i{display:block;height:100%}
+.an .an-b3 .l{background:#2f7dd1}.an .an-b3 .e{background:#9aa9b6}.an .an-b3 .v{background:#d1722f}
+.an .an-pl{display:flex;justify-content:space-between;font-size:.74rem;color:var(--mut);margin-top:2px}
+.an .an-r{display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.an .an-badge{font-size:.78rem;font-weight:700;border-radius:8px;padding:2px 10px;border:1px solid var(--bd);white-space:nowrap;color:var(--mut)}
+.an .an-badge.ok{background:var(--acbg);border-color:var(--ac);color:var(--ac)}.an .an-badge.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.an .an-tn{font-size:.78rem;color:var(--mut);white-space:nowrap}.an .an-tn b{color:var(--tx)}
+.an .an-body{padding:2px 16px 16px;border-top:1px solid var(--bd)}
+.an .an-body h4{margin:18px 0 6px;font-size:1rem}.an .an-body h4 small{font-weight:400;color:var(--mut);font-size:.82rem;margin-left:6px}
+.an .an-lect{margin:6px 0;padding:10px 14px;background:var(--acbg);border-radius:10px}
+.an .an-lect p{margin:5px 0;font-size:.94rem}
+.an .an-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.an .an-eq{border:1px solid var(--bd);border-radius:12px;padding:10px 14px}.an .an-eq h5{margin:0 0 8px;font-size:1rem}
+.an .an-ix{display:grid;grid-template-columns:104px 1fr 36px;gap:8px;align-items:center;margin:4px 0;font-size:.83rem}
+.an .an-ixb{position:relative;height:8px;background:var(--bd);border-radius:5px}.an .an-ixb i{position:absolute;top:0;height:100%;border-radius:5px}
+.an .an-ixb::after{content:"";position:absolute;left:50%;top:-2px;width:1px;height:12px;background:var(--mut)}
+.an .an-ix em{font-style:normal;text-align:right;font-weight:700}
+.an .an-cat{margin:12px 0 2px;font-size:.84rem;font-weight:700;color:var(--mut)}
+.an ul.an-fx{list-style:none;margin:0;padding:0}.an ul.an-fx li{border-top:1px solid var(--bd);padding:7px 0;font-size:.88rem}
+.an ul.an-fx li:first-child{border-top:0}.an ul.an-fx small{color:var(--mut)}
+.an .an-t{display:inline-block;font-size:.7rem;font-weight:700;border-radius:999px;padding:0 8px;border:1px solid var(--bd);color:var(--mut);margin-left:4px;white-space:nowrap;cursor:help}
+.an .an-t.confirmada{background:var(--acbg);border-color:var(--ac);color:var(--ac)}.an .an-t.en_observacion{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
+.an .an-t.sin_historial{border-style:dashed}
+.an .pos{color:var(--ac)}.an .neg{color:var(--bad)}
+.an table.an-tb input{width:78px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 8px;font:inherit;font-size:.88rem}
+.an tr.an-best td{background:var(--acbg)}
+.an .an-mas{display:block;margin:14px auto;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:10px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
+.an .an-vacio{text-align:center;color:var(--mut);padding:28px}
+@media(max-width:720px){.an details.an-c>summary{grid-template-columns:1fr;gap:8px}.an .an-r{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .an .an-ix{grid-template-columns:92px 1fr 34px}}
+"""
+
+JS_AN = r"""
+(function(){
+'use strict';
+var root=document.getElementById('an');if(!root)return;
+function $(s,r){return (r||root).querySelector(s);}function $$(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s));}
+function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+var lista=$('.an-lista'),cards=$$('details.an-c',lista),PAG=30;
+var S={q:'',lg:'',cu:'todo',ver:'todo',ord:'fecha',n:PAG};
+function limitesHoy(){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}
+function pasa(c){
+  if(S.lg&&c.dataset.liga!==S.lg)return false;
+  if(S.q&&c.dataset.txt.indexOf(norm(S.q))<0)return false;
+  var ts=+c.dataset.ts,h0=limitesHoy(),dia=864e5;
+  if(S.cu==='hoy'&&!(ts>=h0&&ts<h0+dia))return false;
+  if(S.cu==='manana'&&!(ts>=h0+dia&&ts<h0+2*dia))return false;
+  if(S.cu==='semana'&&!(ts>=h0&&ts<h0+7*dia))return false;
+  if(S.ver==='cuotas'&&c.dataset.v==='sin_cuotas')return false;
+  if(S.ver==='ventaja'&&!(c.dataset.v==='seleccion'||c.dataset.v==='valor_fino'))return false;
+  if(S.ver==='tension'&&+c.dataset.tn<50)return false;
+  return true;}
+function render(){
+  var L=cards.filter(pasa);
+  var o=S.ord;L.sort(function(a,b){
+    if(o==='tension')return b.dataset.tn-a.dataset.tn||a.dataset.ts-b.dataset.ts;
+    if(o==='ventaja')return b.dataset.ev-a.dataset.ev||a.dataset.ts-b.dataset.ts;
+    if(o==='contextos')return b.dataset.nc-a.dataset.nc||a.dataset.ts-b.dataset.ts;
+    return a.dataset.ts-b.dataset.ts;});
+  cards.forEach(function(c){c.style.display='none';});
+  L.forEach(function(c,i){lista.appendChild(c);c.style.display=i<S.n?'':'none';});
+  $('.an-cnt').textContent=L.length?('Mostrando '+Math.min(S.n,L.length)+' de '+L.length+' partidos'):'';
+  var mas=$('.an-mas');mas.style.display=L.length>S.n?'':'none';mas.textContent='Mostrar más ('+(L.length-S.n)+' restantes)';
+  $('.an-vacio').style.display=L.length?'none':'';}
+function reset(){S.n=PAG;render();}
+$('.f-q').addEventListener('input',function(){S.q=this.value;reset();});
+$('.f-lg').addEventListener('change',function(){S.lg=this.value;reset();});
+$('.f-o').addEventListener('change',function(){S.ord=this.value;reset();});
+$$('.an-pill').forEach(function(b){b.addEventListener('click',function(){
+  var g=b.dataset.g;$$('.an-pill[data-g="'+g+'"]').forEach(function(x){x.classList.toggle('on',x===b);});S[g]=b.dataset.v;reset();});});
+$('.an-mas').addEventListener('click',function(){S.n+=PAG;render();});
+// calculadora «tu cuota»
+root.addEventListener('input',function(e){var i=e.target;if(!i.classList.contains('an-tc'))return;
+  var p=parseFloat(i.dataset.p),o=parseFloat(String(i.value).replace(',','.')),r=i.parentNode.querySelector('.an-res');
+  if(!(o>1)){r.textContent='';r.className='an-res';return;}
+  var ev=(p*o-1)*100;r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=3?'· valor':(ev>0?'· mínimo':'· sin valor'));
+  r.className='an-res '+(ev>0?'pos':'neg');});
+// quita separadores del texto de búsqueda y arranca
+cards.forEach(function(c){c.dataset.txt=norm(c.dataset.txt);});
+render();
+})();
+"""
+
+
+def N(x, d=1, signo=False):
+    if x is None:
+        return "–"
+    s = f"{x:+.{d}f}" if signo else f"{x:.{d}f}"
+    return s.replace(".", ",")
+
+
+def md(t):
+    """Escapa y convierte **negrita** en <b>."""
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", E(str(t)))
+
+
+def _tier(t):
+    return f"<span class='an-t {t}' title='{E(TIER_AYUDA.get(t, ''), quote=True)}'>{E(TIER_TXT.get(t, t))}</span>"
+
+
+def _barra3(p):
+    if not p:
+        return "<div class='an-mt'>Sin cuotas 1X2 públicas</div>"
+    tot = (p["local"] + p["empate"] + p["visitante"]) or 1
+    w = {k: p[k] / tot * 100 for k in R3}
+    return (f"<div class='an-b3' title='Probabilidad con contexto: local / empate / visita'><i class='l' style='width:{w['local']:.1f}%'></i><i class='e' style='width:{w['empate']:.1f}%'></i>"
+            f"<i class='v' style='width:{w['visitante']:.1f}%'></i></div><div class='an-pl'><span>{N(p['local'],0)} %</span><span>{N(p['empate'],0)} %</span><span>{N(p['visitante'],0)} %</span></div>")
+
+
+def _indices(i):
+    out = ""
+    for k, nom, ayuda in DIMN:
+        v = (i or {}).get(k)
+        if v is None:
+            out += f"<div class='an-ix' title='{E(ayuda, quote=True)}'><span>{nom}</span><div class='an-ixb'></div><em>–</em></div>"
+            continue
+        w = abs(v) / 2
+        left = 50 if v >= 0 else 50 - w
+        col = "var(--ac)" if v >= 0 else "var(--bad)"
+        out += (f"<div class='an-ix' title='{E(ayuda, quote=True)}'><span>{nom}</span><div class='an-ixb'><i style='left:{left}%;width:{w}%;background:{col}'></i></div>"
+                f"<em class='{'pos' if v >= 0 else 'neg'}'>{'+' if v > 0 else ''}{v}</em></div>")
+    return out
+
+
+def _lista_ctx(items):
+    """Contextos agrupados por categoría."""
+    if not items:
+        return "<p class='an-mt'>Sin factores activos para este equipo.</p>"
+    out = ""
+    for cat in CAT_ORDEN:
+        sub = [c for c in items if c["cat"] == cat]
+        if not sub:
+            continue
+        out += f"<div class='an-cat' title='{E(CAT_AYUDA.get(cat, ''), quote=True)}'>{CAT_ICONO.get(cat, '')} {E(cat)}</div><ul class='an-fx'>"
+        for c in sub:
+            signo = {1: "<span class='pos'>▲ le favorece</span>", -1: "<span class='neg'>▼ le perjudica</span>", 0: ""}[c["b"]]
+            out += (f"<li><b>{E(c['n'])}</b> {_tier(c['t'])} {signo}<br><small>{E(c['x'])}</small></li>")
+        out += "</ul>"
+    return out
+
+
+def _tabla_prob(r):
+    if not r.get("prob"):
+        return "<p class='an-mt'>Este partido no tiene cuotas 1X2 públicas: no se pueden calcular probabilidades ni valor.</p>"
+    ph = r.get("ph") or {}
+    filas = ""
+    for k, nom in (("local", f"1 · {r['local']}"), ("empate", "X · Empate"), ("visitante", f"2 · {r['visitante']}")):
+        p = r["prob"][k]
+        mejor = " class='an-best'" if r["mejor"] and r["mejor"]["k"] == k else ""
+        phv = ph.get(k[0])
+        filas += (f"<tr{mejor}><td>{E(nom)}</td><td class='n'>{N(r['cuotas'][k], 2)}</td><td class='n'>{N(p['i'])} %</td><td class='n'>{N(p['j'])} %</td>"
+                  f"<td class='n'><b>{N(p['a'])} %</b></td><td class='n'>{N(phv * 100) + ' %' if phv is not None else '–'}</td>"
+                  f"<td class='n {'pos' if p['ev'] > 0 else 'neg'}'>{N(p['ev'], 1, True)} %</td>"
+                  f"<td class='n'><input class='an-tc' inputmode='decimal' placeholder='{N(r['cuotas'][k], 2)}' data-p='{p['a'] / 100:.5f}' aria-label='Tu cuota para {E(nom, quote=True)}'> <span class='an-res'></span></td></tr>")
+    extra = ""
+    if r.get("sm"):
+        extra = "<p class='an-mt'>⚖ Sesgo medido del propio mercado en este rango: " + " · ".join(
+            f"{ {'local': 'local', 'empate': 'empate', 'visitante': 'visita'}[s['r']] } {s['rg'][0]}–{s['rg'][1]} %: la realidad queda {N(s['d'], 1, True)} pp frente al precio (z = {s['z']}, n = {s['n']})" for s in r["sm"]) + ". Es débil y no supera el margen de la casa.</p>"
+    return (f"<div class='sc'><table class='an-tb'><thead><tr><th>Resultado</th><th class='n'>Cuota</th><th class='n'>Implícita</th><th class='n'>Justa (sin margen)</th>"
+            f"<th class='n'>Con contexto</th><th class='n'>Señales respaldadas</th><th class='n'>Valor (EV)</th><th class='n'>Si tu casa paga…</th></tr></thead><tbody>{filas}</tbody></table></div>"
+            f"<p class='an-mt'>Fuente de cuotas: {E(str(r['fuente']))} · margen de la casa {N(r['ov'])} %. «Justa» = probabilidad que da el mercado sin su margen. «Con contexto» = ajuste por las 30 reglas de contexto (aún sin respaldo estadístico fuerte). "
+            f"«Señales respaldadas» = mercado + solo factores con evidencia (a media fuerza). Escribe la cuota de tu casa para ver si tiene valor con la probabilidad «con contexto».</p>{extra}")
+
+
+def _sim_bloque(r):
+    sim = r.get("sim")
+    if not sim:
+        return ""
+    from sitio_web import _mercados_html, _num, _sim_html  # import tardío: evita el ciclo
+    if r["v"] == "seleccion":
+        return _sim_html({"seleccion": r["mejor"]["k"], "simulacion": sim}) + _mercados_html({"simulacion": sim})
+    pr = sim["probabilidades"]
+    barras = ""
+    for k in R3:
+        p = pr[k]
+        barras += (f"<div class='sb'><span class='sl'>{ETIQ[k]}</span><span class='sbar'><i style='width:{min(100, p['media']):.1f}%'></i>"
+                   f"<u style='left:{p['p10']:.1f}%;width:{max(0.5, p['p90'] - p['p10']):.1f}%'></u></span>"
+                   f"<span class='sv'>{_num(p['media'], 1)}% <small>({_num(p['p10'], 0)}–{_num(p['p90'], 0)})</small></span></div>")
+    marc = "".join(f"<span class='tag'>{E(x['marcador'])} · {_num(x['pct'], 0)}%</span>" for x in sim["marcadores_probables"])
+    dist = sim["distribucion_goles_pct"]
+    mx = max(dist) or 1
+    hist = "".join(f"<div class='hc'><i style='height:{max(3, 46 * v / mx):.0f}px' title='{v}%'></i><span>{n}</span></div>" for n, v in zip(("0", "1", "2", "3", "4", "5+"), dist))
+    ge = sim["goles_esperados"]
+    notas = "".join(f"<span class='tag'>{E(n)}</span>" for n in sim.get("notas_clima", []))
+    s = sim["seleccion"]
+    return (f"<div class='simbox'><div class='simhead'><span class='kpi'><span>Goles esperados</span><strong>{_num(ge['local'], 2)} – {_num(ge['visitante'], 2)}</strong></span>"
+            f"<span class='kpi'><span>Más de 2,5 goles</span><strong>{_num(sim['over_2_5_pct'], 0)}%</strong></span><span class='kpi'><span>Ambos marcan</span><strong>{_num(sim['ambos_marcan_pct'], 0)}%</strong></span>"
+            f"<span class='kpi'><span>Con expulsión</span><strong>{_num(sim['expulsion_pct'], 0)}%</strong></span></div>"
+            f"<div class='sbars'>{barras}</div><div class='nota'>Barra = probabilidad media; franja = rango probable (p10–p90) según la incertidumbre de forma y contextos. "
+            f"Se simularon {sim['n_simulaciones']:,} partidos en {sim['mundos']} escenarios.".replace(",", ".") + "</div>"
+            f"<div class='simrow'><div><b>Marcadores más probables</b><div>{marc}</div></div><div><b>Goles totales</b><div class='hist'>{hist}</div></div></div>"
+            f"<div class='simrow'><div>{notas}</div></div></div>"
+            f"<p class='nota'>La mejor opción ({E(r['mejor']['etiqueta'])}) mantiene valor en el {_num(s['robustez_pct'], 0)} % de los escenarios simulados: "
+            f"{'la ventaja es frágil o inexistente con estas cuotas' if s['robustez_pct'] < 50 else 'la ventaja resiste la incertidumbre del modelo'}.</p>" + _mercados_html({"simulacion": sim}))
+
+
+def _noticias(nw):
+    if not nw:
+        return ""
+    from sitio_web import ETIQ_ES, _url_segura  # import tardío
+    li = ""
+    for n in nw:
+        txt = n.get("resumen_es") or n.get("titular") or ""
+        et = "".join(f"<span class='tag'>{E(ETIQ_ES.get(t, t))}</span>" for t in n.get("etiquetas", []))
+        u = _url_segura(n.get("url"))
+        enlace = f"<a href='{E(u)}' target='_blank' rel='noopener noreferrer'>{E(txt)}</a>" if u else E(txt)
+        li += f"<li><b>{E(str(n.get('equipo', '')))}:</b> {enlace} <span class='tag'>{E(str(n.get('fuente', '')))}</span>{et}</li>"
+    return f"<h4>📰 Noticias que se leyeron <small>de todo el mundo</small></h4><ul class='news'>{li}</ul>"
+
+
+def _tarjeta(r, ts_ms):
+    v = r["v"]
+    vt, vc = V_TXT[v]
+    ev_best = r["mejor"]["ev"] if r["mejor"] else -999
+    ctx_fuertes = [c for c in r["ctx"] if max(abs(x) for x in c["d"]) >= 0.4][:3]
+    chips = "".join(f"<span class='an-chip {'pos' if c['b'] > 0 else ('neg' if c['b'] < 0 else '')}' title='{E(c['eq'], quote=True)}'>{'▲' if c['b'] > 0 else ('▼' if c['b'] < 0 else '•')} {E(c['n'])}</span>" for c in ctx_fuertes)
+    pa = {k: r["prob"][k]["a"] for k in R3} if r.get("prob") else None
+    mejor_txt = ""
+    if r["mejor"] and v != "sin_cuotas":
+        mejor_txt = f"<span class='an-tn'>Mejor opción: <b>{E(r['mejor']['etiqueta'])}</b> @ {N(r['mejor']['cuota'], 2)} · EV {N(r['mejor']['ev'], 1, True)} %</span>"
+    txt = f"{r['local']} {r['visitante']} {r['liga']}".lower()
+    ix = r.get("ix") or {}
+    n_ctx = len(r["ctx"])
+    lado_l = [c for c in r["ctx"] if c["lado"] == "local"]
+    lado_v = [c for c in r["ctx"] if c["lado"] == "visitante"]
+    lado_p = [c for c in r["ctx"] if c["lado"] not in ("local", "visitante")]
+    fo = r.get("fo") or {}
+    lect = "".join(f"<p>{md(t)}</p>" for t in r["lectura"])
+    por = ""
+    if r.get("por_que"):
+        por = "<h4>¿Por qué fue elegido?</h4><div class='por'>" + "".join(f"<p>{E(l)}</p>" for l in r["por_que"].split("\n") if l.strip()) + f"</div><p><b>Alternativa conservadora:</b> {E(r.get('alt', ''))}</p>"
+    motivo = ""
+    if v in ("valor_fino", "sin_valor") and r.get("motivo"):
+        motivo = f"<details><summary>Por qué no es una «selección»</summary><p class='an-mt'>{E(str(r['motivo']))}</p></details>"
+    equipos = (f"<div class='an-cols'><div class='an-eq'><h5>🏠 {E(r['local'])} <small class='an-mt'>forma: {E(fo.get('l') or '–')}</small></h5>{_indices(ix.get('l'))}{_lista_ctx(lado_l)}</div>"
+               f"<div class='an-eq'><h5>✈ {E(r['visitante'])} <small class='an-mt'>forma: {E(fo.get('v') or '–')}</small></h5>{_indices(ix.get('v'))}{_lista_ctx(lado_v)}</div></div>")
+    partido = f"<h5 style='margin:14px 0 0'>🤝 Del partido (los dos equipos)</h5>{_lista_ctx(lado_p)}" if lado_p else ""
+    est = f" · {E(r['estadio'])}" if r.get("estadio") else ""
+    return f"""<details class="an-c" data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
+<summary><div><div class="an-tt">{E(r['local'])} – {E(r['visitante'])}</div><div class="an-mt">{E(r['liga'])} · {E(r['fecha'])}{est}</div><div class="an-chips">{chips}</div></div>
+<div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}</div></summary>
+<div class="an-body">
+<h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}
+<h4>🧠 Contexto y psicología <small>+100 = muy favorable · −100 = muy desfavorable · son descriptivos, no probabilidades</small></h4>{equipos}{partido}
+<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
+{por}
+<h4>🎲 Simulación del partido</h4>{_sim_bloque(r) or "<p class='an-mt'>Sin cuotas no se simula este partido.</p>"}
+{_noticias(r.get('nw'))}
+<p class="an-mt" style="margin-top:12px">Datos disponibles para este análisis: {r['comp']} %.</p>
+</div></details>"""
+
+
+def panel_html(registros, meta_txt=""):
+    """`registros`: lista de construir_analisis(). Devuelve el HTML del panel (ya con filtros)."""
+    from datetime import datetime
+    n = len(registros)
+    if not n:
+        return ("<div class='an' id='an'><div class='card vacio'><h2>Sin partidos analizados en esta actualización</h2>"
+                "<p>Las fuentes no respondieron. La próxima actualización lo reintenta sola.</p></div></div>")
+    con_cuotas = sum(1 for r in registros if r["v"] != "sin_cuotas")
+    con_ventaja = sum(1 for r in registros if r["v"] in ("seleccion", "valor_fino"))
+    alta = sum(1 for r in registros if r["tn"] >= 50)
+    ligas = {}
+    for r in registros:
+        ligas[r["liga"]] = ligas.get(r["liga"], 0) + 1
+    opciones = "".join(f"<option value='{E(l, quote=True)}'>{E(l)} ({c})</option>" for l, c in sorted(ligas.items()))
+
+    def ts(r):
+        try:
+            return int(datetime.fromisoformat(str(r["ko"]).replace("Z", "+00:00")).timestamp() * 1000)
+        except Exception:  # noqa: BLE001
+            return 0
+    tarjetas = "".join(_tarjeta(r, ts(r)) for r in sorted(registros, key=ts))
+    leyenda = "".join(f"<span>{_tier(t)}</span>" for t in ("confirmada", "en_observacion", "sin_evidencia", "sin_historial"))
+    return f"""<div class="an" id="an">
+<div class="an-intro">
+<div class="an-stat"><span>Partidos analizados</span><strong>{n}</strong></div>
+<div class="an-stat"><span>Con cuotas 1X2</span><strong>{con_cuotas}</strong></div>
+<div class="an-stat"><span>Con alguna ventaja</span><strong>{con_ventaja}</strong></div>
+<div class="an-stat"><span>Tensión alta</span><strong>{alta}</strong></div></div>
+<details class="an-nota"><summary>¿Cómo leer esta pantalla? (30 segundos)</summary>
+<p>Cada tarjeta es un partido. <b>Tócala para abrirla</b> y verás: una lectura en palabras sencillas, el contexto y la psicología de cada equipo (momento, fatiga, presión, entorno, noticias), las probabilidades frente a la cuota y una simulación del partido.</p>
+<p>El análisis de contexto <b>describe</b> el partido. Solo se marca <b>✅ Selección</b> o <b>🟡 Valor fino</b> cuando, además, la cuota deja una ventaja. Que casi todos digan «Sin valor» es normal: las casas ya cobran la mayor parte de lo que se ve desde afuera.</p>
+<p>Cada factor lleva una etiqueta con su <b>nivel de evidencia</b> (medida en 19 mil partidos reales contra Pinnacle):</p>
+<div class="an-leyenda">{leyenda}</div></details>
+<div class="an-bar">
+<div class="an-fila"><input class="f-q" type="search" placeholder="Buscar equipo o liga…" aria-label="Buscar"><select class="f-lg" aria-label="Liga"><option value="">Todas las ligas</option>{opciones}</select>
+<select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option></select></div>
+<div class="an-fila"><div class="an-pills"><b>Cuándo</b><button class="an-pill on" data-g="cu" data-v="todo">Todos</button><button class="an-pill" data-g="cu" data-v="hoy">Hoy</button><button class="an-pill" data-g="cu" data-v="manana">Mañana</button><button class="an-pill" data-g="cu" data-v="semana">7 días</button></div>
+<div class="an-pills"><b>Ver</b><button class="an-pill on" data-g="ver" data-v="todo">Todos</button><button class="an-pill" data-g="ver" data-v="cuotas">Con cuotas</button><button class="an-pill" data-g="ver" data-v="ventaja">Con ventaja</button><button class="an-pill" data-g="ver" data-v="tension">Tensión alta</button></div></div>
+</div>
+<div class="an-cnt"></div>
+<div class="an-lista">{tarjetas}</div>
+<div class="an-vacio" style="display:none">Ningún partido cumple esos filtros. Prueba con «Todos».</div>
+<button class="an-mas" type="button">Mostrar más</button>
+</div>"""

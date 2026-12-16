@@ -37,6 +37,7 @@ from surebet_api import actualizar as actualizar_surebet
 import surebets_feed
 from contexto_valuebets import resumen_partido
 import factor_humano
+from analisis_partido import construir_analisis
 from disponibilidad import Disponibilidad
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
@@ -105,6 +106,18 @@ def calcular_confianza(sim, valor):
         return {"nivel": "media", "motivo": f"La ventaja resiste la incertidumbre ({s['robustez_pct']:.0f}% de escenarios) y la simulación la confirma. "
                                             f"Señales de contexto: {base} por backtest; aún sin historial propio suficiente."}
     return {"nivel": "baja", "motivo": f"Robustez {s['robustez_pct']:.0f}% y veredicto «{s['veredicto']}»: la ventaja es fina frente al margen de la casa."}
+
+
+def anotar_analisis(lista, m, evaluacion, valor, perf, tr, tz, log, **kw):
+    """Agrega el análisis completo del partido (con o sin cuotas, seleccionado o no) para la pestaña «Análisis de partidos»."""
+    try:
+        estadio = m.get("estadio") or {}
+        lista.append(construir_analisis(
+            m, evaluacion, valor, perf, tr=tr, fecha_txt=fecha_local(m["kickoff_utc"], tz) + " (Lima)",
+            estadio_txt=", ".join(x for x in (estadio.get("nombre"), estadio.get("ciudad")) if x),
+            noticias=noticias_de_ficha(m), **kw))
+    except Exception:  # noqa: BLE001
+        log.exception("No se pudo armar el análisis completo de %s", m.get("id"))
 
 
 def construir_ficha(m, evaluacion, valor, seleccion, modo, tz):
@@ -231,8 +244,9 @@ def ejecutar_ciclo(cfg, args, log, store):
     descartes_sim = 0
     fichas, sin_cuotas, descartes, cuotas_actuales, cercanos = [], 0, {}, {}, []
     ctx_partidos = []
-    perfiles_humanos = []
+    perfiles_humanos, analisis = [], []
     sesgos_h = factor_humano.cargar_sesgos()
+    tr_h = factor_humano.tiers(sesgos_h)
     disp = Disponibilidad(get_logger("disponibilidad"))
     for m in partidos:
         try:
@@ -242,15 +256,19 @@ def ejecutar_ciclo(cfg, args, log, store):
             except Exception:  # noqa: BLE001
                 log.exception("No se pudo resumir el contexto de %s", m.get("id"))
             valor = calcular_valor(m, evaluacion, cfg)
+            perf = None
             try:
-                perfiles_humanos.append(factor_humano.perfil(m, evaluacion, valor, sesgos_h))
+                perf = factor_humano.perfil(m, evaluacion, valor, sesgos_h)
+                perfiles_humanos.append(perf)
             except Exception:  # noqa: BLE001
                 log.exception("No se pudo construir el perfil humano de %s", m.get("id"))
             if valor is None:
                 sin_cuotas += 1
+                anotar_analisis(analisis, m, evaluacion, None, perf, tr_h, tz, log, seleccionado=False, motivo="sin cuotas 1X2 válidas")
                 continue
             cuotas_actuales[m["id"]] = {k: valor["resultados"][k]["cuota"] for k in RESULTADOS}
             seleccion, motivo = seleccionar(valor, evaluacion, cfg)
+            mejor_res = seleccion or max(RESULTADOS, key=lambda k: valor["resultados"][k]["ev_pct"])
             if seleccion is None:
                 descartes[f"{m['local']['nombre']} vs {m['visitante']['nombre']}"] = motivo
                 mejor = max(RESULTADOS, key=lambda k: valor["resultados"][k]["ev_pct"])
@@ -260,6 +278,12 @@ def ejecutar_ciclo(cfg, args, log, store):
                                  "ev_pct": rr["ev_pct"], "edge_pp": rr["edge_pp"],
                                  "motivo": (f"cuota fuera de rango ({rr['cuota']:.2f})" if not (float(cfg['seleccion']['cuota_min']) <= rr['cuota'] <= float(cfg['seleccion']['cuota_max']))
                                             else f"EV {rr['ev_pct']:+.1f}% y edge {rr['edge_pp']:+.1f} pp, por debajo del mínimo (EV {cfg['seleccion']['ev_minimo_pct']}%) o con pocos contextos a favor")})
+                try:
+                    sim_a = simulador.simular(m, evaluacion, valor, mejor_res)
+                except Exception:  # noqa: BLE001
+                    log.exception("Fallo la simulación informativa de %s", m.get("id"))
+                    sim_a = None
+                anotar_analisis(analisis, m, evaluacion, valor, perf, tr_h, tz, log, seleccionado=False, motivo=motivo, sim=sim_a, mejor_res=mejor_res)
                 continue
             ficha = construir_ficha(m, evaluacion, valor, seleccion, modo, tz)
             try:
@@ -272,8 +296,12 @@ def ejecutar_ciclo(cfg, args, log, store):
                 descartes[f"{m['local']['nombre']} vs {m['visitante']['nombre']}"] = (
                     f"la simulación la considera frágil (robustez {ficha['simulacion']['seleccion']['robustez_pct']:.0f}%)")
                 descartes_sim += 1
+                anotar_analisis(analisis, m, evaluacion, valor, perf, tr_h, tz, log, seleccionado=False, motivo=descartes[f"{m['local']['nombre']} vs {m['visitante']['nombre']}"],
+                                sim=ficha["simulacion"], ficha=ficha, mejor_res=seleccion)
                 continue
             fichas.append(ficha)
+            anotar_analisis(analisis, m, evaluacion, valor, perf, tr_h, tz, log, seleccionado=True, motivo="cumple todos los criterios",
+                            sim=ficha["simulacion"], ficha=ficha, mejor_res=seleccion)
         except Exception:  # noqa: BLE001
             log.exception("Error analizando %s vs %s", m.get("local", {}).get("nombre"), m.get("visitante", {}).get("nombre"))
     for partido, motivo in descartes.items():
@@ -354,7 +382,7 @@ def ejecutar_ciclo(cfg, args, log, store):
             # Los datos DEMO nunca se publican como si fueran reales.
             publicar = [] if modo == "respaldo_demo" else fichas
             carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_web, sb_arb, sb_mid,
-                                   humano={"perfiles": [] if modo == "respaldo_demo" else perfiles_humanos, "sesgos": sesgos_h})
+                                   humano={"perfiles": [] if modo == "respaldo_demo" else perfiles_humanos, "sesgos": sesgos_h}, analisis=analisis)
             print(f"Página web generada en: {carpeta}/index.html")
         except Exception:  # noqa: BLE001
             log.exception("No se pudo generar la página web")

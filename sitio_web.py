@@ -14,6 +14,7 @@ from scraper import parse_fecha
 from valuebets_ui import CSS_VB, JS_VB, panel_html as vb_panel_html
 from surebets_ui import CSS_SB, JS_SB, panel_html as sb_panel_html
 from humano_ui import CSS_HU, JS_HU, panel_html as hu_panel_html
+from analisis_ui import CSS_AN, JS_AN, panel_html as an_panel_html
 import factor_humano
 
 E = html.escape
@@ -34,9 +35,17 @@ h1{font-size:1.55rem;margin:0 0 2px}.sub{color:var(--mut);margin:0 0 12px;font-s
 .bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.hd{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.tema{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:10px;padding:6px 10px;cursor:pointer;font-size:1rem}.chip{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:3px 12px;font-size:.85rem}
 .chip.ok{background:var(--acbg);border-color:var(--ac);color:var(--ac)}.chip.warn{background:var(--warnbg);border-color:var(--warn);color:var(--warn)}
 .aviso{border-radius:10px;padding:10px 14px;margin:10px 0;background:var(--warnbg);color:var(--warn);border:1px solid var(--warn)}
-nav.tabs{display:flex;gap:4px;border-bottom:1px solid var(--bd);margin:14px 0 0;overflow-x:auto}
-nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:inherit;font-weight:600;padding:10px 14px;cursor:pointer;white-space:nowrap}
+nav.grupos{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 0}
+nav.grupos button{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:12px;font:inherit;font-weight:700;padding:11px 8px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;line-height:1.2}
+nav.grupos button span{font-size:1.25rem}nav.grupos button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.subnav{border-bottom:1px solid var(--bd);margin:10px 0 0}
+nav.tabs{display:flex;gap:4px;overflow-x:auto}
+nav.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mut);font:inherit;font-weight:600;padding:9px 14px;cursor:pointer;white-space:nowrap}
 nav.tabs button.on{color:var(--ac);border-bottom-color:var(--ac)}
+.guia{color:var(--mut);font-size:.88rem;margin:4px 2px 8px}
+details.uso{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px 14px;margin:10px 0 0}
+details.uso ol{margin:6px 0 4px;padding-left:20px;font-size:.92rem}details.uso li{margin:3px 0}
+@media(max-width:560px){nav.grupos{gap:5px}nav.grupos button{font-size:.78rem;padding:9px 3px}nav.grupos button span{font-size:1.1rem}}
 section.panel{display:none;padding-bottom:20px}section.panel.on{display:block}
 .filtros{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px;align-items:center}
 .filtros select,.filtros input,.calc input{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font:inherit;font-size:.92rem}
@@ -83,12 +92,16 @@ JS = """
   setInterval(function(){fetch('datos.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
     if(d.generado&&d.generado!==GEN&&!document.activeElement.matches('input'))location.reload();}).catch(function(){});},SEG*1000);
 
-  // pestañas
+  // pestañas agrupadas
   function mostrar(id){var ok=false;$$('section.panel').forEach(function(p){var on=p.id==='p-'+id;p.classList.toggle('on',on);ok=ok||on});
-    if(!ok){id='surebets';$('#p-surebets').classList.add('on')}
+    if(!ok){id='analisis';$('#p-analisis').classList.add('on')}
+    var btn=$('nav.tabs button[data-tab="'+id+'"]'), g=btn?btn.parentNode.parentNode.dataset.grupo:'partidos';
+    $$('.subnav').forEach(function(n){n.style.display=n.dataset.grupo===g?'':'none'});
+    $$('nav.grupos button').forEach(function(b){b.classList.toggle('on',b.dataset.grupo===g)});
     $$('nav.tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.tab===id)});}
   $$('nav.tabs button').forEach(function(b){b.addEventListener('click',function(){location.hash=b.dataset.tab;mostrar(b.dataset.tab)})});
-  mostrar((location.hash||'').slice(1)||'surebets');
+  $$('nav.grupos button').forEach(function(b){b.addEventListener('click',function(){var f=$('.subnav[data-grupo="'+b.dataset.grupo+'"] nav.tabs button');if(f){location.hash=f.dataset.tab;mostrar(f.dataset.tab)}})});
+  mostrar((location.hash||'').slice(1)||'analisis');
   // tema claro / oscuro / automático
   var TB=$('#tema'),TM=['auto','claro','oscuro'],tm='auto';try{tm=localStorage.getItem('scout.tema')||'auto'}catch(e){}
   function aplicaTema(){var r=document.documentElement;if(tm==='auto')r.removeAttribute('data-tema');else r.setAttribute('data-tema',tm);
@@ -516,7 +529,7 @@ METODOLOGIA = """
 </div>"""
 
 
-def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_web=None, sb_arb=None, sb_mid=None, humano=None):
+def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, sb_stats=None, sb_web=None, sb_arb=None, sb_mid=None, humano=None, analisis=None):
     sitio = cfg.get("sitio", {})
     carpeta = os.path.join(BASE_DIR, sitio.get("carpeta", "docs"))
     os.makedirs(carpeta, exist_ok=True)
@@ -558,26 +571,46 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
     nhu = f" ({len(hum['perfiles'])})" if hum["perfiles"] else ""
     hu_html = hu_panel_html(hum["perfiles"], hum["sesgos"], factor_humano.resumen_global(hum["perfiles"], hum["sesgos"]))
     n_hist = (seg_stats or {}).get("pendientes", 0)
+    an_html = an_panel_html(analisis or [])
+    GRUPOS = [
+        ("partidos", "⚽", "Partidos", "El análisis completo de cada partido: contexto, psicología, simulación y noticias. «Selecciones» son solo los que además tienen valor.",
+         [("analisis", "Análisis de partidos", ""), ("selecciones", "Selecciones del día", f" ({len(fichas)})")]),
+        ("cuotas", "💰", "Cuotas", "Casas de apuestas que pagan distinto: ganancia sin riesgo, apuestas al medio y cuotas con valor. Filtra por casa.",
+         [("surebets", "Apuestas seguras", nsb), ("middles", "Apuestas al medio", nmd), ("valuebets", "Apuestas de valor", nvb)]),
+        ("segui", "📈", "Seguimiento", "Cómo le va al programa con el tiempo.",
+         [("rendimiento", "Rendimiento", ""), ("historial", "Historial", f" ({n_hist} pendientes)" if n_hist else ""), ("surebet", "Fiabilidad (CLV)", "")]),
+        ("pruebas", "🔬", "Pruebas y método", "Qué factores están realmente medidos y cómo funciona el programa.",
+         [("humano", "Factores medidos", ""), ("validacion", "Validación", ""), ("metodologia", "Cómo funciona", "")]),
+    ]
+    nav_html = '<nav class="grupos" aria-label="Secciones">' + "".join(
+        f'<button data-grupo="{g}" type="button"><span aria-hidden="true">{ic}</span>{E(nom)}</button>' for g, ic, nom, _, _ in GRUPOS) + "</nav>"
+    for g, _, _, guia, tabs in GRUPOS:
+        nav_html += (f'<div class="subnav" data-grupo="{g}"><nav class="tabs" aria-label="{g}">' +
+                     "".join(f'<button data-tab="{t}" type="button">{E(n)}{c}</button>' for t, n, c in tabs) + f'</nav><p class="guia">{E(guia)}</p></div>')
+    nav_html += ('<details class="uso"><summary>¿Primera vez? Cómo usar esta página</summary><ol>'
+                 '<li><b>⚽ Partidos</b>: abre un partido para leer su contexto y psicología en palabras simples.</li>'
+                 '<li><b>💰 Cuotas</b>: busca diferencias entre casas (Pinnacle, Jokerbet, Betara…). Filtra por tus casas.</li>'
+                 '<li>Mira siempre la etiqueta de <b>evidencia</b> de cada factor: te dice si es un dato probado o solo contexto.</li>'
+                 '<li>Nada aquí es garantía: usa la calculadora con la cuota real de tu casa antes de apostar.</li></ol></details>')
     html_doc = f"""<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="Selecciones de valor 1X2 con contexto previo, noticias de todo el mundo y seguimiento de resultados.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b6e4f'/%3E%3Cpath d='M18 40l10-10 8 6 12-16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>{CSS}{CSS_VB}{CSS_SB}{CSS_HU}</style></head>
+<style>{CSS}{CSS_VB}{CSS_SB}{CSS_HU}{CSS_AN}</style></head>
 <body data-gen="{generado_utc}" data-refresco="{int(sitio.get('refresco_segundos', 600))}" data-vieja="{sitio.get('alerta_vieja_horas', 4)}">
 <header><div class="hd"><div><h1>{E(titulo)}</h1>
-<p class="sub">Valuebets de SureBet con filtros por casa y selecciones 1X2 con contexto previo. Se actualiza sola cada hora desde internet.</p></div><button class="tema" id="tema" type="button" aria-label="Cambiar tema">🌓</button></div>
+<p class="sub">Análisis de contexto y psicología de cada partido, y cuotas con ventaja. Se actualiza sola cada hora.</p></div><button class="tema" id="tema" type="button" aria-label="Cambiar tema">🌓</button></div>
 <div class="bar">
   <span class="chip ok">Actualizado <b id="edad">…</b></span>
   <span class="chip">{hora} (Lima)</span>
-  <span class="chip">Analizados: {meta.get('partidos_analizados',0)} · con cuotas: {meta.get('partidos_con_cuotas',0)} · próximos {int(sitio.get('dias_adelante', 15))} días</span>
-  <span class="chip ok">Seleccionados: {len(fichas)}</span>
-  <span class="chip">Pendientes de resultado: {n_hist}</span>
+  <span class="chip">{meta.get('partidos_analizados',0)} partidos analizados · {meta.get('partidos_con_cuotas',0)} con cuotas · próximos {int(sitio.get('dias_adelante', 15))} días</span>
   <span class="chip">Noticias: {E(estado_ia)}</span>
 </div>{aviso}
-<nav class="tabs" aria-label="Secciones"><button data-tab="surebets" class="on">Apuestas seguras{nsb}</button><button data-tab="middles">Apuestas al medio{nmd}</button><button data-tab="valuebets">Apuestas de valor{nvb}</button><button data-tab="humano">Factor humano{nhu}</button><button data-tab="selecciones">Selecciones 1X2 ({len(fichas)})</button><button data-tab="surebet">Fiabilidad</button><button data-tab="rendimiento">Rendimiento</button><button data-tab="historial">Historial</button><button data-tab="validacion">Validación</button><button data-tab="metodologia">Metodología</button></nav>
+{nav_html}
 </header>
 <main>
-<section class="panel on" id="p-surebets">{sb_panel_html(sb_arb, "surebets")}</section>
+<section class="panel on" id="p-analisis">{an_html}</section>
+<section class="panel" id="p-surebets">{sb_panel_html(sb_arb, "surebets")}</section>
 <section class="panel" id="p-middles">{sb_panel_html(sb_mid, "middles")}</section>
 <section class="panel" id="p-valuebets">{vb_panel_html(sb_web)}</section>
 <section class="panel" id="p-humano">{hu_html}</section>
@@ -591,7 +624,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
 </main>
 <footer><p>Estimaciones heurísticas sobre cuotas referenciales; no garantizan resultados ni sustituyen tu criterio. Las cuotas de tu casa pueden ser distintas.
 Juego responsable: apuesta solo dinero que puedas perder. Si el juego deja de ser un entretenimiento, busca ayuda.</p></footer>
-<script>{JS}</script><script>{JS_VB}</script><script>{JS_SB}</script><script>{JS_HU}</script></body></html>"""
+<script>{JS}</script><script>{JS_VB}</script><script>{JS_SB}</script><script>{JS_HU}</script><script>{JS_AN}</script></body></html>"""
     with open(os.path.join(carpeta, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(html_doc)
     with open(os.path.join(carpeta, "datos.json"), "w", encoding="utf-8") as fh:

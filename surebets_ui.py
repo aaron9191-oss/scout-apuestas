@@ -316,7 +316,7 @@ function recargar(){var p=document.getElementById('p-'+(MID?'middles':'surebets'
     if(d&&d.r&&d.gen&&d.gen>GEN){cargar(d);render();}}).catch(function(){});}
 setInterval(recargar,60000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)recargar();});
-var tabs=document.querySelector('nav.tabs');if(tabs)tabs.addEventListener('click',function(e){if(e.target.dataset&&e.target.dataset.tab===(MID?'middles':'surebets'))setTimeout(recargar,50);});
+document.addEventListener('click',function(e){if(e.target.dataset&&e.target.dataset.tab===(MID?'middles':'surebets'))setTimeout(recargar,50);});
 }
 iniciar('sb');iniciar('md');
 })();
