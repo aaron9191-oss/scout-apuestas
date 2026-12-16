@@ -208,5 +208,233 @@
   "Antwerp": {
     "coach": null,
     "consultado": "2026-12-16"
+  },
+  "Arbroath": {
+    "coach": "Paul Sheerin",
+    "desde": null,
+    "wd": "Q539374",
+    "consultado": "2026-12-16"
+  },
+  "Arezzo": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Aris": {
+    "coach": "Michalis Grigoriou",
+    "desde": "2026-02-26",
+    "wd": "Q219926",
+    "consultado": "2026-12-16"
+  },
+  "Arminia Bielefeld": {
+    "coach": "Daniel Scherning",
+    "desde": "2022-08-18",
+    "wd": "Q105844",
+    "consultado": "2026-12-16"
+  },
+  "Arouca": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Arsenal": {
+    "coach": "Mikel Arteta",
+    "desde": "2019-12-20",
+    "wd": "Q9617",
+    "consultado": "2026-12-16"
+  },
+  "Ascoli": {
+    "coach": "Valerio Bertotto",
+    "desde": "2020-08-25",
+    "wd": "Q6630",
+    "consultado": "2026-12-16"
+  },
+  "Asteras Tripoli": {
+    "coach": "Gonçalo Feio",
+    "desde": "2026-11-02",
+    "wd": "Q757320",
+    "consultado": "2026-12-16"
+  },
+  "Aston Villa": {
+    "coach": "Unai Emery",
+    "desde": "2022-11-01",
+    "wd": "Q18711",
+    "consultado": "2026-12-16"
+  },
+  "Atalanta": {
+    "coach": "Maurizio Sarri",
+    "desde": "2026-06-15",
+    "wd": "Q1886",
+    "consultado": "2026-12-16"
+  },
+  "Athletic Club": {
+    "coach": "Edin Terzić",
+    "desde": "2026-05-01",
+    "wd": "Q8687",
+    "consultado": "2026-12-16"
+  },
+  "Atlético Bucaramanga": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Atlético Madrid": {
+    "coach": "Diego Simeone",
+    "desde": "2011-12-23",
+    "wd": "Q8701",
+    "consultado": "2026-12-16"
+  },
+  "Atromitos": {
+    "coach": "Dušan Kerkez",
+    "desde": "2025-11-15",
+    "wd": "Q757754",
+    "consultado": "2026-12-16"
+  },
+  "Auckland FC": {
+    "coach": "Steve Corica",
+    "desde": null,
+    "wd": "Q123717355",
+    "consultado": "2026-12-16"
+  },
+  "Avispa Fukuoka": {
+    "coach": "Shinya Tsukahara",
+    "desde": "2026-07-01",
+    "wd": "Q791164",
+    "consultado": "2026-12-16"
+  },
+  "Ayr United": {
+    "coach": "Mark Roberts",
+    "desde": null,
+    "wd": "Q793241",
+    "consultado": "2026-12-16"
+  },
+  "Barcelona": {
+    "coach": "Hansi Flick",
+    "desde": "2024-07-01",
+    "wd": "Q7156",
+    "consultado": "2026-12-16"
+  },
+  "Barnsley": {
+    "coach": "Conor Hourihane",
+    "desde": "2025-03-12",
+    "wd": "Q19442",
+    "consultado": "2026-12-16"
+  },
+  "Bayer Leverkusen": {
+    "coach": "Carles Martinez Novell",
+    "desde": "2026-06-04",
+    "wd": "Q104761",
+    "consultado": "2026-12-16"
+  },
+  "Bayern Munich": {
+    "coach": "Vincent Kompany",
+    "desde": "2024-07-01",
+    "wd": "Q15789",
+    "consultado": "2026-12-16"
+  },
+  "Benevento": {
+    "coach": "Fabio Caserta",
+    "desde": "2021-06-15",
+    "wd": "Q652516",
+    "consultado": "2026-12-16"
+  },
+  "Benfica": {
+    "coach": "Marco Silva",
+    "desde": "2026-06-10",
+    "wd": "Q131499",
+    "consultado": "2026-12-16"
+  },
+  "Bengaluru FC": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Besiktas": {
+    "coach": "Vincenzo Italiano",
+    "desde": "2026-06-06",
+    "wd": "Q172567",
+    "consultado": "2026-12-16"
+  },
+  "Birmingham City": {
+    "coach": "Chris Davies",
+    "desde": "2024-06-06",
+    "wd": "Q19444",
+    "consultado": "2026-12-16"
+  },
+  "Blackburn Rovers": {
+    "coach": "posición no ocupada",
+    "desde": null,
+    "wd": "Q19446",
+    "consultado": "2026-12-16"
+  },
+  "Blackpool": {
+    "coach": "Steve Bruce",
+    "desde": "2024-09-03",
+    "wd": "Q19449",
+    "consultado": "2026-12-16"
+  },
+  "Bologna": {
+    "coach": "Raffaele Palladino",
+    "desde": "2026-09-16",
+    "wd": "Q1893",
+    "consultado": "2026-12-16"
+  },
+  "Bolton Wanderers": {
+    "coach": "Steven Schumacher",
+    "desde": "2025-01-30",
+    "wd": "Q19451",
+    "consultado": "2026-12-16"
+  },
+  "Borac Banja Luka": {
+    "coach": "Vinko Marinović",
+    "desde": "2025-07-21",
+    "wd": "Q128897",
+    "consultado": "2026-12-16"
+  },
+  "Borussia Dortmund": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Borussia Mönchengladbach": {
+    "coach": "Alexander Blessin",
+    "desde": "2026-09-23",
+    "wd": "Q101959",
+    "consultado": "2026-12-16"
+  },
+  "Bradford City": {
+    "coach": "Michael Duff",
+    "desde": "2026-10-06",
+    "wd": "Q48879",
+    "consultado": "2026-12-16"
+  },
+  "Braga": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Brentford": {
+    "coach": "Keith Andrews",
+    "desde": "2025-06-27",
+    "wd": "Q19571",
+    "consultado": "2026-12-16"
+  },
+  "Brighton & Hove Albion": {
+    "coach": "Fabian Hürzeler",
+    "desde": "2024-07-01",
+    "wd": "Q19453",
+    "consultado": "2026-12-16"
+  },
+  "Brisbane Roar FC": {
+    "coach": "Ruben Zadkovich",
+    "desde": null,
+    "wd": "Q839997",
+    "consultado": "2026-12-16"
+  },
+  "Bristol City": {
+    "coach": "posición no ocupada",
+    "desde": null,
+    "wd": "Q19456",
+    "consultado": "2026-12-16"
+  },
+  "Bromley": {
+    "coach": "Andy Woodman",
+    "desde": "2021-03-29",
+    "wd": "Q1584552",
+    "consultado": "2026-12-16"
   }
 }
