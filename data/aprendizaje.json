@@ -1,0 +1,20 @@
+{
+  "lam": 1.0,
+  "mult": {},
+  "bloqueos": [],
+  "segmentos": [],
+  "reglas": [],
+  "resumen": {
+    "partidos_resueltos": 0,
+    "apuestas": 0,
+    "ganadas": 0,
+    "ganancia_u": 0.0,
+    "roi_pct": null,
+    "lam_estimado": 1.0,
+    "lam": 1.0,
+    "calidad": {},
+    "min_regla": 30,
+    "min_segmento": 25
+  },
+  "actualizado": "2026-12-16T08:19:23Z"
+}
