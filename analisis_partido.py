@@ -103,7 +103,27 @@ def lectura_partido(m, ev, valor, perf, veredicto, mejor):
     return L
 
 
-def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_txt, estadio_txt, noticias, sim=None, ficha=None, mejor_res=None):
+def _registro_libro(m, ev, valor, perf, veredicto, mejor, h, a):
+    """Lo que el libro de predicciones necesita para aprender de este partido cuando termine (ver predicciones.py)."""
+    from datetime import datetime, timedelta
+    from scraper import parse_fecha
+    kd = parse_fecha(m["kickoff_utc"])
+    lima = (kd - timedelta(hours=5)) if kd else None
+    k = mejor["k"]
+    rs = valor["resultados"]
+    fuertes = sorted((x for x in ev["activaciones"] if x["deltas"].get(k, 0) > 0), key=lambda x: -x["deltas"][k])[:3]
+    r6 = lambda d: [round(float(d[x]), 5) for x in R3]  # noqa: E731
+    return {"id": str(m["id"]), "lc": m.get("liga_codigo"), "lg": m.get("liga_nombre") or "", "h": h, "a": a, "ko": m["kickoff_utc"],
+            "q": [rs[x]["cuota"] for x in R3], "pb": r6(valor["base"]), "pc": r6(valor["crudas"]), "pf": [round(rs[x]["p_ajustada"] / 100, 5) for x in R3],
+            "sc": [round(float(ev["scores"].get(x, 0)), 2) for x in R3], "comp": round(valor["comp"], 3), "beta": valor["beta_eff"], "tope": valor["tope_pp"],
+            "lam": valor.get("lam", 1.0),
+            "rl": [[x["codigo"], x["lado"][0], x["deltas"].get("local", 0), x["deltas"].get("empate", 0), x["deltas"].get("visitante", 0)]
+                   for x in ev["activaciones"] if any(abs(v) > 0 for v in x["deltas"].values())],
+            "v": veredicto, "k": k, "ck": mejor["cuota"], "ev": mejor["ev"], "hr": lima.hour if lima else 12, "dw": lima.weekday() if lima else 0,
+            "tnx": etiqueta_tension((perf or {}).get("tn", 0)), "top": [x["nombre"] for x in fuertes]}
+
+
+def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_txt, estadio_txt, noticias, sim=None, ficha=None, mejor_res=None, beh=None):
     """Registro de análisis de un partido. `tr` = tiers(sesgos) de factor_humano. `ficha` (opcional) es la ficha de selección ya construida (aporta `por_que`, alternativa, confianza)."""
     h, a = m["local"]["nombre"], m["visitante"]["nombre"]
     nombres = {"local": h, "empate": "Empate", "visitante": a}
@@ -136,11 +156,14 @@ def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_tx
         veredicto = "sin_cuotas"
     rec["mejor"] = mejor
     rec["v"] = veredicto
+    if valor and mejor:
+        rec["led"] = _registro_libro(m, ev, valor, perf, veredicto, mejor, h, a)
     rec["lectura"] = lectura_partido(m, ev, valor, perf, veredicto, mejor)
     if ficha:
         rec["por_que"] = ficha.get("por_que", "")
         rec["alt"] = ficha.get("alternativa_conservadora", "")
         rec["conf"] = ficha.get("confianza")
     rec["sim"] = sim
+    rec["beh"] = beh
     rec["nombres"] = nombres
     return rec

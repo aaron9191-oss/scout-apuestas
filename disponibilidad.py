@@ -68,7 +68,7 @@ class Disponibilidad:
         equipos = {}
         for t in d.get("teams", []):
             nombre = ALIAS.get(_norm(t["name"]), t["name"])
-            equipos[t["id"]] = {"toks": _toks(nombre), "nombre": t["name"], "bajas": []}
+            equipos[t["id"]] = {"toks": _toks(nombre), "nombre": t["name"], "bajas": [], "tarj": []}
         pos = {1: "POR", 2: "DEF", 3: "MED", 4: "DEL"}
         por_equipo = {}
         for p in d.get("elements", []):
@@ -80,6 +80,10 @@ class Disponibilidad:
             top_ids = {x["id"] for x in top_pts}
             for p in jugadores:
                 st = p.get("status")
+                yc, rc_, mins = int(p.get("yellow_cards") or 0), int(p.get("red_cards") or 0), int(p.get("minutes") or 0)
+                if mins >= 270 and st in ("a", "d") and (yc >= 3 or rc_ >= 1):
+                    equipos[tid]["tarj"].append({"n": p.get("web_name"), "yc": yc, "rc": rc_, "min": mins,
+                                                 "cerca": yc in (4, 9, 14)})
                 if st not in ("i", "s", "d"):
                     continue  # a: disponible; u/n: fuera de la plantilla (traspasos, cesiones)
                 ch = p.get("chance_of_playing_next_round")
@@ -102,6 +106,23 @@ class Disponibilidad:
         if self.log:
             self.log.info("FPL: %d equipos, %d bajas ponderadas", len(self._fpl), sum(len(e["bajas"]) for e in self._fpl))
         return self._fpl
+
+    def tarjetas_equipo(self, nombre, liga_codigo):
+        """Jugadores con muchas tarjetas (solo Premier League, fuente FPL). 'cerca' = a una amarilla del umbral típico de sanción (5/10/15)."""
+        if liga_codigo != "eng.1":
+            return None
+        fpl = self._cargar_fpl()
+        if not fpl:
+            return None
+        t = _toks(ALIAS.get(_norm(nombre), nombre))
+        mejor, val = None, 0.0
+        for e in fpl:
+            s = _sim(t, e["toks"])
+            if s > val:
+                mejor, val = e, s
+        if mejor is None or val < 0.5:
+            return None
+        return sorted(mejor["tarj"], key=lambda x: (-int(x["cerca"]), -x["yc"], -x["rc"]))[:5]
 
     def bajas_equipo(self, nombre, liga_codigo):
         """Bajas del equipo (solo Premier League). Devuelve {'lista': [...], 'pts': float} o None si no hay fuente para este equipo."""

@@ -31,6 +31,10 @@ CSS_AN = r"""
 .an .an-intro{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 8px}
 .an .an-stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:10px 14px}
 .an .an-stat span{display:block;color:var(--mut);font-size:.76rem}.an .an-stat strong{font-size:1.45rem;line-height:1.2}
+.an .an-simple{background:var(--acbg);border:1px solid var(--ac);border-radius:12px;padding:10px 14px;margin:0 0 6px;font-size:.97rem}
+.an .an-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:6px 0}
+.an .an-t th,.an .an-t td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd)}
+.an .an-ul{margin:4px 0 8px 18px;padding:0;font-size:.9rem}
 .an .an-nota{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.92rem}
 .an .an-nota summary{font-weight:600}
 .an .an-leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;font-size:.85rem;color:var(--mut)}
@@ -262,6 +266,94 @@ def _noticias(nw):
     return f"<h4>📰 Noticias que se leyeron <small>de todo el mundo</small></h4><ul class='news'>{li}</ul>"
 
 
+def _duro(x, base, k):
+    """▲/▼ de un equipo frente a la liga (más de ±12 % se marca)."""
+    if not x or not base or not base.get(k) or x.get(k) is None:
+        return ""
+    r = (x[k] / (base[k] / 2.0)) if k in ("yc", "rc", "f") else 1.0
+    return " <span class='an-chip neg'>▲ más que el promedio</span>" if r >= 1.12 else (" <span class='an-chip pos'>▼ menos que el promedio</span>" if r <= 0.88 else "")
+
+
+def _fila_eq(nom, e, base):
+    if not e:
+        return f"<tr><td>{E(nom)}</td><td colspan='4' class='an-mt'>sin datos de disciplina todavía</td></tr>"
+    return (f"<tr><td>{E(nom)}</td><td>{N(e.get('yc'), 2)}{_duro(e, base, 'yc')}</td><td>{N(e.get('rc'), 2)}</td><td>{N(e.get('f'), 1)}</td>"
+            f"<td class='an-mt'>{E(str(e.get('fuente', '')))} · {e.get('n', 0)} partidos</td></tr>")
+
+
+def _conducta(r):
+    """Árbitro, entrenadores y disciplina de los jugadores. Cada dato lleva su fuente y sus límites (ver comportamiento.py)."""
+    b = r.get("beh")
+    if not b:
+        return ("<h4>🟨 Árbitro, entrenadores y disciplina</h4><p class='an-mt'>Todavía no hay datos de disciplina de estos equipos. "
+                "El programa los va midiendo con cada partido que termina.</p>")
+    base = b.get("base")
+    out = ["<h4>🟨 Árbitro, entrenadores y disciplina <small>cómo se juega y cómo se pita</small></h4>"]
+    esp = b.get("esp")
+    if esp:
+        txt = f"Se esperan unas <b>{N(esp['yc'], 1)} amarillas</b> y unas <b>{N(esp['f'], 0)} faltas</b>"
+        if base:
+            txt += f" (promedio de la liga: {N(base.get('yc'), 1)} amarillas y {N(base.get('f'), 0)} faltas)"
+        out.append(f"<p>{txt}. Es un cálculo con el historial de los dos equipos; sirve para entender el estilo del partido (¿cortado y áspero o fluido?).</p>")
+    if b.get("h") or b.get("a"):
+        out.append("<table class='an-t'><thead><tr><th>Equipo</th><th>Amarillas por partido</th><th>Rojas</th><th>Faltas</th><th>Fuente</th></tr></thead><tbody>"
+                   + _fila_eq(r["local"], b.get("h"), base) + _fila_eq(r["visitante"], b.get("a"), base) + "</tbody></table>")
+    arb = b.get("arb")
+    pr = b.get("prueba") or {}
+    if arb and arb.get("perfil"):
+        p = arb["perfil"]
+        out.append(f"<p><b>⚖️ Árbitro:</b> {E(arb['nombre'])} · {N(p['yc'], 1)} amarillas y {N(p['f'], 0)} faltas por partido en {p['n']} partidos; "
+                   f"el local ganó el {N(p['hw'], 0)} % de ellos.</p>")
+    elif arb:
+        out.append(f"<p><b>⚖️ Árbitro:</b> {E(arb['nombre'])} (sin perfil histórico en nuestras fuentes).</p>")
+    else:
+        out.append("<p><b>⚖️ Árbitro:</b> <span class='an-mt'>ninguna fuente gratuita publica quién pitará este partido, así que no se inventa. "
+                   "Se usa el promedio de la liga.</span></p>")
+    if pr.get("mej_arb") is not None:
+        npart = f"{int(pr.get('n') or 0):,}".replace(",", ".")
+        out.append(f"<p class='an-mt'>Prueba honesta: con {npart} partidos de 8 ligas, conocer al árbitro mejora solo {N(pr['mej_arb'], 2)} % la predicción de amarillas "
+                   f"(conocer a los equipos, {N(pr.get('mej_eq'), 2)} %). Los árbitros se parecen mucho entre sí: úsalo como dato de color, no como ventaja para apostar.</p>")
+    ent = b.get("ent") or {}
+    if ent:
+        li = ""
+        for lado, nom in (("h", r["local"]), ("a", r["visitante"])):
+            e = ent.get(lado)
+            if e and e.get("coach"):
+                d = e.get("dias")
+                tiempo = f" · lleva unos {d} días en el cargo" if isinstance(d, int) and d >= 0 else ""
+                nuevo = " <span class='an-chip neg'>técnico nuevo: aún se está acomodando</span>" if isinstance(d, int) and 0 <= d <= 60 else ""
+                li += f"<li><b>{E(nom)}:</b> {E(e['coach'])}{tiempo}{nuevo}</li>"
+        if li:
+            out.append(f"<p><b>🧑‍💼 Entrenadores</b> <span class='an-mt'>(según Wikidata; puede estar desactualizado)</span></p><ul class='an-ul'>{li}</ul>")
+    jug = b.get("jug") or {}
+    if jug:
+        li = ""
+        for lado, nom in (("h", r["local"]), ("a", r["visitante"])):
+            for j in jug.get(lado) or []:
+                aviso = " <span class='an-chip neg'>a una amarilla de la sanción</span>" if j.get("cerca") else ""
+                rojas = f" · {j['rc']} roja(s)" if j.get("rc") else ""
+                li += f"<li><b>{E(nom)}:</b> {E(j['n'])} · {j['yc']} amarillas{rojas}{aviso}</li>"
+        if li:
+            out.append(f"<p><b>🟨 Jugadores con más tarjetas</b> <span class='an-mt'>(Premier League, fuente: Fantasy Premier League)</span></p><ul class='an-ul'>{li}</ul>")
+    return "".join(out)
+
+
+def _simple(r):
+    """«En pocas palabras»: la conclusión del partido en una o dos frases sin jerga."""
+    v = r["v"]
+    m = r.get("mejor")
+    if v == "seleccion" and m:
+        t = f"✅ <b>Hay una apuesta con ventaja:</b> {E(m['etiqueta'])} a cuota {N(m['cuota'], 2)}. Aun así, nada es seguro: apuesta poco."
+    elif v == "valor_fino" and m:
+        t = f"🟡 <b>Ventaja pequeña:</b> {E(m['etiqueta'])} a cuota {N(m['cuota'], 2)}. Es borderline; mejor esperar si no hay nada más."
+    elif v == "sin_valor":
+        t = "⚪ <b>Las cuotas están bien puestas.</b> No se ve ventaja: lo más inteligente es no apostar aquí."
+    else:
+        t = "⚫ <b>Sin cuotas todavía.</b> Se muestra el contexto, pero no se puede evaluar si conviene apostar."
+    t += f" Tensión del partido: <b>{E(etiqueta_tension(r['tn']))}</b>."
+    return f"<div class='an-simple'>{t}</div>"
+
+
 def _tarjeta(r, ts_ms):
     v = r["v"]
     vt, vc = V_TXT[v]
@@ -294,11 +386,13 @@ def _tarjeta(r, ts_ms):
 <summary><div><div class="an-tt">{E(r['local'])} – {E(r['visitante'])}</div><div class="an-mt">{E(r['liga'])} · {E(r['fecha'])}{est}</div><div class="an-chips">{chips}</div></div>
 <div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}</div></summary>
 <div class="an-body">
+{_simple(r)}
 <h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}
 <h4>🧠 Contexto y psicología <small>+100 = muy favorable · −100 = muy desfavorable · son descriptivos, no probabilidades</small></h4>{equipos}{partido}
 <h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
 {por}
 <h4>🎲 Simulación del partido</h4>{_sim_bloque(r) or "<p class='an-mt'>Sin cuotas no se simula este partido.</p>"}
+{_conducta(r)}
 {_noticias(r.get('nw'))}
 <p class="an-mt" style="margin-top:12px">Datos disponibles para este análisis: {r['comp']} %.</p>
 </div></details>"""
@@ -337,6 +431,8 @@ def panel_html(registros, meta_txt=""):
 <p>El análisis de contexto <b>describe</b> el partido. Solo se marca <b>✅ Selección</b> o <b>🟡 Valor fino</b> cuando, además, la cuota deja una ventaja. Que casi todos digan «Sin valor» es normal: las casas ya cobran la mayor parte de lo que se ve desde afuera.</p>
 <p>Cada factor lleva una etiqueta con su <b>nivel de evidencia</b> (medida en 19 mil partidos reales contra Pinnacle):</p>
 <div class="an-leyenda">{leyenda}</div></details>
+<details class="an-nota"><summary>Palabras que se usan (glosario)</summary>
+<p><b>Cuota:</b> lo que paga la casa por cada 1 que apuestas (2,00 devuelve el doble si aciertas). <b>EV (valor esperado):</b> cuánto ganarías en promedio por cada 100 apostados si nuestras probabilidades fueran correctas; positivo = ventaja. <b>Ventaja o edge:</b> cuánto más probable creemos que es un resultado que lo que dice la cuota. <b>Tensión:</b> qué tanta presión emocional hay en el partido (descenso, título, clásico…). <b>Evidencia:</b> si ese factor ya demostró funcionar en partidos pasados reales o solo es una idea razonable. <b>Simulación:</b> el partido jugado miles de veces en computadora para ver qué tan firme es la conclusión.</p></details>
 <div class="an-bar">
 <div class="an-fila"><input class="f-q" type="search" placeholder="Buscar equipo o liga…" aria-label="Buscar"><select class="f-lg" aria-label="Liga"><option value="">Todas las ligas</option>{opciones}</select>
 <select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option></select></div>

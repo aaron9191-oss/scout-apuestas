@@ -20,6 +20,8 @@ fuente no publique (lesiones, técnico nuevo, problemas de pagos, sanciones...).
 import os
 import re
 
+import aprendizaje
+
 from config import COMPETICIONES_IMPORTANTES
 from scraper import ALIAS, ciudad_info, clave_equipo, distancia_km, normalizar, parse_fecha, similitud
 from storage_and_logger import DATA_DIR, cargar_json, get_logger, guardar_json_atomico
@@ -171,7 +173,7 @@ class ContextEngine:
 
     def _peso(self, codigo):
         r = self.reglas.get(codigo, {})
-        return float(r.get("peso", 0)) if r.get("activa", True) else 0.0
+        return float(r.get("peso", 0)) * aprendizaje.mult(codigo) if r.get("activa", True) else 0.0   # ×peso aprendido (aprendizaje.py)
 
     def _act(self, codigo, e, intensidad, texto, efecto=None, fuente="datos", lado=None, deltas=None):
         peso = self._peso(codigo)

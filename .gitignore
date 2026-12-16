@@ -1,3 +1,4 @@
 data/historico/
 __pycache__/
 *.pyc
+logs/

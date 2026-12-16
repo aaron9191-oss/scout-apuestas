@@ -31,14 +31,17 @@ from notificador import Telegram
 from seguimiento import Seguimiento
 from scraper import Scraper, SourceTracker, parse_fecha
 from sitio_web import generar_sitio
-from storage_and_logger import HistoryStore, exportar_reporte, get_logger, nivel_consola
+from storage_and_logger import cargar_json, HistoryStore, exportar_reporte, get_logger, nivel_consola
 from simulador import Simulador
 from surebet_api import actualizar as actualizar_surebet
 import surebets_feed
 from contexto_valuebets import resumen_partido
 import factor_humano
 from analisis_partido import construir_analisis
+import aprendizaje
+from predicciones import Predicciones
 from disponibilidad import Disponibilidad
+import comportamiento
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
 try:
@@ -108,6 +111,9 @@ def calcular_confianza(sim, valor):
     return {"nivel": "baja", "motivo": f"Robustez {s['robustez_pct']:.0f}% y veredicto «{s['veredicto']}»: la ventaja es fina frente al margen de la casa."}
 
 
+CONDUCTA = None  # se arma una vez por corrida (ver ejecutar_ciclo)
+
+
 def anotar_analisis(lista, m, evaluacion, valor, perf, tr, tz, log, **kw):
     """Agrega el análisis completo del partido (con o sin cuotas, seleccionado o no) para la pestaña «Análisis de partidos»."""
     try:
@@ -115,7 +121,7 @@ def anotar_analisis(lista, m, evaluacion, valor, perf, tr, tz, log, **kw):
         lista.append(construir_analisis(
             m, evaluacion, valor, perf, tr=tr, fecha_txt=fecha_local(m["kickoff_utc"], tz) + " (Lima)",
             estadio_txt=", ".join(x for x in (estadio.get("nombre"), estadio.get("ciudad")) if x),
-            noticias=noticias_de_ficha(m), **kw))
+            noticias=noticias_de_ficha(m), beh=(CONDUCTA.de(m) if CONDUCTA else None), **kw))
     except Exception:  # noqa: BLE001
         log.exception("No se pudo armar el análisis completo de %s", m.get("id"))
 
@@ -248,6 +254,20 @@ def ejecutar_ciclo(cfg, args, log, store):
     sesgos_h = factor_humano.cargar_sesgos()
     tr_h = factor_humano.tiers(sesgos_h)
     disp = Disponibilidad(get_logger("disponibilidad"))
+    global CONDUCTA
+    try:
+        _p = cargar_json(os.path.join(BASE_DIR, "data", "predicciones.json"), por_defecto={}) or {}
+        _ag = _p.get("agregado") or {}
+        _ent = {}
+        if modo == "en_vivo":
+            _nombres = sorted({x["nombre"] for p_ in partidos for x in (p_["local"], p_["visitante"])})
+            _ent = comportamiento.actualizar_entrenadores(_nombres, get_logger("comportamiento"))
+        else:
+            _ent = cargar_json(comportamiento.RUTA_ENT, por_defecto={}) or {}
+        CONDUCTA = comportamiento.Conducta(_ag.get("disc"), _ag.get("disc_liga"), disp, _ent)
+    except Exception:  # noqa: BLE001
+        log.exception("No se pudo preparar el módulo de conducta; se sigue sin él")
+        CONDUCTA = None
     for m in partidos:
         try:
             evaluacion = motor.evaluar(m)
@@ -314,6 +334,20 @@ def ejecutar_ciclo(cfg, args, log, store):
     else:
         nuevas, repetidas = store.registrar(fichas)
     ids_repetidas = {f["alerta_id"] for f in repetidas}
+
+    # Libro de predicciones y autoaprendizaje: guarda lo que se pensó de cada partido, cierra los ya jugados y recalcula pesos y bloqueos
+    pred_d = None
+    try:
+        pred = Predicciones(cfg, get_logger("predicciones"))
+        if modo == "en_vivo":
+            pred.registrar(analisis)
+            cerradas = pred.resolver()
+            aprendizaje.recalcular(pred.d)
+            pred.guardar()
+            log.info("Predicciones: %d pendientes, %d resueltas en esta corrida, %d en el libro", len(pred.d["pendientes"]), len(cerradas), len(pred.d["resueltas"]))
+        pred_d = pred.d
+    except Exception:  # noqa: BLE001
+        log.exception("Fallo el libro de predicciones; se continúa sin él")
 
     # Valuebets de la API oficial de SureBet: historial con CLV y enlace con los partidos del scout
     sb_stats, sb_web = None, None
@@ -382,7 +416,7 @@ def ejecutar_ciclo(cfg, args, log, store):
             # Los datos DEMO nunca se publican como si fueran reales.
             publicar = [] if modo == "respaldo_demo" else fichas
             carpeta = generar_sitio(publicar, meta, cfg, estado_ia, seg_stats, seg_hist, sb_stats, sb_web, sb_arb, sb_mid,
-                                   humano={"perfiles": [] if modo == "respaldo_demo" else perfiles_humanos, "sesgos": sesgos_h}, analisis=analisis)
+                                   humano={"perfiles": [] if modo == "respaldo_demo" else perfiles_humanos, "sesgos": sesgos_h}, analisis=analisis, pred=pred_d, apr=aprendizaje.cargar())
             print(f"Página web generada en: {carpeta}/index.html")
         except Exception:  # noqa: BLE001
             log.exception("No se pudo generar la página web")

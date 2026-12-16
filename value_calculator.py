@@ -18,6 +18,8 @@ suficiente en una dirección. Es una estimación heurística, no una garantía.
 """
 import math
 
+import aprendizaje
+
 RESULTADOS = ("local", "empate", "visitante")
 
 
@@ -118,6 +120,11 @@ def calcular_valor(partido, evaluacion, cfg):
     cfg_ctx = dict(cfg_valor)
     cfg_ctx["beta_contexto"] = float(cfg_valor.get("beta_contexto", 0.6)) * float(cfg_valor.get("peso_no_validado", 0.5))
     ajustadas, factor = ajustar_por_contexto(base, evaluacion.get("scores", {}), evaluacion.get("completitud", 0), cfg_ctx)
+    crudas = dict(ajustadas)
+    # 3) autoaprendizaje: si en los partidos ya jugados el contexto no mejoró al mercado, se le confía menos (λ<1; ver aprendizaje.py)
+    lam_ap = aprendizaje.lam()
+    if lam_ap < 0.999:
+        ajustadas = aprendizaje.mezclar(base, ajustadas, lam_ap)
     resultados = {}
     for r in RESULTADOS:
         c = float(cuotas[r])
@@ -134,6 +141,8 @@ def calcular_valor(partido, evaluacion, cfg):
         }
     return {"overround_pct": round(overround(cuotas) * 100, 2), "metodo": metodo,
             "factor_completitud": round(factor, 3), "fuente": cuotas.get("fuente", "desconocida"),
+            "base": base, "crudas": crudas, "beta_eff": cfg_ctx["beta_contexto"], "tope_pp": float(cfg_valor.get("max_ajuste_pp", 5.0)),
+            "comp": float(evaluacion.get("completitud", 0) or 0), "lam": lam_ap,
             "ajuste_validado_pp": ajuste_val, "modelo_validado_activo": bool(modelo and float(modelo.get("escala", 0)) > 0),
             "resultados": resultados}
 
