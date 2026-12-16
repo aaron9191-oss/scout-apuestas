@@ -1990,5 +1990,227 @@
   "TS Galaxy FC": {
     "coach": null,
     "consultado": "2026-12-16"
+  },
+  "TSG Hoffenheim": {
+    "coach": "Christian Ilzer",
+    "desde": "2024-11-15",
+    "wd": "Q22707",
+    "consultado": "2026-12-16"
+  },
+  "TSV Eintracht Braunschweig": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Telstar": {
+    "coach": "Henk Brugge",
+    "desde": "2026-07-01",
+    "wd": "Q1071713",
+    "consultado": "2026-12-16"
+  },
+  "Tenerife": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Tokyo Verdy 1969": {
+    "coach": "Hiroshi Jofuku",
+    "desde": null,
+    "wd": "Q620499",
+    "consultado": "2026-12-16"
+  },
+  "Torino": {
+    "coach": "Ignazio Abate",
+    "desde": "2026-06-12",
+    "wd": "Q2768",
+    "consultado": "2026-12-16"
+  },
+  "Tottenham Hotspur": {
+    "coach": "Roberto De Zerbi",
+    "desde": "2026-03-31",
+    "wd": "Q18741",
+    "consultado": "2026-12-16"
+  },
+  "Trabzonspor": {
+    "coach": "Thomas Reis",
+    "desde": "2026-09-17",
+    "wd": "Q192641",
+    "consultado": "2026-12-16"
+  },
+  "US Avellino": {
+    "coach": "Ezio Capuano",
+    "desde": null,
+    "wd": "Q298217",
+    "consultado": "2026-12-16"
+  },
+  "Udinese": {
+    "coach": "Paolo Zanetti",
+    "desde": "2026-11-02",
+    "wd": "Q2798",
+    "consultado": "2026-12-16"
+  },
+  "Union St.-Gilloise": {
+    "coach": "David Hubert",
+    "desde": "2025-10-13",
+    "wd": "Q196160",
+    "consultado": "2026-12-16"
+  },
+  "Universitatea Craiova": {
+    "coach": "Filipe Coelho",
+    "desde": "2025-11-11",
+    "wd": "Q16838020",
+    "consultado": "2026-12-16"
+  },
+  "Urawa Red Diamonds": {
+    "coach": "Tsuyoshi Otsuki",
+    "desde": "2019-07-01",
+    "wd": "Q218883",
+    "consultado": "2026-12-16"
+  },
+  "V-Varen Nagasaki": {
+    "coach": "Takuya Takagi",
+    "desde": null,
+    "wd": "Q3029309",
+    "consultado": "2026-12-16"
+  },
+  "Valencia": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Vancouver Whitecaps": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Venezia": {
+    "coach": "Davide Nicola",
+    "desde": "2026-10-14",
+    "wd": "Q501245",
+    "consultado": "2026-12-16"
+  },
+  "VfB Stuttgart": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "VfL Bochum": {
+    "coach": "Uwe Rösler",
+    "desde": "2025-10-06",
+    "wd": "Q105861",
+    "consultado": "2026-12-16"
+  },
+  "VfL Osnabruck": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "VfL Wolfsburg": {
+    "coach": "Dieter Hecking",
+    "desde": "2026-03-08",
+    "wd": "Q101859",
+    "consultado": "2026-12-16"
+  },
+  "Vicenza": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Villarreal": {
+    "coach": "Iñigo Pérez",
+    "desde": "2026-06-01",
+    "wd": "Q12297",
+    "consultado": "2026-12-16"
+  },
+  "Virtus Entella": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Vissel Kobe": {
+    "coach": "Michael Skibbe",
+    "desde": "2026-07-01",
+    "wd": "Q844271",
+    "consultado": "2026-12-16"
+  },
+  "Vitória de Guimaraes": {
+    "coach": "Álvaro Pacheco",
+    "desde": "2026-12-09",
+    "wd": "Q223450",
+    "consultado": "2026-12-16"
+  },
+  "Volos NFC": {
+    "coach": "Juan Carlos Garrido Fernández",
+    "desde": "2026-10-26",
+    "wd": "Q43375974",
+    "consultado": "2026-12-16"
+  },
+  "Waasland-Beveren": {
+    "coach": "Tim Bakens",
+    "desde": "2026-06-18",
+    "wd": "Q509170",
+    "consultado": "2026-12-16"
+  },
+  "Watford": {
+    "coach": "Eduard Iordănescu",
+    "desde": "2026-11-25",
+    "wd": "Q2714",
+    "consultado": "2026-12-16"
+  },
+  "Wellington Phoenix": {
+    "coach": "Chris Greenacre",
+    "desde": null,
+    "wd": "Q815890",
+    "consultado": "2026-12-16"
+  },
+  "Werder Bremen": {
+    "coach": "Daniel Thioune",
+    "desde": "2026-02-04",
+    "wd": "Q51976",
+    "consultado": "2026-12-16"
+  },
+  "West Bromwich Albion": {
+    "coach": "Ryan Mason",
+    "desde": "2025-06-02",
+    "wd": "Q18744",
+    "consultado": "2026-12-16"
+  },
+  "West Ham United": {
+    "coach": "Scott Parker",
+    "desde": "2026-11-04",
+    "wd": "Q18747",
+    "consultado": "2026-12-16"
+  },
+  "Western Sydney Wanderers FC": {
+    "coach": "Tony Popovic",
+    "desde": null,
+    "wd": "Q999035",
+    "consultado": "2026-12-16"
+  },
+  "Wigan Athletic": {
+    "coach": null,
+    "consultado": "2026-12-16"
+  },
+  "Willem II": {
+    "coach": "Jurgen Streppel",
+    "desde": "2026-10-28",
+    "wd": "Q332664",
+    "consultado": "2026-12-16"
+  },
+  "Wolverhampton Wanderers": {
+    "coach": "César Peixoto",
+    "desde": "2026-06-15",
+    "wd": "Q19500",
+    "consultado": "2026-12-16"
+  },
+  "Wrexham": {
+    "coach": "Phil Parkinson",
+    "desde": "2021-07-01",
+    "wd": "Q18529",
+    "consultado": "2026-12-16"
+  },
+  "Wycombe Wanderers": {
+    "coach": "Michael Duff",
+    "desde": "2025-09-18",
+    "wd": "Q48953",
+    "consultado": "2026-12-16"
+  },
+  "Xelajú MC": {
+    "coach": "Roberto Hernández Ayala",
+    "desde": null,
+    "wd": "Q868872",
+    "consultado": "2026-12-16"
   }
 }
