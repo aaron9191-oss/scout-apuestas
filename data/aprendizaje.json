@@ -5,6 +5,14 @@
   "segmentos": [],
   "reglas": [
     {
+      "codigo": "localia_publico",
+      "n": 5,
+      "dif": -0.00118,
+      "z": -0.63,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "choque_estilos",
       "n": 4,
       "dif": 0.00629,
@@ -14,49 +22,65 @@
     },
     {
       "codigo": "duelo_desigual_motivacion",
-      "n": 3,
-      "dif": 0.00019,
-      "z": 0.05,
+      "n": 4,
+      "dif": -0.0013,
+      "z": -0.41,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "historial_paternidad",
-      "n": 3,
-      "dif": 0.00183,
-      "z": 0.75,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "localia_publico",
-      "n": 2,
-      "dif": 0.00223,
-      "z": 2.08,
+      "n": 4,
+      "dif": 0.00158,
+      "z": 0.86,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "vestuario_golpeado",
-      "n": 2,
-      "dif": 0.01018,
-      "z": 3.87,
+      "n": 3,
+      "dif": 0.00709,
+      "z": 2.31,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "baja_sensible",
-      "n": 2,
-      "dif": 0.00642,
-      "z": 3.94,
+      "n": 3,
+      "dif": 0.00384,
+      "z": 1.62,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "pelea_titulo_clasificacion",
+      "n": 3,
+      "dif": 0.00017,
+      "z": 0.12,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "partido_trampa",
-      "n": 1,
-      "dif": -0.01682,
-      "z": 0.0,
+      "n": 2,
+      "dif": -0.00559,
+      "z": -0.7,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "desgaste_racha_invicta",
+      "n": 2,
+      "dif": 0.00427,
+      "z": 1.23,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "dinamica_empates",
+      "n": 2,
+      "dif": -0.00193,
+      "z": -2.07,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -64,14 +88,6 @@
       "codigo": "reaccion_goleada",
       "n": 1,
       "dif": 0.00108,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "desgaste_racha_invicta",
-      "n": 1,
-      "dif": 0.00918,
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
@@ -93,32 +109,24 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "dinamica_empates",
-      "n": 1,
-      "dif": -0.00325,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "pelea_titulo_clasificacion",
-      "n": 1,
-      "dif": 0.00278,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
       "codigo": "urgencia_descenso",
       "n": 1,
       "dif": -0.00995,
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
+    },
+    {
+      "codigo": "rebote_presion",
+      "n": 1,
+      "dif": 0.0064,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 10,
+    "partidos_resueltos": 14,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
@@ -129,5 +137,5 @@
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-17T12:54:39Z"
+  "actualizado": "2026-12-17T18:47:12Z"
 }
