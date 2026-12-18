@@ -11,10 +11,18 @@
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
+    },
+    {
+      "codigo": "choque_estilos",
+      "n": 1,
+      "dif": -0.00988,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 1,
+    "partidos_resueltos": 3,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
@@ -25,5 +33,5 @@
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-18T12:54:51Z"
+  "actualizado": "2026-12-18T18:50:57Z"
 }
