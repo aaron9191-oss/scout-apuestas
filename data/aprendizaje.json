@@ -1,188 +1,20 @@
 {
-  "lam": 0.938,
+  "lam": 1.0,
   "mult": {},
   "bloqueos": [],
   "segmentos": [],
-  "reglas": [
-    {
-      "codigo": "localia_publico",
-      "n": 11,
-      "dif": -0.00104,
-      "z": -0.27,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "choque_estilos",
-      "n": 9,
-      "dif": 0.00252,
-      "z": 0.7,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "baja_sensible",
-      "n": 7,
-      "dif": 0.00405,
-      "z": 1.31,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "duelo_desigual_motivacion",
-      "n": 6,
-      "dif": 0.00036,
-      "z": 0.13,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "dinamica_empates",
-      "n": 6,
-      "dif": -0.00047,
-      "z": -0.21,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "reaccion_goleada",
-      "n": 5,
-      "dif": -0.00201,
-      "z": -0.96,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "vestuario_golpeado",
-      "n": 5,
-      "dif": 0.00897,
-      "z": 2.54,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "historial_paternidad",
-      "n": 4,
-      "dif": 0.00158,
-      "z": 0.86,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "partido_trampa",
-      "n": 3,
-      "dif": -0.00739,
-      "z": -1.35,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "pelea_titulo_clasificacion",
-      "n": 3,
-      "dif": 0.00017,
-      "z": 0.12,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "rebote_presion",
-      "n": 3,
-      "dif": -0.00154,
-      "z": -0.32,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "desgaste_racha_invicta",
-      "n": 2,
-      "dif": 0.00427,
-      "z": 1.23,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "tecnico_cuerda_floja",
-      "n": 2,
-      "dif": -0.00241,
-      "z": -0.45,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "regreso_figura",
-      "n": 2,
-      "dif": -0.00388,
-      "z": -1.24,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "viaje_largo",
-      "n": 2,
-      "dif": -0.00388,
-      "z": -0.37,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "semana_convulsionada",
-      "n": 2,
-      "dif": -0.00536,
-      "z": -0.42,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "desgaste_entre_semana",
-      "n": 2,
-      "dif": -0.00521,
-      "z": -5.01,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "condiciones_cancha",
-      "n": 2,
-      "dif": -0.00404,
-      "z": -3.49,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "resaca_clasico",
-      "n": 2,
-      "dif": -0.00103,
-      "z": -0.3,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "urgencia_descenso",
-      "n": 1,
-      "dif": -0.00995,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    }
-  ],
+  "reglas": [],
   "resumen": {
-    "partidos_resueltos": 32,
+    "partidos_resueltos": 0,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
-    "lam_estimado": 0.65,
-    "lam": 0.938,
-    "calidad": {
-      "ll_mercado": 0.809,
-      "ll_contexto": 0.809,
-      "ll_aprendido": 0.809,
-      "dif_media": 3e-05,
-      "dif_se": 0.00334,
-      "z": 0.01
-    },
+    "lam_estimado": 1.0,
+    "lam": 1.0,
+    "calidad": {},
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-18T06:47:01Z"
+  "actualizado": "2026-12-18T06:58:11Z"
 }
