@@ -228,7 +228,7 @@ function renderChips(){
   var pres='<button type="button" class="pre'+(S.casas&&PERU.length&&sameSet(S.casas,PERU)?' on':'')+'" data-pre="peru" title="Apuesta Total, Bet4, BetWarrior, Rushbet, Jokerbet, Retabet y Betara (Totogaming)">🇵🇪 Perú + Jokerbet + Betara</button>'
    +'<button type="button" class="pre'+(S.casas&&sameSet(S.casas,SHARPS)?' on':'')+'" data-pre="sharp">★ Sharps</button>'
    +'<button type="button" class="pre" data-pre="mis">Mis casas</button><button type="button" class="pre'+(!S.casas?' on':'')+'" data-pre="todas">Todas</button>'
-   +'<span style="font-size:.78rem;color:var(--mt,#6b7280);display:block;margin:4px 0">Doradobet (y su plataforma VirtualSoft) no está en la fuente de datos: no hay cuotas automáticas. Compara con la cuota que veas en tu casa usando la calculadora.</span>';
+   +'<span style="font-size:.78rem;color:var(--mt,#6b7280);display:block;margin:4px 0">Doradobet (y su plataforma VirtualSoft) no está en la fuente de datos: no hay cuotas automáticas. Usa la pestaña «🏠 Mi casa (Doradobet)»: escribes su cuota y te dice si tiene ventaja.</span>';
   $('#vb-casas').innerHTML=pres+ids.map(function(c){return chip('casas',c,CAS[c].n+(CAS[c].s?' ★':''),cc[c]||0,!S.casas||S.casas.indexOf(c)>-1);}).join('');
   $('#vb-deps').innerHTML=Object.keys(DEP).sort(function(a,b){return (cd[b]||0)-(cd[a]||0);}).map(function(d){return chip('deps',d,(ICON[d]||'')+' '+DEP[d],cd[d]||0,!S.deps||S.deps.indexOf(d)>-1);}).join('');
   var vs=Object.keys(cv).sort(function(a,b){return cv[b]-cv[a];}).slice(0,12);
