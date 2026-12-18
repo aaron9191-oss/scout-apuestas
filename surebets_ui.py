@@ -236,9 +236,10 @@ function fillCalc(c,r){
 function chipsCasas(){var cnt={};R.forEach(function(r){if(!visible(r)||!pasa(r,'casas'))return;var seen={};r.l.forEach(function(l){seen[l.b]=1;});Object.keys(seen).forEach(function(b){cnt[b]=(cnt[b]||0)+1;});});
   var ids=Object.keys(CAS).sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0)||casaN(a).localeCompare(casaN(b));});
   var sameP=S.casas&&PERU.length&&S.casas.length===PERU.length&&PERU.every(function(c){return S.casas.indexOf(c)>=0;});
-  return '<button type="button" data-pre="peru" class="'+(sameP?'on':'')+'" title="Apuesta Total, Bet4, BetWarrior, Rushbet, Jokerbet y Betara (Totogaming)">🇵🇪 Mis casas Perú</button>'
+  return '<button type="button" data-pre="peru" class="'+(sameP?'on':'')+'" title="Apuesta Total, Bet4, BetWarrior, Rushbet, Jokerbet, Retabet y Betara (Totogaming)">🇵🇪 Mis casas Perú</button>'
    +'<button type="button" data-pre="jb" title="Al menos una pata en Jokerbet o Betara (Totogaming) y beneficio de 1 % o más">🎯 Jokerbet/Betara ≥ 1 %</button>'
    +'<button type="button" data-pre="mis">Mis casas guardadas</button><button type="button" data-pre="todas" class="'+(!S.casas?'on':'')+'">Todas</button>'
+   +'<span style="font-size:.78rem;color:var(--mt,#6b7280);display:block;margin:4px 0">Doradobet (y su plataforma VirtualSoft) no está en la fuente de datos: no hay cuotas automáticas. Compara con la cuota que veas en tu casa usando la calculadora.</span>'
    +ids.map(function(b){var on=S.casas&&S.casas.indexOf(b)>=0,n=cnt[b]||0;return '<button type="button" data-b="'+esc(b)+'" class="'+(on?'on':'')+(n?'':' off')+'">'+esc(casaN(b))+(CAS[b].s?' ★':'')+' <i>'+n+'</i></button>';}).join('');}
 function chipsDeps(){var cnt={};R.forEach(function(r){if(visible(r)&&pasa(r,'deps'))cnt[r.d]=(cnt[r.d]||0)+1;});
   return Object.keys(DEP).sort(function(a,b){return (cnt[b]||0)-(cnt[a]||0);}).map(function(d){var on=S.deps&&S.deps.indexOf(d)>=0;return '<button type="button" data-d="'+esc(d)+'" class="'+(on?'on':'')+((cnt[d]||0)?'':' off')+'">'+(ICON[d]||'')+' '+esc(DEP[d])+' <i>'+(cnt[d]||0)+'</i></button>';}).join('');}

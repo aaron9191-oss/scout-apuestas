@@ -42,7 +42,7 @@ UA = "ScoutApuestas/2.0 (+https://github.com/aaron9191-oss/scout-apuestas)"
 MUESTRA_MINIMA = 100  # CLV con menos cierres que esto es ruido
 
 SHARPS = ["pinnaclesports", "betcris", "asianodds88", "betinasia", "sbobet", "bookmaker", "betfair"]
-PERU = ["apuestatotal", "bet4", "betwarrior", "rushbet_pe", "jokerbet", "totogaming"]  # casas del usuario (Totogaming = clon de Betara)
+PERU = ["apuestatotal", "bet4", "betwarrior", "rushbet_pe", "jokerbet", "totogaming", "retabet_pe"]  # casas del usuario (Totogaming = clon de Betara)
 GRANDES = ["pinnaclesports", "bet365", "betano", "betsson", "1xbet", "apuestatotal", "betwarrior", "22bet", "bwin", "betfair",
            "codere", "caliente", "melbet"]
 AMPLIA = list(dict.fromkeys(SHARPS + PERU + GRANDES + [
@@ -63,7 +63,7 @@ NOMBRES = {
     "10bet": "10Bet", "bet105": "Bet105", "betonline": "BetOnline", "bovada_us": "Bovada (US)", "boylesports": "BoyleSports",
     "cloudbet": "Cloudbet", "unibet_fr": "Unibet (FR)", "unibet_au": "Unibet (AU)", "marathonbet_it": "Marathonbet (IT)",
     "bet777_es": "Bet777 (ES)", "jokerbet": "Jokerbet", "teapuesto": "TeApuesto", "coolbet": "Coolbet", "stake_pe": "Stake (PE)",
-    "1win": "1win", "betsafe": "Betsafe", "rivalo": "Rivalo", "totogaming": "Betara (vía Totogaming)",
+    "1win": "1win", "retabet_pe": "Retabet (PE)", "betsafe": "Betsafe", "rivalo": "Rivalo", "totogaming": "Betara (vía Totogaming)",
 }
 
 DEFECTO = {
