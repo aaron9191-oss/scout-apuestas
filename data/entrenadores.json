@@ -2228,5 +2228,15 @@
   "Çorum FK": {
     "coach": null,
     "consultado": "2026-12-16"
+  },
+  "Al Ettifaq": {
+    "coach": "Arthur Papas",
+    "desde": "2026-07-03",
+    "wd": "Q72844",
+    "consultado": "2026-12-19"
+  },
+  "Al Hazem": {
+    "coach": null,
+    "consultado": "2026-12-19"
   }
 }
