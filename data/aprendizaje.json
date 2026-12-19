@@ -5,24 +5,136 @@
   "segmentos": [],
   "reglas": [
     {
+      "codigo": "urgencia_descenso",
+      "n": 9,
+      "dif": 0.00338,
+      "z": 0.89,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "pelea_titulo_clasificacion",
+      "n": 6,
+      "dif": -0.00138,
+      "z": -0.58,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "historial_paternidad",
+      "n": 6,
+      "dif": 0.00268,
+      "z": 0.87,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "reaccion_goleada",
+      "n": 5,
+      "dif": 5e-05,
+      "z": 0.02,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "dinamica_empates",
+      "n": 4,
+      "dif": -0.00019,
+      "z": -0.06,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "semana_convulsionada",
-      "n": 1,
-      "dif": 0.00496,
-      "z": 0.0,
+      "n": 3,
+      "dif": 0.00057,
+      "z": 0.07,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "choque_estilos",
+      "n": 3,
+      "dif": -0.00492,
+      "z": -0.5,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "baja_sensible",
+      "n": 3,
+      "dif": -0.0002,
+      "z": -0.09,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "resaca_clasico",
+      "n": 2,
+      "dif": -0.00174,
+      "z": -0.26,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "euforia_relajacion",
+      "n": 2,
+      "dif": -0.00215,
+      "z": -0.51,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "localia_publico",
+      "n": 2,
+      "dif": -0.00462,
+      "z": -0.81,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "regreso_figura",
+      "n": 2,
+      "dif": -0.00037,
+      "z": -0.18,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "desgaste_racha_invicta",
       "n": 1,
-      "dif": -0.00988,
+      "dif": -0.01215,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "revancha_directa",
+      "n": 1,
+      "dif": 0.00281,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "duelo_desigual_motivacion",
+      "n": 1,
+      "dif": -0.00406,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "viaje_largo",
+      "n": 1,
+      "dif": -0.00292,
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 3,
+    "partidos_resueltos": 15,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
@@ -33,5 +145,5 @@
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-18T18:50:57Z"
+  "actualizado": "2026-12-19T00:57:17Z"
 }
