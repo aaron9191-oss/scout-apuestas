@@ -2238,5 +2238,11 @@
   "Al Hazem": {
     "coach": null,
     "consultado": "2026-12-19"
+  },
+  "Al Ahli": {
+    "coach": "Marino Pusic",
+    "desde": "2026-08-01",
+    "wd": "Q44441",
+    "consultado": "2026-12-19"
   }
 }
