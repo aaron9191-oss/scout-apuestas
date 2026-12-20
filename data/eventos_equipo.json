@@ -1886,5 +1886,35 @@
   "Almería": {
     "consultado": "2026-12-20T17:58:06.491911+00:00",
     "items": []
+  },
+  "Internazionale": {
+    "consultado": "2026-12-20T18:50:20.820520+00:00",
+    "items": []
+  },
+  "Sassuolo": {
+    "consultado": "2026-12-20T18:50:20.820520+00:00",
+    "items": [
+      {
+        "titular": "Juventus fans protest team, Bremer and Spalletti during Coppa Italia tie with Sassuolo",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1Ic0dLTUl6OGx6NHppazNYWEl4QXp2ZnhwdjlMZWdHTjBGLU9ZTnE5MmVwT1ZGMzZ5YTBSTk1Hd1FUdF85Ynd6c2lZcG5lZWs?oc=5",
+        "fecha": "2026-12-03T21:03:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Sassuolo fans unfurl protest banner before Napoli match after six straight defeats",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLWkV3UGtkOVRKUUJoV0NSVEtMd0lPMkNzQk5SQk1KNHB0Nm1Kdl8yM0hNN09CenowTzRSVmVMMHZnb0tZSFRJTi1uM2dSU1E?oc=5",
+        "fecha": "2026-11-29T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Napoli players confronted by fans at Reggio Emilia station after Sassuolo draw",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9sTi1CYmE2UmdYS0ItaFpCOUQ3SzhIUTVVS216blBBOV9yTHBidjVEY29YUWlOTkVUS0w4SWFUUWZycGZqZTJMTE5oM1hYd1k?oc=5",
+        "fecha": "2026-11-29T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
   }
 }
