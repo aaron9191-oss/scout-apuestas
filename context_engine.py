@@ -782,7 +782,8 @@ class ContextEngine:
 
     def r_tecnico_nuevo(self, e):
         tit = [t for t in self._titulares(e, "tecnico_nuevo")
-               if not re.search(r"\b(director|ceo|chief|executive|chairman|president|owner|scout|academy|goalkeeping coach)\b", t.lower())]
+               if re.search(r"\b(manager|head coach|coach|boss|entrenador|tecnico|técnico|trainer|allenatore)\b", t.lower())
+               and not re.search(r"\b(director|ceo|chief|executive|chairman|president|owner|scout|academy|goalkeeping coach|women|womens|femenino|feminas|u21|u23|u19|youth)\b", t.lower())]
         if tit:
             txt = (f"Señal de noticias (heurística) sobre {e.t['nombre']}: {self._cita(tit)}. Un cambio de entrenador suele "
                    f"traer impulso anímico inmediato: jugadores que buscan ganarse un lugar y un plan más simple y enfocado.")

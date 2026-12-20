@@ -81,7 +81,7 @@ def _buscar(equipo, sesion):
             t = normalizar(a["titular"])
             if n.split()[-1] not in t and n not in t:
                 continue
-            if any(x in t for x in ("recalls", "recalled", "remembers", "years ago", "throwback", " after man united protests", "after manchester united protests")):
+            if any(x in t for x in ("recalls", "recalled", "remembers", "years ago", "throwback", " women", "femenino", "feminas", " u21", " u23", " u19", " after man united protests", "after manchester united protests")):
                 continue   # recuerdos y notas sobre OTRO club
             if any(k in (" " + t) for k in CLAVES_OK[tipo]):
                 hallados.append({**a, "tipo": tipo})
