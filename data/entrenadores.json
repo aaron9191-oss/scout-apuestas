@@ -2244,5 +2244,15 @@
     "desde": "2026-08-01",
     "wd": "Q44441",
     "consultado": "2026-12-19"
+  },
+  "Brest": {
+    "coach": null,
+    "consultado": "2026-12-20"
+  },
+  "Marseille": {
+    "coach": "Bruno Génésio",
+    "desde": "2026-07-01",
+    "wd": "Q132885",
+    "consultado": "2026-12-20"
   }
 }
