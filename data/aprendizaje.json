@@ -3,9 +3,34 @@
   "mult": {},
   "bloqueos": [],
   "segmentos": [],
-  "reglas": [],
+  "reglas": [
+    {
+      "codigo": "vestuario_golpeado",
+      "n": 2,
+      "dif": 0.00744,
+      "z": 17.42,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "rebote_presion",
+      "n": 1,
+      "dif": -0.00195,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "choque_estilos",
+      "n": 1,
+      "dif": -0.00231,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    }
+  ],
   "resumen": {
-    "partidos_resueltos": 0,
+    "partidos_resueltos": 1,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
@@ -16,5 +41,5 @@
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-20T07:32:21Z"
+  "actualizado": "2026-12-20T12:54:25Z"
 }

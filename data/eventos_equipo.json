@@ -1658,5 +1658,54 @@
   "Al Nassr": {
     "consultado": "2026-12-20T08:49:21.093754+00:00",
     "items": []
+  },
+  "Eibar": {
+    "consultado": "2026-12-20T12:53:45.117389+00:00",
+    "items": []
+  },
+  "Real Sociedad II": {
+    "consultado": "2026-12-20T12:53:45.117389+00:00",
+    "items": []
+  },
+  "Al Faisaly": {
+    "consultado": "2026-12-20T12:53:45.117389+00:00",
+    "items": []
+  },
+  "Lazio": {
+    "consultado": "2026-12-20T12:53:45.117389+00:00",
+    "items": [
+      {
+        "titular": "Fan protests, relegation fears - Lazio are Serie A's surprise leaders",
+        "fuente": "BBC",
+        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9IaXUyRUxBVG1ObU9yM2cxdVZwVWZGblNmR2NpdUtLaUFCTkJwUzRMYVVOM1BsWlQtaF80U0JIU3JDZ0lrYWc5bVhhU1lEY20wYkRUYkRlYTZOcUhmaUU0VGxUeThjMl84?oc=5",
+        "fecha": "2026-12-17T16:29:22Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Lotito Warns Lazio Fans Against Stadium Protest, Aims Dig at Sarri: “We Expected Better”",
+        "fuente": "The Laziali",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNZ2V6Um1SMExSbUx6Q3BEUXZWTFBWRXA2cTIxOXVodHE1QWc5WmZyVWdjN1lpcVNFanVoU05VNzJZcm9kaG85VTFxeHZLSk1mZTh6YWJlaTRnVDl6V2dITDJTSWtpcGZQQ0ZaQTBQMF9sR3FiZVBJX19sU0xpZGgxM0xKWF9rTHZoWWfSAY8BQVVfeXFMTkIyQ2RadjVzOVQ4WWhCeWpUbF95MzJNeFFaNXpNeHhYOHhHaDRWLVpRVmRzSEFxQnFEUUUxdUZXME1mNzc0N2dmQ3FlRmJoS2pUamVFT1V5T0M4Yk5rX2t1LWVsRjVZX250a254ODNDenl5OGhBMlR4c0lGV0JBdkNieUdCWVl0b3pYNS1GRnM?oc=5",
+        "fecha": "2026-12-02T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Lotito: ‘Lazio fans must be composed after boycott, Gattuso similar to me’",
+        "fuente": "Yahoo Sports",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPMWlkMlpDNTZTbGtUcDJLbFhfb1NVZ0NSSTJFM29sOUdOaU5UTXNGcGRQRlprYkV6WlZKSW9zbTVNUlM5TW55bmRscE9HV2V0eWNoNjBjbTY2bEw3UC1OUXpPa1h3R3BoSXBmVl93MEV3UmNJT0s5VnFYNmVIR1NsZXpPUkc1LWVfYjhZVW9DZ2c?oc=5",
+        "fecha": "2026-12-01T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Lazio rebels end boycott and watch Gennaro Gattuso’s surprise title tilt",
+        "fuente": "The Times",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPYnZhX2ExWGVUbzNiV3NaZlU0NW5HOWp4dnNuQzFhWWNUY3lWWG56VFFqZTZhUE1nU2RJYWl4U3VYZXBXZ1NrOUdURVo5V0t4RkxOWjFzXzlrcTVIR0EwVFB0NXJfOFpiamtBcFRtREFiTlU0YXFWTVlrMXlTaG1UUHowalMwaG5JNGpWVzR2TkpqUm50S0lpR1U5alN3RkY4OExrcG96a25TYTVWY1RGTjVCODBrdG51SXV5TVl6QlhwdUplek5OYg?oc=5",
+        "fecha": "2026-11-29T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Al Diriyah": {
+    "consultado": "2026-12-20T12:53:45.117389+00:00",
+    "items": []
   }
 }
