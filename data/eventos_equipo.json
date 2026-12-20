@@ -1095,5 +1095,373 @@
   "West Bromwich Albion": {
     "consultado": "2026-12-20T07:22:07.105371+00:00",
     "items": []
+  },
+  "Portsmouth": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Watford": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Preston North End": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Derby County": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Queens Park Rangers": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Bristol City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Stoke City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Wrexham": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "West Ham United": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Norwich City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Wolverhampton Wanderers": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Swansea City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Cercle Brugge KSV": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Motherwell": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Dundee": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "St Mirren": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Falkirk": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Dundee United": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "St Johnstone": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Bradford City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Stockport County": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Burton Albion": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Sheffield Wednesday": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "SWFC: Shoelaces, stewards and help - The story of Wednesday’s Leicester protest",
+        "fuente": "The Star",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZDhzWnpRcDJEajhmbU5rUVc5eGZ3V2tCaGNSZlEtY3lMM0F5Zml1bEdYdnFUT3VDQmFCMWxNalRwT09qQXY5NDZRZ2lhMzlncnJiV3o1NlJOM2NXZ0tJVDJqQXN6ejVVWjZQQkE1a1EtWExKc24yem02ckhwM3lzZU53M0p0dFdQZi00ZldLenpZTXNvRVNlcTFqbi1FeXg3V2NROXd5UUVzcGZzWDJhOA?oc=5",
+        "fecha": "2026-12-10T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Barnsley fans to protest against chairman Neerav Parekh before Sheffield Wednesday derby",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXeDBIdUdiY2c0RnlMQ20yZEhkaUdOdkdvb1R2S0dPSDQxU2FFSHpEOGJ4UU9WME9tVTZPQVV2bV83TW93ZlJuUjFfbjVRWVE?oc=5",
+        "fecha": "2026-11-20T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Doncaster Rovers": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Wigan Athletic": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Huddersfield Town": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Blackpool": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "Blackpool Supporters Trust ‘kept moral high ground’ during Oyston family’s protest and defamation fears",
+        "fuente": "Blackpool Gazette",
+        "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPdC1ZN1JRMl83Vm50dy1DWGhwdW9zZldyRDNXUnotMERxQTRqRFlxa1Zxa185aHdSSVItd3hGZE8tZ2o0TXg4dGdlWEx4bkR3TnlIMWI4V05OT2VQZUFZd1pxWmJjVmZfOVktbTEzb1NDZnJmX0gxNl9JZHFGNUVvYTJBd0JSa1Y4YXFBRjEweVo5eVhHZUczWEV6eDRVYUN5WTlGOWhtUGxSMmNfYzMyUC1WN3ZTOFQtcVNTWnhsdlB3bVlqYXpiZQ?oc=5",
+        "fecha": "2026-12-16T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Leicester City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "AFC Wimbledon": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Luton Town": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Bromley": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Barnsley": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "Barnsley fans to protest against chairman Neerav Parekh before Sheffield Wednesday derby",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXeDBIdUdiY2c0RnlMQ20yZEhkaUdOdkdvb1R2S0dPSDQxU2FFSHpEOGJ4UU9WME9tVTZPQVV2bV83TW93ZlJuUjFfbjVRWVE?oc=5",
+        "fecha": "2026-11-20T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Barnsley fans plan Oakwell Stadium protest as chairman responds to growing supporter unrest",
+        "fuente": "Football Ground Guide",
+        "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOUDZGX1JmRWc0OW5RaHhyN3Vhcm13cjUwR1lVWDlhaXJnRVhwVkVqM1dBV2lHQTRmaGRpMkF0VG5hUjhrc21SalBvSUI2cFJfSnRhZ0NfSDF4dVliMWFYSGtzblNqaHk2VVREQ0NXbVppYnZkSDVqWE9LaWFROWhyVGY5QjNNbU5RS2tSYzhLOFMySTViT0hxMElFaVJSZ0FILV9wOGlQbmZ4QUJrS0o1UVZiQXBtbEVPT1hpNGFLSmVIa2l3aWlzY0hraXRYZw?oc=5",
+        "fecha": "2026-11-19T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "SWFC warned they must stay ‘switched-on’ if Barnsley protests halt match",
+        "fuente": "The Star",
+        "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNWGxhelpjR2RMa1l1Y09TOW9NY01RejVnT2dYcEdMcFp4ZkFGenpEN0pBMENMdXBqNkg5bmJ6RzlhUWlBcEpOSDlxem4xa0N5RGJFLVFJcjJTQzh4dHlUVm5IVGxlUmQ0Y2h5dzUxbm1OMzdoQUEwR2g2dnF5bGJFLXFibENISkJ0dGUtc0UwcTMxYVVfcEpvOUpiaXJJLWJQUDRKN0hIeXU5YWRPYnpRLU9WY3BFOEVqYm5EOE5acGt3cWJVazhqMlpQcFFtQzRuMEpXWktjYmFxYmRxQklBbG1yOGFldHF3a2c?oc=5",
+        "fecha": "2026-11-19T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "SWFC: Barnsley fans make ‘gun to their heads’ protest claim - Owls action to go ahead",
+        "fuente": "thestar.co.uk",
+        "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU0pEUDRiVmgxU0RtNUlhMWEwMHZMUWk3ZG1WQ0tjUVNGWkxqTzBKR0piZ3NXcW5GcFJFTU9xSllXaGJqVmI0YnVQQjVIRlBLRDE2d1pfbE1hd0NrWEpxVWhpNVFMYTVUeE1uekEwbEI5VWtyXzJNd2czRjlZNS12VWFaZUV1MUdpMkliNF9KNEYtVUI0WWFoMkU3SHB0Zw?oc=5",
+        "fecha": "2026-11-17T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Milton Keynes Dons": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Notts County": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Cambridge United": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Oxford United": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "Manchester United protest not something we want to see, says minister",
+        "fuente": "Oxford Mail",
+        "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOdHhCcHNORlBZdDJ0VzI2RlgyUThqdWoxUXVrckZmTFdWUG1Sa2M0T0I1SW5FRXNZSkJmV1B5RWhhUEFqNENPNnF4M29FdUxDLWV2VmZ1cXNUS1p5TkYycjdVV052LTh2MHR3eXdGd1o4M3VwTWczaDMyNnZhcmJoNXFZQVhGMzh0N2diaG1BNlFzdHFyLUR6WnEydy0tUjdudVFaZDExWEhKZ0xJVzBUYWdfSEYxdw?oc=5",
+        "fecha": "2026-12-06T11:31:56Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Man United fan protests disappointing but frustration justified – co-chairman",
+        "fuente": "Oxford Mail",
+        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQYmY5RC1TVEpmSnlvMVBVVUZRb2JSYzlsYmVyeTI2R2g0aHlXdjdlN2N5alA2Q3VTSFkteXJvUm12OVpuVjBQOHBKZmFkWjd6ZXFSajBmUDZpWFhOVFdHUDV5MjJSY01IREhmcERnNFRUS3VDTTNuWGwzY0ZZN1FiTk13ODNqQmtvS3gxUWZjU1Z4a3EzSFIxdWlLaVNJcXBfNnZ0Vlh3aDdjT2JnZTRjbXllbWFWSEpDamFlbG5iX2ktVmp4M2c?oc=5",
+        "fecha": "2026-12-06T09:04:37Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "One fan arrested and two officers injured in Manchester United bus block protest",
+        "fuente": "Oxford Mail",
+        "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxObC1kRDNHbzExTVBqUnpJTWdfYVU5LV9mNjJsVjllNkp2QkVmaFNrcGxHX0hfcEkyX2JHLWN0aFV4bTByMEpGdHdGWVhxXzEzVElXSXhPdU1fcGZuSmRmOTdIOXNxaDlFZno1TTIzZXB1NlZtLWpfbWQyRHh1UDJqenA4NnFOUlB4OEcwNjJ1OWZUd0x5R3QxRTdRYTFrSHQ4NVBXZ0I5ajZlaTRBLVMweV90dTcxVUVKLWlGUHdVNzFkZEhw?oc=5",
+        "fecha": "2026-12-05T19:41:52Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Fans Block Manchester United Bus in Videos & Photos from Protest, Match vs. Coventry Delayed",
+        "fuente": "Bleacher Report",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObW1XWm5PTGJFY0pCWE90a2E0V2dOM1VlRHphOEdDLVV6ajJkczJJQ2NEQUtyOHdoZW4xUU9qckNNby1LMUxvNjJmVmx6TjZNTW1pYWlCd0ZNMEExNFRGUWl2NWFIenZZQWRUX0JkNjlmY2RHS0h1QXdzenRwc2VXb21QWmd0ZU1xOE9WaHBhTFM2LVNkR3BuRmQxcmtBV3Nxa3FNU0VwS1pkZXdway1yM2RJazZ1d2ZVaVJBc1NraHBIWG8?oc=5",
+        "fecha": "2026-12-05T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Plymouth Argyle": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Peterborough United": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Wycombe Wanderers": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Stevenage": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Reading": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Dunfermline Athletic": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Raith Rovers": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "Raith Rovers’ fans protest over sponsorship plan with data centre firm",
+        "fuente": "The Scotsman",
+        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNRDhKSWpNcXlkTmY2dEd4MXYzVmdFTFR1MVpPN2pjNXJuTUs1NkkzNUZ0REc0djlOc0V2Zy1kNkI1SzZ2WjJwMFJKYUdHOUFKZ0ZIa2ZRU01NQ1hYVEx6bWh5OFptc05CWndiY002dUpveV9mRjRlZDJFeHpJNzVfNF9YM0toUGJWWmFSM2ZLbmhjVlo3SjBReVM2LTgycEtFQ2VLbGVDc2NNbDA?oc=5",
+        "fecha": "2026-12-15T06:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Livingston": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Stenhousemuir": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Partick Thistle": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Queen's Park": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "US Avellino": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Juve Stabia": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "OH Leuven": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Hull City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Liverpool": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "‘Sacked in the morning’: Mauricio Pochettino taunted by Liverpool fans during catastrophic Man Utd bow",
+        "fuente": "The Independent",
+        "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPanhNY3FRU0lVNnZremoxUXR0S2NFbFRsaFFsUlJudjgtUVpNWDBjNlB0bi1GNXhfLVg4VWI3T0ZJWHl2WmVlaUdtN0FGTllXZzF3NmVCN2x3NGh0SWN5UEdJUFg2NmczMFF1UWltNElPc2tjRmZ4NXAzbUNnY0MwejRhbEtGaHBXSXdEZ1doWGlZQzRONU9zUGo0YzJXUmNpUzhDbkVRVzVFZw?oc=5",
+        "fecha": "2026-11-22T08:00:00Z",
+        "tipo": "tecnico_nuevo"
+      }
+    ]
+  },
+  "Kilmarnock": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "RAAL La Louvière": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Waasland-Beveren": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Newcastle United": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "Police called to Carrington as Manchester United fans protest after 4-0 Brentford defeat",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB5VmUxZ1hNM3J6X29PaVNHVUFER05ENWVpajNtQ2dNd3AxSnJRQ3RDLU5mcC1PRE9haFRuQzRCSS1OUkowc29KNnVsZXRibEE?oc=5",
+        "fecha": "2026-11-29T21:33:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Manchester City": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "Mauricio Pochettino reacts to Manchester United fan protests ahead of delayed kick-off for clash against Coventry City",
+        "fuente": "Sky Sports",
+        "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxNTXUzc09Yd0FCZG5UWXQ5TlBSMVZ5ZldMRnRxVURmaTZDcTM2QjVZQml4S3FQRWNGeEUtOTl5MUZwVnEzLTlhTFVIRDBGYlpoSkFYQ0oxUnlvSnFIRVJFWDlPRXphYW8zbS1IY2FSbGhfaFpkdTgzQklWc0pkQ084MEpFUlZocmVGTXZxS19aa0ViQkctMllJVGVLdVRrMjVTU01MaS1kSTMyNTk2OXdnRkdtQjVleGdyeFRxR3duQkZ3N1RyaVFyWXkyQW1EVWZZam9wVGdNYjJuYW8zVUdKYWc1WnRDOGNvWXV4ZUJHWksyNGJaSExnV0VPSFA?oc=5",
+        "fecha": "2026-12-05T08:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Enzo Maresca's Likelihood of Being Sacked By Manchester City Revealed After Five Premier League Games Without Win",
+        "fuente": "Yahoo Sports",
+        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPNG9UbmFhQXM1cGZSUEFmelNBRDZab2hQQ0txY2lVM2pmVzJaakFwR2lsQXQzSlhYNm54bWE4TEJUR2xWa2pZdHFaSDRJNnNJV3QwSG5laHg3bGl4emhIRGhibTdIMUxRRy0zaXk0ZE9FNFVxRlZmMjJ4ekNQTUVtbUZySDgwYk5GNTVkNXlCWXlHd3ZoeEpMeg?oc=5",
+        "fecha": "2026-11-30T08:00:00Z",
+        "tipo": "tecnico_nuevo"
+      }
+    ]
+  },
+  "Melbourne City FC": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Auckland FC": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": [
+      {
+        "titular": "Feyenoord fans confront players and staff after 6-5 loss to FC Groningen",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1sb0tMeFd4cGJrZkpaVnRLTm9GSFN5LXRtQmRaajhMZ28wc281Z1VlNzhUV3dLTXhwV2U0UUxXdXNXSktwUnUzVlFlS01iQnM?oc=5",
+        "fecha": "2026-12-14T11:50:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Modena": {
+    "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
   }
 }
