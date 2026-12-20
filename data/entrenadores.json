@@ -2260,5 +2260,69 @@
     "desde": "2025-12-17",
     "wd": "Q286191",
     "consultado": "2026-12-20"
+  },
+  "Boulogne": {
+    "coach": null,
+    "consultado": "2026-12-20"
+  },
+  "Clermont Foot": {
+    "coach": "David Guion",
+    "desde": "2026-07-01",
+    "wd": "Q870182",
+    "consultado": "2026-12-20"
+  },
+  "Dijon FCO": {
+    "coach": "Baptiste Ridira",
+    "desde": "2026-07-01",
+    "wd": "Q503317",
+    "consultado": "2026-12-20"
+  },
+  "Dunkerque": {
+    "coach": null,
+    "consultado": "2026-12-20"
+  },
+  "Grenoble": {
+    "coach": "Olivier Frapolli",
+    "desde": "2026-06-11",
+    "wd": "Q209509",
+    "consultado": "2026-12-20"
+  },
+  "Guingamp": {
+    "coach": "Sylvain Ripoll",
+    "desde": "2024-07-01",
+    "wd": "Q459148",
+    "consultado": "2026-12-20"
+  },
+  "Montpellier": {
+    "coach": "Patrice Lair",
+    "desde": null,
+    "wd": "Q3085161",
+    "consultado": "2026-12-20"
+  },
+  "Nantes": {
+    "coach": null,
+    "consultado": "2026-12-20"
+  },
+  "Pau": {
+    "coach": null,
+    "consultado": "2026-12-20"
+  },
+  "Red Star FC 93": {
+    "coach": "Damien Perrinelle",
+    "desde": "2026-01-01",
+    "wd": "Q522283",
+    "consultado": "2026-12-20"
+  },
+  "Rodez Aveyron": {
+    "coach": "Didier Santini",
+    "desde": "2022-07-01",
+    "wd": "Q292231",
+    "consultado": "2026-12-20"
+  },
+  "Sochaux": {
+    "coach": "Vincent Hognon",
+    "desde": "2025-06-01",
+    "wd": "Q19512",
+    "consultado": "2026-12-20"
   }
 }
