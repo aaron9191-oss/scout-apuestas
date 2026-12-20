@@ -784,6 +784,15 @@ class ContextEngine:
         tit = [t for t in self._titulares(e, "tecnico_nuevo")
                if re.search(r"\b(manager|head coach|coach|boss|entrenador|tecnico|técnico|trainer|allenatore)\b", t.lower())
                and not re.search(r"\b(director|ceo|chief|executive|chairman|president|owner|scout|academy|goalkeeping coach|women|womens|femenino|feminas|u21|u23|u19|youth)\b", t.lower())]
+        # si Wikidata dice que el técnico lleva años en el cargo, un titular de «nombramiento» casi seguro es de otro equipo (femenino, juvenil…)
+        _ent0 = self._entrenadores().get(e.t["nombre"]) or {}
+        try:
+            import comportamiento as _cp
+            _d0 = _cp.dias_en_cargo(_ent0) if _ent0.get("desde") else None
+        except Exception:  # noqa: BLE001
+            _d0 = None
+        if isinstance(_d0, int) and _d0 > 700:
+            tit = []
         if tit:
             txt = (f"Señal de noticias (heurística) sobre {e.t['nombre']}: {self._cita(tit)}. Un cambio de entrenador suele "
                    f"traer impulso anímico inmediato: jugadores que buscan ganarse un lugar y un plan más simple y enfocado.")
