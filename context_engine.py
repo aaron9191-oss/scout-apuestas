@@ -57,6 +57,7 @@ CATALOGO = {
     "tecnico_cuerda_floja": ("Técnico en la cuerda floja", "Plantel y noticias", "perjudica"),
     "regreso_figura": ("Regreso de figura clave", "Plantel y noticias", "favorece"),
     "baja_sensible": ("Baja sensible o múltiples ausencias", "Plantel y noticias", "perjudica"),
+    "presion_externa": ("Presión externa de hinchada o directiva", "Plantel y noticias", "favorece"),
     "semana_convulsionada": ("Semana convulsionada en el club", "Plantel y noticias", "perjudica"),
     "historial_paternidad": ("Historial reciente / paternidad", "Enfrentamiento y estilos", "favorece"),
     "choque_estilos": ("Choque de estilos", "Enfrentamiento y estilos", "favorece"),
@@ -128,7 +129,7 @@ class ContextEngine:
             self.r_duelo_desigual_motivacion, self.r_localia_publico, self.r_viaje_largo,
             self.r_altura_clima, self.r_condiciones_cancha, self.r_sin_publico,
             self.r_tecnico_nuevo, self.r_tecnico_cuerda_floja, self.r_regreso_figura,
-            self.r_baja_sensible, self.r_semana_convulsionada, self.r_historial_paternidad,
+            self.r_baja_sensible, self.r_presion_externa, self.r_semana_convulsionada, self.r_historial_paternidad,
             self.r_choque_estilos, self.r_revancha_directa,
         ]
         self.reglas_partido = [
@@ -317,10 +318,11 @@ class ContextEngine:
           nombran también al rival (previas).
         - Titulares de ESPN: deben mencionar al equipo y no al rival."""
         salida = []
-        limite = int(self.u["dias_noticias"])
+        limite0 = int(self.u["dias_noticias"])
         otro = e.m["visitante"]["nombre"] if similitud(nombre, e.m["local"]["nombre"]) >= 0.85 else e.m["local"]["nombre"]
         for art in e.ctx.get("noticias") or []:
             f = parse_fecha(art.get("fecha"))
+            limite = 40 if art.get("evento") else limite0   # episodios (protestas, cambio de técnico) pesan más de 10 días
             if f and e.kick and (e.kick - f).days > limite:
                 continue
             titular = normalizar(art.get("titular"))
@@ -769,13 +771,45 @@ class ContextEngine:
     # ======================================================================
     # 5. PLANTEL, TÉCNICOS Y NOTICIAS (titulares de la semana + datos manuales)
     # ======================================================================
+    def _entrenadores(self):
+        if not hasattr(self, "_ent_cache"):
+            try:
+                import comportamiento
+                self._ent_cache = comportamiento.cargar_json(comportamiento.RUTA_ENT, por_defecto={}) or {}
+            except Exception:  # noqa: BLE001
+                self._ent_cache = {}
+        return self._ent_cache
+
     def r_tecnico_nuevo(self, e):
-        tit = self._titulares(e, "tecnico_nuevo")
+        tit = [t for t in self._titulares(e, "tecnico_nuevo")
+               if not re.search(r"\b(director|ceo|chief|executive|chairman|president|owner|scout|academy|goalkeeping coach)\b", t.lower())]
+        if tit:
+            txt = (f"Señal de noticias (heurística) sobre {e.t['nombre']}: {self._cita(tit)}. Un cambio de entrenador suele "
+                   f"traer impulso anímico inmediato: jugadores que buscan ganarse un lugar y un plan más simple y enfocado.")
+            return self._act("tecnico_nuevo", e, 0.6, txt, fuente="noticias")
+        # sin titular reciente: se usa la fecha de inicio del técnico según Wikidata (puede estar desactualizada)
+        ent = self._entrenadores().get(e.t["nombre"])
+        d = None
+        if ent and ent.get("coach"):
+            try:
+                import comportamiento
+                d = comportamiento.dias_en_cargo(ent)
+            except Exception:  # noqa: BLE001
+                d = None
+        if isinstance(d, int) and 0 <= d <= 60:
+            txt = (f"{ent['coach']} lleva unos {d} días como técnico de {e.t['nombre']} (dato de Wikidata, puede estar desactualizado). "
+                   f"Un técnico recién llegado suele traer impulso anímico y un plan simple; el efecto se diluye en las primeras semanas.")
+            return self._act("tecnico_nuevo", e, max(0.3, 0.75 - d / 110.0), txt, fuente="Wikidata")
+        return None
+
+    def r_presion_externa(self, e):
+        tit = self._titulares(e, "presion_externa")
         if not tit:
             return None
-        txt = (f"Señal de noticias (heurística) sobre {e.t['nombre']}: {self._cita(tit)}. Un cambio de entrenador suele "
-               f"traer impulso anímico inmediato: jugadores que buscan ganarse un lugar y un plan más simple y enfocado.")
-        return self._act("tecnico_nuevo", e, 0.6, txt, fuente="noticias")
+        txt = (f"Episodio externo sobre {e.t['nombre']}: {self._cita(tit)}. La presión directa de la hinchada o la directiva (protestas, "
+               f"acoso, ultimátums) a veces provoca una reacción de orgullo y unión del grupo, y otras veces distrae y desgasta. "
+               f"Aquí se asume la reacción (hipótesis del proyecto, SIN respaldo estadístico: no hay historial de este tipo de noticias).")
+        return self._act("presion_externa", e, 0.6, txt, fuente="noticias")
 
     def r_tecnico_cuerda_floja(self, e):
         tit = self._titulares(e, "tecnico_cuerda_floja")
@@ -802,7 +836,7 @@ class ContextEngine:
         return self._act("baja_sensible", e, min(1.0, 0.5 + 0.2 * (len(tit) - 1)), txt, fuente="noticias")
 
     def r_semana_convulsionada(self, e):
-        tit = self._titulares(e, "semana_convulsionada")
+        tit = self._titulares(e, "semana_convulsionada", excluir=("presion_externa",))
         if not tit:
             return None
         txt = (f"Señal de noticias (heurística) sobre {e.t['nombre']}: {self._cita(tit)}. Problemas dirigenciales, de "

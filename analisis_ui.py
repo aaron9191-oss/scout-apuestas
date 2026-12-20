@@ -20,7 +20,7 @@ TIER_AYUDA = {
     "confirmada": "Medido en miles de partidos: este factor sí se asocia a resultados distintos de lo que dice el mercado.",
     "en_observacion": "Se vio algo en la historia, pero puede ser azar: se aplica solo a media fuerza.",
     "sin_evidencia": "Se midió contra Pinnacle en 19 mil partidos y el precio ya lo contenía: no aporta ventaja.",
-    "sin_historial": "No hay historia con la que medirlo (noticias, técnico, bajas, clima…). Se muestra para entender el partido, no mueve la probabilidad.",
+    "sin_historial": "No hay historia con la que medirlo (noticias, técnico, bajas, clima, presión de hinchas…). Entra al ajuste a media fuerza; con el selector «Cuánto pesa el contexto» puedes subirla o quitarla.",
 }
 V_TXT = {"seleccion": ("✅ Selección", "ok"), "valor_fino": ("🟡 Valor fino", "warn"), "sin_valor": ("Sin valor", ""), "sin_cuotas": ("Sin cuotas", "mut")}
 DIMN = (("mo", "Momento", "Forma de los últimos partidos (lo reciente pesa más)."),

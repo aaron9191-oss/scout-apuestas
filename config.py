@@ -271,6 +271,7 @@ DEFAULT_CONFIG = {
         "ambiente_hostil_sancion": {"activa": True, "peso": 6},
         # 5. Plantel, técnicos y noticias
         "tecnico_nuevo": {"activa": True, "peso": 6},
+        "presion_externa": {"activa": True, "peso": 5},
         "tecnico_cuerda_floja": {"activa": True, "peso": 4},
         "regreso_figura": {"activa": True, "peso": 5},
         "baja_sensible": {"activa": True, "peso": 8},
@@ -312,6 +313,8 @@ DEFAULT_CONFIG = {
                                  "on the brink", "hot seat", "cuerda floja", "en duda su continuidad",
                                  "podria ser destituido", "ultimatum", "pressionado", "ameacado", "in bilico",
                                  "trainer unter druck", "entraineur sous pression"],
+        "presion_externa": ["protest", "confront", "harass", "death threats", "ultimatum", "mutiny", "unrest", "boycott",
+                            "protesta", "increpa", "acoso", "amenazas", "agreden", "boicot"],
         "regreso_figura": ["returns from injury", "back from injury", "back in training", "available again",
                            "return from suspension", "fit again", "regresa", "vuelve a la convocatoria",
                            "recuperado", "alta medica", "de vuelta", "retorna", "volta ao time", "recuperato", "torna in gruppo",

@@ -42,6 +42,7 @@ import aprendizaje
 from predicciones import Predicciones
 from disponibilidad import Disponibilidad
 import comportamiento
+import eventos
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
 try:
@@ -244,6 +245,25 @@ def ejecutar_ciclo(cfg, args, log, store):
             estado_ia = "solo ESPN (falló la búsqueda mundial)"
     elif modo == "respaldo_demo":
         estado_ia = "datos de demostración"
+
+    # Eventos externos de cada club (protestas/acoso de hinchas, cambio de técnico): ventana de 35 días con memoria propia
+    try:
+        _nombres_ev = sorted({x["nombre"] for p_ in partidos for x in (p_["local"], p_["visitante"])})
+        if modo == "en_vivo" and not args.offline and not args.sin_noticias_mundo:
+            _ev = eventos.actualizar(_nombres_ev, get_logger("eventos"))
+        else:
+            _ev = {k: v.get("items", []) for k, v in (cargar_json(eventos.RUTA, por_defecto={}) or {}).items()}
+        _n_ev = 0
+        for p_ in partidos:
+            extra = eventos.para_partido(_ev, p_["local"]["nombre"]) + eventos.para_partido(_ev, p_["visitante"]["nombre"])
+            if extra:
+                _n_ev += 1
+                ctx_ = p_.setdefault("contexto", {})
+                ya = {a.get("url") or a.get("titular") for a in ctx_.get("noticias") or []}
+                ctx_["noticias"] = (ctx_.get("noticias") or []) + [a for a in extra if (a.get("url") or a["titular"]) not in ya]
+        log.info("Eventos externos añadidos a %d partidos", _n_ev)
+    except Exception:  # noqa: BLE001
+        log.exception("Eventos externos no disponibles; se sigue sin ellos")
 
     motor = ContextEngine(cfg, get_logger("contexto"))
     simulador = Simulador(cfg, get_logger("simulador"))
