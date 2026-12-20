@@ -1,120 +1,126 @@
 {
-  "lam": 0.76,
-  "mult": {
-    "pelea_titulo_clasificacion": 0.82
-  },
+  "lam": 1.0,
+  "mult": {},
   "bloqueos": [],
   "segmentos": [],
   "reglas": [
     {
-      "codigo": "urgencia_descenso",
-      "n": 45,
-      "dif": 3e-05,
-      "z": 0.02,
+      "codigo": "pelea_titulo_clasificacion",
+      "n": 58,
+      "dif": -0.00043,
+      "z": -0.53,
       "mult": 1.0,
       "estado": "neutra"
     },
     {
-      "codigo": "pelea_titulo_clasificacion",
-      "n": 42,
-      "dif": -0.001,
-      "z": -1.08,
-      "mult": 0.82,
+      "codigo": "urgencia_descenso",
+      "n": 54,
+      "dif": 0.00081,
+      "z": 0.46,
+      "mult": 1.0,
       "estado": "neutra"
     },
     {
       "codigo": "localia_publico",
-      "n": 28,
-      "dif": -0.00037,
-      "z": -0.21,
+      "n": 39,
+      "dif": -0.00022,
+      "z": -0.15,
       "mult": 1.0,
-      "estado": "sin datos"
+      "estado": "neutra"
     },
     {
       "codigo": "baja_sensible",
-      "n": 28,
-      "dif": 0.00146,
-      "z": 0.9,
+      "n": 32,
+      "dif": 0.00227,
+      "z": 1.52,
       "mult": 1.0,
-      "estado": "sin datos"
+      "estado": "neutra"
+    },
+    {
+      "codigo": "historial_paternidad",
+      "n": 31,
+      "dif": 0.00189,
+      "z": 1.43,
+      "mult": 1.0,
+      "estado": "neutra"
     },
     {
       "codigo": "choque_estilos",
-      "n": 22,
-      "dif": -0.00215,
-      "z": -0.75,
+      "n": 29,
+      "dif": -0.00149,
+      "z": -0.62,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "reaccion_goleada",
-      "n": 21,
-      "dif": 0.00214,
-      "z": 1.62,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "historial_paternidad",
-      "n": 20,
-      "dif": 0.0021,
-      "z": 1.23,
+      "n": 28,
+      "dif": 0.00173,
+      "z": 1.43,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "dinamica_empates",
-      "n": 19,
-      "dif": -0.00014,
-      "z": -0.09,
+      "n": 23,
+      "dif": -0.00023,
+      "z": -0.16,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "semana_convulsionada",
-      "n": 14,
-      "dif": -0.00574,
-      "z": -2.17,
+      "n": 16,
+      "dif": -0.00391,
+      "z": -1.47,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "desgaste_racha_invicta",
-      "n": 8,
-      "dif": 0.00022,
-      "z": 0.06,
+      "n": 10,
+      "dif": 0.00023,
+      "z": 0.08,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "regreso_figura",
-      "n": 7,
-      "dif": -0.00215,
-      "z": -1.15,
+      "n": 10,
+      "dif": -0.00186,
+      "z": -0.95,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "revancha_directa",
-      "n": 7,
-      "dif": 0.00045,
-      "z": 0.26,
+      "n": 8,
+      "dif": -0.00025,
+      "z": -0.15,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "tecnico_cuerda_floja",
-      "n": 7,
-      "dif": -0.00102,
-      "z": -0.56,
+      "n": 8,
+      "dif": -0.0007,
+      "z": -0.43,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "vestuario_golpeado",
+      "n": 8,
+      "dif": 0.01059,
+      "z": 4.96,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "desgaste_entre_semana",
       "n": 7,
-      "dif": 0.0102,
-      "z": 4.24,
+      "dif": 0.00161,
+      "z": 0.28,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -128,25 +134,25 @@
     },
     {
       "codigo": "tecnico_nuevo",
-      "n": 5,
-      "dif": 0.00369,
-      "z": 0.95,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "desgaste_entre_semana",
-      "n": 5,
-      "dif": -0.00224,
-      "z": -0.31,
+      "n": 6,
+      "dif": 0.00578,
+      "z": 1.54,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "resaca_clasico",
-      "n": 4,
-      "dif": -0.00358,
-      "z": -1.02,
+      "n": 5,
+      "dif": -0.00375,
+      "z": -1.33,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "paron_largo",
+      "n": 3,
+      "dif": 0.00396,
+      "z": 3.81,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -159,6 +165,14 @@
       "estado": "sin datos"
     },
     {
+      "codigo": "viaje_largo",
+      "n": 2,
+      "dif": 0.0025,
+      "z": 0.65,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "rebote_presion",
       "n": 2,
       "dif": 0.00512,
@@ -167,56 +181,40 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "paron_largo",
-      "n": 2,
-      "dif": 0.00278,
-      "z": 4.82,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "viaje_largo",
-      "n": 1,
-      "dif": -0.00292,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
       "codigo": "desgaste_prorroga",
-      "n": 1,
-      "dif": -0.00632,
-      "z": 0.0,
+      "n": 2,
+      "dif": -0.009,
+      "z": -4.75,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "condiciones_cancha",
-      "n": 1,
-      "dif": 0.01612,
-      "z": 0.0,
+      "n": 2,
+      "dif": 0.0118,
+      "z": 3.86,
       "mult": 1.0,
       "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 88,
+    "partidos_resueltos": 110,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
-    "lam_estimado": 0.35,
-    "lam": 0.76,
+    "lam_estimado": 1.0,
+    "lam": 1.0,
     "calidad": {
-      "ll_mercado": 1.0091,
-      "ll_contexto": 1.0091,
-      "ll_aprendido": 1.0091,
-      "dif_media": -5e-05,
-      "dif_se": 0.00192,
-      "z": -0.02
+      "ll_mercado": 1.0155,
+      "ll_contexto": 1.0139,
+      "ll_aprendido": 1.0139,
+      "dif_media": 0.00164,
+      "dif_se": 0.00166,
+      "z": 0.98
     },
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-19T18:44:05Z"
+  "actualizado": "2026-12-20T00:58:21Z"
 }
