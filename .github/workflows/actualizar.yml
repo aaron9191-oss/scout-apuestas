@@ -110,7 +110,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Seguimiento actualizado"
             git pull --rebase origin "${GITHUB_REF_NAME}" || true
-            git push || true
+            git push origin HEAD:"${GITHUB_REF_NAME}" || true
           fi
 
       - uses: actions/configure-pages@v5

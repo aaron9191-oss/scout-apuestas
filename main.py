@@ -248,7 +248,11 @@ def ejecutar_ciclo(cfg, args, log, store):
 
     # Eventos externos de cada club (protestas/acoso de hinchas, cambio de técnico): ventana de 35 días con memoria propia
     try:
-        _nombres_ev = sorted({x["nombre"] for p_ in partidos for x in (p_["local"], p_["visitante"])})
+        _nombres_ev = []   # primero los clubes de los partidos más próximos (los de más abajo se renuevan en corridas siguientes)
+        for p_ in sorted(partidos, key=lambda q: q.get("kickoff_utc") or ""):
+            for x in (p_["local"], p_["visitante"]):
+                if x["nombre"] not in _nombres_ev:
+                    _nombres_ev.append(x["nombre"])
         if modo == "en_vivo" and not args.offline and not args.sin_noticias_mundo:
             _ev = eventos.actualizar(_nombres_ev, get_logger("eventos"))
         else:

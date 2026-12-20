@@ -313,7 +313,7 @@ DEFAULT_CONFIG = {
                                  "on the brink", "hot seat", "cuerda floja", "en duda su continuidad",
                                  "podria ser destituido", "ultimatum", "pressionado", "ameacado", "in bilico",
                                  "trainer unter druck", "entraineur sous pression"],
-        "presion_externa": ["protest", "confront", "harass", "death threats", "ultimatum", "mutiny", "unrest", "boycott",
+        "presion_externa": ["protest", "fans confront", "confronted players", "harassed players", "death threats", "ultimatum", "mutiny", "unrest", "boycott",
                             "protesta", "increpa", "acoso", "amenazas", "agreden", "boicot"],
         "regreso_figura": ["returns from injury", "back from injury", "back in training", "available again",
                            "return from suspension", "fit again", "regresa", "vuelve a la convocatoria",

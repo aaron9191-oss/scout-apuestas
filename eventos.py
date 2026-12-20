@@ -32,7 +32,7 @@ CONSULTAS = {
 }
 # Un titular cuenta como evento solo si, además de nombrar al club, trae alguna de estas palabras (normalizadas, sin tildes)
 CLAVES_OK = {
-    "presion_externa": (" protest", "confront", "harass", "death threats", "ultimatum", "angry fans", "fans trapped", "fan anger", "mutiny", "unrest",
+    "presion_externa": (" protest", "fans confront", "confronted players", "confronted by fans", "death threats", "harass the", "harassed players", "harassing players", "ultimatum", "angry fans", "fans trapped", "fan anger", "mutiny", "unrest",
                         "block team coach", "protesta", "increpa", "acoso", "amenazas", "agreden", "boicot", "boycott"),
     "tecnico_nuevo": ("appoint", "sacked", "new manager", "new head coach", "parts ways", "fired", "named manager", "nuevo entrenador",
                       "nuevo tecnico", "destituid", "cesad", "takes charge", "first win", "first game in charge", "debut"),
@@ -94,7 +94,7 @@ def _buscar(equipo, sesion):
     return out[:4]
 
 
-def actualizar(equipos, log=None, tope=30, vigencia_horas=20):
+def actualizar(equipos, log=None, tope=45, vigencia_horas=20):
     """Renueva (como mucho `tope` clubes por corrida) y devuelve {equipo: [eventos]}."""
     datos = cargar_json(RUTA, por_defecto={}) or {}
     ahora = datetime.now(timezone.utc)
