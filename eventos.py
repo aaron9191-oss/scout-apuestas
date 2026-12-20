@@ -81,6 +81,8 @@ def _buscar(equipo, sesion):
             t = normalizar(a["titular"])
             if n.split()[-1] not in t and n not in t:
                 continue
+            if any(x in t for x in ("recalls", "recalled", "remembers", "years ago", "throwback", " after man united protests", "after manchester united protests")):
+                continue   # recuerdos y notas sobre OTRO club
             if any(k in (" " + t) for k in CLAVES_OK[tipo]):
                 hallados.append({**a, "tipo": tipo})
         time.sleep(0.8)
@@ -94,7 +96,7 @@ def _buscar(equipo, sesion):
     return out[:4]
 
 
-def actualizar(equipos, log=None, tope=45, vigencia_horas=20):
+def actualizar(equipos, log=None, tope=60, vigencia_horas=20):
     """Renueva (como mucho `tope` clubes por corrida) y devuelve {equipo: [eventos]}."""
     datos = cargar_json(RUTA, por_defecto={}) or {}
     ahora = datetime.now(timezone.utc)
