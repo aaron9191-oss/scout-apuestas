@@ -1062,15 +1062,7 @@
   },
   "Birmingham City": {
     "consultado": "2026-12-20T07:22:07.105371+00:00",
-    "items": [
-      {
-        "titular": "Outrage as Iran regime supporters hijack Armistice Day with protest in UK city",
-        "fuente": "Daily Express",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOM1A2YVZjemQzSTVnRUdoamJEOTA5RVhfN1JpYlZJZVBnM2szYTcyN1p1WERBQXRKd1B2d093QVFqeHdNSHFoN1RKZ2txLXk5MWpDNGRMNEZzOURkUFFKeWJTMzB5Ul9zQzZOV1E5SlRRcGhlakR6Z2RpQXoyMVloeGVqbVFHNzVmZHdoa09weXBwWllhZDNOZNIBngFBVV95cUxOTVJfMUJROUpJUEU5c2RxQWgxVFdrc1MxVVFWR3lYSTZ1dl9UQTNRaW1WVzhHWEFVX0NxbnB1OFMzYkRtV1RPNkhqc3g4NjJRR3ZDdk1GdHpwVF91cG55OS1pcW5obGdqeXZUdlBpMExnTUpiUU1EUVFDTnpOSl9BYUVCcXJiVzAwQ1pxZEdKTWFVb09FeEJZTlJNSUMxQQ?oc=5",
-        "fecha": "2026-11-15T08:00:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "items": []
   },
   "Cardiff City": {
     "consultado": "2026-12-20T07:22:07.105371+00:00",
@@ -1462,6 +1454,209 @@
   },
   "Modena": {
     "consultado": "2026-12-20T07:52:06.789066+00:00",
+    "items": []
+  },
+  "Hibernian": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Coventry City": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": [
+      {
+        "titular": "Manchester United fans' green-and-gold protest delays Coventry City match by 95 minutes",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBfd1poU2NnN1V0RjREd3RrTk00S2hyMmxNMGJxS04yaDNlTUd2NWpEUmNRUmpHTklvd2dMVVJPcVNRQWVZQXhYODhxUEg0UEk?oc=5",
+        "fecha": "2026-12-06T15:07:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Manchester United vs Coventry City kick-off delayed after fans protest at Carrington",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9QNThEZjBtOF9pZWwyMTJUenNPZWsybkFWcFRuS25hUzVnVVZ5WE94T2FYeHVOTU5jNzJMeG5qLWg4Ni1CY0p0dWtadlNzaTg?oc=5",
+        "fecha": "2026-12-05T14:35:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Vicenza": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": [
+      {
+        "titular": "Vicenza fans protest after 4-1 Mantova defeat, call on Renzo Rosso family to sell club",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1EWEVzaXZYRzJNQlp4MVFGOGwxYngwNHNBbElWcUk3M0dlTnhDbEgwaXkwVUZPaU9YSllmZVIzUzd1MXdTVUZuN3UyY2N1VHc?oc=5",
+        "fecha": "2026-12-08T19:47:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Empoli": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Cremonese": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Ascoli": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Mantova": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": [
+      {
+        "titular": "Vicenza fans protest after 4-1 Mantova defeat, call on Renzo Rosso family to sell club",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1EWEVzaXZYRzJNQlp4MVFGOGwxYngwNHNBbElWcUk3M0dlTnhDbEgwaXkwVUZPaU9YSllmZVIzUzd1MXdTVUZuN3UyY2N1VHc?oc=5",
+        "fecha": "2026-12-08T19:47:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Padova": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": [
+      {
+        "titular": "Padova's Capelli rues missed chances after 3-1 loss at Benevento, urges unity amid fan protest",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5XejhrZ0NjTElZeDNxSXdRd2xIMnEteWdoVjl5dEJzd21GdXFUb01FMjZkOGlIaFZ6UUtvMWVyV2RpZ2hiSmo4aXc1NkhqOVk?oc=5",
+        "fecha": "2026-12-08T15:35:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Sudtirol": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Carrarese": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Benevento": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": [
+      {
+        "titular": "Padova's Capelli rues missed chances after 3-1 loss at Benevento, urges unity amid fan protest",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5XejhrZ0NjTElZeDNxSXdRd2xIMnEteWdoVjl5dEJzd21GdXFUb01FMjZkOGlIaFZ6UUtvMWVyV2RpZ2hiSmo4aXc1NkhqOVk?oc=5",
+        "fecha": "2026-12-08T15:35:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "Racing Genk": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Lommel SK": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Cesena": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Pisa": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Antwerp": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "KV Mechelen": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Zulte-Waregem": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Sampdoria": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Hellas Verona": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Sydney FC": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Gil Vicente": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Arouca": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Melbourne Victory": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Wellington Phoenix": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Casa Pia": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Brisbane Roar FC": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Perth Glory FC": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Alverca": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Ettifaq": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Fayha": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Kholood": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Hazem": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Taawoun": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Abha": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Fateh": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Neom SC": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Ahli": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "items": []
+  },
+  "Al Nassr": {
+    "consultado": "2026-12-20T08:49:21.093754+00:00",
     "items": []
   }
 }
