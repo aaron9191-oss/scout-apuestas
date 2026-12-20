@@ -7,6 +7,7 @@ el entorno, las noticias y la simulación, más las probabilidades frente a la c
 y un poco de JS filtra y ordena.
 """
 import html
+import json
 import re
 
 from analisis_partido import CAT_AYUDA, CAT_ICONO, CAT_ORDEN, ETIQ, R3, etiqueta_tension
@@ -35,6 +36,7 @@ CSS_AN = r"""
 .an .an-t{width:100%;border-collapse:collapse;font-size:.88rem;margin:6px 0}
 .an .an-t th,.an .an-t td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--bd)}
 .an .an-ul{margin:4px 0 8px 18px;padding:0;font-size:.9rem}
+.an .an-cxf{margin:8px 0}.an .an-cxf select{font:inherit;padding:6px 8px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:inherit}.an .an-mp{width:64px;font:inherit;padding:4px 6px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:inherit}.an .an-mpr{display:block;font-size:.78rem;font-weight:600}.an .an-mpr.pos{color:var(--ac)}.an .an-mpr.neg{color:var(--bad)}
 .an .an-nota{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:.92rem}
 .an .an-nota summary{font-weight:600}
 .an .an-leyenda{display:flex;flex-wrap:wrap;gap:8px 14px;margin:8px 0 0;font-size:.85rem;color:var(--mut)}
@@ -133,6 +135,35 @@ root.addEventListener('input',function(e){var i=e.target;if(!i.classList.contain
   if(!(o>1)){r.textContent='';r.className='an-res';return;}
   var ev=(p*o-1)*100;r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=3?'· valor':(ev>0?'· mínimo':'· sin valor'));
   r.className='an-res '+(ev>0?'pos':'neg');});
+
+// peso del contexto: recalcula probabilidades y valor de cada tarjeta con otro beta
+function ajustar(cx,beta){
+  var f=0.5+0.5*Math.max(0,Math.min(1,cx.c)),tope=Math.min(0.15,Math.max(0.05,0.05*beta/0.4)),b=[],s=0,i;
+  for(i=0;i<3;i++){b[i]=cx.j[i]*Math.exp(beta*f*cx.cs[i]/100);s+=b[i];}
+  var p=b.map(function(x){return x/s;});
+  for(var it=0;it<10;it++){p=p.map(function(x,k){return Math.min(Math.max(x,cx.j[k]-tope),cx.j[k]+tope);});s=p.reduce(function(a,x){return a+x;},0);p=p.map(function(x){return Math.max(1e-6,x/s);});}
+  return p;}
+function fm(x,d,sg){var t=(sg&&x>=0?'+':'')+x.toFixed(d);return t.replace('.',',');}
+function aplicarCx(beta){
+  cards.forEach(function(c){var raw=c.getAttribute('data-cx');if(!raw)return;var cx=JSON.parse(raw);
+    if(c.dataset.ev0===undefined){c.dataset.ev0=c.dataset.ev;var tn=c.querySelector('.an-mj');c._tn0=tn?tn.innerHTML:null;}
+    var p=ajustar(cx,beta),rows=c.querySelectorAll('.an-tb tbody tr'),best=-999,bi=0,i;
+    for(i=0;i<3&&i<rows.length;i++){var ev=(p[i]*cx.q[i]-1)*100,td=rows[i].children;
+      td[4].innerHTML='<b>'+fm(p[i]*100,1)+' %</b>';td[6].textContent=fm(ev,1,1)+' %';td[6].className='n '+(ev>0?'pos':'neg');
+      var inp=rows[i].querySelector('.an-tc');if(inp)inp.dataset.p=p[i].toFixed(5);
+      if(ev>best){best=ev;bi=i;}}
+    c.dataset.ev=best;
+    var tn=c.querySelector('.an-mj');
+    if(tn&&c._tn0!==null){tn.innerHTML=(Math.abs(beta-0.4)<1e-9)?c._tn0:'Mejor opción con este peso: <b>'+cx.n[bi]+'</b> @ '+fm(cx.q[bi],2)+' · EV '+fm(best,1,1)+' % <i>(simulado)</i>';}});
+  if(S.ord==='ventaja')render();}
+$('.f-cx').addEventListener('change',function(){aplicarCx(parseFloat(this.value));});
+// mi probabilidad
+root.addEventListener('input',function(e){var i=e.target;if(!i.classList.contains('an-mp'))return;
+  var p=parseFloat(String(i.value).replace(',','.')),q=parseFloat(i.dataset.q),r=i.parentNode.querySelector('.an-mpr');
+  if(!(p>0&&p<100)){r.textContent='';r.className='an-mpr';return;}
+  var ev=(p/100*q-1)*100,min=100/p;
+  r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=3?'· convendría':(ev>0?'· mínimo':'· no conviene'))+' · cuota mínima '+min.toFixed(2).replace('.',',');
+  r.className='an-mpr '+(ev>0?'pos':'neg');});
 // quita separadores del texto de búsqueda y arranca
 cards.forEach(function(c){c.dataset.txt=norm(c.dataset.txt);});
 render();
@@ -209,15 +240,16 @@ def _tabla_prob(r):
         filas += (f"<tr{mejor}><td>{E(nom)}</td><td class='n'>{N(r['cuotas'][k], 2)}</td><td class='n'>{N(p['i'])} %</td><td class='n'>{N(p['j'])} %</td>"
                   f"<td class='n'><b>{N(p['a'])} %</b></td><td class='n'>{N(phv * 100) + ' %' if phv is not None else '–'}</td>"
                   f"<td class='n {'pos' if p['ev'] > 0 else 'neg'}'>{N(p['ev'], 1, True)} %</td>"
-                  f"<td class='n'><input class='an-tc' inputmode='decimal' placeholder='{N(r['cuotas'][k], 2)}' data-p='{p['a'] / 100:.5f}' aria-label='Tu cuota para {E(nom, quote=True)}'> <span class='an-res'></span></td></tr>")
+                  f"<td class='n'><input class='an-tc' inputmode='decimal' placeholder='{N(r['cuotas'][k], 2)}' data-p='{p['a'] / 100:.5f}' aria-label='Tu cuota para {E(nom, quote=True)}'> <span class='an-res'></span></td>"
+                  f"<td class='n'><input class='an-mp' inputmode='decimal' placeholder='%' data-q='{r['cuotas'][k]}' aria-label='Mi probabilidad (%) para {E(nom, quote=True)}'> <span class='an-mpr'></span></td></tr>")
     extra = ""
     if r.get("sm"):
         extra = "<p class='an-mt'>⚖ Sesgo medido del propio mercado en este rango: " + " · ".join(
             f"{ {'local': 'local', 'empate': 'empate', 'visitante': 'visita'}[s['r']] } {s['rg'][0]}–{s['rg'][1]} %: la realidad queda {N(s['d'], 1, True)} pp frente al precio (z = {s['z']}, n = {s['n']})" for s in r["sm"]) + ". Es débil y no supera el margen de la casa.</p>"
     return (f"<div class='sc'><table class='an-tb'><thead><tr><th>Resultado</th><th class='n'>Cuota</th><th class='n'>Implícita</th><th class='n'>Justa (sin margen)</th>"
-            f"<th class='n'>Con contexto</th><th class='n'>Señales respaldadas</th><th class='n'>Valor (EV)</th><th class='n'>Si tu casa paga…</th></tr></thead><tbody>{filas}</tbody></table></div>"
+            f"<th class='n'>Con contexto</th><th class='n'>Señales respaldadas</th><th class='n'>Valor (EV)</th><th class='n'>Si tu casa paga…</th><th class='n' title='Tu propia lectura: escribe qué % crees que tiene de ganar y ves si esa cuota te conviene'>Mi probabilidad</th></tr></thead><tbody>{filas}</tbody></table></div>"
             f"<p class='an-mt'>Fuente de cuotas: {E(str(r['fuente']))} · margen de la casa {N(r['ov'])} %. «Justa» = probabilidad que da el mercado sin su margen. «Con contexto» = ajuste por las 30 reglas de contexto (aún sin respaldo estadístico fuerte). "
-            f"«Señales respaldadas» = mercado + solo factores con evidencia (a media fuerza). Escribe la cuota de tu casa para ver si tiene valor con la probabilidad «con contexto».</p>{extra}")
+            f"«Señales respaldadas» = mercado + solo factores con evidencia (a media fuerza). Escribe la cuota de tu casa para ver si tiene valor con la probabilidad «con contexto». O escribe <b>tu propia probabilidad</b> (por ejemplo, «creo que el United tiene 18 %») y mira si la cuota actual te conviene.</p>{extra}")
 
 
 def _sim_bloque(r):
@@ -363,7 +395,7 @@ def _tarjeta(r, ts_ms):
     pa = {k: r["prob"][k]["a"] for k in R3} if r.get("prob") else None
     mejor_txt = ""
     if r["mejor"] and v != "sin_cuotas":
-        mejor_txt = f"<span class='an-tn'>Mejor opción: <b>{E(r['mejor']['etiqueta'])}</b> @ {N(r['mejor']['cuota'], 2)} · EV {N(r['mejor']['ev'], 1, True)} %</span>"
+        mejor_txt = f"<span class='an-tn an-mj'>Mejor opción: <b>{E(r['mejor']['etiqueta'])}</b> @ {N(r['mejor']['cuota'], 2)} · EV {N(r['mejor']['ev'], 1, True)} %</span>"
     txt = f"{r['local']} {r['visitante']} {r['liga']}".lower()
     ix = r.get("ix") or {}
     n_ctx = len(r["ctx"])
@@ -382,7 +414,13 @@ def _tarjeta(r, ts_ms):
                f"<div class='an-eq'><h5>✈ {E(r['visitante'])} <small class='an-mt'>forma: {E(fo.get('v') or '–')}</small></h5>{_indices(ix.get('v'))}{_lista_ctx(lado_v)}</div></div>")
     partido = f"<h5 style='margin:14px 0 0'>🤝 Del partido (los dos equipos)</h5>{_lista_ctx(lado_p)}" if lado_p else ""
     est = f" · {E(r['estadio'])}" if r.get("estadio") else ""
-    return f"""<details class="an-c" data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
+    cx = ""
+    if r.get("prob") and r.get("cs"):
+        cx = json.dumps({"j": [r["prob"][k]["j"] / 100 for k in R3], "q": [r["cuotas"][k] for k in R3], "cs": [float(r["cs"].get(k, 0)) for k in R3],
+                         "c": (r.get("comp") or 0) / 100, "n": [f"1 · {r['local']}", "X · Empate", f"2 · {r['visitante']}"]},
+                        ensure_ascii=False, separators=(",", ":"))
+        cx = f" data-cx='{E(cx, quote=True)}'"
+    return f"""<details class="an-c"{cx} data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
 <summary><div><div class="an-tt">{E(r['local'])} – {E(r['visitante'])}</div><div class="an-mt">{E(r['liga'])} · {E(r['fecha'])}{est}</div><div class="an-chips">{chips}</div></div>
 <div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}</div></summary>
 <div class="an-body">
@@ -439,6 +477,9 @@ def panel_html(registros, meta_txt=""):
 <div class="an-fila"><div class="an-pills"><b>Cuándo</b><button class="an-pill on" data-g="cu" data-v="todo">Todos</button><button class="an-pill" data-g="cu" data-v="hoy">Hoy</button><button class="an-pill" data-g="cu" data-v="manana">Mañana</button><button class="an-pill" data-g="cu" data-v="semana">7 días</button></div>
 <div class="an-pills"><b>Ver</b><button class="an-pill on" data-g="ver" data-v="todo">Todos</button><button class="an-pill" data-g="ver" data-v="cuotas">Con cuotas</button><button class="an-pill" data-g="ver" data-v="ventaja">Con ventaja</button><button class="an-pill" data-g="ver" data-v="tension">Tensión alta</button></div></div>
 </div>
+<div class="an-fila an-cxf"><label><b>🧠 Cuánto pesa el contexto</b> <select class="f-cx" aria-label="Peso del contexto">
+<option value="0">Nada: solo las cuotas</option><option value="0.4" selected>Actual (prudente)</option><option value="1">Alto: confío más en el contexto</option><option value="2">Muy alto</option><option value="3">Máximo (mi lectura manda)</option></select></label>
+<span class="an-mt an-cxn">Cambia cuánto mueven las 30 reglas de contexto la probabilidad y recalcula el valor de todos los partidos. Los pesos altos <b>no están validados</b>: en 19 mil partidos el contexto no superó al mercado.</span></div>
 <div class="an-cnt"></div>
 <div class="an-lista">{tarjetas}</div>
 <div class="an-vacio" style="display:none">Ningún partido cumple esos filtros. Prueba con «Todos».</div>
