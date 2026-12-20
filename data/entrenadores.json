@@ -2324,5 +2324,43 @@
     "desde": "2025-06-01",
     "wd": "Q19512",
     "consultado": "2026-12-20"
+  },
+  "AJ Auxerre": {
+    "coach": "William Still",
+    "desde": "2026-06-12",
+    "wd": "Q182876",
+    "consultado": "2026-12-20"
+  },
+  "Angers": {
+    "coach": "Stéphane Gilli",
+    "desde": "2026-06-09",
+    "wd": "Q845137",
+    "consultado": "2026-12-20"
+  },
+  "Lorient": {
+    "coach": null,
+    "consultado": "2026-12-20"
+  },
+  "Nice": {
+    "coach": null,
+    "consultado": "2026-12-20"
+  },
+  "Stade Rennais": {
+    "coach": "Sébastien Tambouret",
+    "desde": "2026-11-27",
+    "wd": "Q19509",
+    "consultado": "2026-12-20"
+  },
+  "Toulouse": {
+    "coach": "Jens Berthel Askou",
+    "desde": "2026-05-21",
+    "wd": "Q19518",
+    "consultado": "2026-12-20"
+  },
+  "Troyes": {
+    "coach": "Stéphane Dumont",
+    "desde": "2024-08-01",
+    "wd": "Q501693",
+    "consultado": "2026-12-20"
   }
 }

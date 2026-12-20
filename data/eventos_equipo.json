@@ -1822,5 +1822,69 @@
   "Red Star FC 93": {
     "consultado": "2026-12-20T17:02:27.994761+00:00",
     "items": []
+  },
+  "AC Milan": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Espanyol": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Barcelona": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": [
+      {
+        "titular": "José María Muñoz faces growing Málaga CF unrest as fans protest Barcelona match",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE40MjBIM0RucC1RcWxCa3ZWcGY1eER6NE1TdzJudlVKNlpPdVktdzRPU3htRXFWT20xNk5CVE1jakVQVlFoNHZrMHZnZmJhanM?oc=5",
+        "fecha": "2026-12-14T07:50:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
+  },
+  "AS Monaco": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Nice": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Lorient": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "AJ Auxerre": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Toulouse": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Angers": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Troyes": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
+  },
+  "Stade Rennais": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": [
+      {
+        "titular": "🚨 Walid Regragui set to become Stade Rennais' new manager (reports)",
+        "fuente": "Yahoo Sports",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdUlsc0o1LTJwaFJYaXVVaHNLZ01Wbmd6bGhKanZWT2dNcl9mWmRpdEZLdXJnZmFZalRFYV9nMGlIOFk1VUZuQzZtUTJoVmxBcUZLNUpQN0hPQjM5amVqRFJxWmZDNjJuUFVyQ3BSczZIVFRBNjVGVWxENmoyeWZwVnNSVkFMSkVIalB0SUl0bW4?oc=5",
+        "fecha": "2026-12-10T08:00:00Z",
+        "tipo": "tecnico_nuevo"
+      }
+    ]
+  },
+  "Almería": {
+    "consultado": "2026-12-20T17:58:06.491911+00:00",
+    "items": []
   }
 }
