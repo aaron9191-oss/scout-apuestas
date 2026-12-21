@@ -2362,5 +2362,15 @@
     "desde": "2024-08-01",
     "wd": "Q501693",
     "consultado": "2026-12-20"
+  },
+  "Le Mans": {
+    "coach": null,
+    "consultado": "2026-12-21"
+  },
+  "Lyon": {
+    "coach": "Carlos Vicens",
+    "desde": "2026-11-09",
+    "wd": "Q704",
+    "consultado": "2026-12-21"
   }
 }
