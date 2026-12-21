@@ -32,8 +32,30 @@
     "items": []
   },
   "Fiorentina": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
-    "items": []
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "items": [
+      {
+        "titular": "Fiorentina fans stage angry protest after 3-1 defeat",
+        "fuente": "Football Italia",
+        "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBGMkVieXJCUDJhRl95VjZuTjZfX0hMb1FSalA2b3NuYk1tc1RldDQ4Z2l2Uml1OGEwT3l4WDdSRmNJS08ybDIyaEhEUl9DNF9sQVB0dDcyaWt6T2NwT2ItTk5SQmRBd2FyUTRSOWJOTW9qTWVLdzlMNnlJY9IBgAFBVV95cUxPYUtDWnVnZVJPa0FTUDFWTXNrUjNMUEJOeEJJLXdHSG51SDRHc2ViUzB6VjltS1NlRThIOUhGV0RoVThYeFV0bC1TYVIybEk2bmtjeEVNQXBZbkNMWnRKMHZJemxreVZMdlpfWkhpNC14ZmZVejBBQVZGYnVaYW5xdw?oc=5",
+        "fecha": "2026-12-20T16:07:09Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Fiorentina beaten as fans protest, Paratici: \"Vanoli stays, we are not scared. And as for transfers...\"",
+        "fuente": "Goal.com",
+        "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOQWZfQ3dEVnduTG9WSW1UUnRFb1o2OWZBaVMwb3VST3ozVWZsa2VxSWdDRE5zaWlMU19xYldXdnZLcWk0ME9NZmVEdmMwdzEyem9GZm5zMWZwWlctVEZZRXgxZGtWZXNuRnNkNzlCdnhfOUZvNjFVSE50RS1Dc1N6eHRJNXk3c1IwM05KSklSb3dnbERtVmZGZW5DVUFPWkQ3eUlnSnZvVUcyWWs1M2QyYXd4cVdNd0ZoMlhONFM1VS1RdHU5Q3BxQ3N2d0dKM2pEZ0VUUkhzaDU3QU0?oc=5",
+        "fecha": "2026-12-20T14:11:41Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Fiorentina fans protest outside the Franchi against Vanoli",
+        "fuente": "Tu Futbolero",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQUNkeEx6eExoZmZ0NU1nSnN2bk8wcmttbmptZ2ZRT1NfN1lXNnNsRGNpYWg1dk1zVk9Celd3cUNWSDBSUEZzT1RSeGtOSWRwMHJpd2FFQ0hWazM1ZEc5LWtGdlhxZTdrTm5mejl3akd3Q1F3TGlubW5FdHFvTGhfbm1jNDdFaWg5MW5Td0RGSnloTjFYVVJENWhta0F4c04zWjFr?oc=5",
+        "fecha": "2026-12-20T13:56:13Z",
+        "tipo": "presion_externa"
+      }
+    ]
   },
   "Bologna": {
     "consultado": "2026-12-20T07:03:43.878395+00:00",
@@ -110,7 +132,7 @@
     "items": []
   },
   "Rayo Vallecano": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": [
       {
         "titular": "Why was Rayo Vallecano vs. Athletic played in an empty stadium? Fans' paper-plane protest in October",
@@ -280,23 +302,15 @@
     ]
   },
   "Torino": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
-    "items": [
-      {
-        "titular": "Joe Hart recalls Torino fans confronting squad after 5-0 Napoli loss",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBZeHJlaE91Qm9QTVFKRjh5MEFHQUh2WkNDNnpDSVBVR1F0N0tBZWxfb0VZRG9FdmVVLUZtRXhrYk14cGRURkF1RVNjRzBHVEk?oc=5",
-        "fecha": "2026-12-10T10:33:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "items": []
   },
   "Cagliari": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Venezia": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": [
       {
         "titular": "Reyer Venezia beat Famila Schio 79-66 as fans protest 17:30 tip-off",
@@ -308,11 +322,11 @@
     ]
   },
   "Monza": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": [
       {
         "titular": "Spalletti tells furious Juventus fans to protest louder after Monza defeat |",
-        "fuente": "The Eagle Online",
+        "fuente": "theeagleonline.com.ng",
         "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYlhKazl6RTM2VmdHLUsyVDdoYWRreGNuTHhsVXZfdkFHMlE4Mmt6dzV5bXZ3TUZFLTBLWkFLZFZPQTVDNllteDFzYy1ocTZXaXZhbzVWbDFoa0ZCZl9fc1NHTmU0SzZpb2VmTTZkMDVHQjFLY0JTSlpvZjZudWd3bVl1bW40clJSdlluY2NETmNGQjN1ZEtTRmszUkJrNW9NOEJZMk9TWW0?oc=5",
         "fecha": "2026-12-15T14:05:42Z",
         "tipo": "presion_externa"
@@ -320,7 +334,7 @@
       {
         "titular": "'They should protest even louder' - Luciano Spalletti admits furious Juventus fans 'are right' after humiliating Monza collapse",
         "fuente": "Goal.com",
-        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUk9DUEZfWURCNl80M2JiekFnWmVjU2c1Sm1pRTY4cFBBWm03eFFOM2d0OFN2dmdFQUJJWU1ocFlHNlY3a0RkRDlMVVVZRUVZeUlMdUU0RUpQN0JQY2FUSENKLWhsc0liRjV0NXlhR2RLN1RDNUcwbFhhbTgySV9hNXdEc2dOQVhJSEJhQnVGVlB4TldQSzNkSldYbw?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb1laQ3lia0N1TE80aTNLSFE5UTJTc3BCVlBMMGs2YWNtTk9VZnVwZVhMOTM3WU5Gc2Exdm0wcXBvSXBMd0dJNlZVdGhOWGVjRGh0TmJDZmtzZUpZQ0xWeTBIemhYaVBfeGpJVm9WYnNuRFNQVnlMR3U2cVBzOFY0LWJsRFZLQzRrOVNqcC1Vemk2VmRJYm1fMkxKUUlsLVU?oc=5",
         "fecha": "2026-12-15T10:51:04Z",
         "tipo": "presion_externa"
       }
@@ -335,7 +349,7 @@
     "items": []
   },
   "Odisha FC": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Kerala Blasters FC": {
@@ -401,7 +415,7 @@
     "items": []
   },
   "Atlético Madrid": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Tenerife": {
@@ -572,7 +586,7 @@
     "items": []
   },
   "Genoa": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Udinese": {
@@ -608,7 +622,7 @@
     "items": []
   },
   "Levante": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Union St.-Gilloise": {
@@ -628,16 +642,8 @@
     ]
   },
   "FC Andorra": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
-    "items": [
-      {
-        "titular": "Oviedo fans confront the squad after the defeat in Andorra",
-        "fuente": "Tu Futbolero",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVGJhODVUTllUWlNoblFTdDhxSFQ0X3hfeWNDZk1wNFFDV3d6NFRkUmVSTDV1YmtkVWZiU3ViVENYYkdCakxXZUxOZGZZbWNMT0ZGaS0yUWxQUFdjckRJeHpoR2N4UGloVVQzeTNrRldEVnQzVFdWbTJQMEpBcmtQT25Jcjd4YkNlX3J3SVRQb0V6cUlGelRyVFdxYTdWZXpCQjdR?oc=5",
-        "fecha": "2026-12-06T08:00:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "items": []
   },
   "Cádiz": {
     "consultado": "2026-12-20T07:16:03.429938+00:00",
@@ -781,7 +787,7 @@
     "items": []
   },
   "Granada": {
-    "consultado": "2026-12-20T07:22:07.105371+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Santa Clara": {
@@ -1637,19 +1643,19 @@
     "items": []
   },
   "Al Fateh": {
-    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Neom SC": {
-    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Al Ahli": {
-    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Al Nassr": {
-    "consultado": "2026-12-20T08:49:21.093754+00:00",
+    "consultado": "2026-12-21T07:35:01.465374+00:00",
     "items": []
   },
   "Eibar": {
