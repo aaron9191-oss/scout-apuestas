@@ -1,158 +1,168 @@
 {
-  "lam": 1.0,
-  "mult": {},
+  "lam": 0.843,
+  "mult": {
+    "urgencia_descenso": 0.762
+  },
   "bloqueos": [],
   "segmentos": [],
   "reglas": [
     {
       "codigo": "urgencia_descenso",
-      "n": 22,
-      "dif": -0.00355,
-      "z": -1.52,
+      "n": 38,
+      "dif": -0.00266,
+      "z": -1.43,
+      "mult": 0.76,
+      "estado": "neutra"
+    },
+    {
+      "codigo": "localia_publico",
+      "n": 21,
+      "dif": 0.00172,
+      "z": 1.26,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "choque_estilos",
-      "n": 14,
-      "dif": 0.00261,
-      "z": 0.87,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "localia_publico",
-      "n": 14,
-      "dif": 0.0026,
-      "z": 1.64,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "pelea_titulo_clasificacion",
-      "n": 10,
-      "dif": 0.00237,
-      "z": 1.57,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "desgaste_entre_semana",
-      "n": 9,
-      "dif": -0.00079,
-      "z": -0.2,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "baja_sensible",
-      "n": 9,
-      "dif": -0.00899,
-      "z": -1.86,
+      "n": 19,
+      "dif": 0.00385,
+      "z": 1.62,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "presion_externa",
-      "n": 9,
-      "dif": 0.00178,
-      "z": 0.61,
+      "n": 18,
+      "dif": -4e-05,
+      "z": -0.02,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
-      "codigo": "dinamica_empates",
-      "n": 8,
-      "dif": -0.00233,
-      "z": -1.45,
+      "codigo": "pelea_titulo_clasificacion",
+      "n": 17,
+      "dif": 0.00173,
+      "z": 1.53,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "tecnico_nuevo",
-      "n": 7,
-      "dif": 0.00051,
-      "z": 0.24,
+      "n": 14,
+      "dif": -0.00143,
+      "z": -0.87,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
-      "codigo": "historial_paternidad",
-      "n": 7,
-      "dif": 0.00389,
-      "z": 1.77,
+      "codigo": "desgaste_entre_semana",
+      "n": 12,
+      "dif": -0.00278,
+      "z": -0.71,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "baja_sensible",
+      "n": 12,
+      "dif": -0.00575,
+      "z": -1.45,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "dinamica_empates",
+      "n": 11,
+      "dif": -0.00094,
+      "z": -0.55,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "vestuario_golpeado",
-      "n": 6,
-      "dif": 0.0086,
-      "z": 4.86,
+      "n": 8,
+      "dif": 0.00488,
+      "z": 1.06,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "historial_paternidad",
+      "n": 8,
+      "dif": 0.0038,
+      "z": 1.98,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "reaccion_goleada",
-      "n": 4,
-      "dif": 0.00413,
-      "z": 2.73,
+      "n": 6,
+      "dif": 0.00388,
+      "z": 2.03,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "tecnico_cuerda_floja",
-      "n": 4,
-      "dif": 0.00318,
-      "z": 3.53,
+      "n": 6,
+      "dif": 0.00084,
+      "z": 0.41,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "desgaste_prorroga",
-      "n": 4,
-      "dif": -0.00053,
-      "z": -0.1,
+      "n": 6,
+      "dif": -0.00132,
+      "z": -0.33,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "semana_convulsionada",
-      "n": 4,
-      "dif": 0.00284,
-      "z": 0.57,
+      "n": 6,
+      "dif": 0.00085,
+      "z": 0.21,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "euforia_relajacion",
-      "n": 3,
-      "dif": -0.00225,
-      "z": -0.74,
+      "n": 4,
+      "dif": -0.00102,
+      "z": -0.41,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "revancha_directa",
-      "n": 3,
-      "dif": 0.00054,
-      "z": 0.27,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "duelo_desigual_motivacion",
-      "n": 2,
-      "dif": 0.0019,
-      "z": 0.39,
+      "n": 4,
+      "dif": 0.00093,
+      "z": 0.6,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "desgaste_racha_invicta",
+      "n": 4,
+      "dif": -0.00184,
+      "z": -0.57,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "duelo_desigual_motivacion",
+      "n": 3,
+      "dif": 0.00025,
+      "z": 0.07,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "partido_trampa",
       "n": 2,
-      "dif": -0.00618,
-      "z": -605.9,
+      "dif": 0.00334,
+      "z": 0.81,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -181,32 +191,32 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "partido_trampa",
+      "codigo": "resaca_clasico",
       "n": 1,
-      "dif": -0.00249,
+      "dif": -0.0009,
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 34,
+    "partidos_resueltos": 53,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
-    "lam_estimado": 1.0,
-    "lam": 1.0,
+    "lam_estimado": 0.4,
+    "lam": 0.843,
     "calidad": {
-      "ll_mercado": 0.8559,
-      "ll_contexto": 0.8549,
-      "ll_aprendido": 0.8549,
-      "dif_media": 0.00099,
-      "dif_se": 0.00292,
-      "z": 0.34
+      "ll_mercado": 0.8581,
+      "ll_contexto": 0.8582,
+      "ll_aprendido": 0.8581,
+      "dif_media": -5e-05,
+      "dif_se": 0.0023,
+      "z": -0.02
     },
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-20T18:50:42Z"
+  "actualizado": "2026-12-21T06:04:21Z"
 }
