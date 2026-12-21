@@ -1,5 +1,5 @@
 {
-  "lam": 0.843,
+  "lam": 0.732,
   "mult": {
     "urgencia_descenso": 0.762
   },
@@ -24,9 +24,17 @@
     },
     {
       "codigo": "choque_estilos",
+      "n": 20,
+      "dif": 0.00374,
+      "z": 1.66,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "pelea_titulo_clasificacion",
       "n": 19,
-      "dif": 0.00385,
-      "z": 1.62,
+      "dif": 0.001,
+      "z": 0.82,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -35,14 +43,6 @@
       "n": 18,
       "dif": -4e-05,
       "z": -0.02,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "pelea_titulo_clasificacion",
-      "n": 17,
-      "dif": 0.00173,
-      "z": 1.53,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -79,18 +79,18 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "vestuario_golpeado",
-      "n": 8,
-      "dif": 0.00488,
-      "z": 1.06,
+      "codigo": "historial_paternidad",
+      "n": 9,
+      "dif": 0.00298,
+      "z": 1.59,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
-      "codigo": "historial_paternidad",
+      "codigo": "vestuario_golpeado",
       "n": 8,
-      "dif": 0.0038,
-      "z": 1.98,
+      "dif": 0.00488,
+      "z": 1.06,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -127,6 +127,14 @@
       "estado": "sin datos"
     },
     {
+      "codigo": "desgaste_racha_invicta",
+      "n": 5,
+      "dif": -0.00162,
+      "z": -0.62,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "euforia_relajacion",
       "n": 4,
       "dif": -0.00102,
@@ -135,26 +143,18 @@
       "estado": "sin datos"
     },
     {
+      "codigo": "duelo_desigual_motivacion",
+      "n": 4,
+      "dif": -0.0001,
+      "z": -0.04,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "revancha_directa",
       "n": 4,
       "dif": 0.00093,
       "z": 0.6,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "desgaste_racha_invicta",
-      "n": 4,
-      "dif": -0.00184,
-      "z": -0.57,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "duelo_desigual_motivacion",
-      "n": 3,
-      "dif": 0.00025,
-      "z": 0.07,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -200,23 +200,23 @@
     }
   ],
   "resumen": {
-    "partidos_resueltos": 53,
+    "partidos_resueltos": 55,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
-    "lam_estimado": 0.4,
-    "lam": 0.843,
+    "lam_estimado": 0.0,
+    "lam": 0.732,
     "calidad": {
-      "ll_mercado": 0.8581,
-      "ll_contexto": 0.8582,
-      "ll_aprendido": 0.8581,
-      "dif_media": -5e-05,
-      "dif_se": 0.0023,
-      "z": -0.02
+      "ll_mercado": 0.8561,
+      "ll_contexto": 0.8564,
+      "ll_aprendido": 0.8563,
+      "dif_media": -0.0003,
+      "dif_se": 0.00224,
+      "z": -0.14
     },
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-21T06:04:21Z"
+  "actualizado": "2026-12-21T18:52:31Z"
 }
