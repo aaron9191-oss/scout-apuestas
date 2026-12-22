@@ -1,47 +1,47 @@
 {
-  "lam": 0.732,
+  "lam": 0.711,
   "mult": {
-    "urgencia_descenso": 0.762
+    "urgencia_descenso": 0.757
   },
   "bloqueos": [],
   "segmentos": [],
   "reglas": [
     {
       "codigo": "urgencia_descenso",
-      "n": 38,
-      "dif": -0.00266,
-      "z": -1.43,
+      "n": 39,
+      "dif": -0.00264,
+      "z": -1.46,
       "mult": 0.76,
       "estado": "neutra"
     },
     {
       "codigo": "localia_publico",
-      "n": 21,
-      "dif": 0.00172,
-      "z": 1.26,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "choque_estilos",
-      "n": 20,
-      "dif": 0.00374,
-      "z": 1.66,
+      "n": 24,
+      "dif": -0.00034,
+      "z": -0.19,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "pelea_titulo_clasificacion",
-      "n": 19,
-      "dif": 0.001,
-      "z": 0.82,
+      "n": 23,
+      "dif": 0.00081,
+      "z": 0.68,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "choque_estilos",
+      "n": 22,
+      "dif": 0.00473,
+      "z": 2.12,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "presion_externa",
-      "n": 18,
-      "dif": -4e-05,
+      "n": 20,
+      "dif": -3e-05,
       "z": -0.02,
       "mult": 1.0,
       "estado": "sin datos"
@@ -72,17 +72,17 @@
     },
     {
       "codigo": "dinamica_empates",
-      "n": 11,
-      "dif": -0.00094,
-      "z": -0.55,
+      "n": 12,
+      "dif": -0.00121,
+      "z": -0.77,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "historial_paternidad",
-      "n": 9,
-      "dif": 0.00298,
-      "z": 1.59,
+      "n": 10,
+      "dif": 0.00133,
+      "z": 0.58,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -119,6 +119,14 @@
       "estado": "sin datos"
     },
     {
+      "codigo": "duelo_desigual_motivacion",
+      "n": 6,
+      "dif": -0.00104,
+      "z": -0.55,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "semana_convulsionada",
       "n": 6,
       "dif": 0.00085,
@@ -128,9 +136,9 @@
     },
     {
       "codigo": "desgaste_racha_invicta",
-      "n": 5,
-      "dif": -0.00162,
-      "z": -0.62,
+      "n": 6,
+      "dif": -0.00209,
+      "z": -0.95,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -139,14 +147,6 @@
       "n": 4,
       "dif": -0.00102,
       "z": -0.41,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "duelo_desigual_motivacion",
-      "n": 4,
-      "dif": -0.0001,
-      "z": -0.04,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -197,26 +197,42 @@
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
+    },
+    {
+      "codigo": "ambiente_hostil_sancion",
+      "n": 1,
+      "dif": -0.01263,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "viaje_largo",
+      "n": 1,
+      "dif": 0.00372,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 55,
+    "partidos_resueltos": 61,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
     "lam_estimado": 0.0,
-    "lam": 0.732,
+    "lam": 0.711,
     "calidad": {
-      "ll_mercado": 0.8561,
-      "ll_contexto": 0.8564,
-      "ll_aprendido": 0.8563,
-      "dif_media": -0.0003,
-      "dif_se": 0.00224,
-      "z": -0.14
+      "ll_mercado": 0.8642,
+      "ll_contexto": 0.8654,
+      "ll_aprendido": 0.865,
+      "dif_media": -0.00117,
+      "dif_se": 0.00221,
+      "z": -0.53
     },
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-21T18:52:31Z"
+  "actualizado": "2026-12-22T12:57:32Z"
 }
