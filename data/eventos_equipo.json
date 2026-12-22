@@ -32,8 +32,15 @@
     "items": []
   },
   "Fiorentina": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": [
+      {
+        "titular": "Watch as Fiorentina fans stage furious Stadio Franchi protest after humiliating Bologna derby defeat",
+        "fuente": "Football Ground Guide",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOalNfUDIxYktmU2tfbENGODM4ZmVlVEF6ekRqUGNvOHE5OXY2bktzR3FROUxQLUo1NzF5QnF6WDF6S05oSmdvcEo1bTRZeFVfLVdaWVZBXzdfSTZ6NDc4OExMTUlmREI1N2FvUGExZFBNRzg1d2s1Y1p4OWk2SHQwZmJJbVJlTDM2V1h5Um9OVV91Nl9naGtkNkxhU3NwcW9tTWpweTV5WVlIUklMWXQxY3VvQjdLT1V3NnNFUk9RVS1DUGlOX2IyN01SRDVyTEZYaC1kRWVXZjU4QQ?oc=5",
+        "fecha": "2026-12-21T13:01:20Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "Fiorentina fans stage angry protest after 3-1 defeat",
         "fuente": "Football Italia",
@@ -132,7 +139,7 @@
     "items": []
   },
   "Rayo Vallecano": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": [
       {
         "titular": "Why was Rayo Vallecano vs. Athletic played in an empty stadium? Fans' paper-plane protest in October",
@@ -273,15 +280,15 @@
     "items": []
   },
   "Torino": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Cagliari": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Venezia": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": [
       {
         "titular": "Reyer Venezia beat Famila Schio 79-66 as fans protest 17:30 tip-off",
@@ -293,7 +300,7 @@
     ]
   },
   "Monza": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": [
       {
         "titular": "Spalletti tells furious Juventus fans to protest louder after Monza defeat |",
@@ -320,7 +327,7 @@
     "items": []
   },
   "Odisha FC": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Kerala Blasters FC": {
@@ -386,7 +393,7 @@
     "items": []
   },
   "Atlético Madrid": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Tenerife": {
@@ -557,7 +564,7 @@
     "items": []
   },
   "Genoa": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Udinese": {
@@ -593,7 +600,7 @@
     "items": []
   },
   "Levante": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Union St.-Gilloise": {
@@ -613,7 +620,7 @@
     ]
   },
   "FC Andorra": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Cádiz": {
@@ -758,7 +765,7 @@
     "items": []
   },
   "Granada": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Santa Clara": {
@@ -1615,19 +1622,19 @@
     "items": []
   },
   "Al Fateh": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Neom SC": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Al Ahli": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Al Nassr": {
-    "consultado": "2026-12-21T07:35:01.465374+00:00",
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   },
   "Eibar": {
@@ -1957,6 +1964,14 @@
   },
   "Le Havre AC": {
     "consultado": "2026-12-21T20:43:46.457542+00:00",
+    "items": []
+  },
+  "Alajuelense": {
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
+    "items": []
+  },
+  "Cartaginés": {
+    "consultado": "2026-12-22T03:57:06.861237+00:00",
     "items": []
   }
 }
