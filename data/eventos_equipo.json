@@ -1,6 +1,6 @@
 {
   "Adelaide United FC": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Newcastle Jets": {
@@ -107,11 +107,11 @@
     ]
   },
   "Standard Liege": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Anderlecht": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "1. FC Heidenheim 1846": {
@@ -264,8 +264,37 @@
     ]
   },
   "Nottingham Forest": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
-    "items": []
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
+    "items": [
+      {
+        "titular": "‘Our Message Is Clear’—Man Utd Fans Organize Another Protest for Nottingham Forest Game",
+        "fuente": "Sports Illustrated",
+        "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPWG9RQjd3VUZWWmlldmp2bzhtRGVEM0QzODE0b3k0WFlWbFIycko5TGlhM3p5WVFZQXZmOVhvZ3pRRnAtTjc0Nk1pbUxhN255NllsMnk2ZWdnU25IUTRzRkhmRDAyazNVXy1UbkpPaEZHRzlNRXJ6WEJzX29oRng1eWc3N2lyRTlTOFVIODlpSnI?oc=5",
+        "fecha": "2026-12-22T23:00:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Manchester United fans call new protest vs Forest: will the game be affected?",
+        "fuente": "Diario AS",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaGhvRkRPOWZXc3FSUjNQYmNWVERLQkg5UTlXX09rYkQ5WjRKVU05eEtOZm5sb1FkbTRoYmY4c3dvSkw1VUNQVHJ1azJ6UnVRQmRUUjAtWU9meENEMzZSRlpiTlk2SjExRlpCelMzTnliY3NQdF9HR25oWlJTamNTTDlPdkdRdzNrY19rUV81R0ZpNTI4UXVqZzZCMHZhNFBJVE5UMFBxSjhzNFRHQzFRT9IBxAFBVV95cUxOR3hMVnBnZGE0NjIwQ2xSSmw2TkRXQ0tTc3V4U2JKVFBiRXl3Qmd6Nnk4RVpyMHc5OGtnWHl0Z3RCVGxXcTRzbHViamc0SGRvTk1oWUZ3bE1NTVgwRXNEWGFIYjR5RWFraUtsSHFXVWlvN0RxemZrdXNDSkpxUHVWdjZLWlpXTENvaXRyTzdOXzB3NXhKZ2lKQVE2N2gtNmJ6SS15MmRfNU1rQ2gxQVlRU1YyRXpvQXhWUWdTeGwtTVZNMkw3?oc=5",
+        "fecha": "2026-12-22T20:45:51Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Man Utd fans to raise 20,000 green-and-gold placards at Old Trafford against Nottingham Forest in protest at owners and new stadium plans",
+        "fuente": "Goal.com",
+        "url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxPTG1DSFdfVEpkWFE4YWZ0TkhGVEJISTg0WjJFbzBoRlBYMmk0UVhFanh2VEJSOFVsNzNqM2pOMnFTOHhRN25PWDE5RXRjTV9VRkJHQjJ5R3N0d3ZWNlB6WEEzTnBoM2h2VmFzQy13NlZHdzA4aU1nMmlYVDltYnh5M2RCUnNYVGNEd2Q2UFZ5enk3U2oxM3B0MDA1NlFyVUJMaHpKSFUtOTNkcDVqYmJMcG5EbmNaN3BtZHVfU2pWNWI5aEt5WjBuYUt5WWNLU0NyREVSSUtWWi1FY1U3dko0QnVSYnU2a0g2NWIwZzVXejcwQVVPblJB?oc=5",
+        "fecha": "2026-12-22T19:02:34Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Man United fans plan new protest before Forest match",
+        "fuente": "Tu Futbolero",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQY3VVd0Q5ZjE2VjZiRGxjQVc2SDJ4ekxGWkRLQ3FOOXpNOGR2MTJldGtUdV9lMFE2Yl9lTVJpZFRRWjU2RTlQVXJvVUh2R2ptMW1NYk4yYTRXcmFTYTZBZTVqTDF1LXgyLVJUX0hFZDFINXR6Y2dvV1NSRXlZN1ZBNEtrYkV4QzFxWE9jS1FWWHlxeXQxV1dPUUt5TQ?oc=5",
+        "fecha": "2026-12-22T18:55:08Z",
+        "tipo": "presion_externa"
+      }
+    ]
   },
   "Everton": {
     "consultado": "2026-12-22T21:43:57.777553+00:00",
@@ -276,7 +305,7 @@
     "items": []
   },
   "Crystal Palace": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Torino": {
@@ -319,11 +348,11 @@
     ]
   },
   "Catanzaro": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Arezzo": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Odisha FC": {
@@ -369,11 +398,11 @@
     "items": []
   },
   "Heart of Midlothian": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Sint-Truidense": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "KV Kortrijk": {
@@ -427,7 +456,7 @@
     ]
   },
   "C.D. Nacional": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Moreirense": {
@@ -459,15 +488,15 @@
     "items": []
   },
   "Palermo": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Virtus Entella": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Arsenal": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Man Utd 'take drastic action' amid fresh fears protests will cause Arsenal disruption",
@@ -500,34 +529,34 @@
     ]
   },
   "Manchester United": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
-        "titular": "Official: Former Man United midfielder Tom Cleverley appointed Rosenborg manager",
-        "fuente": "Yahoo Sports",
-        "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeE9XNVRQeEdjc3R1cndrYng5QzFKR3o5RGVRUmVIVFNzQ2hmZW1sYWNYcWlSWE1maWtsQ2NOMTExTzIyQmx6Tm5XU2FndkR2RW5xd2NFaW9wc3dmY200X0Vtd0l2SHJaUE44MGEyYTVueS1IVmRIWjdMN2k4NkR3QlJEWG9nNFF4RFI0NzBrb1NmZ1JpQWlPRg?oc=5",
-        "fecha": "2026-12-20T15:00:00Z",
-        "tipo": "tecnico_nuevo"
-      },
-      {
-        "titular": "How Manchester United protest delayed kick-off by blocking bus for three hours: What happened at Carrington?",
-        "fuente": "The New York Times",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNT2VBM0Q0UkJNMVFKXzEyajUwYWx2cXdDeUhuSU9Zd21XTHVKZmx6eEc3WDFscDlQSTlibGZuOXliTTgzYUo3bkgtcVpGSWJwaV8tWl85VDM5bVU4NjBROFBqeVU5VVpMT014ZG5zT25YcS1SbWJtZWdNWV9pQkxOZVlmTy1QU3NURnNjVk1GbUlUVmItRzFOSTVsRTltMFZ4clhn?oc=5",
-        "fecha": "2026-12-08T08:00:00Z",
+        "titular": "Manchester United fans call new protest vs Forest: will the game be affected?",
+        "fuente": "Diario AS",
+        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaGhvRkRPOWZXc3FSUjNQYmNWVERLQkg5UTlXX09rYkQ5WjRKVU05eEtOZm5sb1FkbTRoYmY4c3dvSkw1VUNQVHJ1azJ6UnVRQmRUUjAtWU9meENEMzZSRlpiTlk2SjExRlpCelMzTnliY3NQdF9HR25oWlJTamNTTDlPdkdRdzNrY19rUV81R0ZpNTI4UXVqZzZCMHZhNFBJVE5UMFBxSjhzNFRHQzFRT9IBxAFBVV95cUxOR3hMVnBnZGE0NjIwQ2xSSmw2TkRXQ0tTc3V4U2JKVFBiRXl3Qmd6Nnk4RVpyMHc5OGtnWHl0Z3RCVGxXcTRzbHViamc0SGRvTk1oWUZ3bE1NTVgwRXNEWGFIYjR5RWFraUtsSHFXVWlvN0RxemZrdXNDSkpxUHVWdjZLWlpXTENvaXRyTzdOXzB3NXhKZ2lKQVE2N2gtNmJ6SS15MmRfNU1rQ2gxQVlRU1YyRXpvQXhWUWdTeGwtTVZNMkw3?oc=5",
+        "fecha": "2026-12-22T20:45:51Z",
         "tipo": "presion_externa"
       },
       {
-        "titular": "Manchester United protests: Co-chair Avi Glazer says he 'doesn't blame' fans for frustration",
-        "fuente": "BBC",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9Ra2xuZ3RYOGVGTnE0bTkyUDl4ZmM1Q0xoVFZ6Y2M0SzAtM0FRdk1yMmhQOEptck9zU0JBVHRQSlFuSWg5c0lfVzBOME1JcnhHb1V5ckNrMTM2TDZrMWR3UkJWMDRta3p5?oc=5",
-        "fecha": "2026-12-06T08:00:00Z",
+        "titular": "Man United fans plan new protest before Forest match",
+        "fuente": "Tu Futbolero",
+        "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQY3VVd0Q5ZjE2VjZiRGxjQVc2SDJ4ekxGWkRLQ3FOOXpNOGR2MTJldGtUdV9lMFE2Yl9lTVJpZFRRWjU2RTlQVXJvVUh2R2ptMW1NYk4yYTRXcmFTYTZBZTVqTDF1LXgyLVJUX0hFZDFINXR6Y2dvV1NSRXlZN1ZBNEtrYkV4QzFxWE9jS1FWWHlxeXQxV1dPUUt5TQ?oc=5",
+        "fecha": "2026-12-22T18:55:08Z",
         "tipo": "presion_externa"
       },
       {
-        "titular": "Avram Glazer concedes Manchester United protesting fans have the right to be ‘frustrated’",
-        "fuente": "The Guardian",
-        "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNUGlaOXgyNTd5cTdvczZzSTZyc2RUeXB1VFdmZDhDa3otTUcwaUtDNG1pYlJNb25tQU5fenhxSWlPVGlaQWJMeVpTQmxVLUVCaVJiMVdwaUtkQ3hqcWRkUXlyWVRERGRIYjVjdHlySGpCZlRDRFdsQktDNHNCWjNWeDJyU25mZjQxdElGY1IxY1ViQ2tRTFE2LXlaanNYOE9WQVBQS1NHXzRMcU1PSXQyQw?oc=5",
-        "fecha": "2026-12-06T08:00:00Z",
+        "titular": "Man United fans plan another protest before Forest match",
+        "fuente": "ESPN",
+        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQOUhLSm1MZ0ExYXh2T1VuUlBFdzBjR1BqQUkwcGZIMkVocXo0S2p1eXJWc0xta0VlMW9WdDBCSUl3RUlLSTRabkVsZktiRmRwUHF4TTdSclNxWE9XNjlYd1luTEdtOVRTLUlid0pfNWJNR20wS3hOd1JmRjZxb0hsUXBnRWRNb3Bpbk5ZeGVISEVwWkhvbDJJSENJbTdHLXRYdHJZ?oc=5",
+        "fecha": "2026-12-22T18:25:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Manchester United fans plan another protest before Nottingham Forest match",
+        "fuente": "BreakingNews.ie",
+        "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTnVjYjZ6X1lubXJzcnZ4aFU1T1lWU2lVVmVLTjVNb3BHSTZyMk9RY3ZUMlNqY0dickRhQVY2LWJOd1VwS2RZbDBDd2VfVHpLeWJrMVhCRGNwUmVPNVFJMEJXSGd5eGxqbUR6VjJ4bGpRQnh4QmlKZEd5YVhLc0Z6MzVtR1pqTmRtSDBXcHNKTWNHSHJBX0JYcDJMOF8wc3JHdWtYR1JaTWNDeWdwb3c3YURkUi1qeTEtdk9Sc21kRmo1TzA?oc=5",
+        "fecha": "2026-12-22T18:24:10Z",
         "tipo": "presion_externa"
       }
     ]
@@ -596,7 +625,7 @@
     "items": []
   },
   "Union St.-Gilloise": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Club Brugge": {
@@ -636,11 +665,11 @@
     "items": []
   },
   "Estrela": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Maritimo": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "KVC Westerlo": {
@@ -656,7 +685,7 @@
     ]
   },
   "KAA Gent": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "STVV coach Jonas De Roeck sent off in draw with KAA Gent after referee protest",
@@ -754,7 +783,7 @@
     "items": []
   },
   "Santa Clara": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Vitória de Guimaraes": {
@@ -1350,11 +1379,11 @@
     "items": []
   },
   "Waasland-Beveren": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Newcastle United": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Police called to Carrington as Manchester United fans protest after 4-0 Brentford defeat",
@@ -1366,15 +1395,8 @@
     ]
   },
   "Manchester City": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
-      {
-        "titular": "Man Utd end winless run after protest delays kickoff, Man City and Liverpool slip up",
-        "fuente": "Reuters",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc0NWOGp4RXIxSnVnQ2N5UU91a0EwTDlVejZ5UWJHeXJVS1RzeVpqcUxCbnJ0dnp3UVJ5U0ZWYUFMTFYzQVo1bHBJVGVIYWw2c0FubFVCS3FZX2g0UVFkOXR4VUlibGZhWWtZYUttN1NtaTlhSkdmbGVtTUN2WC1GWWtHSk1Ua0ctd0x2UFU1QlNrQkJqaFU5NDI0Z3ZWQlJJQ3p6V1NDYw?oc=5",
-        "fecha": "2026-12-05T08:00:00Z",
-        "tipo": "presion_externa"
-      },
       {
         "titular": "Enzo Maresca's Likelihood of Being Sacked By Manchester City Revealed After Five Premier League Games Without Win",
         "fuente": "Yahoo Sports",
@@ -1385,11 +1407,11 @@
     ]
   },
   "Melbourne City FC": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Auckland FC": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Feyenoord fans confront players and staff after 6-5 loss to FC Groningen",
@@ -1401,15 +1423,15 @@
     ]
   },
   "Modena": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Hibernian": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Coventry City": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Man Utd vs Coventry City in doubt as Mauricio Pochettino intervenes at protest",
@@ -1417,11 +1439,18 @@
         "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLS04MEtGOVZaWm1TcmxGOWNpeW0yd1VESmRlN0RpZU5BYXN0RlVjaUF2eVpfdlFCLTBhcDYxWDE4LXZVOVBhTzNlNkVJUWFGNk1HbXhaTEJaWEhVeENvbmRLUjk5YlBkVVdJSzB4eUNmdEZlWDQxazY3blVuN05JckxvekhYYzE0MUF6RjdmQVozaG9Xb0hMMTdoVjduVE1IMUJR?oc=5",
         "fecha": "2026-12-05T15:40:46Z",
         "tipo": "presion_externa"
+      },
+      {
+        "titular": "Manchester United fan training ground protest delays start of match vs. Coventry City",
+        "fuente": "Yahoo Sports",
+        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUkU0bU9SSEZjVEZYSXczeHFfVmtxcFh4N0g2a1AybW5qOWVZNWdJcXRtcVd1VmdMTHhleVd4Yml3ZlhlVGdMMXkzYm9oQ18xMjMxSUpjUjU0clNJbmtvak1QOG5qZ3pWZU5makZmZjBmX3FfU2QxLXR2b0ZjZ3gtMVNJdVpGaHNhX0JEY19ic25kVmhxcGhVV0c5MmxWY2pGSzN5Vnc4cWM3M2IwM3gwOHNTdnFRZ1lseGNKTG9rTlJGa3VKVVZDZVpXY0xaNmFhUE5OSS1B?oc=5",
+        "fecha": "2026-12-05T08:00:00Z",
+        "tipo": "presion_externa"
       }
     ]
   },
   "Vicenza": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Vicenza fans protest after 4-1 Mantova defeat, call on Renzo Rosso family to sell club",
@@ -1433,19 +1462,19 @@
     ]
   },
   "Empoli": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Cremonese": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Ascoli": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Mantova": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Vicenza fans protest after 4-1 Mantova defeat, call on Renzo Rosso family to sell club",
@@ -1457,7 +1486,7 @@
     ]
   },
   "Padova": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Padova's Capelli rues missed chances after 3-1 loss at Benevento, urges unity amid fan protest",
@@ -1469,15 +1498,15 @@
     ]
   },
   "Sudtirol": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Carrarese": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Benevento": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": [
       {
         "titular": "Padova's Capelli rues missed chances after 3-1 loss at Benevento, urges unity amid fan protest",
@@ -1489,99 +1518,99 @@
     ]
   },
   "Racing Genk": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Lommel SK": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Cesena": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Pisa": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Antwerp": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "KV Mechelen": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Zulte-Waregem": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Sampdoria": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Hellas Verona": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Sydney FC": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Gil Vicente": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Arouca": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Melbourne Victory": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Wellington Phoenix": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Casa Pia": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Brisbane Roar FC": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Perth Glory FC": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Alverca": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Al Ettifaq": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Al Fayha": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Al Kholood": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Al Hazem": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Al Taawoun": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Abha": {
-    "consultado": "2026-12-22T02:55:28.242155+00:00",
+    "consultado": "2026-12-22T23:44:38.395784+00:00",
     "items": []
   },
   "Al Fateh": {
