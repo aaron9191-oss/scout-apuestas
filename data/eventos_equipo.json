@@ -151,8 +151,15 @@
     ]
   },
   "Málaga": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
+    "consultado": "2026-12-22T20:46:48.563850+00:00",
     "items": [
+      {
+        "titular": "Malaga fan groups call for protests, to pressure management during shareholders' meeting",
+        "fuente": "AllFootball",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSGx2VXFVQnBwSXk1MUNnUkF2a09Tc1IxOWViUC1ucWFBYnV2dHlfcEg3QUlmV0tVUWppb3U5TjJ5TVJUdEc0Sm1DNXJubjZES2hiZmVWdnpzcGJoQnRKbldUNnFGcDM2M3pla285bUZKdm10dnlmdkVUdEs2UGZnU1ZVMldFbWUtWTU5QzNYQkc5UQ?oc=5",
+        "fecha": "2026-12-21T12:44:15Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "Official: Málaga name new manager",
         "fuente": "Get Spanish Football News",
@@ -173,13 +180,6 @@
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE40MjBIM0RucC1RcWxCa3ZWcGY1eER6NE1TdzJudlVKNlpPdVktdzRPU3htRXFWT20xNk5CVE1jakVQVlFoNHZrMHZnZmJhanM?oc=5",
         "fecha": "2026-12-14T07:50:00Z",
         "tipo": "presion_externa"
-      },
-      {
-        "titular": "Official: Málaga parts ways with Funes and there is already a favorite for the bench",
-        "fuente": "Fichajes.net",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQXzdtVzdJaXdmckcwNUdPVkdLTGJpcDFaR0ZaclV5S3prY0RveTV3bmR4d09vY2JmWjVKX3JpOUk4WG03UHJoeUU5cTdTRnhHSVFoN2hIY3lvVy03MXBhMDZZWlk5UTdwVjV2TV9uQjRBNnBvQV9XQ09oZ190Mi1SR3pLZ1U4Vkh2WW9VQktDLUtUOXJ6dFh5d01YS0tNNktVVkhrSXNwZ0wxZFZCQzJub2NFdWptUE9DUk5odjl6QW4?oc=5",
-        "fecha": "2026-12-10T11:33:10Z",
-        "tipo": "tecnico_nuevo"
       }
     ]
   },
@@ -584,16 +584,8 @@
     ]
   },
   "Elche": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
-    "items": [
-      {
-        "titular": "Official: Elche name new manager",
-        "fuente": "Yahoo Sports",
-        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQRi1iNjlpOG1DVVY0LUxVOW9ZelotN1pyRnZkMGhKbk9pRkJuWUZvYVhZand0ZnNKMVhUS2prMWNTdVg1ckZPc0lVbjZudkkwZW1tMXNaS29selNoTW52TnlsYTdVdlUxRmhXdXdmeHkwVjFwZ1hyelVCRmxGWkVXQUJyWWhEX2J6NDQ4?oc=5",
-        "fecha": "2026-12-19T22:27:00Z",
-        "tipo": "tecnico_nuevo"
-      }
-    ]
+    "consultado": "2026-12-22T20:46:48.563850+00:00",
+    "items": []
   },
   "Getafe": {
     "consultado": "2026-12-22T14:54:54.617632+00:00",
