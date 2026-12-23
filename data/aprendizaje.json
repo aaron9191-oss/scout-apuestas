@@ -1,24 +1,32 @@
 {
-  "lam": 0.711,
+  "lam": 0.701,
   "mult": {
-    "urgencia_descenso": 0.757
+    "urgencia_descenso": 0.749
   },
   "bloqueos": [],
   "segmentos": [],
   "reglas": [
     {
       "codigo": "urgencia_descenso",
-      "n": 39,
-      "dif": -0.00264,
-      "z": -1.46,
-      "mult": 0.76,
-      "estado": "neutra"
+      "n": 40,
+      "dif": -0.00266,
+      "z": -1.51,
+      "mult": 0.75,
+      "estado": "estorba"
     },
     {
       "codigo": "localia_publico",
-      "n": 24,
-      "dif": -0.00034,
-      "z": -0.19,
+      "n": 26,
+      "dif": -0.00015,
+      "z": -0.09,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "choque_estilos",
+      "n": 23,
+      "dif": 0.00471,
+      "z": 2.21,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -31,18 +39,10 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "choque_estilos",
-      "n": 22,
-      "dif": 0.00473,
-      "z": 2.12,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
       "codigo": "presion_externa",
-      "n": 20,
-      "dif": -3e-05,
-      "z": -0.02,
+      "n": 21,
+      "dif": -0.00014,
+      "z": -0.08,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -80,9 +80,9 @@
     },
     {
       "codigo": "historial_paternidad",
-      "n": 10,
-      "dif": 0.00133,
-      "z": 0.58,
+      "n": 11,
+      "dif": 0.00146,
+      "z": 0.69,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -216,23 +216,23 @@
     }
   ],
   "resumen": {
-    "partidos_resueltos": 61,
+    "partidos_resueltos": 64,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
     "lam_estimado": 0.0,
-    "lam": 0.711,
+    "lam": 0.701,
     "calidad": {
-      "ll_mercado": 0.8642,
-      "ll_contexto": 0.8654,
-      "ll_aprendido": 0.865,
-      "dif_media": -0.00117,
-      "dif_se": 0.00221,
-      "z": -0.53
+      "ll_mercado": 0.8535,
+      "ll_contexto": 0.8546,
+      "ll_aprendido": 0.8542,
+      "dif_media": -0.00103,
+      "dif_se": 0.00211,
+      "z": -0.49
     },
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-22T18:52:47Z"
+  "actualizado": "2026-12-23T12:58:59Z"
 }
