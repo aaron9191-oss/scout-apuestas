@@ -441,11 +441,11 @@
     "items": []
   },
   "Tenerife": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-23T20:43:20.118588+00:00",
     "items": []
   },
   "Real Oviedo": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-23T20:43:20.118588+00:00",
     "items": [
       {
         "titular": "Real Oviedo fans confront Raúl González and players at Asturias airport after Andorra defeat",
@@ -459,13 +459,6 @@
         "fuente": "懂球帝",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE51S1oyMHNjSF9nU2tocVhHdFpLLUVCSDV4Zlg2UnFtcDBkRmVvVi1rdE91cHJNOUFKNjd3a3JkdWtOTFd0SHFnOGRSbGtuUFk?oc=5",
         "fecha": "2026-12-06T17:19:00Z",
-        "tipo": "presion_externa"
-      },
-      {
-        "titular": "Oviedo fans confront the squad after the defeat in Andorra",
-        "fuente": "Tu Futbolero",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVGJhODVUTllUWlNoblFTdDhxSFQ0X3hfeWNDZk1wNFFDV3d6NFRkUmVSTDV1YmtkVWZiU3ViVENYYkdCakxXZUxOZGZZbWNMT0ZGaS0yUWxQUFdjckRJeHpoR2N4UGloVVQzeTNrRldEVnQzVFdWbTJQMEpBcmtQT25Jcjd4YkNlX3J3SVRQb0V6cUlGelRyVFdxYTdWZXpCQjdR?oc=5",
-        "fecha": "2026-12-06T08:00:00Z",
         "tipo": "presion_externa"
       }
     ]
@@ -790,7 +783,7 @@
     "items": []
   },
   "Castellón": {
-    "consultado": "2026-12-20T07:22:07.105371+00:00",
+    "consultado": "2026-12-23T20:43:20.118588+00:00",
     "items": []
   },
   "Granada": {
@@ -1987,6 +1980,10 @@
   },
   "Racing Santander": {
     "consultado": "2026-12-23T17:52:15.499839+00:00",
+    "items": []
+  },
+  "Las Palmas": {
+    "consultado": "2026-12-23T20:43:20.118588+00:00",
     "items": []
   }
 }
