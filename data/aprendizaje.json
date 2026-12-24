@@ -1,40 +1,40 @@
 {
-  "lam": 0.701,
+  "lam": 0.688,
   "mult": {
-    "urgencia_descenso": 0.749
+    "urgencia_descenso": 0.73
   },
   "bloqueos": [],
   "segmentos": [],
   "reglas": [
     {
       "codigo": "urgencia_descenso",
-      "n": 40,
-      "dif": -0.00266,
-      "z": -1.51,
-      "mult": 0.75,
+      "n": 41,
+      "dif": -0.00281,
+      "z": -1.62,
+      "mult": 0.73,
       "estado": "estorba"
     },
     {
       "codigo": "localia_publico",
-      "n": 26,
-      "dif": -0.00015,
-      "z": -0.09,
+      "n": 29,
+      "dif": 0.00057,
+      "z": 0.35,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "choque_estilos",
-      "n": 23,
-      "dif": 0.00471,
-      "z": 2.21,
+      "n": 24,
+      "dif": 0.00433,
+      "z": 2.09,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "pelea_titulo_clasificacion",
-      "n": 23,
-      "dif": 0.00081,
-      "z": 0.68,
+      "n": 24,
+      "dif": 0.00103,
+      "z": 0.88,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -55,6 +55,14 @@
       "estado": "sin datos"
     },
     {
+      "codigo": "dinamica_empates",
+      "n": 13,
+      "dif": -0.00147,
+      "z": -0.99,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "desgaste_entre_semana",
       "n": 12,
       "dif": -0.00278,
@@ -71,18 +79,10 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "dinamica_empates",
-      "n": 12,
-      "dif": -0.00121,
-      "z": -0.77,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
       "codigo": "historial_paternidad",
-      "n": 11,
-      "dif": 0.00146,
-      "z": 0.69,
+      "n": 12,
+      "dif": 0.00102,
+      "z": 0.52,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -127,6 +127,14 @@
       "estado": "sin datos"
     },
     {
+      "codigo": "revancha_directa",
+      "n": 6,
+      "dif": -0.00096,
+      "z": -0.64,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "semana_convulsionada",
       "n": 6,
       "dif": 0.00085,
@@ -151,18 +159,34 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "revancha_directa",
-      "n": 4,
-      "dif": 0.00093,
-      "z": 0.6,
+      "codigo": "partido_trampa",
+      "n": 3,
+      "dif": -0.00188,
+      "z": -0.37,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
-      "codigo": "partido_trampa",
+      "codigo": "condiciones_cancha",
       "n": 2,
-      "dif": 0.00334,
-      "z": 0.81,
+      "dif": 0.01141,
+      "z": 473.46,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "regreso_figura",
+      "n": 2,
+      "dif": -0.00531,
+      "z": -3.86,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "resaca_clasico",
+      "n": 2,
+      "dif": -0.00319,
+      "z": -1.97,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -170,30 +194,6 @@
       "codigo": "rebote_presion",
       "n": 1,
       "dif": -0.00195,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "condiciones_cancha",
-      "n": 1,
-      "dif": 0.01138,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "regreso_figura",
-      "n": 1,
-      "dif": -0.00726,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "resaca_clasico",
-      "n": 1,
-      "dif": -0.0009,
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
@@ -216,23 +216,23 @@
     }
   ],
   "resumen": {
-    "partidos_resueltos": 64,
+    "partidos_resueltos": 68,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
     "lam_estimado": 0.0,
-    "lam": 0.701,
+    "lam": 0.688,
     "calidad": {
-      "ll_mercado": 0.8535,
-      "ll_contexto": 0.8546,
-      "ll_aprendido": 0.8542,
-      "dif_media": -0.00103,
-      "dif_se": 0.00211,
-      "z": -0.49
+      "ll_mercado": 0.8547,
+      "ll_contexto": 0.8559,
+      "ll_aprendido": 0.8555,
+      "dif_media": -0.00118,
+      "dif_se": 0.002,
+      "z": -0.59
     },
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-23T18:55:25Z"
+  "actualizado": "2026-12-24T06:01:41Z"
 }
