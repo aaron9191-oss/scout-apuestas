@@ -65,8 +65,16 @@
     ]
   },
   "Bologna": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
-    "items": []
+    "consultado": "2026-12-24T02:09:55.001701+00:00",
+    "items": [
+      {
+        "titular": "Watch as Fiorentina fans stage furious Stadio Franchi protest after humiliating Bologna derby defeat",
+        "fuente": "Football Ground Guide",
+        "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOalNfUDIxYktmU2tfbENGODM4ZmVlVEF6ekRqUGNvOHE5OXY2bktzR3FROUxQLUo1NzF5QnF6WDF6S05oSmdvcEo1bTRZeFVfLVdaWVZBXzdfSTZ6NDc4OExMTUlmREI1N2FvUGExZFBNRzg1d2s1Y1p4OWk2SHQwZmJJbVJlTDM2V1h5Um9OVV91Nl9naGtkNkxhU3NwcW9tTWpweTV5WVlIUklMWXQxY3VvQjdLT1V3NnNFUk9RVS1DUGlOX2IyN01SRDVyTEZYaC1kRWVXZjU4QQ?oc=5",
+        "fecha": "2026-12-21T13:01:20Z",
+        "tipo": "presion_externa"
+      }
+    ]
   },
   "Sporting Club Delhi": {
     "consultado": "2026-12-20T07:03:43.878395+00:00",
@@ -1985,5 +1993,31 @@
   "Las Palmas": {
     "consultado": "2026-12-23T20:43:20.118588+00:00",
     "items": []
+  },
+  "Juventus": {
+    "consultado": "2026-12-24T02:09:55.001701+00:00",
+    "items": [
+      {
+        "titular": "Spalletti tells furious Juventus fans to protest louder after Monza defeat |",
+        "fuente": "theeagleonline.com.ng",
+        "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYlhKazl6RTM2VmdHLUsyVDdoYWRreGNuTHhsVXZfdkFHMlE4Mmt6dzV5bXZ3TUZFLTBLWkFLZFZPQTVDNllteDFzYy1ocTZXaXZhbzVWbDFoa0ZCZl9fc1NHTmU0SzZpb2VmTTZkMDVHQjFLY0JTSlpvZjZudWd3bVl1bW40clJSdlluY2NETmNGQjN1ZEtTRmszUkJrNW9NOEJZMk9TWW0?oc=5",
+        "fecha": "2026-12-15T14:05:42Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "'They should protest even louder' - Luciano Spalletti admits furious Juventus fans 'are right' after humiliating Monza collapse",
+        "fuente": "Goal.com",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb1laQ3lia0N1TE80aTNLSFE5UTJTc3BCVlBMMGs2YWNtTk9VZnVwZVhMOTM3WU5Gc2Exdm0wcXBvSXBMd0dJNlZVdGhOWGVjRGh0TmJDZmtzZUpZQ0xWeTBIemhYaVBfeGpJVm9WYnNuRFNQVnlMR3U2cVBzOFY0LWJsRFZLQzRrOVNqcC1Vemk2VmRJYm1fMkxKUUlsLVU?oc=5",
+        "fecha": "2026-12-15T10:51:04Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Juventus fans protest team, Bremer and Spalletti during Coppa Italia tie with Sassuolo",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1Ic0dLTUl6OGx6NHppazNYWEl4QXp2ZnhwdjlMZWdHTjBGLU9ZTnE5MmVwT1ZGMzZ5YTBSTk1Hd1FUdF85Ynd6c2lZcG5lZWs?oc=5",
+        "fecha": "2026-12-03T21:03:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
   }
 }
