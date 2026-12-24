@@ -142,6 +142,7 @@ function ajustar(cx,beta){
   for(i=0;i<3;i++){b[i]=cx.j[i]*Math.exp(beta*f*cx.cs[i]/100);s+=b[i];}
   var p=b.map(function(x){return x/s;});
   for(var it=0;it<10;it++){p=p.map(function(x,k){return Math.min(Math.max(x,cx.j[k]-tope),cx.j[k]+tope);});s=p.reduce(function(a,x){return a+x;},0);p=p.map(function(x){return Math.max(1e-6,x/s);});}
+  if(cx.l!==undefined&&cx.l<0.999&&beta<=0.4001){var q=p.map(function(x,k){return Math.pow(cx.j[k],1-cx.l)*Math.pow(x,cx.l);}),t=q.reduce(function(a,x){return a+x;},0);p=q.map(function(x){return x/t;});}
   return p;}
 function fm(x,d,sg){var t=(sg&&x>=0?'+':'')+x.toFixed(d);return t.replace('.',',');}
 function aplicarCx(beta){
@@ -223,7 +224,8 @@ def _lista_ctx(items):
         out += f"<div class='an-cat' title='{E(CAT_AYUDA.get(cat, ''), quote=True)}'>{CAT_ICONO.get(cat, '')} {E(cat)}</div><ul class='an-fx'>"
         for c in sub:
             signo = {1: "<span class='pos'>▲ le favorece</span>", -1: "<span class='neg'>▼ le perjudica</span>", 0: ""}[c["b"]]
-            out += (f"<li><b>{E(c['n'])}</b> {_tier(c['t'])} {signo}<br><small>{E(c['x'])}</small></li>")
+            cub = " <span class='an-t sin_historial' title='La historia mide este efecto: su dato real reemplaza la intuición de esta regla y por eso no suma al puntaje.'>medido en la historia</span>" if c.get("cb") else ""
+            out += (f"<li><b>{E(c['n'])}</b> {_tier(c['t'])}{cub} {signo}<br><small>{E(c['x'])}</small></li>")
         out += "</ul>"
     return out
 
@@ -386,6 +388,26 @@ def _simple(r):
     return f"<div class='an-simple'>{t}</div>"
 
 
+def _medidas(r):
+    """Señales con efecto MEDIDO en la historia que están activas en este partido (y ya mueven la probabilidad)."""
+    med = r.get("med") or []
+    af = r.get("af")
+    nota_af = ""
+    if af:
+        p = af["p"]
+        nota_af = (f"<p class='an-mt'>🎯 La probabilidad base mezcla la cuota de la casa con <b>{E(str(af['fuente']))}</b> ({round(af['w'] * 100)} % de peso a este mercado más afilado: "
+                   f"{N(p['local'])} / {N(p['empate'])} / {N(p['visitante'])} %).</p>")
+    if not med:
+        return nota_af
+    nom = {"local": r["local"], "visitante": r["visitante"]}
+    li = ""
+    for x in med:
+        a, b, c = x["pp"]
+        li += (f"<li><b>{E(x['n'])}</b> · {E(nom.get(x['eq'], ''))} {_tier(x['t'])}<br><small>Efecto medido (pp, ya con su peso): gana {N(a, 1, True)} · empata {N(b, 1, True)} · pierde {N(c, 1, True)}. "
+               f"Es lo que se desvió la realidad del precio de Pinnacle en miles de partidos con esta misma señal.</small></li>")
+    return nota_af + (f"<h4>📏 Señales medidas en la historia <small>mueven la probabilidad con su efecto real</small></h4><ul class='an-fx'>{li}</ul>")
+
+
 def _tarjeta(r, ts_ms):
     v = r["v"]
     vt, vc = V_TXT[v]
@@ -416,8 +438,8 @@ def _tarjeta(r, ts_ms):
     est = f" · {E(r['estadio'])}" if r.get("estadio") else ""
     cx = ""
     if r.get("prob") and r.get("cs"):
-        cx = json.dumps({"j": [r["prob"][k]["j"] / 100 for k in R3], "q": [r["cuotas"][k] for k in R3], "cs": [float(r["cs"].get(k, 0)) for k in R3],
-                         "c": (r.get("comp") or 0) / 100, "n": [f"1 · {r['local']}", "X · Empate", f"2 · {r['visitante']}"]},
+        cx = json.dumps({"j": [r["prob"][k].get("jb", r["prob"][k]["j"]) / 100 for k in R3], "q": [r["cuotas"][k] for k in R3], "cs": [float(r["cs"].get(k, 0)) for k in R3],
+                         "c": (r.get("comp") or 0) / 100, "l": r.get("lam", 1.0), "n": [f"1 · {r['local']}", "X · Empate", f"2 · {r['visitante']}"]},
                         ensure_ascii=False, separators=(",", ":"))
         cx = f" data-cx='{E(cx, quote=True)}'"
     return f"""<details class="an-c"{cx} data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
@@ -427,7 +449,7 @@ def _tarjeta(r, ts_ms):
 {_simple(r)}
 <h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}
 <h4>🧠 Contexto y psicología <small>+100 = muy favorable · −100 = muy desfavorable · son descriptivos, no probabilidades</small></h4>{equipos}{partido}
-<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
+{_medidas(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
 {por}
 <h4>🎲 Simulación del partido</h4>{_sim_bloque(r) or "<p class='an-mt'>Sin cuotas no se simula este partido.</p>"}
 {_conducta(r)}

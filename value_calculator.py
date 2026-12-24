@@ -107,15 +107,37 @@ def calcular_valor(partido, evaluacion, cfg):
     metodo = cfg_valor.get("metodo_margen", "potencia")
     imp = probabilidades_implicitas(cuotas)
     justas = quitar_margen(cuotas, metodo)
+    # 0) segunda opinión: si hay cuotas de un mercado más afilado (Pinnacle / Betfair / promedio) para el mismo partido, la probabilidad
+    #    base mezcla ambas (por defecto 60 % la afilada). El EV se sigue calculando contra la cuota de la casa.
+    afilado = None
+    ref = partido.get("cuotas_ref")
+    if ref and cuotas_completas(ref):
+        try:
+            jr = quitar_margen(ref, metodo)
+            w = float(cfg_valor.get("peso_mercado_afilado", 0.6))
+            mez = {r: (1 - w) * justas[r] + w * jr[r] for r in RESULTADOS}
+            s_ = sum(mez.values())
+            justas_base = {r: mez[r] / s_ for r in RESULTADOS}
+            afilado = {"fuente": ref.get("fuente", "mercado afilado"), "w": w, "p": {r: round(jr[r] * 100, 2) for r in RESULTADOS}}
+        except Exception:  # noqa: BLE001
+            justas_base = justas
+    else:
+        justas_base = justas
     # 1) señales PROBADAS en el backtest (escala 0 si no aportan: entonces queda el mercado tal cual)
-    base, ajuste_val = justas, {r: 0.0 for r in RESULTADOS}
+    base, ajuste_val = justas_base, {r: 0.0 for r in RESULTADOS}
     modelo = _modelo_validado()
     if modelo and float(modelo.get("escala", 0)) > 0:
         try:
             import modelo_validado
-            base, ajuste_val = modelo_validado.ajustar(justas, modelo_validado.vector_en_vivo(partido), modelo)
+            base, ajuste_val = modelo_validado.ajustar(justas_base, modelo_validado.vector_en_vivo(partido), modelo)
         except Exception:  # noqa: BLE001
-            base, ajuste_val = justas, {r: 0.0 for r in RESULTADOS}
+            base, ajuste_val = justas_base, {r: 0.0 for r in RESULTADOS}
+    # 1b) señales medidas en la historia (confirmadas / en observación): mueven la base con su desvío real (ver senales_medidas.py)
+    sh = evaluacion.get("shift_medido") or {}
+    if any(abs(sh.get(r, 0.0)) > 0 for r in RESULTADOS):
+        base = {r: max(0.01, base[r] + float(sh.get(r, 0.0))) for r in RESULTADOS}
+        s_ = sum(base.values())
+        base = {r: base[r] / s_ for r in RESULTADOS}
     # 2) contextos heurísticos SIN validar: pesan menos (peso_no_validado) hasta que el seguimiento los respalde
     cfg_ctx = dict(cfg_valor)
     cfg_ctx["beta_contexto"] = float(cfg_valor.get("beta_contexto", 0.6)) * float(cfg_valor.get("peso_no_validado", 0.5))
@@ -143,7 +165,7 @@ def calcular_valor(partido, evaluacion, cfg):
             "factor_completitud": round(factor, 3), "fuente": cuotas.get("fuente", "desconocida"),
             "base": base, "crudas": crudas, "beta_eff": cfg_ctx["beta_contexto"], "tope_pp": float(cfg_valor.get("max_ajuste_pp", 5.0)),
             "comp": float(evaluacion.get("completitud", 0) or 0), "lam": lam_ap,
-            "ajuste_validado_pp": ajuste_val, "modelo_validado_activo": bool(modelo and float(modelo.get("escala", 0)) > 0),
+            "ajuste_validado_pp": ajuste_val, "medidas": evaluacion.get("medidas") or [], "afilado": afilado, "modelo_validado_activo": bool(modelo and float(modelo.get("escala", 0)) > 0),
             "resultados": resultados}
 
 
@@ -162,7 +184,7 @@ def seleccionar(valor, evaluacion, cfg):
     for r in RESULTADOS:
         d = valor["resultados"][r]
         score = float(evaluacion["scores"].get(r, 0))
-        a_favor = [a for a in evaluacion["activaciones"] if a["deltas"].get(r, 0) > 0]
+        a_favor = [a for a in evaluacion["activaciones"] if a["deltas"].get(r, 0) > 0 and not a.get("cubierta")]
         fallas = []
         if not (float(crit.get("cuota_min", 1.45)) <= d["cuota"] <= float(crit.get("cuota_max", 6.0))):
             fallas.append("cuota fuera de rango")

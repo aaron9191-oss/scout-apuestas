@@ -43,6 +43,7 @@ from predicciones import Predicciones
 from disponibilidad import Disponibilidad
 import comportamiento
 import eventos
+import senales_medidas
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
 try:
@@ -295,6 +296,10 @@ def ejecutar_ciclo(cfg, args, log, store):
     for m in partidos:
         try:
             evaluacion = motor.evaluar(m)
+            try:
+                senales_medidas.integrar(m, evaluacion, sesgos_h)
+            except Exception:  # noqa: BLE001
+                log.exception("Señales medidas no disponibles para %s", m.get("id"))
             try:
                 ctx_partidos.append(resumen_partido(m, evaluacion, evaluacion.get("forma"), {"local": disp.bajas_equipo(m["local"]["nombre"], m.get("liga_codigo")), "visitante": disp.bajas_equipo(m["visitante"]["nombre"], m.get("liga_codigo"))}))
             except Exception:  # noqa: BLE001

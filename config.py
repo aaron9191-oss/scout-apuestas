@@ -272,6 +272,11 @@ DEFAULT_CONFIG = {
         # 5. Plantel, técnicos y noticias
         "tecnico_nuevo": {"activa": True, "peso": 6},
         "presion_externa": {"activa": True, "peso": 5},
+        "congestion_calendario": {"activa": True, "peso": 4},
+        "descanso_relativo": {"activa": True, "peso": 4},
+        "sequia_goleadora": {"activa": True, "peso": 3},
+        "solidez_defensiva": {"activa": True, "peso": 3},
+        "calendario_festivo": {"activa": True, "peso": 2},
         "tecnico_cuerda_floja": {"activa": True, "peso": 4},
         "regreso_figura": {"activa": True, "peso": 5},
         "baja_sensible": {"activa": True, "peso": 8},

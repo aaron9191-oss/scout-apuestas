@@ -737,6 +737,12 @@ class Scraper:
             p["cuotas"] = parse_odds_espn(resumen.get("pickcenter")) or parse_odds_espn(resumen.get("odds"))
         if not p.get("cuotas") and info.get("football_data"):
             p["cuotas"] = self._cuotas_fd(p, info["football_data"], kick)
+        # segunda opinión del mercado (Pinnacle / Betfair / promedio) para el mismo partido, si football-data ya lo publicó
+        if info.get("football_data") and p.get("cuotas") and not str((p["cuotas"] or {}).get("fuente", "")).startswith("football-data"):
+            try:
+                p["cuotas_ref"] = self._cuotas_fd(p, info["football_data"], kick)
+            except Exception:  # noqa: BLE001
+                p["cuotas_ref"] = None
 
         h2h = self._h2h(resumen, local, visita, info)
         noticias = self._noticias(lg) if p.get("fuente_partido") == "ESPN" else []
@@ -996,7 +1002,7 @@ class Scraper:
 
     @staticmethod
     def _fd_cuotas(row):
-        for prefijo, nombre in (("PS", "Pinnacle"), ("BFE", "Betfair Exchange"), ("Avg", "promedio de mercado"), ("B365", "Bet365")):
+        for prefijo, nombre in (("PS", "Pinnacle"), ("PP", "Pinnacle"), ("BFE", "Betfair Exchange"), ("Avg", "promedio de mercado"), ("B365", "Bet365")):
             h, d, a = a_float(row.get(prefijo + "H")), a_float(row.get(prefijo + "D")), a_float(row.get(prefijo + "A"))
             if cuotas_validas(h, d, a):
                 return {"local": h, "empate": d, "visitante": a, "fuente": f"football-data.co.uk ({nombre})"}

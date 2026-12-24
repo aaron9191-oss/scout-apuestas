@@ -57,6 +57,11 @@ CATALOGO = {
     "tecnico_cuerda_floja": ("Técnico en la cuerda floja", "Plantel y noticias", "perjudica"),
     "regreso_figura": ("Regreso de figura clave", "Plantel y noticias", "favorece"),
     "baja_sensible": ("Baja sensible o múltiples ausencias", "Plantel y noticias", "perjudica"),
+    "congestion_calendario": ("Calendario apretado (tercer partido en 8 días)", "Calendario y descanso", "perjudica"),
+    "descanso_relativo": ("Descanso distinto al del rival", "Calendario y descanso", "perjudica"),
+    "sequia_goleadora": ("Sequía goleadora (2 partidos sin marcar)", "Rachas y ánimo", "perjudica"),
+    "solidez_defensiva": ("Bloque sólido (3 porterías a cero seguidas)", "Rachas y ánimo", "favorece"),
+    "calendario_festivo": ("Época de fiestas (20-dic a 3-ene)", "Calendario y descanso", "incertidumbre"),
     "presion_externa": ("Presión externa de hinchada o directiva", "Plantel y noticias", "favorece"),
     "semana_convulsionada": ("Semana convulsionada en el club", "Plantel y noticias", "perjudica"),
     "historial_paternidad": ("Historial reciente / paternidad", "Enfrentamiento y estilos", "favorece"),
@@ -101,6 +106,23 @@ def _deltas(efecto, lado, x):
     return {r: 0.0 for r in RESULTADOS}
 
 
+CAP_CATEGORIA = 20.0
+
+
+def calcular_scores(acts):
+    """Puntaje por resultado. Dentro de cada categoría los efectos se suman con rendimientos decrecientes (tanh): varias reglas de la
+    misma familia suelen medir lo mismo desde ángulos distintos y sumarlas linealmente contaría la misma idea dos o tres veces."""
+    import math
+    por_cat = {}
+    for a in acts:
+        if a.get("cubierta"):
+            continue
+        d = por_cat.setdefault(a["categoria"], {r: 0.0 for r in RESULTADOS})
+        for r in RESULTADOS:
+            d[r] += a["deltas"].get(r, 0.0)
+    return {r: round(sum(CAP_CATEGORIA * math.tanh(d[r] / CAP_CATEGORIA) for d in por_cat.values()), 2) for r in RESULTADOS}
+
+
 class Escena:
     """Datos del partido vistos desde un lado (o desde el partido si lado=None)."""
 
@@ -129,7 +151,7 @@ class ContextEngine:
             self.r_duelo_desigual_motivacion, self.r_localia_publico, self.r_viaje_largo,
             self.r_altura_clima, self.r_condiciones_cancha, self.r_sin_publico,
             self.r_tecnico_nuevo, self.r_tecnico_cuerda_floja, self.r_regreso_figura,
-            self.r_baja_sensible, self.r_presion_externa, self.r_semana_convulsionada, self.r_historial_paternidad,
+            self.r_baja_sensible, self.r_presion_externa, self.r_congestion_calendario, self.r_descanso_relativo, self.r_sequia_goleadora, self.r_solidez_defensiva, self.r_calendario_festivo, self.r_semana_convulsionada, self.r_historial_paternidad,
             self.r_choque_estilos, self.r_revancha_directa,
         ]
         self.reglas_partido = [
@@ -154,7 +176,7 @@ class ContextEngine:
         for regla in self.reglas_partido:
             self._ejecutar(regla, e, acts)
         acts = self._aplicar_manuales(m, loc, vis, kick, acts)
-        scores = {r: round(sum(a["deltas"].get(r, 0.0) for a in acts), 2) for r in RESULTADOS}
+        scores = calcular_scores(acts)
         completitud, detalle = self._completitud(m, ctx, st_l, st_v)
         def _forma(st):
             return {"n": st["n"], "r": "".join(st["res"][:5]), "d": round(st["dias"], 1) if st.get("dias") is not None else None,
@@ -811,6 +833,53 @@ class ContextEngine:
                    f"Un técnico recién llegado suele traer impulso anímico y un plan simple; el efecto se diluye en las primeras semanas.")
             return self._act("tecnico_nuevo", e, max(0.3, 0.75 - d / 110.0), txt, fuente="Wikidata")
         return None
+
+    # ---- factores humanos medidos en sesgos_humanos.py (ver data/sesgos_humanos.json para su nivel de evidencia)
+    def _sv(self, e):
+        import factor_humano
+        return factor_humano._senales_vivas(e.m, e.lado, e.st.get("dias"))[0]
+
+    def r_congestion_calendario(self, e):
+        if "congestion_3en8d" not in self._sv(e):
+            return None
+        d = e.st.get("dias")
+        txt = (f"{e.t['nombre']} juega su tercer partido en 8 días (el último hace {d:.0f}): acumulación de minutos, rotaciones y "
+               f"menos tiempo de recuperación. Ojo: en la historia el mercado ya suele descontar este desgaste.")
+        return self._act("congestion_calendario", e, 0.5, txt)
+
+    def r_descanso_relativo(self, e):
+        s = self._sv(e)
+        dt, do = e.st.get("dias"), e.so.get("dias")
+        if "descanso_desventaja" in s and dt is not None and do is not None:
+            txt = (f"{e.t['nombre']} descansó {dt:.0f} días y {e.o['nombre']} {do:.0f}: llega con menos recuperación. "
+                   f"En 19 mil partidos el mercado castiga de más a quien descansa menos (el equipo cansado rinde mejor de lo que el precio dice).")
+            return self._act("descanso_relativo", e, min(1.0, 0.4 + 0.1 * (do - dt)), txt)
+        if "descanso_ventaja" in s and dt is not None and do is not None:
+            txt = (f"{e.t['nombre']} descansó {dt:.0f} días frente a {do:.0f} de {e.o['nombre']}: llega más fresco. "
+                   f"En la historia el mercado suele sobrevalorar al que descansa más.")
+            return self._act("descanso_relativo", e, min(1.0, 0.4 + 0.1 * (dt - do)), txt, efecto="favorece")
+        return None
+
+    def r_sequia_goleadora(self, e):
+        if "sequia_goles" not in self._sv(e):
+            return None
+        txt = (f"{e.t['nombre']} no marcó en sus 2 últimos partidos ({self._fmt(e.st['rec'], 2)}). La ansiedad frente al arco puede "
+               f"bloquear al equipo; también puede ser solo mala puntería que se corrige sola.")
+        return self._act("sequia_goleadora", e, 0.45, txt)
+
+    def r_solidez_defensiva(self, e):
+        if "solidez_defensiva" not in self._sv(e):
+            return None
+        txt = (f"{e.t['nombre']} dejó su arco en cero en los 3 partidos anteriores ({self._fmt(e.st['rec'], 3)}): bloque ordenado y confiado. "
+               f"Es un hábito defensivo, pero el mercado ya conoce la solidez del equipo.")
+        return self._act("solidez_defensiva", e, 0.4, txt)
+
+    def r_calendario_festivo(self, e):
+        if "festivo" not in self._sv(e):
+            return None
+        txt = ("Partido en plena época de fiestas: calendario cargado, viajes y rotaciones. Añade incertidumbre más que una ventaja "
+               "para un lado (en la historia no se detectó desvío frente al mercado).")
+        return self._act("calendario_festivo", e, 0.3, txt)
 
     def r_presion_externa(self, e):
         tit = self._titulares(e, "presion_externa")

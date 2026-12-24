@@ -8,7 +8,7 @@ fatiga, entorno, noticias y simulación— y ya no depende de que el partido pas
 Cada registro dice, además, qué tan respaldado está cada factor (evidencia medida por sesgos_humanos.py) y si hay o no valor frente a la cuota.
 La interfaz está en analisis_ui.py.
 """
-from factor_humano import REGLA_A_SENAL, tiers
+from factor_humano import REGLA_A_SENAL, REGLA_A_SENAL_MULTI as REGLA_MULTI, tiers
 
 R3 = ("local", "empate", "visitante")
 ETIQ = {"local": "1", "empate": "X", "visitante": "2"}
@@ -134,8 +134,8 @@ def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_tx
     # contextos: todos, con su explicación y su nivel de evidencia
     ctx = []
     for x in sorted(ev["activaciones"], key=lambda x: -_fuerza(x)):
-        sen = REGLA_A_SENAL.get(x["codigo"])
-        ctx.append({"n": x["nombre"], "cat": x["categoria"], "lado": x["lado"], "eq": x["equipo"], "i": round(float(x["intensidad"]), 2),
+        sen = REGLA_A_SENAL.get(x["codigo"]) or (REGLA_MULTI.get(x["codigo"]) or (None,))[0]
+        ctx.append({"cb": 1 if x.get("cubierta") else 0, "n": x["nombre"], "cat": x["categoria"], "lado": x["lado"], "eq": x["equipo"], "i": round(float(x["intensidad"]), 2),
                     "d": [round(x["deltas"].get(k, 0), 1) for k in R3], "b": _benef(x), "x": str(x["explicacion"]),
                     "f": str(x.get("fuente", "")), "t": (tr.get(sen, "sin_evidencia") if sen else "sin_historial")})
     rec["ctx"] = ctx
@@ -147,7 +147,10 @@ def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_tx
         mejor = {"k": k, "etiqueta": {"local": f"1 · gana {h}", "empate": "X · empate", "visitante": f"2 · gana {a}"}[k], "cuota": r["cuota"],
                  "ev": r["ev_pct"], "edge": r["edge_pp"], "p": r["p_ajustada"], "cj": r["cuota_justa"], "kelly": r["kelly_pct"]}
         rec["cuotas"] = {x: rs[x]["cuota"] for x in R3}
-        rec["prob"] = {x: {"i": rs[x]["p_implicita"], "j": rs[x]["p_justa"], "a": rs[x]["p_ajustada"], "ev": rs[x]["ev_pct"]} for x in R3}
+        rec["prob"] = {x: {"i": rs[x]["p_implicita"], "j": rs[x]["p_justa"], "jb": round(valor["base"][x] * 100, 3), "a": rs[x]["p_ajustada"], "ev": rs[x]["ev_pct"]} for x in R3}
+        rec["med"] = valor.get("medidas") or []
+        rec["af"] = valor.get("afilado")
+        rec["lam"] = round(float(valor.get("lam", 1.0)), 4)
         rec["ph"] = (perf or {}).get("ph")
         rec["ov"] = valor["overround_pct"]
         rec["fuente"] = valor["fuente"]

@@ -51,6 +51,13 @@ SENALES = {
     "derrotas_3": ("Momento", "3+ derrotas seguidas", "Crisis: ¿rebote por presión o hundimiento?"),
     "poco_descanso": ("Fatiga", "3 días o menos de descanso", "Piernas cargadas / rotaciones."),
     "paron_largo": ("Fatiga", "10+ días sin jugar", "Falta de ritmo o frescura."),
+    "congestion_3en8d": ("Fatiga", "Tercer partido en 8 días (calendario apretado)", "Acumulación de partidos: piernas cargadas y rotaciones."),
+    "descanso_desventaja": ("Fatiga", "Descansó 2,5+ días menos que su rival", "Llega con menos recuperación que el otro equipo."),
+    "descanso_ventaja": ("Fatiga", "Descansó 2,5+ días más que su rival", "Llega más fresco que el otro equipo."),
+    "sequia_goles": ("Impacto emocional", "No marcó en sus 2 partidos anteriores", "Sequía goleadora: ansiedad ante el arco o regresión."),
+    "solidez_defensiva": ("Momento", "Portería a cero en sus 3 partidos anteriores", "Bloque seguro y confiado; ¿el mercado lo valora?"),
+    "festivo": ("Fatiga", "Partido en fiestas (20-dic a 3-ene)", "Calendario cargado, viajes familiares, rotaciones."),
+    "entre_semana": ("Fatiga", "Partido martes a jueves", "Menos descanso y público distinto que en fin de semana."),
     "presion_descenso": ("Presión", "En zona de descenso (60%+ de temporada jugada)", "Miedo a caer: urgencia máxima, tensión."),
     "nada_en_juego": ("Presión", "Sin nada en juego (zona media, 75%+ jugada)", "Motivación baja; ¿se relaja el equipo?"),
     "pelea_titulo": ("Presión", "Peleando el título (a 4 pts del líder, 60%+ jugada)", "Presión por ganar cada partido."),
@@ -131,7 +138,12 @@ def construir_filas(df):
             eq = r.HomeTeam if lado == 0 else r.AwayTeam
             gf, gc = (r.FTHG, r.FTAG) if lado == 0 else (r.FTAG, r.FTHG)
             h = [x for x in hist[(r.liga, eq)] if x[0] < r.Date]
+            riv = r.AwayTeam if lado == 0 else r.HomeTeam
+            hr_ = [x for x in hist[(r.liga, riv)] if x[0] < r.Date]
             sen = {}
+            mes_dia = (r.Date.month, r.Date.day)
+            sen["festivo"] = mes_dia >= (12, 20) or mes_dia <= (1, 3)
+            sen["entre_semana"] = r.Date.weekday() in (1, 2, 3)
             if len(h) >= 6:
                 u8 = h[-8:]
                 w = np.array([0.8 ** i for i in range(len(u8) - 1, -1, -1)])
@@ -162,6 +174,13 @@ def construir_filas(df):
                 dias = (r.Date - ult[0]).total_seconds() / 86400.0
                 sen["poco_descanso"] = dias <= 3.5
                 sen["paron_largo"] = dias >= 10
+                sen["congestion_3en8d"] = (r.Date - h[-2][0]).days <= 8   # tercer partido en 8 días
+                if hr_:
+                    d_r = (r.Date - hr_[-1][0]).total_seconds() / 86400.0
+                    sen["descanso_desventaja"] = (dias - d_r) <= -2.5 and dias <= 14 and d_r <= 14
+                    sen["descanso_ventaja"] = (dias - d_r) >= 2.5 and dias <= 14 and d_r <= 14
+                sen["sequia_goles"] = h[-1][1] == 0 and h[-2][1] == 0
+                sen["solidez_defensiva"] = h[-1][2] == 0 and h[-2][2] == 0 and h[-3][2] == 0
             pj = tb[eq][1]
             if lideres and n_eq >= 10 and pj >= 8:
                 prog = pj / total if total else 0

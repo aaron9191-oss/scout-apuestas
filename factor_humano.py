@@ -15,6 +15,7 @@ Si no hay ninguno activo, ph == mercado.
 """
 import json
 import os
+from datetime import timedelta
 
 from storage_and_logger import DATA_DIR
 
@@ -27,7 +28,11 @@ REGLA_A_SENAL = {
     "desgaste_racha_invicta": "invicto_largo", "rebote_presion": "derrotas_3", "vestuario_golpeado": "derrotas_3",
     "reaccion_goleada": "goleada_contra", "euforia_relajacion": "goleada_favor", "urgencia_descenso": "presion_descenso",
     "sin_nada_en_juego": "nada_en_juego", "objetivo_cumplido": "nada_en_juego", "pelea_titulo_clasificacion": "pelea_titulo",
+    "congestion_calendario": "congestion_3en8d", "sequia_goleadora": "sequia_goles", "solidez_defensiva": "solidez_defensiva",
+    "calendario_festivo": "festivo",
 }
+# reglas con DOS señales posibles (según el lado): se resuelve con la señal viva del equipo
+REGLA_A_SENAL_MULTI = {"descanso_relativo": ("descanso_desventaja", "descanso_ventaja")}
 DIM = {"Rachas y ánimo": "mo", "Calendario y descanso": "fa", "Tabla y motivación": "pr", "Localía y entorno": "en", "Plantel y noticias": "en"}
 CLAVES_TENSION = {"rebote_presion", "vestuario_golpeado", "urgencia_descenso", "sin_nada_en_juego", "objetivo_cumplido", "pelea_titulo_clasificacion",
                   "duelo_desigual_motivacion", "tecnico_cuerda_floja", "tecnico_nuevo", "semana_convulsionada", "ambiente_hostil_sancion",
@@ -88,6 +93,35 @@ def _senales_vivas(m, lado, kick_ms_dias):
             act.add("poco_descanso")
         if kick_ms_dias >= 10:
             act.add("paron_largo")
+    # señales nuevas (mismas definiciones que sesgos_humanos.py); usan la fecha del partido y los últimos partidos del rival
+    try:
+        from scraper import parse_fecha
+        ko = parse_fecha(m.get("kickoff_utc"))
+        if ko is not None:
+            if (ko.month, ko.day) >= (12, 20) or (ko.month, ko.day) <= (1, 3):
+                act.add("festivo")
+            if (ko - timedelta(hours=5)).weekday() in (1, 2, 3):
+                act.add("entre_semana")
+        fechas = [parse_fecha(r.get("fecha")) for r in rec]
+        if len(rec) >= 6 and ko is not None and fechas[0] is not None:
+            if fechas[1] is not None and (ko - fechas[1]).days <= 8 and (ko - fechas[0]).days <= 8:
+                act.add("congestion_3en8d")
+            if (rec[0].get("gf") or 0) == 0 and (rec[1].get("gf") or 0) == 0:
+                act.add("sequia_goles")
+            if all((rec[i].get("gc") or 0) == 0 for i in range(3)):
+                act.add("solidez_defensiva")
+            otro = "visitante" if lado == "local" else "local"
+            rr = _recientes((m.get("contexto") or {}).get(otro) or {})
+            fr = parse_fecha(rr[0].get("fecha")) if rr else None
+            if fr is not None:
+                d_own, d_riv = (ko - fechas[0]).total_seconds() / 86400.0, (ko - fr).total_seconds() / 86400.0
+                if d_own <= 14 and d_riv <= 14:
+                    if d_own - d_riv <= -2.5:
+                        act.add("descanso_desventaja")
+                    elif d_own - d_riv >= 2.5:
+                        act.add("descanso_ventaja")
+    except Exception:  # noqa: BLE001
+        pass
     return act, rec, res
 
 
