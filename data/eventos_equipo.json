@@ -1769,63 +1769,71 @@
     "items": []
   },
   "Clermont Foot": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Pau": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Dijon FCO": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Nantes": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Dunkerque": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Boulogne": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Grenoble": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
-    "items": []
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
+    "items": [
+      {
+        "titular": "Flames and smoke fill Grenoble streets as Yellow Vests protest turns violent",
+        "fuente": "Yahoo",
+        "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOLVVGQVgyWXRQRGxCdlRiaTJ5eW9PZkxEZHU5ZjZHZ1AxN2EyVUxQOGNCMXR4eWZUU1BYSkJVY25aVEdGdjVRQ1FRTEljSEZHYWZBTUtLUUowU0gtUEVaN3NiQ3lWYVpfMXVtZFFtbWFSTnBsS1hxdGRQSVExamRNTFhKbFNFelFORUlr?oc=5",
+        "fecha": "2026-12-20T23:00:37Z",
+        "tipo": "presion_externa"
+      }
+    ]
   },
   "Sochaux": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Montpellier": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Guingamp": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Rodez Aveyron": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Red Star FC 93": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "AC Milan": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Espanyol": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Barcelona": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": [
       {
         "titular": "José María Muñoz faces growing Málaga CF unrest as fans protest Barcelona match",
@@ -1837,27 +1845,27 @@
     ]
   },
   "AS Monaco": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Nice": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Lorient": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "AJ Auxerre": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Toulouse": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Angers": {
-    "consultado": "2026-12-23T07:02:59.807916+00:00",
+    "consultado": "2026-12-24T04:00:19.158803+00:00",
     "items": []
   },
   "Troyes": {
