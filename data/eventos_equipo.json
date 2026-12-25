@@ -1185,13 +1185,6 @@
         "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNZDhzWnpRcDJEajhmbU5rUVc5eGZ3V2tCaGNSZlEtY3lMM0F5Zml1bEdYdnFUT3VDQmFCMWxNalRwT09qQXY5NDZRZ2lhMzlncnJiV3o1NlJOM2NXZ0tJVDJqQXN6ejVVWjZQQkE1a1EtWExKc24yem02ckhwM3lzZU53M0p0dFdQZi00ZldLenpZTXNvRVNlcTFqbi1FeXg3V2NROXd5UUVzcGZzWDJhOA?oc=5",
         "fecha": "2026-12-10T08:00:00Z",
         "tipo": "presion_externa"
-      },
-      {
-        "titular": "Barnsley fans to protest against chairman Neerav Parekh before Sheffield Wednesday derby",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXeDBIdUdiY2c0RnlMQ20yZEhkaUdOdkdvb1R2S0dPSDQxU2FFSHpEOGJ4UU9WME9tVTZPQVV2bV83TW93ZlJuUjFfbjVRWVE?oc=5",
-        "fecha": "2026-11-20T08:00:00Z",
-        "tipo": "presion_externa"
       }
     ]
   },
@@ -1237,15 +1230,7 @@
   },
   "Barnsley": {
     "consultado": "2026-12-24T14:54:35.439450+00:00",
-    "items": [
-      {
-        "titular": "Barnsley fans to protest against chairman Neerav Parekh before Sheffield Wednesday derby",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXeDBIdUdiY2c0RnlMQ20yZEhkaUdOdkdvb1R2S0dPSDQxU2FFSHpEOGJ4UU9WME9tVTZPQVV2bV83TW93ZlJuUjFfbjVRWVE?oc=5",
-        "fecha": "2026-11-20T08:00:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "items": []
   },
   "Milton Keynes Dons": {
     "consultado": "2026-12-24T14:54:35.439450+00:00",
