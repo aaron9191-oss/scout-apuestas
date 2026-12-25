@@ -1,6 +1,6 @@
 {
   "Adelaide United FC": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Newcastle Jets": {
@@ -122,11 +122,11 @@
     ]
   },
   "Standard Liege": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Anderlecht": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "1. FC Heidenheim 1846": {
@@ -293,8 +293,15 @@
     ]
   },
   "Nottingham Forest": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
+      {
+        "titular": "Man United vs. Nottingham Forest: Mauricio Pochettino faces new Old Trafford protest as details of demonstration revealed",
+        "fuente": "Sports Mole",
+        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQeTBabmZCYTVxTldyZ2dtdThVVnN5VFExREZPbDg1Rnl5VXlxdkN4NEZUemc4X1AxekJlRm1zbVg3MmdIUmc4SEpVN3RMeXdTalY1cGlEekR0U19wbnFYMWt3bTdXcDVwOWxvRWo0OFpZVFphQzRLWS1wMWhNS09lQUE2ZGc4cnlialNnaWIwS0NxTWE4VkR0UWtpekxRUlBKakhOcnFkdmtzUzR0LWNnUFZIMUtmMmhHZXdjdkFiTk1ZV0NJLUNjZUlVeXozSHVjZDNTcWRQT0I3VEl0b3J5dVIwTVB6RXVfRFp3?oc=5",
+        "fecha": "2026-12-24T23:47:59Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "Man Utd Respond To Protest Plan vs Nottingham Forest After \"World First\" Claim",
         "fuente": "roundtable.io",
@@ -315,13 +322,6 @@
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1nOGc5c3NFVlJETEpaRmxiU3hKSDFIcjgzaENGTUwwR3k3YjRoRTZxbTVCbUc1elV3MkFQUUhjdEZIV1JRdl82Y2hzZ01jUjQ?oc=5",
         "fecha": "2026-12-23T10:04:00Z",
         "tipo": "presion_externa"
-      },
-      {
-        "titular": "Man United fans plan another protest ahead of Nottingham Forest clash",
-        "fuente": "AOL.co.uk",
-        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE84RlRJNzJER3dfQ01FM05mUDdoYW9iYldtenZiUFNpeXRuOGVCYkVYMjlqeWpsWlZxXzFteTZfeWp0NnpEd3k2dVVmUzFDbklaVExBQjNnZWVMMXhXMm1RWlpSaWtHYmE3V0NGZFY2YlBCTjFLOTE0eU05SjNQWW8?oc=5",
-        "fecha": "2026-12-23T09:26:59Z",
-        "tipo": "presion_externa"
       }
     ]
   },
@@ -334,7 +334,7 @@
     "items": []
   },
   "Crystal Palace": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Torino": {
@@ -377,11 +377,11 @@
     ]
   },
   "Catanzaro": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Arezzo": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Odisha FC": {
@@ -427,20 +427,12 @@
     "items": []
   },
   "Heart of Midlothian": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Sint-Truidense": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
-    "items": [
-      {
-        "titular": "Belgian media: Police intervene as fan unrest erupts before and during Sint-Truidense vs AFC Ajax",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1DaDd2djZEUUg5N200WlpLc2E5eTlfRHNGQVFtTU1Kck1scXFYQWJoWktSdjZ0enRHUC16T2RFTUxlckxuSmR0a2tqMEJORzZfNEJqV2Zxcw?oc=5",
-        "fecha": "2026-12-10T22:25:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
+    "items": []
   },
   "KV Kortrijk": {
     "consultado": "2026-12-25T11:42:23.532644+00:00",
@@ -486,7 +478,7 @@
     ]
   },
   "C.D. Nacional": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Moreirense": {
@@ -518,15 +510,15 @@
     "items": []
   },
   "Palermo": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Virtus Entella": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Arsenal": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Man Utd 'take drastic action' amid fresh fears protests will cause Arsenal disruption",
@@ -534,19 +526,19 @@
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQUWhtTkFfZ2dCSUhCREdGX3J3U1pPUnVCQktTY3M1d0hHQTBQYm0yOHFqTmhuMTB3eUluYlBDSnVRRTM4ai1rbHYwY0d6YWxBMzlZTDg5MDlKZ2RId0k0UXRMVm5MTDJHLTVQN1lCS0lfbDhYSS1Hc2s1YUZWa3Z2YlBhWGRnVE4tVHU3MHh5M2pwd2M3V3fSAZsBQVVfeXFMTnNjTi1nOFA5N1pNNTlhazYyNlV5Zk5yWWJvclVWZzNUcXFicG5xbEVkSVZxS1UzbTA3cXRyS1c0Nm1kd1hXNnNIcFBiTG00czdidHVVRmJrajZtVFliSTRiUUxLZkNRUHViVmdDVWozRHltUTFVcFFfVFpOWWZsMGRmVTZYbnY4VEdZLUFSVnMzS29wamVENGQ1bEk?oc=5",
         "fecha": "2026-12-20T12:42:00Z",
         "tipo": "presion_externa"
-      },
-      {
-        "titular": "Arsenal appoint Cushing as new head coach",
-        "fuente": "Yahoo Sports",
-        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNeWVKXzFiczNGb2F3OElIcUNFQ29fNWprN0wzQUt5ZVYydXVBakRiTkZVQTVTdnRjc1NlemxKUlFCQjFuMnplWUc0NUw0aXM0SzYxVE9pSThTWnJfUWxrdl9iNE0tRG00cFRkc3FWN24tN2NQdHBEQkxKcnB0NHlKVDRWZW1WaG5kSnYzWlN3SjcxVG45TE5USWZqaEJpOURNS1dMTGptanIxSjctZkE?oc=5",
-        "fecha": "2026-12-18T17:00:00Z",
-        "tipo": "tecnico_nuevo"
       }
     ]
   },
   "Manchester United": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
+      {
+        "titular": "Man United vs. Nottingham Forest: Mauricio Pochettino faces new Old Trafford protest as details of demonstration revealed",
+        "fuente": "Sports Mole",
+        "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQeTBabmZCYTVxTldyZ2dtdThVVnN5VFExREZPbDg1Rnl5VXlxdkN4NEZUemc4X1AxekJlRm1zbVg3MmdIUmc4SEpVN3RMeXdTalY1cGlEekR0U19wbnFYMWt3bTdXcDVwOWxvRWo0OFpZVFphQzRLWS1wMWhNS09lQUE2ZGc4cnlialNnaWIwS0NxTWE4VkR0UWtpekxRUlBKakhOcnFkdmtzUzR0LWNnUFZIMUtmMmhHZXdjdkFiTk1ZV0NJLUNjZUlVeXozSHVjZDNTcWRQT0I3VEl0b3J5dVIwTVB6RXVfRFp3?oc=5",
+        "fecha": "2026-12-24T23:47:59Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "Fresh Man United protest planned for crunch Nottingham Forest clash at Old Trafford",
         "fuente": "Nottingham Post",
@@ -566,13 +558,6 @@
         "fuente": "懂球帝",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1nOGc5c3NFVlJETEpaRmxiU3hKSDFIcjgzaENGTUwwR3k3YjRoRTZxbTVCbUc1elV3MkFQUUhjdEZIV1JRdl82Y2hzZ01jUjQ?oc=5",
         "fecha": "2026-12-23T10:04:00Z",
-        "tipo": "presion_externa"
-      },
-      {
-        "titular": "Manchester United fans plan 20,000-placard protest at Old Trafford",
-        "fuente": "Flashscore.com",
-        "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNZjltYlNrOEVlMEYzQlFiWXZjemVpNEl0V04zOG4zNk0tMjVTWmJTc3pTWjRTbFJaVmFRNVBXTWVISXNmbEJKVkwyX3ZILTNBMmVLSjFDMEl2YVVjN3AtWnQzTC1BYWlrenc4ZG1KUncxcFpKTlBUVmRNLS1ydXFUdzBsa1Iwa2l6NHlqVUF3cWxQeUJtVkZreG1sRFVENEZnYi1KdVdlV3NtRzhVS0xmekN5QXFRdTlCeXc?oc=5",
-        "fecha": "2026-12-22T21:55:17Z",
         "tipo": "presion_externa"
       }
     ]
@@ -641,7 +626,7 @@
     "items": []
   },
   "Union St.-Gilloise": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Club Brugge": {
@@ -673,11 +658,11 @@
     "items": []
   },
   "Estrela": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Maritimo": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "KVC Westerlo": {
@@ -693,7 +678,7 @@
     ]
   },
   "KAA Gent": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "STVV coach Jonas De Roeck sent off in draw with KAA Gent after referee protest",
@@ -777,7 +762,7 @@
     "items": []
   },
   "Santa Clara": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Vitória de Guimaraes": {
@@ -1359,23 +1344,23 @@
     "items": []
   },
   "Waasland-Beveren": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Newcastle United": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Police called to Carrington as Manchester United fans protest after 4-0 Brentford defeat",
         "fuente": "懂球帝",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFB5VmUxZ1hNM3J6X29PaVNHVUFER05ENWVpajNtQ2dNd3AxSnJRQ3RDLU5mcC1PRE9haFRuQzRCSS1OUkowc29KNnVsZXRibEE?oc=5",
-        "fecha": "2026-11-29T21:33:00Z",
+        "fecha": "2026-11-29T08:00:00Z",
         "tipo": "presion_externa"
       }
     ]
   },
   "Manchester City": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Man Utd end winless run after protest delays kickoff, Man City and Liverpool slip up",
@@ -1394,11 +1379,11 @@
     ]
   },
   "Melbourne City FC": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Auckland FC": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Feyenoord fans confront players and staff after 6-5 loss to FC Groningen",
@@ -1410,21 +1395,21 @@
     ]
   },
   "Modena": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Hibernian": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Coventry City": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
-        "titular": "Man Utd vs Coventry City in doubt as Mauricio Pochettino intervenes at protest",
-        "fuente": "Coventry Telegraph",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPLS04MEtGOVZaWm1TcmxGOWNpeW0yd1VESmRlN0RpZU5BYXN0RlVjaUF2eVpfdlFCLTBhcDYxWDE4LXZVOVBhTzNlNkVJUWFGNk1HbXhaTEJaWEhVeENvbmRLUjk5YlBkVVdJSzB4eUNmdEZlWDQxazY3blVuN05JckxvekhYYzE0MUF6RjdmQVozaG9Xb0hMMTdoVjduVE1IMUJR?oc=5",
-        "fecha": "2026-12-05T15:40:46Z",
+        "titular": "Manchester United fans' green-and-gold protest delays Coventry City match by 95 minutes",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBfd1poU2NnN1V0RjREd3RrTk00S2hyMmxNMGJxS04yaDNlTUd2NWpEUmNRUmpHTklvd2dMVVJPcVNRQWVZQXhYODhxUEg0UEk?oc=5",
+        "fecha": "2026-12-06T15:07:00Z",
         "tipo": "presion_externa"
       },
       {
@@ -1437,7 +1422,7 @@
     ]
   },
   "Vicenza": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Vicenza fans protest after 4-1 Mantova defeat, call on Renzo Rosso family to sell club",
@@ -1449,19 +1434,19 @@
     ]
   },
   "Empoli": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Cremonese": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Ascoli": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Mantova": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Vicenza fans protest after 4-1 Mantova defeat, call on Renzo Rosso family to sell club",
@@ -1473,7 +1458,7 @@
     ]
   },
   "Padova": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Padova's Capelli rues missed chances after 3-1 loss at Benevento, urges unity amid fan protest",
@@ -1485,15 +1470,15 @@
     ]
   },
   "Sudtirol": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Carrarese": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Benevento": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": [
       {
         "titular": "Padova's Capelli rues missed chances after 3-1 loss at Benevento, urges unity amid fan protest",
@@ -1505,99 +1490,99 @@
     ]
   },
   "Racing Genk": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Lommel SK": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Cesena": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Pisa": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Antwerp": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "KV Mechelen": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Zulte-Waregem": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Sampdoria": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Hellas Verona": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Sydney FC": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Gil Vicente": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Arouca": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Melbourne Victory": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Wellington Phoenix": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Casa Pia": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Brisbane Roar FC": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Perth Glory FC": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Alverca": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Al Ettifaq": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Al Fayha": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Al Kholood": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Al Hazem": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Al Taawoun": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Abha": {
-    "consultado": "2026-12-24T15:55:26.386625+00:00",
+    "consultado": "2026-12-25T12:57:28.879515+00:00",
     "items": []
   },
   "Al Fateh": {
