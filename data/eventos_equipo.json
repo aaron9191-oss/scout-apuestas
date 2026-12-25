@@ -159,7 +159,7 @@
     ]
   },
   "Málaga": {
-    "consultado": "2026-12-24T12:58:06.807804+00:00",
+    "consultado": "2026-12-25T09:01:13.218095+00:00",
     "items": [
       {
         "titular": "Malaga fan groups call for protests, to pressure management during shareholders' meeting",
@@ -169,10 +169,17 @@
         "tipo": "presion_externa"
       },
       {
+        "titular": "Paco López appointed Málaga CF head coach",
+        "fuente": "Málaga CF",
+        "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE0wNy02eVRDRmdYZFFQMWlUUm41ZmNPT2Q5Z0lqUV9nc09icENRWDdDbW9JQnd4WmZBS2VJWTR5SDl1Qkk4bmR4TktpR3NKTDZpanFBNTI1YWRSbGpUR3B1eFNlajNTOVI3S1VvRmJZUVdTT2JIQUQ1QUlvWEJWUFk?oc=5",
+        "fecha": "2026-12-15T08:00:00Z",
+        "tipo": "tecnico_nuevo"
+      },
+      {
         "titular": "Official: Málaga name new manager",
         "fuente": "Get Spanish Football News",
         "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE81UHdxc0lzQWlPWFpGQ0E4RWUwZFR0cmE0OTZybFdrMnktMXBFU2RPZ0E3dGhvc1VqR2Fady0tU3dqVEJQZGphNHRWa3VWX0FnNUxDcHJWMnlkaGR3RElmcU9qaTBxaUNzcTU2Zk1scDRBV0xr?oc=5",
-        "fecha": "2026-12-15T23:10:00Z",
+        "fecha": "2026-12-15T08:00:00Z",
         "tipo": "tecnico_nuevo"
       },
       {
@@ -181,13 +188,6 @@
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE40MjBIM0RucC1RcWxCa3ZWcGY1eER6NE1TdzJudlVKNlpPdVktdzRPU3htRXFWT20xNk5CVE1jakVQVlFoNHZrMHZnZmJhanM?oc=5",
         "fecha": "2026-12-14T07:50:00Z",
         "tipo": "presion_externa"
-      },
-      {
-        "titular": "Official: Málaga parts ways with Funes and there is already a favorite for the bench",
-        "fuente": "Fichajes.net",
-        "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQXzdtVzdJaXdmckcwNUdPVkdLTGJpcDFaR0ZaclV5S3prY0RveTV3bmR4d09vY2JmWjVKX3JpOUk4WG03UHJoeUU5cTdTRnhHSVFoN2hIY3lvVy03MXBhMDZZWlk5UTdwVjV2TV9uQjRBNnBvQV9XQ09oZ190Mi1SR3pLZ1U4Vkh2WW9VQktDLUtUOXJ6dFh5d01YS0tNNktVVkhrSXNwZ0wxZFZCQzJub2NFdWptUE9DUk5odjl6QW4?oc=5",
-        "fecha": "2026-12-10T08:00:00Z",
-        "tipo": "tecnico_nuevo"
       }
     ]
   },
@@ -622,7 +622,7 @@
     ]
   },
   "Elche": {
-    "consultado": "2026-12-24T12:58:06.807804+00:00",
+    "consultado": "2026-12-25T09:01:13.218095+00:00",
     "items": []
   },
   "Getafe": {
@@ -742,27 +742,13 @@
     ]
   },
   "Napoli": {
-    "consultado": "2026-12-24T12:58:06.807804+00:00",
+    "consultado": "2026-12-25T09:01:13.218095+00:00",
     "items": [
       {
         "titular": "Napoli 0-1 Lecce: Corriere dello Sport calls side 'unwatchable' as fans protest",
         "fuente": "懂球帝",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBkekF0RVRYVVk0aHlLTGJDa3o4Z2dkM0oxLXNOSmszZFAtNGZENjltaTFQdkhFeHFUMDJRTzdvTUhJVzd6b1duSDhUTEhNMkk?oc=5",
         "fecha": "2026-12-06T08:20:00Z",
-        "tipo": "presion_externa"
-      },
-      {
-        "titular": "Allegri: Napoli fans right to protest Lecce loss, calls for response vs Club Brugge",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBpUWNxQmR4SVV2a1JwTnNMVVoyNFdaOUhzRjRtN2J0cjhYNVdsQWhGeFVFcmhrUzJ4N1p2N1hfQTJYdGJyZWRKQ0JBZVhQWkk?oc=5",
-        "fecha": "2026-12-05T22:47:00Z",
-        "tipo": "presion_externa"
-      },
-      {
-        "titular": "Napoli players confronted by fans at Reggio Emilia station after Sassuolo draw",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9sTi1CYmE2UmdYS0ItaFpCOUQ3SzhIUTVVS216blBBOV9yTHBidjVEY29YUWlOTkVUS0w4SWFUUWZycGZqZTJMTE5oM1hYd1k?oc=5",
-        "fecha": "2026-11-29T08:00:00Z",
         "tipo": "presion_externa"
       }
     ]
@@ -1940,7 +1926,7 @@
     "items": []
   },
   "Parma": {
-    "consultado": "2026-12-24T12:58:06.807804+00:00",
+    "consultado": "2026-12-25T09:01:13.218095+00:00",
     "items": []
   },
   "Racing Santander": {
