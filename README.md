@@ -137,3 +137,12 @@ acumulado/promedios, que la fuente no trae).
 | `backtest.py` / `modelo_validado.py` | Validación walk-forward con cuotas históricas de Pinnacle; señales probadas y su escala (0 = solo mercado). |
 | `notificador.py` | Avisos opcionales por Telegram (secretos `TELEGRAM_BOT_TOKEN` y `TELEGRAM_CHAT_ID`). |
 | `.github/workflows/actualizar.yml` | Programa de GitHub Actions: ejecuta, guarda historial y publica en GitHub Pages. |
+
+## Mercados de goles, córners, tarjetas, faltas y tiros (pestaña «Análisis de partidos»)
+
+- **Filtro de mercado** (arriba de la lista): botones rápidos o constructor propio; se pueden juntar varios filtros (se cumplen todos). Cada partido muestra todas las líneas con su cuota justa y calcula el valor esperado (EV) con la cuota que escribas.
+- **Goles, resultado y ambos anotan**: salen de la matriz de marcadores de la simulación (`simulador.py`, ajustada a las cuotas). Incluye doble oportunidad, empate no apuesta, portería a cero, par/impar y hándicaps con devolución en líneas enteras.
+- **Córners, tarjetas, faltas, tiros y tiros a puerta** (`mercados.py`): media de la liga × fuerza a favor del equipo × debilidad del rival (memoria decreciente), calibrada «hacia adelante» con unos 15 mil partidos de 8 ligas (football-data). Además aplica factores de contexto medidos: derbi, final de temporada, hora de inicio y partido entre semana (solo los que superan el azar).
+- **Cómo se valida**: `data/mercados.json` guarda la precisión de cada mercado y `validacion_goles.py` prueba los mercados de goles contra cuotas de Pinnacle (`data/validacion_goles.json`). Para córners, tarjetas y tiros NO hay cuotas históricas gratis: se mide la predicción, no si vence a las casas.
+- **Factores humanos** (`sesgos_humanos.py`, pestaña «Factor humano»): 31 señales medidas contra el mercado (momento, fatiga, viajes encadenados, viernes/lunes, hora, final e inicio de temporada, fiestas…). Solo se usan para mover probabilidades las que se confirman en una mitad de prueba; el resto queda documentado como «sin evidencia».
+- **Surebets**: necesitan el secreto `SUREBET_API_TOKEN` (el token gratuito de prueba venció). Sin él, el flujo «Surebets rápido» no hace nada y la pestaña conserva los datos que tenía.

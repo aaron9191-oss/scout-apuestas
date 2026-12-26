@@ -326,7 +326,8 @@ root.addEventListener('toggle',function(e){var c=e.target;if(!c||!c.classList)re
   if(c.classList.contains('an-c')&&c.open)mkBody(c);
   if(c.classList.contains('an-mg')&&c.open){var card=c.closest('details.an-c');if(card)mkTabla(card,c);}},true);
 function nota(){var seen={},t=[];S.fl.forEach(function(f){if(seen[f.g])return;seen[f.g]=1;
-  if(f.g==='goles'){t.push('Goles, resultado y ambos anotan salen de la simulación del partido, ajustada a las cuotas. Ambos anotan, marcadores y par/impar no se pudieron validar con historial (no hay cuotas históricas gratis).');return;}
+  if(f.g==='goles'){var gv=MKQ._goles_val,ms=gv&&gv.mercados,sb=function(k){return ms&&ms[k]?(ms[k].sesgo_pp>0?'+':'')+fm(ms[k].sesgo_pp,1)+' pp':'';};
+    t.push('Goles, resultado y ambos anotan salen de la simulación del partido, ajustada a las cuotas.'+(ms?(' Probado en '+gv.n.toLocaleString('es')+' partidos con cuotas de Pinnacle (modelo simple con las mismas cuotas): sesgo de ambos anotan '+sb('ambos anotan')+', más de 1,5 '+sb('más de 1,5')+', más de 3,5 '+sb('más de 3,5')+', empate '+sb('empate')+', local gana por 2+ '+sb('local gana por 2+')+' (negativo = el modelo se queda corto). Par/impar y marcadores exactos no se pudieron validar.'):' No se pudo validar con historial.'));return;}
   var q=MKQ[f.g];if(!q)return;
   t.push(GN[f.g]+': '+(q.mejora>=3?('el total mejora '+fm(q.mejora,1)+' % al promedio de la liga'):(q.mejora>=1?('el total mejora poco ('+fm(q.mejora,1)+' %)'):'el total casi no supera al promedio de la liga'))
    +'; la diferencia entre equipos (hándicap) '+(q.dif>=10?('tiene señal real'):(q.dif>=5?'tiene señal leve':'casi no tiene señal'))+' (medido en '+q.n.toLocaleString('es')+' partidos).');});
@@ -616,6 +617,21 @@ def _mk_attr(r):
     return " data-mk='" + E(json.dumps(d, ensure_ascii=False, separators=(",", ":")), quote=True) + "'"
 
 
+CX_NOM = {"derbi": "derbi o clásico", "fin_temporada": "final de temporada (desde el 22 de abril)", "noche": "partido de noche (desde las 19:00 UK)",
+          "temprano": "partido temprano (antes de las 13:00 UK)", "entre_semana": "partido entre semana"}
+
+
+def _mk_ctx(mk):
+    cx = mk.get("cx") or {}
+    if not cx:
+        return ""
+    partes = []
+    for st, d in cx.items():
+        for k, v in d.items():
+            partes.append(f"{CX_NOM.get(k, k)}: {MK_NOM.get(st, st).lower()} {v:+.1f} %".replace(".", ","))
+    return ("<p class='an-mt'>📅 <b>Ajustes de contexto aplicados</b> (medidos en la historia, ya incluidos en los esperados de arriba): " + " · ".join(partes) + ".</p>")
+
+
 def _mk_html(r):
     """Resumen de lo que se espera en córners, tarjetas, faltas, tiros y goles + contenedor de líneas (lo rellena el navegador)."""
     import mercados as _m
@@ -641,7 +657,7 @@ def _mk_html(r):
                   f"<td>{tot} {dif}</td><td class='an-mt'>{fuente}</td></tr>")
     return (f"<h4>📊 Córners, tarjetas, faltas, tiros y goles <small>esperado para este partido · abajo, todas las líneas con su cuota justa</small></h4>"
             f"<div class='sc'><table class='an-tb'><thead><tr><th>Mercado</th><th class='n'>{E(r['local'])}</th><th class='n'>{E(r['visitante'])}</th><th class='n'>Total</th><th>Precisión medida</th><th>Base</th></tr></thead><tbody>{filas}</tbody></table></div>"
-            f"<div class='an-mkb'></div>"
+            f"{_mk_ctx(mk)}<div class='an-mkb'></div>"
             f"<p class='an-mt'>Cómo se calcula: media de la liga × cuánto genera el equipo × cuánto concede el rival (últimos partidos pesan más), calibrado con la historia. "
             f"Los goles salen de la simulación del partido (ya ajustada a las cuotas). No son predicciones de apuesta: sirven para comparar con la cuota de tu casa.</p>")
 

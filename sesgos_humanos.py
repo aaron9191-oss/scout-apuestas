@@ -61,6 +61,14 @@ SENALES = {
     "presion_descenso": ("Presión", "En zona de descenso (60%+ de temporada jugada)", "Miedo a caer: urgencia máxima, tensión."),
     "nada_en_juego": ("Presión", "Sin nada en juego (zona media, 75%+ jugada)", "Motivación baja; ¿se relaja el equipo?"),
     "pelea_titulo": ("Presión", "Peleando el título (a 4 pts del líder, 60%+ jugada)", "Presión por ganar cada partido."),
+    "fuera_encadenado": ("Viaje", "Visitante que también jugó fuera su partido anterior", "Viajes seguidos: menos días en casa, desgaste y rutina rota."),
+    "tres_fuera": ("Viaje", "Visitante con 3 partidos seguidos fuera de casa", "Gira larga: cansancio de viaje y concentraciones."),
+    "viernes": ("Calendario", "Partido en viernes", "Horario distinto y menos descanso que el fin de semana."),
+    "lunes": ("Calendario", "Partido en lunes", "Cierre de jornada, a veces tras un fin de semana largo de viaje."),
+    "hora_temprana": ("Calendario", "Partido que empieza antes de las 13:00 (hora del Reino Unido)", "Madrugada para el visitante y para quien viaja el mismo día."),
+    "hora_noche": ("Calendario", "Partido que empieza desde las 19:00 (hora del Reino Unido)", "Más público y mayor tensión; el visitante llega tras viajar."),
+    "fin_temporada": ("Presión", "Últimas 4-5 jornadas de la temporada", "Motivación dispar: unos se juegan todo y otros ya no."),
+    "inicio_temporada": ("Calendario", "Primeras 3 jornadas del equipo en la temporada", "Equipos aún sin ritmo, fichajes nuevos y cuotas basadas en la temporada pasada."),
 }
 
 
@@ -96,6 +104,14 @@ def cargar():
     df["HR"] = df["HR"].fillna(0)
     df["AR"] = df["AR"].fillna(0)
     return df.sort_values("Date").reset_index(drop=True)
+
+
+def _hora(t):
+    """Hora (0-23) de un texto «HH:MM» de football-data; None si no hay."""
+    try:
+        return int(str(t).split(":")[0])
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def justas(h, d, a):
@@ -144,6 +160,16 @@ def construir_filas(df):
             mes_dia = (r.Date.month, r.Date.day)
             sen["festivo"] = mes_dia >= (12, 20) or mes_dia <= (1, 3)
             sen["entre_semana"] = r.Date.weekday() in (1, 2, 3)
+            sen["viernes"] = r.Date.weekday() == 4
+            sen["lunes"] = r.Date.weekday() == 0
+            hh = _hora(getattr(r, "Time", None))
+            if hh is not None:
+                sen["hora_temprana"] = hh < 13
+                sen["hora_noche"] = hh >= 19
+            sen["inicio_temporada"] = tb[eq][1] <= 2
+            if lado == 1 and len(h) >= 2:
+                sen["fuera_encadenado"] = not h[-1][6]
+                sen["tres_fuera"] = (not h[-1][6]) and (not h[-2][6])
             if len(h) >= 6:
                 u8 = h[-8:]
                 w = np.array([0.8 ** i for i in range(len(u8) - 1, -1, -1)])
@@ -189,6 +215,7 @@ def construir_filas(df):
                 zona_desc = 3 if n_eq >= 18 else 2
                 pts_eq = tb[eq][0]
                 lider = orden[0][1][0]
+                sen["fin_temporada"] = prog >= 0.88
                 if prog >= 0.6:
                     sen["presion_descenso"] = rank > n_eq - zona_desc - 1
                     sen["pelea_titulo"] = rank <= 2 and lider - pts_eq <= 4
@@ -210,8 +237,8 @@ def construir_filas(df):
         # actualizar estado DESPUÉS del partido
         esp_l = pr[0] * 3 + pr[1]
         esp_v = pr[2] * 3 + pr[1]
-        hist[(r.liga, r.HomeTeam)].append((r.Date, int(r.FTHG), int(r.FTAG), pts(r.FTHG, r.FTAG), esp_l, int(r.HR)))
-        hist[(r.liga, r.AwayTeam)].append((r.Date, int(r.FTAG), int(r.FTHG), pts(r.FTAG, r.FTHG), esp_v, int(r.AR)))
+        hist[(r.liga, r.HomeTeam)].append((r.Date, int(r.FTHG), int(r.FTAG), pts(r.FTHG, r.FTAG), esp_l, int(r.HR), True))
+        hist[(r.liga, r.AwayTeam)].append((r.Date, int(r.FTAG), int(r.FTHG), pts(r.FTAG, r.FTHG), esp_v, int(r.AR), False))
         tb[r.HomeTeam][0] += pts(r.FTHG, r.FTAG)
         tb[r.HomeTeam][1] += 1
         tb[r.AwayTeam][0] += pts(r.FTAG, r.FTHG)

@@ -1,0 +1,48 @@
+{
+  "n": 8000,
+  "partidos_con_cuotas": 18972,
+  "mercados": {
+    "ambos anotan": {
+      "pred_pct": 50.6,
+      "real_pct": 53.3,
+      "sesgo_pp": -2.7,
+      "ece_pct": 2.77,
+      "mejora_vs_tasa_base_pct": 0.97
+    },
+    "más de 1,5": {
+      "pred_pct": 75.3,
+      "real_pct": 76.5,
+      "sesgo_pp": -1.2,
+      "ece_pct": 1.24,
+      "mejora_vs_tasa_base_pct": 2.62
+    },
+    "más de 3,5": {
+      "pred_pct": 30.1,
+      "real_pct": 29.6,
+      "sesgo_pp": 0.4,
+      "ece_pct": 0.89,
+      "mejora_vs_tasa_base_pct": 3.56
+    },
+    "local o empate": {
+      "pred_pct": 68.0,
+      "real_pct": 68.8,
+      "sesgo_pp": -0.8,
+      "ece_pct": 1.46,
+      "mejora_vs_tasa_base_pct": 12.2
+    },
+    "local gana por 2+": {
+      "pred_pct": 24.2,
+      "real_pct": 22.5,
+      "sesgo_pp": 1.8,
+      "ece_pct": 1.78,
+      "mejora_vs_tasa_base_pct": 11.03
+    },
+    "empate": {
+      "pred_pct": 23.3,
+      "real_pct": 25.4,
+      "sesgo_pp": -2.1,
+      "ece_pct": 2.1,
+      "mejora_vs_tasa_base_pct": 0.9
+    }
+  }
+}

@@ -26,14 +26,29 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: actions/setup-python@v5
+      - name: ¿Hay token de SureBet?
+        id: tk
+        env:
+          T: ${{ secrets.SUREBET_API_TOKEN }}
+        run: |
+          if [ -z "$T" ]; then
+            echo "ok=0" >> "$GITHUB_OUTPUT"
+            echo "::notice::No hay secreto SUREBET_API_TOKEN (el token gratuito de prueba de SureBet venció): no hay nada que refrescar. Agrégalo en Settings > Secrets > Actions."
+          else
+            echo "ok=1" >> "$GITHUB_OUTPUT"
+          fi
+
+      - if: steps.tk.outputs.ok == '1'
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
 
-      - run: pip install -r requirements.txt
+      - if: steps.tk.outputs.ok == '1'
+        run: pip install -r requirements.txt
 
       - name: Recuperar la página publicada (sin ella no se despliega nada)
+        if: steps.tk.outputs.ok == '1'
         env:
           BASE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
         run: |
@@ -48,13 +63,17 @@ jobs:
           touch docs/.nojekyll
 
       - name: Descargar surebets
+        if: steps.tk.outputs.ok == '1'
         env:
           SUREBET_API_TOKEN: ${{ secrets.SUREBET_API_TOKEN }}
         run: python surebets_rapido.py
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - if: steps.tk.outputs.ok == '1'
+        uses: actions/configure-pages@v5
+      - if: steps.tk.outputs.ok == '1'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: docs
       - id: deploy
+        if: steps.tk.outputs.ok == '1'
         uses: actions/deploy-pages@v4

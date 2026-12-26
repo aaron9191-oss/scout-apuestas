@@ -27,7 +27,7 @@ from storage_and_logger import cargar_json, guardar_json_atomico
 RUTA = os.path.join(BASE_DIR, "data", "mercados.json")
 CARPETA = os.path.join(BASE_DIR, "data", "historico")
 DIVS = {"eng.1": "E0", "eng.2": "E1", "esp.1": "SP1", "ger.1": "D1", "ita.1": "I1", "fra.1": "F1", "ned.1": "N1", "por.1": "P1"}
-TEMPS = ["2223", "2324", "2425", "2526", "2627"]
+TEMPS = ["1920", "2122", "2223", "2324", "2425", "2526", "2627"]
 STATS = {
     "goles": ("Goles", ("FTHG",), ("FTAG",)),
     "corners": ("Córners", ("HC",), ("AC",)),
@@ -38,6 +38,16 @@ STATS = {
 }
 LINEA_BASE = {"goles": 2.5, "corners": 9.5, "tarjetas": 4.5, "faltas": 24.5, "tiros": 24.5, "tiros_puerta": 8.5}
 DECAY, PRIOR = 0.94, 4.0
+# Derbis y clásicos (nombres de football-data). Se miden en la historia: ver «ctx» en construir().
+DERBIS = [("Real Madrid", "Ath Madrid"), ("Barcelona", "Espanol"), ("Ath Madrid", "Barcelona"), ("Real Madrid", "Barcelona"), ("Sevilla", "Betis"),
+          ("Milan", "Inter"), ("Roma", "Lazio"), ("Juventus", "Torino"), ("Juventus", "Inter"), ("Man United", "Man City"), ("Liverpool", "Everton"),
+          ("Arsenal", "Tottenham"), ("Chelsea", "Tottenham"), ("Chelsea", "Arsenal"), ("Chelsea", "Fulham"), ("West Ham", "Tottenham"),
+          ("Newcastle", "Sunderland"), ("Dortmund", "Schalke 04"), ("Ajax", "Feyenoord"), ("Benfica", "Sp Lisbon"), ("Porto", "Benfica"),
+          ("Porto", "Sp Lisbon"), ("Paris SG", "Marseille"), ("Lyon", "St Etienne"), ("Bayern Munich", "Dortmund"), ("Genoa", "Sampdoria"),
+          ("Ath Bilbao", "Sociedad"), ("Valencia", "Villarreal"), ("Man United", "Liverpool"), ("Man City", "Liverpool"), ("Arsenal", "Man United")]
+FLAGS = ("derbi", "fin_temporada", "noche", "temprano", "entre_semana")
+ALPHA_CTX = 3.0        # |t| mínimo (conjunto de ~30 pruebas) para usar un factor de contexto
+ENCOGE_CTX = 0.8       # se aplica solo el 80 % del efecto medido (maldición del ganador)
 VENTANA_LIGA = 600
 UA = "scout-apuestas/1.0 (https://github.com/aaron9191-oss/scout-apuestas; proyecto personal) python-requests"
 _cache = {}
@@ -122,11 +132,45 @@ def p_mas(mu, k, linea):
 
 
 # ---------------------------------------------------------------- construcción y prueba hacia adelante
+def _ajuste_ctx(X, e):
+    """Regresión conjunta del error relativo del modelo sobre las banderas de contexto. Devuelve {bandera: [coef, n, t]} de las que superan ALPHA_CTX."""
+    out = {}
+    A = np.column_stack([np.ones(len(e)), X])
+    try:
+        coef, *_ = np.linalg.lstsq(A, e, rcond=None)
+        res = e - A @ coef
+        cov = np.linalg.inv(A.T @ A) * float(res.var(ddof=A.shape[1]))
+        for i, k in enumerate(FLAGS):
+            nf = int(X[:, i].sum())
+            t = float(coef[i + 1] / math.sqrt(max(cov[i + 1, i + 1], 1e-12)))
+            if nf >= 80 and abs(t) >= ALPHA_CTX:
+                out[k] = [round(float(coef[i + 1]), 4), nf, round(t, 1)]
+    except Exception:  # noqa: BLE001
+        pass
+    return out
+
+
+def _flags_fila(r):
+    """Banderas de contexto de un partido histórico (mismas definiciones que _flags_vivo)."""
+    d = r["Date"]
+    try:
+        hh = int(str(r.get("Time")).split(":")[0])
+    except Exception:  # noqa: BLE001
+        hh = None
+    return {"derbi": frozenset((r["HomeTeam"], r["AwayTeam"])) in _DERBIS_SET,
+            "fin_temporada": d.month == 5 or (d.month == 4 and d.day >= 22),
+            "noche": hh is not None and hh >= 19, "temprano": hh is not None and hh < 13,
+            "entre_semana": d.weekday() in (1, 2, 3)}
+
+
+_DERBIS_SET = {frozenset(x) for x in DERBIS}
+
+
 def construir(log=None):
     datos = _filas()
     if not datos:
         return None
-    equipos, ligas, resid = {}, {}, {s: {"mu": [], "y": [], "base": [], "dif_mu": [], "dif_y": []} for s in STATS}
+    equipos, ligas, resid = {}, {}, {s: {"mu": [], "y": [], "base": [], "dif_mu": [], "dif_y": [], "fl": [], "pos": []} for s in STATS}
     pinn = []   # (p_modelo_over25, p_mercado_over25, resultado)
     for div, d in datos.items():
         reg = {s: {"h": [], "a": []} for s in STATS}      # últimos VENTANA_LIGA valores
@@ -138,13 +182,14 @@ def construir(log=None):
             listo = n_total >= 380 and L['goles'][0] is not None and len(est.get(h, {}).get("goles", [])) >= 5 and len(est.get(a, {}).get("goles", [])) >= 5
             L = {s: ((float(np.mean(reg[s]["h"][-VENTANA_LIGA:])), float(np.mean(reg[s]["a"][-VENTANA_LIGA:]))) if len(reg[s]["h"]) >= 60 else (None, None)) for s in STATS}
             if listo:
+                fl = _flags_fila(r)
                 for s in STATS:
                     Fh, Ah = _fuerzas(est[h][s]); Fa, Aa = _fuerzas(est[a][s])
                     mh, ma = L[s][0] * Fh * Aa, L[s][1] * Fa * Ah
                     tot = y[s][0] + y[s][1]
                     rs = resid[s]
                     rs["mu"].append(mh + ma); rs["y"].append(tot); rs["base"].append(L[s][0] + L[s][1])
-                    rs["dif_mu"].append(mh - ma); rs["dif_y"].append(y[s][0] - y[s][1])
+                    rs["dif_mu"].append(mh - ma); rs["dif_y"].append(y[s][0] - y[s][1]); rs["fl"].append(fl); rs["pos"].append(n_total / max(len(d), 1))
                     if s == "goles" and r.get("P>2.5", 0) > 1 and r.get("P<2.5", 0) > 1:
                         pm = 1 / r["P>2.5"] / (1 / r["P>2.5"] + 1 / r["P<2.5"])
                         pinn.append((mh + ma, float(pm), 1.0 if tot > 2.5 else 0.0))
@@ -175,6 +220,19 @@ def construir(log=None):
         gamma = float(np.clip(np.cov(dy - dy.mean(), dmu0)[0, 1] / max(np.var(dmu0), 1e-9), 0.0, 1.5))
         mu = base + beta * (mu0 - base)
         dmu = dy.mean() + gamma * dmu0
+        # efecto de contexto (derbi, final de temporada, hora, entre semana) sobre lo que el modelo NO explica
+        X = np.array([[1.0 if f[k_] else 0.0 for k_ in FLAGS] for f in rs["fl"]])
+        pos = np.array(rs["pos"])
+        ctx = _ajuste_ctx(X, (y - mu) / np.maximum(mu, 1e-6))
+        ctx_oos = None
+        tr, te = pos < 0.6, pos >= 0.6
+        if tr.sum() > 800 and te.sum() > 400:       # prueba honesta: se ajusta con el 60 % más antiguo de cada liga y se evalúa con el resto
+            c_tr = _ajuste_ctx(X[tr], ((y - mu) / np.maximum(mu, 1e-6))[tr])
+            mu_te = mu[te] * np.array([1.0 + ENCOGE_CTX * sum(c_tr[k_][0] for k_ in c_tr if f[k_]) for f, t_ in zip(rs["fl"], te) if t_])
+            ctx_oos = {"mae_sin": round(float(np.mean(np.abs(y[te] - mu[te]))), 4), "mae_con": round(float(np.mean(np.abs(y[te] - mu_te))), 4),
+                       "factores": sorted(c_tr)}
+        if ctx:
+            mu = mu * np.array([1.0 + ENCOGE_CTX * sum(ctx[k_][0] for k_ in ctx if f[k_]) for f in rs["fl"]])
         k = max(0.0, float((np.var(y - mu) - mu.mean()) / np.mean(mu ** 2)))
         kb = max(0.0, float((np.var(y - base) - base.mean()) / np.mean(base ** 2)))
         sd_dif = float(np.std(dy - dmu))
@@ -193,7 +251,7 @@ def construir(log=None):
                    "mae_modelo": round(float(np.mean(np.abs(y - mu))), 3), "mae_liga": round(float(np.mean(np.abs(y - base))), 3), "linea": linea,
                    "ll_modelo": round(ll_m / n, 4), "ll_liga": round(ll_b / n, 4), "mejora_pct": round((1 - ll_m / ll_b) * 100, 2), "ece_pct": round(ece * 100, 2),
                    "sobre_pct": round(float((y > linea).mean()) * 100, 1),
-                   "mejora_dif_pct": round((1 - float(np.var(dy - dmu) / np.var(dy))) * 100, 1)}
+                   "mejora_dif_pct": round((1 - float(np.var(dy - dmu) / np.var(dy))) * 100, 1), "ctx": ctx, "ctx_oos": ctx_oos}
     if pinn:
         a = np.array(pinn)
         k = meta.get("goles", {}).get("k", 0.0)
@@ -247,16 +305,36 @@ def asegurar(log=None):
     return cargar()
 
 
-def _equipo(nombre, div, tabla):
-    best, bs = None, 0.0
+def _equipo(nombre, div, tabla, con_nombre=False):
+    best, bs, bn = None, 0.0, None
     for k, v in tabla.items():
         d, eq = k.split("|", 1)
         if d != div:
             continue
         s = similitud(nombre, eq)
         if s > bs:
-            best, bs = v, s
+            best, bs, bn = v, s, eq
+    if con_nombre:
+        return (best, bn) if bs >= 0.8 else (None, None)
     return best if bs >= 0.8 else None
+
+
+def _flags_vivo(m, nh, na):
+    """Banderas de contexto de un partido por jugar (nh, na = nombres de football-data). Hora y día en hora del Reino Unido, como en la historia."""
+    out = {k: False for k in FLAGS}
+    out["derbi"] = frozenset((nh, na)) in _DERBIS_SET
+    try:
+        from zoneinfo import ZoneInfo
+        from scraper import parse_fecha
+        ko = parse_fecha(m.get("kickoff_utc"))
+        if ko is not None:
+            uk = ko.astimezone(ZoneInfo("Europe/London"))
+            out["fin_temporada"] = uk.month == 5 or (uk.month == 4 and uk.day >= 22)
+            out["noche"], out["temprano"] = uk.hour >= 19, uk.hour < 13
+            out["entre_semana"] = uk.weekday() in (1, 2, 3)
+    except Exception:  # noqa: BLE001
+        pass
+    return out
 
 
 def proyectar(m, goles_sim=None):
@@ -268,8 +346,10 @@ def proyectar(m, goles_sim=None):
         out["s"]["goles"] = {"mu": [round(goles_sim[0], 3), round(goles_sim[1], 3)], "k": 0.0, "sd": None, "n": None, "src": "simulacion"}
     if D and div and div in D.get("ligas", {}):
         h, a = m["local"]["nombre"], m["visitante"]["nombre"]
-        eh, ea = _equipo(h, div, D["equipos"]), _equipo(a, div, D["equipos"])
+        (eh, nh), (ea, na) = _equipo(h, div, D["equipos"], True), _equipo(a, div, D["equipos"], True)
         if eh and ea:
+            fl = _flags_vivo(m, nh, na)
+            out["cx"] = {}
             L = D["ligas"][div]
             for s in STATS:
                 Fh, Ah = eh[s]; Fa, Aa = ea[s]
@@ -280,6 +360,12 @@ def proyectar(m, goles_sim=None):
                     tot = base_t + me["beta"] * (tot - base_t)
                     dif = me["dif_media"] + me["gamma"] * dif
                     mh, ma = max(0.05, (tot + dif) / 2), max(0.05, (tot - dif) / 2)
+                cx = (me.get("ctx") or {}) if s != "goles" else {}
+                act = [k for k in cx if fl.get(k)]
+                if act:
+                    f = 1.0 + ENCOGE_CTX * sum(cx[k][0] for k in act)
+                    mh, ma = mh * f, ma * f
+                    out["cx"][s] = {k: round(ENCOGE_CTX * cx[k][0] * 100, 1) for k in act}
                 if s == "goles" and "goles" in out["s"]:
                     out["s"]["goles"]["sd"] = me.get("sd_dif"); out["s"]["goles"]["n"] = min(eh["n"], ea["n"]); continue
                 out["s"][s] = {"mu": [round(mh, 3), round(ma, 3)], "k": me.get("k", 0.1), "sd": me.get("sd_dif"), "n": min(eh["n"], ea["n"]), "src": "historia"}
@@ -288,7 +374,11 @@ def proyectar(m, goles_sim=None):
 
 
 def calidad():
-    """Resumen de la prueba hacia adelante para mostrar en la página."""
+    """Resumen de la prueba hacia adelante para mostrar en la página (más la validación de los mercados de goles, clave «_goles_val»)."""
     D = cargar() or {}
-    return {s: {"n": m["n"], "mejora": m["mejora_pct"], "ece": m["ece_pct"], "mae": m["mae_modelo"], "mae_liga": m["mae_liga"], "dif": m.get("mejora_dif_pct"), "linea": m["linea"],
-                "vs_pinnacle": (m.get("vs_pinnacle") or {}).get("mejora_pct")} for s, m in (D.get("meta") or {}).items()}
+    out = {s: {"n": x["n"], "mejora": x["mejora_pct"], "ece": x["ece_pct"], "mae": x["mae_modelo"], "mae_liga": x["mae_liga"], "dif": x.get("mejora_dif_pct"), "linea": x["linea"],
+               "vs_pinnacle": (x.get("vs_pinnacle") or {}).get("mejora_pct"), "ctx": x.get("ctx") or {}} for s, x in (D.get("meta") or {}).items()}
+    val = cargar_json(os.path.join(BASE_DIR, "data", "validacion_goles.json"), por_defecto=None)
+    if val:
+        out["_goles_val"] = val
+    return out

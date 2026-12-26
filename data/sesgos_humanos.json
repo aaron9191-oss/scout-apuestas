@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-24",
+  "generado": "2026-12-26",
   "partidos": 19061,
   "ligas": [
     "Premier League",
@@ -251,7 +251,7 @@
           "mercado_pct": 34.52,
           "dif_pp": -1.54,
           "z": -2.57,
-          "p_ajustado": 0.698,
+          "p_ajustado": 0.9408,
           "dif_prueba_pp": -0.57,
           "z_prueba": -0.46,
           "confirmada": false
@@ -327,7 +327,7 @@
           "mercado_pct": 34.72,
           "dif_pp": -2.29,
           "z": -2.9,
-          "p_ajustado": 0.2607,
+          "p_ajustado": 0.3514,
           "dif_prueba_pp": -3.6,
           "z_prueba": -2.14,
           "confirmada": false
@@ -553,7 +553,7 @@
           "mercado_pct": 21.26,
           "dif_pp": -2.1,
           "z": -2.77,
-          "p_ajustado": 0.3875,
+          "p_ajustado": 0.5222,
           "dif_prueba_pp": -2.57,
           "z_prueba": -1.79,
           "confirmada": false
@@ -667,7 +667,7 @@
           "mercado_pct": 36.65,
           "dif_pp": -1.79,
           "z": -2.76,
-          "p_ajustado": 0.3948,
+          "p_ajustado": 0.5321,
           "dif_prueba_pp": -4.19,
           "z_prueba": -2.75,
           "confirmada": false
@@ -933,7 +933,7 @@
           "mercado_pct": 31.13,
           "dif_pp": 2.1,
           "z": 2.51,
-          "p_ajustado": 0.8449,
+          "p_ajustado": 1.0,
           "dif_prueba_pp": -2.24,
           "z_prueba": -1.35,
           "confirmada": false
@@ -1311,6 +1311,454 @@
         "resultado": "pierde",
         "z": -1.04
       }
+    },
+    {
+      "codigo": "fuera_encadenado",
+      "categoria": "Viaje",
+      "nombre": "Visitante que también jugó fuera su partido anterior",
+      "hipotesis": "Viajes seguidos: menos días en casa, desgaste y rutina rota.",
+      "n": 3154,
+      "n_prueba": 746,
+      "resultados": {
+        "gana": {
+          "real_pct": 32.63,
+          "mercado_pct": 32.01,
+          "dif_pp": 0.62,
+          "z": 0.8,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -3.17,
+          "z_prueba": -2.06,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.94,
+          "mercado_pct": 25.05,
+          "dif_pp": 0.88,
+          "z": 1.14,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 3.86,
+          "z_prueba": 2.34,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 41.44,
+          "mercado_pct": 42.94,
+          "dif_pp": -1.5,
+          "z": -1.84,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.69,
+          "z_prueba": -0.41,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": 0.6,
+        "ic95": [
+          -6.07,
+          7.28
+        ],
+        "n": 3154
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "pierde",
+        "z": -1.84
+      }
+    },
+    {
+      "codigo": "tres_fuera",
+      "categoria": "Viaje",
+      "nombre": "Visitante con 3 partidos seguidos fuera de casa",
+      "hipotesis": "Gira larga: cansancio de viaje y concentraciones.",
+      "n": 173,
+      "n_prueba": 38,
+      "resultados": {
+        "gana": {
+          "real_pct": 37.57,
+          "mercado_pct": 35.2,
+          "dif_pp": 2.37,
+          "z": 0.69,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.0,
+          "z_prueba": 0.0,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 26.01,
+          "mercado_pct": 25.0,
+          "dif_pp": 1.01,
+          "z": 0.3,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.0,
+          "z_prueba": 0.0,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 36.42,
+          "mercado_pct": 39.79,
+          "dif_pp": -3.38,
+          "z": -1.02,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.0,
+          "z_prueba": 0.0,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": 8.56,
+        "ic95": [
+          -17.61,
+          34.73
+        ],
+        "n": 173
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "pierde",
+        "z": -1.02
+      }
+    },
+    {
+      "codigo": "viernes",
+      "categoria": "Calendario",
+      "nombre": "Partido en viernes",
+      "hipotesis": "Horario distinto y menos descanso que el fin de semana.",
+      "n": 2936,
+      "n_prueba": 726,
+      "resultados": {
+        "gana": {
+          "real_pct": 37.36,
+          "mercado_pct": 37.35,
+          "dif_pp": 0.01,
+          "z": 0.01,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.89,
+          "z_prueba": 1.18,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.27,
+          "mercado_pct": 25.3,
+          "dif_pp": -0.02,
+          "z": -0.03,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -3.78,
+          "z_prueba": -2.49,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 37.36,
+          "mercado_pct": 37.35,
+          "dif_pp": 0.01,
+          "z": 0.01,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.89,
+          "z_prueba": 1.18,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -2.93,
+        "ic95": [
+          -8.73,
+          2.86
+        ],
+        "n": 2936
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": -0.03
+      }
+    },
+    {
+      "codigo": "lunes",
+      "categoria": "Calendario",
+      "nombre": "Partido en lunes",
+      "hipotesis": "Cierre de jornada, a veces tras un fin de semana largo de viaje.",
+      "n": 1844,
+      "n_prueba": 420,
+      "resultados": {
+        "gana": {
+          "real_pct": 36.28,
+          "mercado_pct": 37.25,
+          "dif_pp": -0.97,
+          "z": -0.94,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.05,
+          "z_prueba": -0.02,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 27.44,
+          "mercado_pct": 25.5,
+          "dif_pp": 1.94,
+          "z": 1.89,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.09,
+          "z_prueba": 0.05,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 36.28,
+          "mercado_pct": 37.25,
+          "dif_pp": -0.97,
+          "z": -0.94,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.05,
+          "z_prueba": -0.02,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -4.41,
+        "ic95": [
+          -11.71,
+          2.88
+        ],
+        "n": 1844
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 1.89
+      }
+    },
+    {
+      "codigo": "hora_temprana",
+      "categoria": "Calendario",
+      "nombre": "Partido que empieza antes de las 13:00 (hora del Reino Unido)",
+      "hipotesis": "Madrugada para el visitante y para quien viaja el mismo día.",
+      "n": 2472,
+      "n_prueba": 614,
+      "resultados": {
+        "gana": {
+          "real_pct": 38.03,
+          "mercado_pct": 37.56,
+          "dif_pp": 0.47,
+          "z": 0.5,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.97,
+          "z_prueba": -1.06,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 23.95,
+          "mercado_pct": 24.88,
+          "dif_pp": -0.94,
+          "z": -1.1,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 3.94,
+          "z_prueba": 2.14,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 38.03,
+          "mercado_pct": 37.56,
+          "dif_pp": 0.47,
+          "z": 0.5,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.97,
+          "z_prueba": -1.06,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": 4.97,
+        "ic95": [
+          -1.8,
+          11.73
+        ],
+        "n": 2472
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": -1.1
+      }
+    },
+    {
+      "codigo": "hora_noche",
+      "categoria": "Calendario",
+      "nombre": "Partido que empieza desde las 19:00 (hora del Reino Unido)",
+      "hipotesis": "Más público y mayor tensión; el visitante llega tras viajar.",
+      "n": 12844,
+      "n_prueba": 2814,
+      "resultados": {
+        "gana": {
+          "real_pct": 37.78,
+          "mercado_pct": 37.89,
+          "dif_pp": -0.12,
+          "z": -0.3,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.65,
+          "z_prueba": -0.81,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 24.45,
+          "mercado_pct": 24.22,
+          "dif_pp": 0.23,
+          "z": 0.62,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 1.3,
+          "z_prueba": 1.6,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 37.78,
+          "mercado_pct": 37.89,
+          "dif_pp": -0.12,
+          "z": -0.3,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.65,
+          "z_prueba": -0.81,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -4.41,
+        "ic95": [
+          -7.24,
+          -1.59
+        ],
+        "n": 12844
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 0.62
+      }
+    },
+    {
+      "codigo": "fin_temporada",
+      "categoria": "Presión",
+      "nombre": "Últimas 4-5 jornadas de la temporada",
+      "hipotesis": "Motivación dispar: unos se juegan todo y otros ya no.",
+      "n": 3742,
+      "n_prueba": 648,
+      "resultados": {
+        "gana": {
+          "real_pct": 38.27,
+          "mercado_pct": 38.11,
+          "dif_pp": 0.16,
+          "z": 0.22,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.89,
+          "z_prueba": 0.5,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 23.52,
+          "mercado_pct": 23.66,
+          "dif_pp": -0.14,
+          "z": -0.2,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -1.64,
+          "z_prueba": -1.02,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 38.21,
+          "mercado_pct": 38.23,
+          "dif_pp": -0.02,
+          "z": -0.03,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.74,
+          "z_prueba": 0.42,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": 0.3,
+        "ic95": [
+          -4.98,
+          5.58
+        ],
+        "n": 3742
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "gana",
+        "z": 0.22
+      }
+    },
+    {
+      "codigo": "inicio_temporada",
+      "categoria": "Calendario",
+      "nombre": "Primeras 3 jornadas del equipo en la temporada",
+      "hipotesis": "Equipos aún sin ritmo, fichajes nuevos y cuotas basadas en la temporada pasada.",
+      "n": 3300,
+      "n_prueba": 936,
+      "resultados": {
+        "gana": {
+          "real_pct": 37.52,
+          "mercado_pct": 37.83,
+          "dif_pp": -0.31,
+          "z": -0.4,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.22,
+          "z_prueba": -0.15,
+          "confirmada": false
+        },
+        "empata": {
+          "real_pct": 25.18,
+          "mercado_pct": 24.56,
+          "dif_pp": 0.63,
+          "z": 0.83,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": 0.58,
+          "z_prueba": 0.42,
+          "confirmada": false
+        },
+        "pierde": {
+          "real_pct": 37.3,
+          "mercado_pct": 37.62,
+          "dif_pp": -0.32,
+          "z": -0.41,
+          "p_ajustado": 1.0,
+          "dif_prueba_pp": -0.36,
+          "z_prueba": -0.26,
+          "confirmada": false
+        }
+      },
+      "roi_ganar_mejor_cuota_pct": {
+        "roi": -3.48,
+        "ic95": [
+          -9.03,
+          2.06
+        ],
+        "n": 3300
+      },
+      "confirmada": false,
+      "en_observacion": false,
+      "resultados_observados": [],
+      "veredicto": "sin_evidencia",
+      "mayor_desvio": {
+        "resultado": "empata",
+        "z": 0.83
+      }
     }
   ],
   "goles": [
@@ -1638,7 +2086,7 @@
       "mercado_over_pct": 51.69,
       "dif_pp": 2.5,
       "z": 2.55,
-      "p_ajustado": 0.2468,
+      "p_ajustado": 0.3327,
       "dif_prueba_pp": 0.65,
       "z_prueba": 0.26,
       "confirmada": false,
@@ -1656,6 +2104,126 @@
       "p_ajustado": 1.0,
       "dif_prueba_pp": 2.75,
       "z_prueba": 0.73,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "fuera_encadenado",
+      "categoria": "Viaje",
+      "nombre": "Visitante que también jugó fuera su partido anterior",
+      "n": 3147,
+      "real_over_pct": 51.26,
+      "mercado_over_pct": 51.12,
+      "dif_pp": 0.14,
+      "z": 0.15,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -0.51,
+      "z_prueba": -0.28,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "tres_fuera",
+      "categoria": "Viaje",
+      "nombre": "Visitante con 3 partidos seguidos fuera de casa",
+      "n": 173,
+      "real_over_pct": 51.45,
+      "mercado_over_pct": 50.39,
+      "dif_pp": 1.06,
+      "z": 0.28,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 0.0,
+      "z_prueba": 0.0,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "viernes",
+      "categoria": "Calendario",
+      "nombre": "Partido en viernes",
+      "n": 1460,
+      "real_over_pct": 50.48,
+      "mercado_over_pct": 50.53,
+      "dif_pp": -0.05,
+      "z": -0.04,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 1.95,
+      "z_prueba": 0.75,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "lunes",
+      "categoria": "Calendario",
+      "nombre": "Partido en lunes",
+      "n": 922,
+      "real_over_pct": 49.89,
+      "mercado_over_pct": 49.1,
+      "dif_pp": 0.79,
+      "z": 0.49,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": 4.73,
+      "z_prueba": 1.38,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "hora_temprana",
+      "categoria": "Calendario",
+      "nombre": "Partido que empieza antes de las 13:00 (hora del Reino Unido)",
+      "n": 1236,
+      "real_over_pct": 52.35,
+      "mercado_over_pct": 51.91,
+      "dif_pp": 0.44,
+      "z": 0.32,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -2.56,
+      "z_prueba": -0.92,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "hora_noche",
+      "categoria": "Calendario",
+      "nombre": "Partido que empieza desde las 19:00 (hora del Reino Unido)",
+      "n": 6398,
+      "real_over_pct": 51.36,
+      "mercado_over_pct": 51.93,
+      "dif_pp": -0.57,
+      "z": -0.93,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -0.78,
+      "z_prueba": -0.59,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "fin_temporada",
+      "categoria": "Presión",
+      "nombre": "Últimas 4-5 jornadas de la temporada",
+      "n": 1886,
+      "real_over_pct": 57.32,
+      "mercado_over_pct": 54.42,
+      "dif_pp": 2.9,
+      "z": 2.59,
+      "p_ajustado": 0.294,
+      "dif_prueba_pp": -1.06,
+      "z_prueba": -0.38,
+      "confirmada": false,
+      "en_observacion": false
+    },
+    {
+      "codigo": "inicio_temporada",
+      "categoria": "Calendario",
+      "nombre": "Primeras 3 jornadas del equipo en la temporada",
+      "n": 1668,
+      "real_over_pct": 52.88,
+      "mercado_over_pct": 51.86,
+      "dif_pp": 1.02,
+      "z": 0.85,
+      "p_ajustado": 1.0,
+      "dif_prueba_pp": -1.3,
+      "z_prueba": -0.57,
       "confirmada": false,
       "en_observacion": false
     }
