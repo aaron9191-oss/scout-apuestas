@@ -123,7 +123,10 @@ def _mercados_de(m, sim):
         gs = None
         if sim and sim.get("goles_esperados"):
             gs = (sim["goles_esperados"]["local"], sim["goles_esperados"]["visitante"])
-        return mercados.proyectar(m, gs)
+        out = mercados.proyectar(m, gs)
+        if out is not None and sim and sim.get("matriz_goles"):
+            out["j"] = sim["matriz_goles"]
+        return out
     except Exception:  # noqa: BLE001
         return None
 

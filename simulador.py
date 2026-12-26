@@ -289,6 +289,8 @@ class Simulador:
         total_n = float(cuenta.sum())
         marcadores = [{"marcador": f"{int(t) // 10}-{int(t) % 10}", "pct": round(float(cuenta[t]) / total_n * 100, 1)} for t in top if cuenta[t] > 0]
         goles_local, goles_visita = float(gh.mean()), float(ga.mean())
+        _cm = np.bincount((np.minimum(gh, 7).astype(np.int32) * 8 + np.minimum(ga, 7).astype(np.int32)).ravel(), minlength=64).astype(float)
+        matriz_goles = [int(round(x)) for x in (_cm / _cm.sum() * 10000)]
         dist_goles = [round(float((tot == k).mean()) * 100, 1) for k in range(5)] + [round(float((tot >= 5).mean()) * 100, 1)]
         # remontadas: el equipo seleccionado pierde en algún momento y termina ganando
         if seleccion == "local":
@@ -306,6 +308,7 @@ class Simulador:
             "probabilidades": probs,
             "goles_esperados": {"local": round(goles_local, 2), "visitante": round(goles_visita, 2), "total": round(goles_local + goles_visita, 2)},
             "over_2_5_pct": round(over25, 1), "under_2_5_pct": round(100 - over25, 1), "ambos_marcan_pct": round(btts, 1),
+            "matriz_goles": matriz_goles,                    # P(local=i, visitante=j) en 1/10000, i,j = 0..7 (7 = 7 o más), fila = local
             "distribucion_goles_pct": dist_goles,          # 0,1,2,3,4,5+
             "marcadores_probables": marcadores,
             "expulsion_pct": round(float(hubo_roja.mean()) * 100, 1),

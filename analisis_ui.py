@@ -84,7 +84,13 @@ CSS_AN = r"""
 .an .pos{color:var(--ac)}.an .neg{color:var(--bad)}
 .an table.an-tb input{width:78px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 8px;font:inherit;font-size:.88rem}
 .an tr.an-best td{background:var(--acbg)}
-.an .an-mkf{align-items:center;flex-wrap:wrap;gap:8px}.an .an-mkf select{max-width:100%}
+.an .an-mkf{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}.an .an-mkf select{max-width:100%}.an .an-mkb0{align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.an .an-mkp0{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.an .an-qb.on,.an .an-mkf1{background:var(--acbg);border-color:var(--ac);color:var(--ac);font-weight:700}.an .an-mka{color:var(--ac);border-color:var(--ac);font-weight:700}
+.an .an-mkact{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.an .an-mkl{display:block;font-size:.78rem}
+.an details.an-mg{border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:6px 12px}.an details.an-mg>summary{cursor:pointer}
+.an tr.an-mkh td{font-weight:700;color:var(--mut);padding-top:12px;background:transparent}
 .an input.an-mkq{width:84px}.an .an-mkr{display:block;font-size:.78rem;margin-top:2px}.an .an-mkc{color:var(--tx)}
 .an .an-mkb{margin-top:8px}
 .an .an-mas{display:block;margin:14px auto;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:10px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
@@ -100,7 +106,7 @@ var root=document.getElementById('an');if(!root)return;
 function $(s,r){return (r||root).querySelector(s);}function $$(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s));}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 var lista=$('.an-lista'),cards=$$('details.an-c',lista),PAG=30;
-var S={q:'',lg:'',cu:'todo',ver:'todo',ord:'fecha',n:PAG,mk:'1x2',mt:'total',ml:2.5,ms:'mas',mp:0.6};
+var S={q:'',lg:'',cu:'todo',ver:'todo',ord:'fecha',n:PAG};
 function limitesHoy(){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}
 function pasa(c){
   if(S.lg&&c.dataset.liga!==S.lg)return false;
@@ -112,7 +118,7 @@ function pasa(c){
   if(S.ver==='cuotas'&&c.dataset.v==='sin_cuotas')return false;
   if(S.ver==='ventaja'&&!(c.dataset.v==='seleccion'||c.dataset.v==='valor_fino'))return false;
   if(S.ver==='tension'&&+c.dataset.tn<50)return false;
-  if(S.mk!=='1x2'){var r=pmk(c);if(!r||r.p<S.mp)return false;c._mkp=r;}
+  if(!pasaMk(c))return false;
   return true;}
 function render(){
   var L=cards.filter(pasa);
@@ -120,10 +126,10 @@ function render(){
     if(o==='tension')return b.dataset.tn-a.dataset.tn||a.dataset.ts-b.dataset.ts;
     if(o==='ventaja')return b.dataset.ev-a.dataset.ev||a.dataset.ts-b.dataset.ts;
     if(o==='contextos')return b.dataset.nc-a.dataset.nc||a.dataset.ts-b.dataset.ts;
-    if(o==='mk'&&a._mkp&&b._mkp)return b._mkp.p-a._mkp.p||a.dataset.ts-b.dataset.ts;
+    if(o==='fl'&&a._fp&&b._fp){var ma=a._fp.reduce(function(x,y){return x+y;},0)/a._fp.length,mb=b._fp.reduce(function(x,y){return x+y;},0)/b._fp.length;return mb-ma||a.dataset.ts-b.dataset.ts;}
     return a.dataset.ts-b.dataset.ts;});
   cards.forEach(function(c){c.style.display='none';});
-  L.forEach(function(c,i){lista.appendChild(c);c.style.display=i<S.n?'':'none';if(i<S.n)mkCard(c);});
+  L.forEach(function(c,i){lista.appendChild(c);c.style.display=i<S.n?'':'none';if(i<S.n)mkChips(c);});
   $('.an-cnt').textContent=L.length?('Mostrando '+Math.min(S.n,L.length)+' de '+L.length+' partidos'):'';
   var mas=$('.an-mas');mas.style.display=L.length>S.n?'':'none';mas.textContent='Mostrar más ('+(L.length-S.n)+' restantes)';
   $('.an-vacio').style.display=L.length?'none':'';}
@@ -171,11 +177,47 @@ root.addEventListener('input',function(e){var i=e.target;if(!i.classList.contain
   r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=3?'· convendría':(ev>0?'· mínimo':'· no conviene'))+' · cuota mínima '+min.toFixed(2).replace('.',',');
   r.className='an-mpr '+(ev>0?'pos':'neg');});
 
-// ===== mercados: goles, córners, tarjetas, faltas, tiros, tiros a puerta (totales, por equipo y hándicaps)
-var MKN={goles:'goles',corners:'córners',tarjetas:'tarjetas',faltas:'faltas',tiros:'tiros',tiros_puerta:'tiros a puerta'};
-var DEF={total:{goles:2.5,corners:9.5,tarjetas:4.5,faltas:24.5,tiros:24.5,tiros_puerta:8.5},local:{goles:1.5,corners:4.5,tarjetas:2.5,faltas:12.5,tiros:12.5,tiros_puerta:4.5},
- visitante:{goles:0.5,corners:3.5,tarjetas:2.5,faltas:12.5,tiros:10.5,tiros_puerta:3.5},hcp:{goles:-0.5,corners:-1.5,tarjetas:-0.5,faltas:-0.5,tiros:-2.5,tiros_puerta:-1.5}};
+// ===== mercados: goles/resultado, ambos anotan, córners, tarjetas, faltas, tiros, tiros a puerta (totales, por equipo, hándicaps)
+var GN={goles:'Goles y resultado',corners:'Córners',tarjetas:'Tarjetas',faltas:'Faltas',tiros:'Tiros',tiros_puerta:'Tiros a puerta'};
+var UN={goles:'goles',corners:'córners',tarjetas:'tarjetas',faltas:'faltas',tiros:'tiros',tiros_puerta:'tiros a puerta'};
+function rango(a,b,st){var o=[],x;for(x=a;x<=b+1e-9;x+=st)o.push(Math.round(x*2)/2);return o;}
+var LIN={goles:{t:rango(0.5,5.5,1),e:rango(0.5,3.5,1),h:rango(-3,3,0.5),dt:2.5,de:1.5,dh:-0.5},
+ corners:{t:rango(6.5,13.5,1),e:rango(2.5,7.5,1),h:rango(-5.5,5.5,0.5),dt:9.5,de:4.5,dh:-1.5},
+ tarjetas:{t:rango(2.5,7.5,1),e:rango(0.5,4.5,1),h:rango(-2.5,2.5,0.5),dt:4.5,de:2.5,dh:-0.5},
+ faltas:{t:rango(18.5,32.5,1),e:rango(8.5,16.5,1),h:rango(-6,6,0.5),dt:24.5,de:12.5,dh:-0.5},
+ tiros:{t:rango(18.5,32.5,1),e:rango(8.5,18.5,1),h:rango(-9,9,0.5),dt:24.5,de:12.5,dh:-2.5},
+ tiros_puerta:{t:rango(5.5,12.5,1),e:rango(2.5,7.5,1),h:rango(-4,4,0.5),dt:8.5,de:4.5,dh:-1.5}};
+var GEN=[['mas','t'],['menos','t'],['l_mas','e'],['l_menos','e'],['v_mas','e'],['v_menos','e'],['h_l','h'],['h_v','h']];
+var GOL=[['btts_si',0],['btts_no',0],['mas','t'],['menos','t'],['w1',0],['wx',0],['w2',0],['dc_1x',0],['dc_x2',0],['dc_12',0],['dnb_1',0],['dnb_2',0],
+ ['l_mas','e'],['l_menos','e'],['v_mas','e'],['v_menos','e'],['h_l','h'],['h_v','h'],['cs_l',0],['cs_v',0],['wn_l',0],['wn_v',0],['par',0],['impar',0],['bm','t']];
+var RAP=[['goles','btts_si',null,'Ambos anotan: Sí'],['goles','btts_no',null,'Ambos anotan: No'],['goles','mas',2.5,'Más de 2,5 goles'],['goles','menos',2.5,'Menos de 2,5 goles'],
+ ['goles','mas',1.5,'Más de 1,5 goles'],['goles','menos',3.5,'Menos de 3,5 goles'],['goles','dc_1x',null,'Local o empate'],['goles','dc_x2',null,'Empate o visitante'],
+ ['corners','mas',9.5,'Más de 9,5 córners'],['corners','menos',9.5,'Menos de 9,5 córners'],['tarjetas','mas',4.5,'Más de 4,5 tarjetas'],['faltas','mas',24.5,'Más de 24,5 faltas'],
+ ['tiros','mas',24.5,'Más de 24,5 tiros'],['tiros_puerta','mas',8.5,'Más de 8,5 tiros a puerta']];
 var MKQ=JSON.parse(root.getAttribute('data-mkq')||'{}');
+S.fl=[];
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
+function nl(x){return (x===null||x===undefined)?'…':String(x).replace('.',',');}
+function sg(x){return (x===null||x===undefined)?'…':((x>0?'+':'')+nl(x));}
+function etq(id,L,c,g){var lo=c?c.dataset.loc:'local',vi=c?c.dataset.vis:'visitante',u=UN[g],cap=function(s){return s.charAt(0).toUpperCase()+s.slice(1);};
+ switch(id){
+  case 'btts_si':return 'Ambos anotan: Sí';case 'btts_no':return 'Ambos anotan: No';
+  case 'mas':return 'Más de '+nl(L)+' '+u;case 'menos':return 'Menos de '+nl(L)+' '+u;
+  case 'l_mas':return cap(lo)+': más de '+nl(L)+' '+u;case 'l_menos':return cap(lo)+': menos de '+nl(L)+' '+u;
+  case 'v_mas':return cap(vi)+': más de '+nl(L)+' '+u;case 'v_menos':return cap(vi)+': menos de '+nl(L)+' '+u;
+  case 'h_l':return 'Hándicap '+lo+' '+sg(L)+' ('+u+')';case 'h_v':return 'Hándicap '+vi+' '+sg(L)+' ('+u+')';
+  case 'w1':return 'Gana '+lo;case 'wx':return 'Empate';case 'w2':return 'Gana '+vi;
+  case 'dc_1x':return cap(lo)+' o empate';case 'dc_x2':return 'Empate o '+vi;case 'dc_12':return 'Hay ganador (no empate)';
+  case 'dnb_1':return 'Empate no apuesta: '+lo;case 'dnb_2':return 'Empate no apuesta: '+vi;
+  case 'cs_l':return cap(lo)+' no recibe gol';case 'cs_v':return cap(vi)+' no recibe gol';
+  case 'wn_l':return cap(lo)+' gana sin recibir gol';case 'wn_v':return cap(vi)+' gana sin recibir gol';
+  case 'par':return 'Total de goles par';case 'impar':return 'Total de goles impar';
+  case 'bm':return 'Ambos anotan y más de '+nl(L)+' goles';}
+ return id;}
+function plant(g){return g==='goles'?GOL:GEN;}
+function lineas(g,k){return k==='t'?LIN[g].t:(k==='e'?LIN[g].e:LIN[g].h);}
+function defL(g,k){return k==='t'?LIN[g].dt:(k==='e'?LIN[g].de:LIN[g].dh);}
+function kindDe(g,id){var p=plant(g),i;for(i=0;i<p.length;i++)if(p[i][0]===id)return p[i][1];return 0;}
 function lgm(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,t=x+5.5,s=1.000000000190015,j;t-=(x+0.5)*Math.log(t);for(j=0;j<6;j++){y+=1;s+=c[j]/y;}return -t+Math.log(2.5066282746310005*s/x);}
 function nbp(mu,k,n){var p=[],i,s=0;mu=Math.max(mu,1e-6);if(k<1e-4){for(i=0;i<n;i++){p[i]=Math.exp(i*Math.log(mu)-mu-lgm(i+1));s+=p[i];}}
   else{var r=1/k,pp=r/(r+mu);for(i=0;i<n;i++){p[i]=Math.exp(lgm(i+r)-lgm(r)-lgm(i+1)+r*Math.log(pp)+i*Math.log(1-pp));s+=p[i];}}
@@ -183,70 +225,138 @@ function nbp(mu,k,n){var p=[],i,s=0;mu=Math.max(mu,1e-6);if(k<1e-4){for(i=0;i<n;
 function pMas(mu,k,L){var p=nbp(mu,k,100),s=0,i,f=Math.floor(L);for(i=0;i<=f&&i<p.length;i++)s+=p[i];return Math.min(1,Math.max(0,1-s));}
 function erf(x){var t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y;}
 function phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
-function pHcp(stat,s,L){var mh=s[0],ma=s[1];
-  if(stat==='goles'){var a=nbp(mh,0,25),b=nbp(ma,0,25),t=0,i,j;for(i=0;i<25;i++)for(j=0;j<25;j++)if(i+L>j)t+=a[i]*b[j];return t;}
-  return phi((mh-ma+L)/(s[3]||4));}
-function prob(s,stat,tipo,L,lado){var p,mu;
-  if(tipo==='total'){mu=s[0]+s[1];p=pMas(mu,s[2],L);return {p:lado==='mas'?p:1-p,mu:mu};}
-  if(tipo==='local'||tipo==='visitante'){mu=tipo==='local'?s[0]:s[1];p=pMas(mu,s[2],L);return {p:lado==='mas'?p:1-p,mu:mu};}
-  p=pHcp(stat,s,L);return {p:lado==='local'?p:1-p,mu:s[0]-s[1]};}
+function hc(E,sd,L){if(Math.abs(L-Math.round(L))>1e-9)return {p:phi((E+L)/sd),pp:0};var a=phi((E+L-0.5)/sd),b=phi((E+L+0.5)/sd);return {p:a,pp:Math.max(0,b-a)};}
 function mkData(c){if(c._mk===undefined){var raw=c.getAttribute('data-mk');c._mk=raw?JSON.parse(raw):null;}return c._mk;}
-function pmk(c){var d=mkData(c);if(!d||!d.s||!d.s[S.mk])return null;return prob(d.s[S.mk],S.mk,S.mt,S.ml,S.ms);}
-function nl(x){return String(x).replace('.',',');}
-function lineaTxt(tipo,L,stat){return tipo==='hcp'?('Local '+(L>0?'+':'')+nl(L)):('más de '+nl(L));}
-function txtOpcion(tipo,lado,L,stat,c){var n=MKN[stat];
-  if(tipo==='total')return (lado==='mas'?'Más':'Menos')+' de '+nl(L)+' '+n;
-  if(tipo==='hcp')return lado==='local'?('Hándicap '+(c.dataset.loc)+' '+(L>0?'+':'')+nl(L)+' ('+n+')'):('Hándicap '+(c.dataset.vis)+' '+(-L>0?'+':'')+nl(-L)+' ('+n+')');
-  return (lado==='mas'?'Más':'Menos')+' de '+nl(L)+' '+n+' de '+(tipo==='local'?c.dataset.loc:c.dataset.vis);}
-function mkCard(c){var chip=c.querySelector('.an-mkc'),box=c.querySelector('.an-mkb');if(!chip&&!box)return;
-  var d=mkData(c);
-  if(S.mk==='1x2'){if(chip)chip.textContent='';if(box)box.innerHTML='<p class="an-mt">Elige un mercado en el filtro «📊 Mercado» (arriba) para ver aquí las líneas, la probabilidad y la cuota justa.</p>';return;}
-  if(!d||!d.s||!d.s[S.mk]){if(chip)chip.textContent='';if(box)box.innerHTML='<p class="an-mt">No hay datos históricos de '+MKN[S.mk]+' para esta liga o estos equipos.</p>';return;}
-  var s=d.s[S.mk],r=prob(s,S.mk,S.mt,S.ml,S.ms);
-  if(chip)chip.innerHTML=txtOpcion(S.mt,S.ms,S.ml,S.mk,c)+': <b>'+fm(r.p*100,0)+' %</b> · justa '+fm(1/Math.max(r.p,0.001),2);
-  if(!box||!c.open)return;
-  var tot=s[0]+s[1],cen,ls=[],i,rows='',A=S.mt==='hcp'?'local':'mas',B=S.mt==='hcp'?'visitante':'menos';
-  if(S.mt==='hcp'){cen=Math.round(-(s[0]-s[1])-0.5)+0.5;}else{var mu=S.mt==='total'?tot:(S.mt==='local'?s[0]:s[1]);cen=Math.floor(mu)+0.5;}
-  for(i=-3;i<=3;i++){var L=cen+i;if(S.mt!=='hcp'&&L<0.5)continue;ls.push(L);}
-  function celda(L,lado){var q=prob(s,S.mk,S.mt,L,lado),ref='',key=[c.dataset.id,S.mk,S.mt,L,lado].join('|'),val='';
-    var rf=d.r;if(rf&&S.mk==='goles'){if(S.mt==='total'&&rf.total&&Math.abs(rf.total.linea-L)<1e-9)ref=lado==='mas'?rf.total.mas:rf.total.menos;
-      if(S.mt==='hcp'&&rf.handicap&&Math.abs(rf.handicap.linea_local-L)<1e-9)ref=lado==='local'?rf.handicap.local:rf.handicap.visitante;}
-    try{val=localStorage.getItem('mkq|'+key)||'';}catch(e){}
-    if(!val&&ref)val=String(ref).replace('.',',');
-    return '<td class="n">'+fm(q.p*100,1)+' %</td><td class="n">'+fm(1/Math.max(q.p,0.001),2)+'</td><td><input class="an-mkq" inputmode="decimal" data-k="'+key+'" data-p="'+q.p.toFixed(5)+'" value="'+val+'" placeholder="tu cuota"><span class="an-mkr"></span></td>';}
-  ls.forEach(function(L){rows+='<tr><td>'+(S.mt==='hcp'?('Local '+(L>0?'+':'')+nl(L)):nl(L))+'</td>'+celda(L,A)+celda(L,B)+'</tr>';});
-  var tit=S.mt==='hcp'?['Local cubre','Visitante cubre']:['Más','Menos'];
-  box.innerHTML='<div class="sc"><table class="an-tb"><thead><tr><th>Línea</th><th class="n">'+tit[0]+'</th><th class="n">Cuota justa</th><th>Tu cuota</th><th class="n">'+tit[1]+'</th><th class="n">Cuota justa</th><th>Tu cuota</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
-   +'<p class="an-mt">Esperado: '+c.dataset.loc+' '+fm(s[0],1)+' · '+c.dataset.vis+' '+fm(s[1],1)+' · total '+fm(tot,1)+' ('+(d.s[S.mk][4]||'historia')+'). Escribe la cuota de tu casa en «tu cuota»: verás el valor esperado (EV). Cuota mínima para tener ventaja = cuota justa + 3 %.</p>';
-  $$('.an-mkq',box).forEach(function(inp){evMk(inp);});}
-function evMk(i){var p=parseFloat(i.dataset.p),o=parseFloat(String(i.value).replace(',','.')),r=i.parentNode.querySelector('.an-mkr');
+function mat(c){if(c._m!==undefined)return c._m;var d=mkData(c),M=null,i,j,t=0;
+  if(d&&d.j&&d.j.length===64){M=[];for(i=0;i<8;i++){M[i]=[];for(j=0;j<8;j++){M[i][j]=d.j[i*8+j];t+=M[i][j];}}for(i=0;i<8;i++)for(j=0;j<8;j++)M[i][j]/=t;}
+  else if(d&&d.s&&d.s.goles){var a=nbp(d.s.goles[0],0,8),b=nbp(d.s.goles[1],0,8);M=[];for(i=0;i<8;i++){M[i]=[];for(j=0;j<8;j++)M[i][j]=a[i]*b[j];}}
+  c._m=M;return M;}
+function sm(M,f){var t=0,i,j;for(i=0;i<8;i++)for(j=0;j<8;j++)if(f(i,j))t+=M[i][j];return t;}
+function calc(c,g,id,L){var d=mkData(c);if(!d||!d.s)return null;var p,pp=0,s,M;
+  if(g==='goles'){M=mat(c);if(!M)return null;
+    switch(id){
+     case 'btts_si':p=sm(M,function(i,j){return i>0&&j>0;});break;
+     case 'btts_no':p=1-sm(M,function(i,j){return i>0&&j>0;});break;
+     case 'mas':p=sm(M,function(i,j){return i+j>L;});break;
+     case 'menos':p=sm(M,function(i,j){return i+j<L;});break;
+     case 'l_mas':p=sm(M,function(i,j){return i>L;});break;
+     case 'l_menos':p=sm(M,function(i,j){return i<L;});break;
+     case 'v_mas':p=sm(M,function(i,j){return j>L;});break;
+     case 'v_menos':p=sm(M,function(i,j){return j<L;});break;
+     case 'h_l':p=sm(M,function(i,j){return i+L>j;});pp=sm(M,function(i,j){return i+L===j;});break;
+     case 'h_v':p=sm(M,function(i,j){return j+L>i;});pp=sm(M,function(i,j){return j+L===i;});break;
+     case 'w1':p=sm(M,function(i,j){return i>j;});break;
+     case 'wx':p=sm(M,function(i,j){return i===j;});break;
+     case 'w2':p=sm(M,function(i,j){return j>i;});break;
+     case 'dc_1x':p=sm(M,function(i,j){return i>=j;});break;
+     case 'dc_x2':p=sm(M,function(i,j){return j>=i;});break;
+     case 'dc_12':p=sm(M,function(i,j){return i!==j;});break;
+     case 'dnb_1':p=sm(M,function(i,j){return i>j;});pp=sm(M,function(i,j){return i===j;});break;
+     case 'dnb_2':p=sm(M,function(i,j){return j>i;});pp=sm(M,function(i,j){return i===j;});break;
+     case 'cs_l':p=sm(M,function(i,j){return j===0;});break;
+     case 'cs_v':p=sm(M,function(i,j){return i===0;});break;
+     case 'wn_l':p=sm(M,function(i,j){return i>j&&j===0;});break;
+     case 'wn_v':p=sm(M,function(i,j){return j>i&&i===0;});break;
+     case 'par':p=sm(M,function(i,j){return (i+j)%2===0;});break;
+     case 'impar':p=sm(M,function(i,j){return (i+j)%2===1;});break;
+     case 'bm':p=sm(M,function(i,j){return i>0&&j>0&&i+j>L;});break;
+     default:return null;}
+    return {p:p,pp:pp};}
+  s=d.s[g];if(!s)return null;var mh=s[0],ma=s[1],k=s[2],sd=s[3]||4;
+  switch(id){
+   case 'mas':p=pMas(mh+ma,k,L);break;case 'menos':p=1-pMas(mh+ma,k,L);break;
+   case 'l_mas':p=pMas(mh,k,L);break;case 'l_menos':p=1-pMas(mh,k,L);break;
+   case 'v_mas':p=pMas(ma,k,L);break;case 'v_menos':p=1-pMas(ma,k,L);break;
+   case 'h_l':return hc(mh-ma,sd,L);case 'h_v':return hc(ma-mh,sd,L);
+   default:return null;}
+  return {p:p,pp:0};}
+function pcv(r){return r.pp>0.0005?r.p/Math.max(1-r.pp,0.001):r.p;}
+function pasaMk(c){if(!S.fl.length){c._fp=null;return true;}var out=[],i;
+  for(i=0;i<S.fl.length;i++){var f=S.fl[i],r=calc(c,f.g,f.id,f.L);if(!r)return false;var q=pcv(r);if(q<f.min-1e-9)return false;out.push(q);}
+  c._fp=out;return true;}
+function mkChips(c){var el=c.querySelector('.an-mkc');if(!el)return;
+  if(!S.fl.length){el.innerHTML='';return;}
+  el.innerHTML=S.fl.map(function(f){var r=calc(c,f.g,f.id,f.L);if(!r)return '';var q=pcv(r);
+    return '<span class="an-mkl">'+esc(etq(f.id,f.L,c,f.g))+': <b>'+fm(q*100,0)+' %</b> · justa '+fm(1/Math.max(q,0.001),2)+'</span>';}).join('');}
+function cerca(lst,v,n){return lst.slice().sort(function(a,b){return Math.abs(a-v)-Math.abs(b-v);}).slice(0,n).sort(function(a,b){return a-b;});}
+function filasDe(c,g){var d=mkData(c),R=[],M,i,j;
+  function H(t){R.push(t);}function A(id,L){R.push([id,L===undefined?null:L]);}
+  if(g==='goles'){M=mat(c);
+    H('Resultado');['w1','wx','w2','dc_1x','dc_x2','dc_12','dnb_1','dnb_2'].forEach(function(x){A(x);});
+    H('Ambos anotan');A('btts_si');A('btts_no');A('bm',2.5);
+    H('Total de goles');[0.5,1.5,2.5,3.5,4.5].forEach(function(L){A('mas',L);A('menos',L);});
+    H('Goles por equipo');[0.5,1.5,2.5].forEach(function(L){A('l_mas',L);A('l_menos',L);A('v_mas',L);A('v_menos',L);});
+    H('Hándicap de goles');[-1.5,-1,-0.5,0,0.5,1,1.5].forEach(function(L){A('h_l',L);});[-1.5,-1,-0.5,0,0.5,1,1.5].forEach(function(L){A('h_v',L);});
+    H('Otros');['cs_l','cs_v','wn_l','wn_v','par','impar'].forEach(function(x){A(x);});
+    H('Marcadores más probables');var sc=[];for(i=0;i<8;i++)for(j=0;j<8;j++)sc.push([M[i][j],i,j]);sc.sort(function(a,b){return b[0]-a[0];});
+    sc.slice(0,6).forEach(function(x){R.push(['sc',x[1],x[2],x[0]]);});return R;}
+  var s=d.s[g],mu=s[0]+s[1],E=s[0]-s[1],LN=LIN[g];
+  H('Total del partido');cerca(LN.t,mu,4).forEach(function(L){A('mas',L);A('menos',L);});
+  H('Total por equipo');cerca(LN.e,s[0],3).forEach(function(L){A('l_mas',L);A('l_menos',L);});cerca(LN.e,s[1],3).forEach(function(L){A('v_mas',L);A('v_menos',L);});
+  H('Hándicap');cerca(LN.h,-E,5).forEach(function(L){A('h_l',L);});cerca(LN.h,E,5).forEach(function(L){A('h_v',L);});
+  return R;}
+function refOdds(d,g,id,L){var rf=d&&d.r;if(!rf||g!=='goles')return '';
+  if(rf.total&&Math.abs(rf.total.linea-L)<1e-9){if(id==='mas')return rf.total.mas;if(id==='menos')return rf.total.menos;}
+  if(rf.handicap){if(id==='h_l'&&Math.abs(rf.handicap.linea_local-L)<1e-9)return rf.handicap.local;if(id==='h_v'&&Math.abs(rf.handicap.linea_local+L)<1e-9)return rf.handicap.visitante;}
+  return '';}
+function fila(c,g,id,L,r,nom,key,ref){var q=pcv(r),val='';try{val=localStorage.getItem('mkq|'+key)||'';}catch(e){}
+  if(!val&&ref)val=String(ref).replace('.',',');
+  return '<tr><td>'+esc(nom)+(r.pp>0.005?' <small class="an-mt">(devuelve '+fm(r.pp*100,0)+' %)</small>':'')+'</td><td class="n">'+fm(q*100,1)+' %</td><td class="n">'+fm(1/Math.max(q,0.001),2)+'</td>'
+   +'<td><input class="an-mkq" inputmode="decimal" data-k="'+esc(key)+'" data-p="'+q.toFixed(5)+'" data-pp="'+r.pp.toFixed(5)+'" value="'+esc(val)+'" placeholder="tu cuota"><span class="an-mkr"></span></td></tr>';}
+function mkTabla(c,det){if(det._ok)return;det._ok=1;var g=det.dataset.g,d=mkData(c),body=det.querySelector('.an-mgb'),h='',s=d.s[g];
+  filasDe(c,g).forEach(function(it){
+    if(typeof it==='string'){h+='<tr class="an-mkh"><td colspan="4">'+esc(it)+'</td></tr>';return;}
+    if(it[0]==='sc'){var r0={p:it[3],pp:0};h+=fila(c,g,'sc',it[1]+'-'+it[2],r0,'Marcador '+it[1]+'-'+it[2],[c.dataset.id,g,'sc',it[1]+'-'+it[2]].join('|'),'');return;}
+    var r=calc(c,g,it[0],it[1]);if(!r)return;
+    h+=fila(c,g,it[0],it[1],r,etq(it[0],it[1],c,g),[c.dataset.id,g,it[0],it[1]].join('|'),refOdds(d,g,it[0],it[1]));});
+  var ex=g==='goles'?(d.j?'simulación del partido (ajustada a las cuotas)':'goles esperados de la simulación, reparto de Poisson'):((s&&s[4])||'historia');
+  body.innerHTML='<div class="sc"><table class="an-tb"><thead><tr><th>Opción</th><th class="n">Prob.</th><th class="n">Cuota justa</th><th>Tu cuota</th></tr></thead><tbody>'+h+'</tbody></table></div>'
+   +'<p class="an-mt">Esperado: '+esc(c.dataset.loc)+' '+fm(s[0],1)+' · '+esc(c.dataset.vis)+' '+fm(s[1],1)+' · total '+fm(s[0]+s[1],1)+' ('+ex+'). Escribe la cuota de tu casa para ver el valor esperado (EV). Si una opción devuelve la apuesta en algún caso, la probabilidad mostrada es «sin devolución».</p>';
+  $$('.an-mkq',body).forEach(function(i){evMk(i);});}
+function mkBody(c){var box=c.querySelector('.an-mkb');if(!box||box._ok)return;box._ok=1;var d=mkData(c);
+  if(!d||!d.s){box.innerHTML='';return;}
+  var h='',first=S.fl.length?S.fl[0].g:'goles';
+  Object.keys(GN).forEach(function(g){if(g==='goles'?!mat(c):!d.s[g])return;h+='<details class="an-mg" data-g="'+g+'"'+(g===first?' open':'')+'><summary><b>'+GN[g]+'</b></summary><div class="an-mgb"></div></details>';});
+  box.innerHTML=h;$$('.an-mg[open]',box).forEach(function(x){mkTabla(c,x);});}
+function evMk(i){var p=parseFloat(i.dataset.p),pp=parseFloat(i.dataset.pp||0),o=parseFloat(String(i.value).replace(',','.')),r=i.parentNode.querySelector('.an-mkr');
   if(!(o>1)){r.textContent='';r.className='an-mkr';return;}
-  var ev=(p*o-1)*100;r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=40?'· ¿cuota bien escrita?':(ev>=3?'· valor':(ev>0?'· mínimo':'· sin valor')));r.className='an-mkr '+(ev>0?'pos':'neg');}
-root.addEventListener('input',function(e){var i=e.target;if(!i.classList.contains('an-mkq'))return;evMk(i);try{localStorage.setItem('mkq|'+i.dataset.k,i.value);}catch(x){}});
-root.addEventListener('toggle',function(e){var c=e.target;if(c&&c.classList&&c.classList.contains('an-c')&&c.open)mkCard(c);},true);
-function lineasOpc(){var t=S.mt,st=S.mk,out=[],i;
-  if(t==='hcp'){for(i=-6;i<=6;i++)out.push(i+0.5);return out;}
-  var b=DEF[t][st];for(i=-5;i<=5;i++){if(b+i>=0.5)out.push(b+i);}return out;}
-function nota(){var q=MKQ[S.mk];if(!q)return '';var t=[];
-  t.push('Total: '+(q.mejora>=3?('mejora '+fm(q.mejora,1)+' % al promedio de la liga'):(q.mejora>=1?('mejora leve ('+fm(q.mejora,1)+' %)'):'casi sin ventaja sobre el promedio de la liga')));
-  t.push('Diferencia entre equipos (hándicap): '+(q.dif>=10?('señal real ('+fm(q.dif,0)+' % de la variación explicada)'):(q.dif>=5?('señal leve ('+fm(q.dif,0)+' %)'):'casi sin señal')));
-  return 'Precisión medida hacia adelante en '+q.n.toLocaleString('es')+' partidos: '+t.join(' · ')+'. No hay cuotas históricas gratis de este mercado, así que se mide la predicción, no si vence a las casas.';}
-function opcionesMk(){var t=S.mt,sel=$('.f-ml'),sl=$('.f-ms');sel.innerHTML='';lineasOpc().forEach(function(L){var o=document.createElement('option');o.value=L;o.textContent=(t==='hcp'?('Local '+(L>0?'+':'')+nl(L)):nl(L));sel.appendChild(o);});
-  if(lineasOpc().indexOf(S.ml)<0)S.ml=t==='hcp'?DEF.hcp[S.mk]:DEF[t][S.mk];sel.value=S.ml;
-  sl.innerHTML=t==='hcp'?'<option value="local">Local cubre</option><option value="visitante">Visitante cubre</option>':'<option value="mas">Más de</option><option value="menos">Menos de</option>';
-  if(t==='hcp'&&(S.ms==='mas'||S.ms==='menos'))S.ms='local';if(t!=='hcp'&&(S.ms==='local'||S.ms==='visitante'))S.ms='mas';sl.value=S.ms;}
-function mkUI(){var on=S.mk!=='1x2';$$('.an-mkx').forEach(function(x){x.style.display=on?'':'none';});
-  if(on){opcionesMk();$('.an-mkn').textContent=nota();}else{$('.an-mkn').textContent='';}}
-$('.f-mk').addEventListener('change',function(){S.mk=this.value;var fo=$('.f-o');
-  if(S.mk!=='1x2'){S.mt='total';S.ml=DEF.total[S.mk];S.ms='mas';$('.f-mt').value='total';fo.value='mk';S.ord='mk';}else if(S.ord==='mk'){S.ord='fecha';fo.value='fecha';}
-  mkUI();cards.forEach(function(c){var b=c.querySelector('.an-mkb');if(b&&c.open)mkCard(c);});reset();});
-$('.f-mt').addEventListener('change',function(){S.mt=this.value;S.ml=S.mt==='hcp'?DEF.hcp[S.mk]:DEF[S.mt][S.mk];S.ms=S.mt==='hcp'?'local':'mas';mkUI();reset();});
-$('.f-ml').addEventListener('change',function(){S.ml=parseFloat(this.value);reset();});
-$('.f-ms').addEventListener('change',function(){S.ms=this.value;reset();});
-$('.f-mp').addEventListener('change',function(){S.mp=parseFloat(this.value);reset();});
+  var ev=(p*(1-pp)*o+pp-1)*100;r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=40?'· ¿cuota bien escrita?':(ev>=3?'· valor':(ev>0?'· mínimo':'· sin valor')));r.className='an-mkr '+(ev>0?'pos':'neg');}
+root.addEventListener('input',function(e){var i=e.target;if(!i.classList||!i.classList.contains('an-mkq'))return;evMk(i);try{localStorage.setItem('mkq|'+i.dataset.k,i.value);}catch(x){}});
+root.addEventListener('toggle',function(e){var c=e.target;if(!c||!c.classList)return;
+  if(c.classList.contains('an-c')&&c.open)mkBody(c);
+  if(c.classList.contains('an-mg')&&c.open){var card=c.closest('details.an-c');if(card)mkTabla(card,c);}},true);
+function nota(){var seen={},t=[];S.fl.forEach(function(f){if(seen[f.g])return;seen[f.g]=1;
+  if(f.g==='goles'){t.push('Goles, resultado y ambos anotan salen de la simulación del partido, ajustada a las cuotas. Ambos anotan, marcadores y par/impar no se pudieron validar con historial (no hay cuotas históricas gratis).');return;}
+  var q=MKQ[f.g];if(!q)return;
+  t.push(GN[f.g]+': '+(q.mejora>=3?('el total mejora '+fm(q.mejora,1)+' % al promedio de la liga'):(q.mejora>=1?('el total mejora poco ('+fm(q.mejora,1)+' %)'):'el total casi no supera al promedio de la liga'))
+   +'; la diferencia entre equipos (hándicap) '+(q.dif>=10?('tiene señal real'):(q.dif>=5?'tiene señal leve':'casi no tiene señal'))+' (medido en '+q.n.toLocaleString('es')+' partidos).');});
+  return t.join(' ');}
+function actFl(){var box=$('.an-mkact');
+  box.innerHTML=S.fl.length?(S.fl.map(function(f,i){return '<button class="an-mkf1" data-i="'+i+'" title="Quitar este filtro">'+esc(etq(f.id,f.L,null,f.g))+' · ≥ '+Math.round(f.min*100)+' % ✕</button>';}).join('')+'<button class="an-mkx0">Quitar todos</button>'):'<span class="an-mt">Sin filtros de mercado: se muestran todos los partidos.</span>';
+  $('.an-mkn').textContent=nota();
+  $$('.an-qb').forEach(function(b){var r=RAP[+b.dataset.i];b.classList.toggle('on',S.fl.some(function(f){return f.g===r[0]&&f.id===r[1]&&f.L===r[2];}));});
+  var fo=$('.f-o');if(S.fl.length&&S.ord!=='fl'){S.ord='fl';fo.value='fl';}else if(!S.fl.length&&S.ord==='fl'){S.ord='fecha';fo.value='fecha';}
+  cards.forEach(function(c){c._mkb=0;});reset();}
+function addFl(g,id,L,min){var i,f;for(i=0;i<S.fl.length;i++){f=S.fl[i];if(f.g===g&&f.id===id&&f.L===L){f.min=min;actFl();return;}}S.fl.push({g:g,id:id,L:L,min:min});actFl();}
+function minSel(){return parseFloat($('.f-mp').value);}
+function popMm(){var g=$('.f-mg').value,sel=$('.f-mm');sel.innerHTML='';plant(g).forEach(function(t){var o=document.createElement('option');o.value=t[0];o.textContent=etq(t[0],null,null,g);sel.appendChild(o);});popLn();}
+function popLn(){var g=$('.f-mg').value,id=$('.f-mm').value,k=kindDe(g,id),sel=$('.f-ml');sel.innerHTML='';
+  if(!k){sel.style.display='none';return;}sel.style.display='';
+  lineas(g,k).forEach(function(L){var o=document.createElement('option');o.value=L;o.textContent=(k==='h'?sg(L):nl(L));sel.appendChild(o);});sel.value=defL(g,k);}
+(function(){var q=$('.an-mkp0'),mg=$('.f-mg');
+  q.innerHTML=RAP.map(function(r,i){return '<button class="an-qb" data-i="'+i+'">'+r[3]+'</button>';}).join('');
+  Object.keys(GN).forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=GN[g];mg.appendChild(o);});popMm();
+  q.addEventListener('click',function(e){var b=e.target.closest('.an-qb');if(!b)return;var r=RAP[+b.dataset.i],i,f;
+    for(i=0;i<S.fl.length;i++){f=S.fl[i];if(f.g===r[0]&&f.id===r[1]&&f.L===r[2]){S.fl.splice(i,1);actFl();return;}}
+    addFl(r[0],r[1],r[2],minSel());});
+  mg.addEventListener('change',popMm);$('.f-mm').addEventListener('change',popLn);
+  $('.an-mka').addEventListener('click',function(){var g=mg.value,id=$('.f-mm').value,k=kindDe(g,id);addFl(g,id,k?parseFloat($('.f-ml').value):null,minSel());});
+  $('.an-mkact').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+    if(b.classList.contains('an-mkx0')){S.fl=[];actFl();return;}
+    if(b.classList.contains('an-mkf1')){S.fl.splice(+b.dataset.i,1);actFl();}});})();
 // quita separadores del texto de búsqueda y arranca
 cards.forEach(function(c){c.dataset.txt=norm(c.dataset.txt);});
-mkUI();render();
+actFl();
 })();
 """
 
@@ -498,6 +608,8 @@ def _mk_attr(r):
         return ""
     s = {k: [v["mu"][0], v["mu"][1], v.get("k") or 0.0, v.get("sd"), v.get("src", "historia")] for k, v in mk["s"].items()}
     d = {"s": s}
+    if mk.get("j"):
+        d["j"] = mk["j"]
     ref = mk.get("ref") or {}
     if ref:
         d["r"] = {k: ref[k] for k in ("total", "handicap") if ref.get(k)}
@@ -527,7 +639,7 @@ def _mk_html(r):
         fuente = "simulación" if v.get("src") == "simulacion" else "historia"
         filas += (f"<tr><td>{MK_NOM[k]}</td><td class='n'>{N(v['mu'][0], 1)}</td><td class='n'>{N(v['mu'][1], 1)}</td><td class='n'><b>{N(v['mu'][0] + v['mu'][1], 1)}</b></td>"
                   f"<td>{tot} {dif}</td><td class='an-mt'>{fuente}</td></tr>")
-    return (f"<h4>📊 Córners, tarjetas, faltas, tiros y goles <small>esperado para este partido · usa el filtro «Mercado» de arriba para ver líneas y cuotas justas</small></h4>"
+    return (f"<h4>📊 Córners, tarjetas, faltas, tiros y goles <small>esperado para este partido · abajo, todas las líneas con su cuota justa</small></h4>"
             f"<div class='sc'><table class='an-tb'><thead><tr><th>Mercado</th><th class='n'>{E(r['local'])}</th><th class='n'>{E(r['visitante'])}</th><th class='n'>Total</th><th>Precisión medida</th><th>Base</th></tr></thead><tbody>{filas}</tbody></table></div>"
             f"<div class='an-mkb'></div>"
             f"<p class='an-mt'>Cómo se calcula: media de la liga × cuánto genera el equipo × cuánto concede el rival (últimos partidos pesan más), calibrado con la historia. "
@@ -623,18 +735,19 @@ def panel_html(registros, meta_txt=""):
 <p><b>Cuota:</b> lo que paga la casa por cada 1 que apuestas (2,00 devuelve el doble si aciertas). <b>EV (valor esperado):</b> cuánto ganarías en promedio por cada 100 apostados si nuestras probabilidades fueran correctas; positivo = ventaja. <b>Ventaja o edge:</b> cuánto más probable creemos que es un resultado que lo que dice la cuota. <b>Tensión:</b> qué tanta presión emocional hay en el partido (descenso, título, clásico…). <b>Evidencia:</b> si ese factor ya demostró funcionar en partidos pasados reales o solo es una idea razonable. <b>Simulación:</b> el partido jugado miles de veces en computadora para ver qué tan firme es la conclusión.</p></details>
 <div class="an-bar">
 <div class="an-fila"><input class="f-q" type="search" placeholder="Buscar equipo o liga…" aria-label="Buscar"><select class="f-lg" aria-label="Liga"><option value="">Todas las ligas</option>{opciones}</select>
-<select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option><option value="mk">Ordenar: mayor probabilidad del mercado</option></select></div>
+<select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option><option value="fl">Ordenar: mayor probabilidad de mis filtros de mercado</option></select></div>
 <div class="an-fila"><div class="an-pills"><b>Cuándo</b><button class="an-pill on" data-g="cu" data-v="todo">Todos</button><button class="an-pill" data-g="cu" data-v="hoy">Hoy</button><button class="an-pill" data-g="cu" data-v="manana">Mañana</button><button class="an-pill" data-g="cu" data-v="semana">7 días</button></div>
 <div class="an-pills"><b>Ver</b><button class="an-pill on" data-g="ver" data-v="todo">Todos</button><button class="an-pill" data-g="ver" data-v="cuotas">Con cuotas</button><button class="an-pill" data-g="ver" data-v="ventaja">Con ventaja</button><button class="an-pill" data-g="ver" data-v="tension">Tensión alta</button></div></div>
 </div>
 <div class="an-fila an-cxf"><label><b>🧠 Cuánto pesa el contexto</b> <select class="f-cx" aria-label="Peso del contexto">
 <option value="0">Nada: solo las cuotas</option><option value="0.4" selected>Actual (prudente)</option><option value="1">Alto: confío más en el contexto</option><option value="2">Muy alto</option><option value="3">Máximo (mi lectura manda)</option></select></label>
 <span class="an-mt an-cxn">Cambia cuánto mueven las 30 reglas de contexto la probabilidad y recalcula el valor de todos los partidos. Los pesos altos <b>no están validados</b>: en 19 mil partidos el contexto no superó al mercado.</span></div>
-<div class="an-fila an-mkf"><label><b>📊 Mercado</b> <select class="f-mk" aria-label="Mercado"><option value="1x2" selected>Resultado 1X2 (normal)</option><option value="goles">Goles</option><option value="corners">Córners</option><option value="tarjetas">Tarjetas</option><option value="faltas">Faltas</option><option value="tiros">Tiros</option><option value="tiros_puerta">Tiros a puerta</option></select></label>
-<select class="f-mt an-mkx" aria-label="Tipo" style="display:none"><option value="total">Total del partido</option><option value="local">Total del local</option><option value="visitante">Total del visitante</option><option value="hcp">Hándicap</option></select>
-<select class="f-ms an-mkx" aria-label="Lado" style="display:none"></select><select class="f-ml an-mkx" aria-label="Línea" style="display:none"></select>
-<label class="an-mkx" style="display:none">con probabilidad de al menos <select class="f-mp" aria-label="Probabilidad mínima"><option value="0.5">50 %</option><option value="0.55">55 %</option><option value="0.6" selected>60 %</option><option value="0.65">65 %</option><option value="0.7">70 %</option><option value="0.75">75 %</option><option value="0.8">80 %</option></select></label>
-<span class="an-mt an-mkn"></span></div>
+<div class="an-mkf"><div><b>📊 Filtrar por mercado</b> <span class="an-mt">Toca un botón o arma el tuyo con «Añadir filtro». Puedes juntar varios: el partido debe cumplir <b>todos</b>.</span></div>
+<div class="an-mkp0"></div>
+<div class="an-fila an-mkb0"><select class="f-mg" aria-label="Tipo de mercado"></select><select class="f-mm" aria-label="Opción"></select><select class="f-ml" aria-label="Línea"></select>
+<label>probabilidad mínima <select class="f-mp" aria-label="Probabilidad mínima"><option value="0.5">50 %</option><option value="0.55">55 %</option><option value="0.6" selected>60 %</option><option value="0.65">65 %</option><option value="0.7">70 %</option><option value="0.75">75 %</option><option value="0.8">80 %</option><option value="0.9">90 %</option></select></label>
+<button class="an-mka">＋ Añadir filtro</button></div>
+<div class="an-mkact"></div><div class="an-mkn an-mt"></div></div>
 <div class="an-cnt"></div>
 <div class="an-lista">{tarjetas}</div>
 <div class="an-vacio" style="display:none">Ningún partido cumple esos filtros. Prueba con «Todos».</div>
