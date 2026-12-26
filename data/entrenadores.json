@@ -2400,5 +2400,17 @@
   "Cartaginés": {
     "coach": null,
     "consultado": "2026-12-22"
+  },
+  "Lens": {
+    "coach": "Didier Digard",
+    "desde": "2026-11-13",
+    "wd": "Q191843",
+    "consultado": "2026-12-26"
+  },
+  "Paris Saint-Germain": {
+    "coach": "Luis Enrique Martínez García",
+    "desde": "2023-07-05",
+    "wd": "Q483020",
+    "consultado": "2026-12-26"
   }
 }
