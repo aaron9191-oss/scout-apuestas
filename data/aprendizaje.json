@@ -1,5 +1,5 @@
 {
-  "lam": 0.688,
+  "lam": 0.685,
   "mult": {
     "urgencia_descenso": 0.73
   },
@@ -16,9 +16,17 @@
     },
     {
       "codigo": "localia_publico",
-      "n": 29,
-      "dif": 0.00057,
-      "z": 0.35,
+      "n": 30,
+      "dif": 0.00092,
+      "z": 0.57,
+      "mult": 1.0,
+      "estado": "neutra"
+    },
+    {
+      "codigo": "pelea_titulo_clasificacion",
+      "n": 25,
+      "dif": 0.00123,
+      "z": 1.08,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -27,14 +35,6 @@
       "n": 24,
       "dif": 0.00433,
       "z": 2.09,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "pelea_titulo_clasificacion",
-      "n": 24,
-      "dif": 0.00103,
-      "z": 0.88,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -48,9 +48,9 @@
     },
     {
       "codigo": "tecnico_nuevo",
-      "n": 14,
-      "dif": -0.00143,
-      "z": -0.87,
+      "n": 15,
+      "dif": -0.00075,
+      "z": -0.45,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -191,6 +191,14 @@
       "estado": "sin datos"
     },
     {
+      "codigo": "calendario_festivo",
+      "n": 2,
+      "dif": -0.00039,
+      "z": -0.54,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
       "codigo": "rebote_presion",
       "n": 1,
       "dif": -0.00195,
@@ -216,23 +224,23 @@
     }
   ],
   "resumen": {
-    "partidos_resueltos": 68,
+    "partidos_resueltos": 69,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
     "roi_pct": null,
     "lam_estimado": 0.0,
-    "lam": 0.688,
+    "lam": 0.685,
     "calidad": {
-      "ll_mercado": 0.8547,
-      "ll_contexto": 0.8559,
-      "ll_aprendido": 0.8555,
-      "dif_media": -0.00118,
+      "ll_mercado": 0.8511,
+      "ll_contexto": 0.8519,
+      "ll_aprendido": 0.8516,
+      "dif_media": -0.0008,
       "dif_se": 0.002,
-      "z": -0.59
+      "z": -0.4
     },
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-26T09:40:43Z"
+  "actualizado": "2026-12-26T12:49:28Z"
 }

@@ -211,7 +211,7 @@
     "items": []
   },
   "Mallorca": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Feyenoord Rotterdam": {
@@ -454,7 +454,7 @@
     "items": []
   },
   "Celta Vigo": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Atlético Madrid": {
@@ -641,11 +641,11 @@
     "items": []
   },
   "Sporting Gijón": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Leganés": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Aris": {
@@ -737,16 +737,8 @@
     ]
   },
   "Deportivo": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
-    "items": [
-      {
-        "titular": "Deportivo Cali appoint Alfredo Arias for 2027 as Rafael Dudamel exits",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBXUjc4b05HNkV0X3FOVTJSeG0zX0gtYmhpU2NPUFdNZWFONnpNNXFYaHgyT0plSDQtdWwwcXlQV0dKOWhBSHdzTHFEei1MU0U?oc=5",
-        "fecha": "2026-12-08T13:21:00Z",
-        "tipo": "tecnico_nuevo"
-      }
-    ]
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
+    "items": []
   },
   "Real Madrid": {
     "consultado": "2026-12-26T02:02:52.370847+00:00",
@@ -765,7 +757,7 @@
     "items": []
   },
   "Vitória de Guimaraes": {
-    "consultado": "2026-12-20T07:22:07.105371+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Municipal": {
@@ -825,7 +817,7 @@
     "items": []
   },
   "Rio Ave": {
-    "consultado": "2026-12-21T03:57:36.283558+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Benfica": {
@@ -833,7 +825,7 @@
     "items": []
   },
   "RC Celta Fortuna": {
-    "consultado": "2026-12-21T03:57:36.283558+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Eldense": {
@@ -1594,25 +1586,25 @@
     ]
   },
   "Eibar": {
-    "consultado": "2026-12-25T15:48:59.701181+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Real Sociedad II": {
-    "consultado": "2026-12-25T15:48:59.701181+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Al Faisaly": {
-    "consultado": "2026-12-25T15:48:59.701181+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Lazio": {
-    "consultado": "2026-12-25T15:48:59.701181+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": [
       {
         "titular": "Fan protests, relegation fears - Lazio are Serie A's surprise leaders",
         "fuente": "BBC",
         "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9IaXUyRUxBVG1ObU9yM2cxdVZwVWZGblNmR2NpdUtLaUFCTkJwUzRMYVVOM1BsWlQtaF80U0JIU3JDZ0lrYWc5bVhhU1lEY20wYkRUYkRlYTZOcUhmaUU0VGxUeThjMl84?oc=5",
-        "fecha": "2026-12-17T16:29:22Z",
+        "fecha": "2026-12-17T08:00:00Z",
         "tipo": "presion_externa"
       },
       {
@@ -1639,7 +1631,7 @@
     ]
   },
   "Al Diriyah": {
-    "consultado": "2026-12-25T15:48:59.701181+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": []
   },
   "Valencia": {
@@ -1862,7 +1854,7 @@
     "items": []
   },
   "Como": {
-    "consultado": "2026-12-25T15:48:59.701181+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": [
       {
         "titular": "Oficial: Buriram United nombra a Héctor Bidoglio como nuevo entrenador",
@@ -1874,7 +1866,7 @@
     ]
   },
   "Lecce": {
-    "consultado": "2026-12-25T15:48:59.701181+00:00",
+    "consultado": "2026-12-26T12:48:18.182865+00:00",
     "items": [
       {
         "titular": "Napoli 0-1 Lecce: Corriere dello Sport calls side 'unwatchable' as fans protest",
