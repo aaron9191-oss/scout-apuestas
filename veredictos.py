@@ -206,9 +206,10 @@ def panel_veredictos(analisis, sb_arb, sb_web, ahora_ms=None):
     reglas = ("<details class='vd-note'><summary>¿Cómo decide este veredicto?</summary><ul>"
               "<li><b>Ganancia sin riesgo</b>: solo apuestas de dos o más casas donde las cuotas aseguran ganancia, vistas hace menos de 3 h y sin patas «en contra».</li>"
               "<li><b>Cuota con valor</b>: se compara la cuota con la probabilidad que dan las demás casas (Pinnacle manda). «Apostar» exige calidad A (muchas casas comparadas, 3 referencias y varias lecturas) y ventaja entre 3 y 25 %; ventajas mayores son sospechosas.</li>"
+              "<li><b>Mejor mercado de cada partido</b>: junta el 1X2, el total de goles y el hándicap con cuota de mercado, más las cuotas que escribas tú en «Análisis de partidos» (goles, ambos marcan, córners, tarjetas, faltas, tiros). Donde no hay cuota te dice hacia dónde se inclina el modelo y cuánto debería pagar tu casa. En totales y hándicap el mercado ya es la mejor estimación, así que casi nunca habrá ventaja ahí.</li>"
               "<li><b>Resultado 1X2</b>: viene del análisis de contexto y psicología; «Apostar» exige pasar todos los filtros y la simulación.</li>"
               f"{bl_txt}<li>Nada es garantía. Usa siempre una parte pequeña de tu banca.</li></ul></details>")
-    return f"<div class='vd'>{hero}{secc}{reglas}</div>"
+    return f"<div class='vd'>{hero}{secc}<div id='vd-mm'></div>{reglas}</div>"
 
 
 # ------------------------------------------------------------------ pantalla 2

@@ -86,7 +86,7 @@ CSS_AN = r"""
 .an tr.an-best td{background:var(--acbg)}
 .an .an-mkf{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}.an .an-mkf select{max-width:100%}.an .an-mkb0{align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
 .an .an-mkp0{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.an .an-mkb1{align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.an .an-sv,.an .an-pd,.an .an-cp,.an .an-dl,.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.an .an-mml{display:inline-block;font-size:.8rem;border:1px solid var(--bd);border-radius:8px;padding:1px 8px;margin-top:3px}.an .an-mml.pos{border-color:var(--ac);background:var(--acbg);color:var(--ac)}.an .an-mm{border:1px solid var(--ac);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}.an .an-mm h5{margin:6px 0}.an .an-mm .neg{color:var(--bad)}.an .an-mm .pos{color:var(--ac)}.an .an-mkb1{align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.an .an-sv,.an .an-pd,.an .an-cp,.an .an-dl,.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
 .an .an-qb.on,.an .an-mkf1{background:var(--acbg);border-color:var(--ac);color:var(--ac);font-weight:700}.an .an-mka{color:var(--ac);border-color:var(--ac);font-weight:700}
 .an .an-mkact{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.an .an-mkl{display:block;font-size:.78rem}
 .an details.an-mg{border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:6px 12px}.an details.an-mg>summary{cursor:pointer}
@@ -317,11 +317,11 @@ function mkBody(c){var box=c.querySelector('.an-mkb');if(!box||box._ok)return;bo
   if(!d||!d.s){box.innerHTML='';return;}
   var h='',first=S.fl.length?S.fl[0].g:'goles';
   Object.keys(GN).forEach(function(g){if(g==='goles'?!mat(c):!d.s[g])return;h+='<details class="an-mg" data-g="'+g+'"'+(g===first?' open':'')+'><summary><b>'+GN[g]+'</b></summary><div class="an-mgb"></div></details>';});
-  box.innerHTML=h;$$('.an-mg[open]',box).forEach(function(x){mkTabla(c,x);});}
+  box.innerHTML=bloqueMejor(c)+h;$$('.an-mg[open]',box).forEach(function(x){mkTabla(c,x);});}
 function evMk(i){var p=parseFloat(i.dataset.p),pp=parseFloat(i.dataset.pp||0),o=parseFloat(String(i.value).replace(',','.')),r=i.parentNode.querySelector('.an-mkr');
   if(!(o>1)){r.textContent='';r.className='an-mkr';return;}
   var ev=(p*(1-pp)*o+pp-1)*100;r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=40?'· ¿cuota bien escrita?':(ev>=3?'· valor':(ev>0?'· mínimo':'· sin valor')));r.className='an-mkr '+(ev>0?'pos':'neg');}
-root.addEventListener('input',function(e){var i=e.target;if(!i.classList||!i.classList.contains('an-mkq'))return;evMk(i);try{localStorage.setItem('mkq|'+i.dataset.k,i.value);}catch(x){}});
+root.addEventListener('input',function(e){var i=e.target;if(!i.classList||!i.classList.contains('an-mkq'))return;evMk(i);try{localStorage.setItem('mkq|'+i.dataset.k,i.value);}catch(x){}var cc=i.closest('details.an-c');if(cc){chipMejor(cc);var mb=cc.querySelector('.an-mm');if(mb){var nb=document.createElement('div');nb.innerHTML=bloqueMejor(cc);mb.parentNode.replaceChild(nb.firstChild,mb);}panelMejor();}});
 root.addEventListener('toggle',function(e){var c=e.target;if(!c||!c.classList)return;
   if(c.classList.contains('an-c')&&c.open)mkBody(c);
   if(c.classList.contains('an-mg')&&c.open){var card=c.closest('details.an-c');if(card)mkTabla(card,c);}},true);
@@ -356,6 +356,66 @@ function popLn(){var g=$('.f-mg').value,id=$('.f-mm').value,k=kindDe(g,id),sel=$
     if(b.classList.contains('an-mkx0')){S.fl=[];actFl();return;}
     if(b.classList.contains('an-mkf1')){S.fl.splice(+b.dataset.i,1);actFl();}});})();
 
+
+// ===== mejor mercado de cada partido (todos los mercados): con cuota real/escrita → EV; sin cuota → inclinación del modelo y cuota mínima
+function pnv(a,b){var x=1/a,y=1/b;return x/(x+y);}
+function leyenda(x){return x;}
+function candCuota(c){var d=mkData(c),out=[],g,i,k,raw,o,r,rf=d&&d.r,mm=[];
+  try{mm=JSON.parse(c.getAttribute('data-mm')||'[]');}catch(e){}
+  mm.forEach(function(x){out.push({nom:x.n,o:x.o,p:x.p,ev:(x.p*x.o-1)*100,src:'1X2 del análisis'});});
+  if(rf&&rf.total){var pm=pnv(rf.total.mas,rf.total.menos);
+    out.push({nom:'Más de '+nl(rf.total.linea)+' goles',o:rf.total.mas,p:pm,ev:(pm*rf.total.mas-1)*100,src:'cuota de mercado (ESPN)'});
+    out.push({nom:'Menos de '+nl(rf.total.linea)+' goles',o:rf.total.menos,p:1-pm,ev:((1-pm)*rf.total.menos-1)*100,src:'cuota de mercado (ESPN)'});}
+  if(rf&&rf.handicap){var ph=pnv(rf.handicap.local,rf.handicap.visitante),L=rf.handicap.linea_local;
+    out.push({nom:'Hándicap '+c.dataset.loc+' '+sg(L)+' (goles)',o:rf.handicap.local,p:ph,ev:(ph*rf.handicap.local-1)*100,src:'cuota de mercado (ESPN)'});
+    out.push({nom:'Hándicap '+c.dataset.vis+' '+sg(-L)+' (goles)',o:rf.handicap.visitante,p:1-ph,ev:((1-ph)*rf.handicap.visitante-1)*100,src:'cuota de mercado (ESPN)'});}
+  // cuotas que escribiste tú (usan la probabilidad del modelo)
+  Object.keys(GN).forEach(function(g){if(g==='goles'?!mat(c):!(d&&d.s&&d.s[g]))return;
+    filasDe(c,g).forEach(function(it){if(typeof it==='string'||it[0]==='sc')return;
+      try{raw=localStorage.getItem('mkq|'+[c.dataset.id,g,it[0],it[1]].join('|'));}catch(e){raw=null;}
+      o=raw?parseFloat(String(raw).replace(',','.')):NaN;if(!(o>1))return;
+      r=calc(c,g,it[0],it[1]);if(!r)return;
+      out.push({nom:etq(it[0],it[1],c,g),o:o,p:r.p,pp:r.pp,ev:(r.p*(1-r.pp)*o+r.pp-1)*100,src:'tu cuota · probabilidad del modelo'});});});
+  return out;}
+function inclin(c){var d=mkData(c),out=[],i,L,best,r,q;
+  function add(g,idM,idm,lst,tag){var b=null;lst.forEach(function(l){var a=calc(c,g,idM,l);if(!a)return;var p=pcv(a),s=Math.abs(p-0.5);if(!b||s<b.s)b={s:s,l:l,p:p};});
+    if(!b)return;var id=b.p>=0.5?idM:idm,r2=calc(c,g,id,b.l);if(!r2)return;var q2=pcv(r2);
+    out.push({nom:etq(id,b.l,c,g),p:q2,min:1.03/q2,justa:1/q2,g:g,tag:tag});}
+  if(mat(c)){
+    r=calc(c,'goles','btts_si');if(r){q=r.p;var id=q>=0.5?'btts_si':'btts_no';out.push({nom:etq(id,null,c,'goles'),p:q>=0.5?q:1-q,min:1.03/(q>=0.5?q:1-q),justa:1/(q>=0.5?q:1-q),g:'goles'});}
+    add('goles','mas','menos',[1.5,2.5,3.5]);
+  }
+  ['corners','tarjetas','faltas','tiros','tiros_puerta'].forEach(function(g){if(!(d&&d.s&&d.s[g]))return;var s=d.s[g];
+    add(g,'mas','menos',cerca(LIN[g].t,s[0]+s[1],3));});
+  out.sort(function(a,b){return b.p-a.p;});return out;}
+function mejorDe(c){if(c._bm!==undefined)return c._bm;var cd=[],inc=[];try{cd=candCuota(c);inc=inclin(c);}catch(e){}
+  cd.sort(function(a,b){return b.ev-a.ev;});
+  c._bm={cand:cd,inc:inc,valor:cd.filter(function(x){return x.ev>=3&&x.ev<=40;})[0]||null,mejor:cd[0]||null};return c._bm;}
+function chipMejor(c){var el=c.querySelector('.an-mmc');if(!el)return;c._bm=undefined;var b=mejorDe(c),h='';
+  if(b.valor)h='<span class="an-mml pos">🎯 Mejor mercado: <b>'+esc(b.valor.nom)+'</b> @ '+fm(b.valor.o,2)+' · EV '+fm(b.valor.ev,1,1)+' %</span>';
+  else if(b.inc.length){var t=b.inc[0];h='<span class="an-mml">🎯 Mejor inclinación: <b>'+esc(t.nom)+'</b> '+fm(t.p*100,0)+' % · paga ≥ '+fm(t.min,2)+'</span>';}
+  el.innerHTML=h;}
+function bloqueMejor(c){var b=mejorDe(c),h='<div class="an-mm"><h5>🎯 Mejor mercado de este partido</h5>';
+  if(b.cand.length){h+='<table class="an-tb"><thead><tr><th>Mercado con cuota</th><th class="n">Cuota</th><th class="n">Prob.</th><th class="n">EV</th><th>Origen</th></tr></thead><tbody>'
+   +b.cand.slice(0,8).map(function(x){return '<tr><td>'+esc(x.nom)+'</td><td class="n">'+fm(x.o,2)+'</td><td class="n">'+fm(x.p*100,1)+' %</td><td class="n '+(x.ev>0?'pos':'neg')+'">'+fm(x.ev,1,1)+' %</td><td class="an-mt">'+esc(x.src)+'</td></tr>';}).join('')+'</tbody></table>';
+   h+=b.valor?'<p class="an-mt">Hay valor en <b>'+esc(b.valor.nom)+'</b>. Confírmalo con la cuota de tu casa.</p>':'<p class="an-mt">Ningún mercado con cuota tiene ventaja ahora. En totales y hándicap la cuota de mercado ya es la mejor estimación (el modelo no la mejora al medirlo en la historia), así que ahí no se espera ventaja.</p>';}
+  else h+='<p class="an-mt">No hay cuotas automáticas de otros mercados para este partido.</p>';
+  if(b.inc.length){h+='<h5>Hacia dónde se inclina el modelo (sin cuota automática)</h5><table class="an-tb"><thead><tr><th>Mercado (línea más equilibrada)</th><th class="n">Prob.</th><th class="n">Cuota justa</th><th class="n">Paga al menos</th></tr></thead><tbody>'
+   +b.inc.slice(0,7).map(function(x){return '<tr><td>'+esc(x.nom)+'</td><td class="n">'+fm(x.p*100,1)+' %</td><td class="n">'+fm(x.justa,2)+'</td><td class="n"><b>'+fm(x.min,2)+'</b></td></tr>';}).join('')+'</tbody></table>'
+   +'<p class="an-mt">«Paga al menos» es la cuota mínima para tener +3 % de ventaja si el modelo acierta. Escribe la cuota de tu casa en la tabla de abajo para ver el valor exacto; el modelo de córners, tarjetas, faltas y tiros no está contrastado con casas de apuestas, úsalo como pista.</p>';}
+  return h+'</div>';}
+function panelMejor(){var box=document.getElementById('vd-mm');if(!box)return;var val=[],inc=[];
+  cards.forEach(function(c){var b=mejorDe(c),t=c.querySelector('.an-tt'),mt=c.querySelector('.an-mt'),nom=t?t.textContent:'',meta=mt?mt.textContent:'';
+    if(b.valor)val.push({c:c,nom:nom,meta:meta,x:b.valor});
+    b.inc.slice(0,2).forEach(function(x){inc.push({c:c,nom:nom,meta:meta,x:x});});});
+  val.sort(function(a,b){return b.x.ev-a.x.ev;});inc.sort(function(a,b){return b.x.p-a.x.p;});
+  var h='<h3 class="vd-h">🎯 Mejor mercado de cada partido</h3>';
+  if(val.length){h+='<p class="vd-sub">Mercados con cuota donde hay ventaja estimada (incluye lo que escribiste en las tablas).</p>'+val.slice(0,8).map(function(v){
+    return '<div class="vd-c po"><div class="vd-top"><div><span class="vd-tipo">Mejor mercado</span><span class="vd-tt">'+esc(v.nom)+'</span></div><span class="vd-mt">'+esc(v.meta)+'</span></div><div class="vd-acc"><ul><li>Apuesta a <b>'+esc(v.x.nom)+'</b> a cuota <b>'+fm(v.x.o,2)+'</b> o más · probabilidad '+fm(v.x.p*100,0)+' % · ventaja estimada <b class="pos">'+fm(v.x.ev,1,1)+' %</b></li></ul></div><div><span class="vd-conf media">Confianza media</span> <span class="vd-mt">'+esc(v.x.src)+'</span></div></div>';}).join('');}
+  else h+='<p class="vd-sub">Con las cuotas automáticas disponibles ningún mercado (1X2, total de goles ni hándicap) tiene ventaja ahora.</p>';
+  if(inc.length){h+='<p class="vd-sub">Sin cuota automática para estos mercados: dónde se inclina más el modelo y cuánto debería pagar tu casa para que valga la pena.</p><div class="tw"><table class="vd-t"><thead><tr><th>Partido</th><th>Mercado</th><th>Prob.</th><th>Paga al menos</th></tr></thead><tbody>'
+   +inc.slice(0,10).map(function(v){return '<tr><td>'+esc(v.nom)+'<br><span class="vd-mt">'+esc(v.meta)+'</span></td><td>'+esc(v.x.nom)+'</td><td>'+fm(v.x.p*100,0)+' %</td><td><b>'+fm(v.x.min,2)+'</b></td></tr>';}).join('')+'</tbody></table></div>';}
+  box.innerHTML=h;}
 // ===== filtros guardados, copiar y descargar
 function presets(){try{return JSON.parse(localStorage.getItem('an_presets')||'{}');}catch(e){return {};}}
 function guardaPr(o){try{localStorage.setItem('an_presets',JSON.stringify(o));}catch(e){}}
@@ -374,6 +434,7 @@ $('.an-cp').addEventListener('click',function(){var t=textoLista(),b=this,ok=fun
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}});
 $('.an-dl').addEventListener('click',function(){var bl=new Blob([csvLista()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='partidos_filtrados.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},500);});
 popPr();
+cards.forEach(function(c){chipMejor(c);});panelMejor();
 // quita separadores del texto de búsqueda y arranca
 cards.forEach(function(c){c.dataset.txt=norm(c.dataset.txt);});
 actFl();
@@ -727,9 +788,14 @@ def _tarjeta(r, ts_ms):
                          "c": (r.get("comp") or 0) / 100, "l": r.get("lam", 1.0), "n": [f"1 · {r['local']}", "X · Empate", f"2 · {r['visitante']}"]},
                         ensure_ascii=False, separators=(",", ":"))
         cx = f" data-cx='{E(cx, quote=True)}'"
-    return f"""<details class="an-c"{cx} {_mk_attr(r)} data-id="{E(str(r['id']), quote=True)}" data-loc="{E(r['local'], quote=True)}" data-vis="{E(r['visitante'], quote=True)}" data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
+    mm = ""
+    if r.get("prob") and r.get("cuotas"):
+        lst = [{"n": {"local": f"Gana {r['local']} (1X2)", "empate": "Empate (1X2)", "visitante": f"Gana {r['visitante']} (1X2)"}[k],
+                "o": r["cuotas"][k], "p": round(r["prob"][k]["a"] / 100, 4)} for k in R3]
+        mm = " data-mm='" + E(json.dumps(lst, ensure_ascii=False, separators=(",", ":")), quote=True) + "'"
+    return f"""<details class="an-c"{cx}{mm} {_mk_attr(r)} data-id="{E(str(r['id']), quote=True)}" data-loc="{E(r['local'], quote=True)}" data-vis="{E(r['visitante'], quote=True)}" data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
 <summary><div><div class="an-tt">{E(r['local'])} – {E(r['visitante'])}</div><div class="an-mt">{E(r['liga'])} · {E(r['fecha'])}{est}</div><div class="an-chips">{chips}</div></div>
-<div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}<span class="an-tn an-mkc"></span></div></summary>
+<div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}<span class="an-tn an-mkc"></span><span class="an-tn an-mmc"></span></div></summary>
 <div class="an-body">
 {_simple(r)}
 <h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}

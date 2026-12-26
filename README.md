@@ -146,3 +146,6 @@ acumulado/promedios, que la fuente no trae).
 - **Cómo se valida**: `data/mercados.json` guarda la precisión de cada mercado y `validacion_goles.py` prueba los mercados de goles contra cuotas de Pinnacle (`data/validacion_goles.json`). Para córners, tarjetas y tiros NO hay cuotas históricas gratis: se mide la predicción, no si vence a las casas.
 - **Factores humanos** (`sesgos_humanos.py`, pestaña «Factor humano»): 31 señales medidas contra el mercado (momento, fatiga, viajes encadenados, viernes/lunes, hora, final e inicio de temporada, fiestas…). Solo se usan para mover probabilidades las que se confirman en una mitad de prueba; el resto queda documentado como «sin evidencia».
 - **Surebets**: necesitan el secreto `SUREBET_API_TOKEN` (el token gratuito de prueba venció). Sin él, el flujo «Surebets rápido» no hace nada y la pestaña conserva los datos que tenía.
+
+### Mejor mercado de cada partido
+Cada partido muestra, en la cabecera y en «Qué apostar ahora», el mejor mercado entre 1X2, total de goles y hándicap (con cuota de mercado) y las cuotas que escribas tú en goles, ambos marcan, córners, tarjetas, faltas y tiros. En totales y hándicap se usa la probabilidad del propio mercado (medido: el modelo propio no la mejora). Donde no hay cuota, se indica hacia dónde se inclina el modelo y la cuota mínima para tener +3 % de ventaja.
