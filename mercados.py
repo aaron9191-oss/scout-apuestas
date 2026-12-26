@@ -97,7 +97,8 @@ def _filas():
             continue
         d = pd.concat(dfs, ignore_index=True, sort=False)
         d["Date"] = pd.to_datetime(d["Date"], dayfirst=True, errors="coerce")
-        cols = ["FTHG", "FTAG", "HC", "AC", "HS", "AS", "HST", "AST", "HF", "AF", "HY", "AY", "HR", "AR", "P>2.5", "P<2.5"]
+        cols = ["FTHG", "FTAG", "HC", "AC", "HS", "AS", "HST", "AST", "HF", "AF", "HY", "AY", "HR", "AR", "P>2.5", "P<2.5", "PSH", "PSD", "PSA",
+                "AvgH", "AvgD", "AvgA", "Avg>2.5", "Avg<2.5"]
         for c in cols:
             d[c] = pd.to_numeric(d.get(c), errors="coerce")
         d = d.dropna(subset=["Date", "HomeTeam", "AwayTeam", "FTHG", "FTAG", "HC", "AC", "HS", "AS", "HF", "AF", "HY", "AY"]).copy()
@@ -132,6 +133,47 @@ def p_mas(mu, k, linea):
 
 
 # ---------------------------------------------------------------- construcción y prueba hacia adelante
+def _devig(o):
+    """Probabilidades sin margen (método de potencia, igual que la app)."""
+    p = 1.0 / np.asarray(o, float)
+    lo, hi = 1.0, 6.0
+    for _ in range(40):
+        k = (lo + hi) / 2
+        if (p ** k).sum() > 1:
+            lo = k
+        else:
+            hi = k
+    q = p ** ((lo + hi) / 2)
+    return q / q.sum()
+
+
+_I = np.arange(10)
+_II, _JJ = np.meshgrid(_I, _I, indexing="ij")
+
+
+def _mu_mercado(r):
+    """Goles esperados (local, visita) que reproducen las cuotas 1X2 y más/menos 2,5 (Pinnacle; si no hay, promedio de casas). (nan, nan) si no hay cuotas."""
+    from scipy.optimize import least_squares
+    for a, b, c, o, u in (("PSH", "PSD", "PSA", "P>2.5", "P<2.5"), ("AvgH", "AvgD", "AvgA", "Avg>2.5", "Avg<2.5")):
+        v = [r.get(x) for x in (a, b, c, o, u)]
+        if all(x == x and x is not None and x > 1 for x in v):
+            ph, q = _devig(v[:3]), _devig(v[3:])[0]
+            tgt = np.array([ph[0], ph[1], ph[2], q])
+
+            def f(x):
+                P = np.outer(_pois(math.exp(x[0])), _pois(math.exp(x[1])))
+                P /= P.sum()
+                return np.array([P[_II > _JJ].sum(), P[_II == _JJ].sum(), P[_II < _JJ].sum(), P[(_II + _JJ) > 2.5].sum()]) - tgt
+            sol = least_squares(f, [0.2, 0.0], xtol=1e-5, ftol=1e-5)
+            return math.exp(sol.x[0]), math.exp(sol.x[1])
+    return float("nan"), float("nan")
+
+
+def _pois(mu):
+    k = _I
+    return np.exp(k * math.log(max(mu, 1e-9)) - mu - np.array([math.lgamma(i + 1) for i in k]))
+
+
 def _ajuste_ctx(X, e):
     """Regresión conjunta del error relativo del modelo sobre las banderas de contexto. Devuelve {bandera: [coef, n, t]} de las que superan ALPHA_CTX."""
     out = {}
@@ -170,7 +212,7 @@ def construir(log=None):
     datos = _filas()
     if not datos:
         return None
-    equipos, ligas, resid = {}, {}, {s: {"mu": [], "y": [], "base": [], "dif_mu": [], "dif_y": [], "fl": [], "pos": []} for s in STATS}
+    equipos, ligas, resid = {}, {}, {s: {"mu": [], "y": [], "base": [], "dif_mu": [], "dif_y": [], "fl": [], "pos": [], "mg": [], "mh": [], "ma": [], "yh": [], "ya": []} for s in STATS}
     pinn = []   # (p_modelo_over25, p_mercado_over25, resultado)
     for div, d in datos.items():
         reg = {s: {"h": [], "a": []} for s in STATS}      # últimos VENTANA_LIGA valores
@@ -183,6 +225,10 @@ def construir(log=None):
             L = {s: ((float(np.mean(reg[s]["h"][-VENTANA_LIGA:])), float(np.mean(reg[s]["a"][-VENTANA_LIGA:]))) if len(reg[s]["h"]) >= 60 else (None, None)) for s in STATS}
             if listo:
                 fl = _flags_fila(r)
+                try:
+                    mg = _mu_mercado(r)
+                except Exception:  # noqa: BLE001
+                    mg = (float("nan"), float("nan"))
                 for s in STATS:
                     Fh, Ah = _fuerzas(est[h][s]); Fa, Aa = _fuerzas(est[a][s])
                     mh, ma = L[s][0] * Fh * Aa, L[s][1] * Fa * Ah
@@ -190,6 +236,7 @@ def construir(log=None):
                     rs = resid[s]
                     rs["mu"].append(mh + ma); rs["y"].append(tot); rs["base"].append(L[s][0] + L[s][1])
                     rs["dif_mu"].append(mh - ma); rs["dif_y"].append(y[s][0] - y[s][1]); rs["fl"].append(fl); rs["pos"].append(n_total / max(len(d), 1))
+                    rs["mg"].append(mg); rs["mh"].append(mh); rs["ma"].append(ma); rs["yh"].append(y[s][0]); rs["ya"].append(y[s][1])
                     if s == "goles" and r.get("P>2.5", 0) > 1 and r.get("P<2.5", 0) > 1:
                         pm = 1 / r["P>2.5"] / (1 / r["P>2.5"] + 1 / r["P<2.5"])
                         pinn.append((mh + ma, float(pm), 1.0 if tot > 2.5 else 0.0))
@@ -220,6 +267,29 @@ def construir(log=None):
         gamma = float(np.clip(np.cov(dy - dy.mean(), dmu0)[0, 1] / max(np.var(dmu0), 1e-9), 0.0, 1.5))
         mu = base + beta * (mu0 - base)
         dmu = dy.mean() + gamma * dmu0
+        # los goles esperados que salen de las cuotas del partido (mejor información que la historia sola) entran como regresores (no en goles)
+        reg, oos_reg = None, None
+        MG = np.array(rs["mg"], float)
+        ok = ~np.isnan(MG).any(axis=1)
+        if s != "goles" and ok.sum() > 1500:
+            mh_, ma_, yh_, ya_ = (np.array(rs[k_], float) for k_ in ("mh", "ma", "yh", "ya"))
+            Xh = np.column_stack([np.ones(len(y)), mh_, ma_, MG[:, 0], MG[:, 1]])
+            Xa = np.column_stack([np.ones(len(y)), ma_, mh_, MG[:, 1], MG[:, 0]])
+            posr = np.array(rs["pos"])
+            trr, ter = ok & (posr < 0.6), ok & (posr >= 0.6)
+            if trr.sum() > 800 and ter.sum() > 400:
+                ch_t = np.linalg.lstsq(Xh[trr], yh_[trr], rcond=None)[0]; ca_t = np.linalg.lstsq(Xa[trr], ya_[trr], rcond=None)[0]
+                dm_, g_ = float(dy[trr].mean()), float(np.cov(dy[trr] - dy[trr].mean(), dmu0[trr])[0, 1] / max(np.var(dmu0[trr]), 1e-9))
+                b_ = float(np.cov((y - base)[trr], (mu0 - base)[trr])[0, 1] / max(np.var((mu0 - base)[trr]), 1e-9))
+                pb_t, pd_t = base[ter] + b_ * (mu0[ter] - base[ter]), dm_ + g_ * dmu0[ter]
+                mae_b = float(np.mean(np.abs(yh_[ter] - (pb_t + pd_t) / 2)) + np.mean(np.abs(ya_[ter] - (pb_t - pd_t) / 2))) / 2
+                mae_r = float(np.mean(np.abs(yh_[ter] - Xh[ter] @ ch_t)) + np.mean(np.abs(ya_[ter] - Xa[ter] @ ca_t))) / 2
+                oos_reg = {"n": int(ter.sum()), "mae_base": round(mae_b, 4), "mae_reg": round(mae_r, 4), "mejora_pct": round((1 - mae_r / mae_b) * 100, 2)}
+            ch = np.linalg.lstsq(Xh[ok], yh_[ok], rcond=None)[0]; ca = np.linalg.lstsq(Xa[ok], ya_[ok], rcond=None)[0]
+            ph, pa = np.maximum(Xh @ ch, 0.05), np.maximum(Xa @ ca, 0.05)
+            mu = np.where(ok, ph + pa, mu)
+            dmu = np.where(ok, ph - pa, dmu)
+            reg = {"h": [round(float(v), 5) for v in ch], "a": [round(float(v), 5) for v in ca]}
         # efecto de contexto (derbi, final de temporada, hora, entre semana) sobre lo que el modelo NO explica
         X = np.array([[1.0 if f[k_] else 0.0 for k_ in FLAGS] for f in rs["fl"]])
         pos = np.array(rs["pos"])
@@ -251,7 +321,7 @@ def construir(log=None):
                    "mae_modelo": round(float(np.mean(np.abs(y - mu))), 3), "mae_liga": round(float(np.mean(np.abs(y - base))), 3), "linea": linea,
                    "ll_modelo": round(ll_m / n, 4), "ll_liga": round(ll_b / n, 4), "mejora_pct": round((1 - ll_m / ll_b) * 100, 2), "ece_pct": round(ece * 100, 2),
                    "sobre_pct": round(float((y > linea).mean()) * 100, 1),
-                   "mejora_dif_pct": round((1 - float(np.var(dy - dmu) / np.var(dy))) * 100, 1), "ctx": ctx, "ctx_oos": ctx_oos}
+                   "mejora_dif_pct": round((1 - float(np.var(dy - dmu) / np.var(dy))) * 100, 1), "ctx": ctx, "ctx_oos": ctx_oos, "reg": reg, "oos_reg": oos_reg}
     if pinn:
         a = np.array(pinn)
         k = meta.get("goles", {}).get("k", 0.0)
@@ -355,7 +425,13 @@ def proyectar(m, goles_sim=None):
                 Fh, Ah = eh[s]; Fa, Aa = ea[s]
                 mh, ma = L[s][0] * Fh * Aa, L[s][1] * Fa * Ah
                 me = (D.get("meta") or {}).get(s, {})
-                if me:   # calibración medida hacia adelante (ver construir)
+                if me and me.get("reg") and goles_sim and s != "goles":   # historia del equipo + goles esperados por las cuotas del partido
+                    ch, ca = me["reg"]["h"], me["reg"]["a"]
+                    gh, ga = goles_sim
+                    mh, ma = (max(0.05, ch[0] + ch[1] * mh + ch[2] * ma + ch[3] * gh + ch[4] * ga),
+                              max(0.05, ca[0] + ca[1] * ma + ca[2] * mh + ca[3] * ga + ca[4] * gh))
+                    out["s_mercado"] = True
+                elif me:   # calibración medida hacia adelante (ver construir)
                     base_t, tot, dif = L[s][0] + L[s][1], mh + ma, mh - ma
                     tot = base_t + me["beta"] * (tot - base_t)
                     dif = me["dif_media"] + me["gamma"] * dif
@@ -377,7 +453,7 @@ def calidad():
     """Resumen de la prueba hacia adelante para mostrar en la página (más la validación de los mercados de goles, clave «_goles_val»)."""
     D = cargar() or {}
     out = {s: {"n": x["n"], "mejora": x["mejora_pct"], "ece": x["ece_pct"], "mae": x["mae_modelo"], "mae_liga": x["mae_liga"], "dif": x.get("mejora_dif_pct"), "linea": x["linea"],
-               "vs_pinnacle": (x.get("vs_pinnacle") or {}).get("mejora_pct"), "ctx": x.get("ctx") or {}} for s, x in (D.get("meta") or {}).items()}
+               "vs_pinnacle": (x.get("vs_pinnacle") or {}).get("mejora_pct"), "ctx": x.get("ctx") or {}, "oos_reg": x.get("oos_reg")} for s, x in (D.get("meta") or {}).items()}
     val = cargar_json(os.path.join(BASE_DIR, "data", "validacion_goles.json"), por_defecto=None)
     if val:
         out["_goles_val"] = val

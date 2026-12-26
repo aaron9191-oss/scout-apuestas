@@ -86,7 +86,7 @@ CSS_AN = r"""
 .an tr.an-best td{background:var(--acbg)}
 .an .an-mkf{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}.an .an-mkf select{max-width:100%}.an .an-mkb0{align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
 .an .an-mkp0{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.an .an-mkb1{align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.an .an-sv,.an .an-pd,.an .an-cp,.an .an-dl,.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
 .an .an-qb.on,.an .an-mkf1{background:var(--acbg);border-color:var(--ac);color:var(--ac);font-weight:700}.an .an-mka{color:var(--ac);border-color:var(--ac);font-weight:700}
 .an .an-mkact{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.an .an-mkl{display:block;font-size:.78rem}
 .an details.an-mg{border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:6px 12px}.an details.an-mg>summary{cursor:pointer}
@@ -105,7 +105,7 @@ JS_AN = r"""
 var root=document.getElementById('an');if(!root)return;
 function $(s,r){return (r||root).querySelector(s);}function $$(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s));}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
-var lista=$('.an-lista'),cards=$$('details.an-c',lista),PAG=30;
+var LAST=[],lista=$('.an-lista'),cards=$$('details.an-c',lista),PAG=30;
 var S={q:'',lg:'',cu:'todo',ver:'todo',ord:'fecha',n:PAG};
 function limitesHoy(){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}
 function pasa(c){
@@ -128,7 +128,7 @@ function render(){
     if(o==='contextos')return b.dataset.nc-a.dataset.nc||a.dataset.ts-b.dataset.ts;
     if(o==='fl'&&a._fp&&b._fp){var ma=a._fp.reduce(function(x,y){return x+y;},0)/a._fp.length,mb=b._fp.reduce(function(x,y){return x+y;},0)/b._fp.length;return mb-ma||a.dataset.ts-b.dataset.ts;}
     return a.dataset.ts-b.dataset.ts;});
-  cards.forEach(function(c){c.style.display='none';});
+  LAST=L;cards.forEach(function(c){c.style.display='none';});
   L.forEach(function(c,i){lista.appendChild(c);c.style.display=i<S.n?'':'none';if(i<S.n)mkChips(c);});
   $('.an-cnt').textContent=L.length?('Mostrando '+Math.min(S.n,L.length)+' de '+L.length+' partidos'):'';
   var mas=$('.an-mas');mas.style.display=L.length>S.n?'':'none';mas.textContent='Mostrar más ('+(L.length-S.n)+' restantes)';
@@ -355,6 +355,25 @@ function popLn(){var g=$('.f-mg').value,id=$('.f-mm').value,k=kindDe(g,id),sel=$
   $('.an-mkact').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     if(b.classList.contains('an-mkx0')){S.fl=[];actFl();return;}
     if(b.classList.contains('an-mkf1')){S.fl.splice(+b.dataset.i,1);actFl();}});})();
+
+// ===== filtros guardados, copiar y descargar
+function presets(){try{return JSON.parse(localStorage.getItem('an_presets')||'{}');}catch(e){return {};}}
+function guardaPr(o){try{localStorage.setItem('an_presets',JSON.stringify(o));}catch(e){}}
+function popPr(sel){var sl=$('.f-pr'),p=presets();sl.innerHTML='<option value="">Mis filtros guardados…</option>'+Object.keys(p).map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>';}).join('');if(sel)sl.value=sel;$('.an-pd').style.display=sl.value?'':'none';}
+function filasLista(){return LAST.map(function(c){var tt=c.querySelector('.an-tt'),mt=c.querySelector('.an-mt'),ps=S.fl.map(function(f){var r=calc(c,f.g,f.id,f.L);return r?fm(pcv(r)*100,1)+' %':'';});
+  return {txt:(tt?tt.textContent:''),meta:(mt?mt.textContent:''),ps:ps};});}
+function textoLista(){var cab=S.fl.map(function(f){return etq(f.id,f.L,null,f.g)+' (≥'+Math.round(f.min*100)+' %)';}).join(' + ');
+  return 'Partidos que cumplen: '+(cab||'(sin filtros de mercado)')+'\n'+filasLista().map(function(r){return '• '+r.txt+' · '+r.meta+(r.ps.length?' · '+r.ps.join(' / '):'');}).join('\n');}
+function csvLista(){var q=function(x){return '"'+String(x).replace(/"/g,'""')+'"';},cab=['Partido','Liga y fecha'].concat(S.fl.map(function(f){return etq(f.id,f.L,null,f.g)+' (prob.)';}));
+  return '\ufeff'+[cab.map(q).join(',')].concat(filasLista().map(function(r){return [r.txt,r.meta].concat(r.ps).map(q).join(',');})).join('\n');}
+$('.an-sv').addEventListener('click',function(){if(!S.fl.length){$('.an-mkn').textContent='Añade al menos un filtro de mercado para poder guardarlo.';return;}
+  var n=window.prompt('Nombre para este conjunto de filtros:');if(!n)return;var p=presets();p[n]=S.fl.map(function(f){return {g:f.g,id:f.id,L:f.L,min:f.min};});guardaPr(p);popPr(n);});
+$('.f-pr').addEventListener('change',function(){var p=presets()[this.value];$('.an-pd').style.display=this.value?'':'none';if(!p)return;S.fl=p.map(function(f){return {g:f.g,id:f.id,L:f.L,min:f.min};});actFl();});
+$('.an-pd').addEventListener('click',function(){var k=$('.f-pr').value;if(!k)return;var p=presets();delete p[k];guardaPr(p);popPr();});
+$('.an-cp').addEventListener('click',function(){var t=textoLista(),b=this,ok=function(){var o=b.textContent;b.textContent='✓ Copiado';setTimeout(function(){b.textContent=o;},1500);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}});
+$('.an-dl').addEventListener('click',function(){var bl=new Blob([csvLista()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='partidos_filtrados.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},500);});
+popPr();
 // quita separadores del texto de búsqueda y arranca
 cards.forEach(function(c){c.dataset.txt=norm(c.dataset.txt);});
 actFl();
@@ -632,6 +651,17 @@ def _mk_ctx(mk):
     return ("<p class='an-mt'>📅 <b>Ajustes de contexto aplicados</b> (medidos en la historia, ya incluidos en los esperados de arriba): " + " · ".join(partes) + ".</p>")
 
 
+def _mk_oos(q):
+    """Texto con la mejora fuera de muestra al añadir las cuotas del partido (si está medida)."""
+    nom = {"corners": "córners", "tarjetas": "tarjetas", "faltas": "faltas", "tiros": "tiros", "tiros_puerta": "tiros a puerta"}
+    t = []
+    for k in ("tiros", "tiros_puerta", "corners", "tarjetas", "faltas"):
+        o = (q.get(k) or {}).get("oos_reg")
+        if o and o.get("mejora_pct") is not None:
+            t.append(f"{nom[k]} {N(o['mejora_pct'], 1)} %")
+    return (" — error medio fuera de muestra que se reduce: " + ", ".join(t)) if t else ""
+
+
 def _mk_html(r):
     """Resumen de lo que se espera en córners, tarjetas, faltas, tiros y goles + contenedor de líneas (lo rellena el navegador)."""
     import mercados as _m
@@ -659,7 +689,8 @@ def _mk_html(r):
             f"<div class='sc'><table class='an-tb'><thead><tr><th>Mercado</th><th class='n'>{E(r['local'])}</th><th class='n'>{E(r['visitante'])}</th><th class='n'>Total</th><th>Precisión medida</th><th>Base</th></tr></thead><tbody>{filas}</tbody></table></div>"
             f"{_mk_ctx(mk)}<div class='an-mkb'></div>"
             f"<p class='an-mt'>Cómo se calcula: media de la liga × cuánto genera el equipo × cuánto concede el rival (últimos partidos pesan más), calibrado con la historia. "
-            f"Los goles salen de la simulación del partido (ya ajustada a las cuotas). No son predicciones de apuesta: sirven para comparar con la cuota de tu casa.</p>")
+            f"Los goles salen de la simulación del partido (ya ajustada a las cuotas). En córners, tarjetas, faltas y tiros, además, se usan los goles esperados que implican las cuotas 1X2 y de más/menos 2,5 "
+            f"(un partido que el mercado ve de goles o con favorito claro tiene más tiros y córners){_mk_oos(q)}. No son predicciones de apuesta: sirven para comparar con la cuota de tu casa.</p>")
 
 
 def _tarjeta(r, ts_ms):
@@ -763,7 +794,10 @@ def panel_html(registros, meta_txt=""):
 <div class="an-fila an-mkb0"><select class="f-mg" aria-label="Tipo de mercado"></select><select class="f-mm" aria-label="Opción"></select><select class="f-ml" aria-label="Línea"></select>
 <label>probabilidad mínima <select class="f-mp" aria-label="Probabilidad mínima"><option value="0.5">50 %</option><option value="0.55">55 %</option><option value="0.6" selected>60 %</option><option value="0.65">65 %</option><option value="0.7">70 %</option><option value="0.75">75 %</option><option value="0.8">80 %</option><option value="0.9">90 %</option></select></label>
 <button class="an-mka">＋ Añadir filtro</button></div>
-<div class="an-mkact"></div><div class="an-mkn an-mt"></div></div>
+<div class="an-mkact"></div>
+<div class="an-fila an-mkb1"><button class="an-sv">💾 Guardar estos filtros</button><select class="f-pr" aria-label="Mis filtros guardados"></select><button class="an-pd" style="display:none">Borrar este guardado</button>
+<span class="an-mt">|</span><button class="an-cp">📋 Copiar la lista</button><button class="an-dl">⬇ Descargar CSV</button></div>
+<div class="an-mkn an-mt"></div></div>
 <div class="an-cnt"></div>
 <div class="an-lista">{tarjetas}</div>
 <div class="an-vacio" style="display:none">Ningún partido cumple esos filtros. Prueba con «Todos».</div>

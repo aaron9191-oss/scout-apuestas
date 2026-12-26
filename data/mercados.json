@@ -1,5 +1,5 @@
 {
-  "generado": "2026-12-26 09:00",
+  "generado": "2026-12-26 09:26",
   "temporadas": [
     "1920",
     "2122",
@@ -7120,6 +7120,8 @@
           "fin_temporada"
         ]
       },
+      "reg": null,
+      "oos_reg": null,
       "vs_pinnacle": {
         "n": 12666,
         "ll_modelo": 0.6892,
@@ -7129,179 +7131,277 @@
     },
     "corners": {
       "n": 15441,
-      "k": 0.0154,
-      "sd_dif": 4.171,
+      "k": 0.0149,
+      "sd_dif": 4.086,
       "beta": 0.441,
       "gamma": 0.953,
       "dif_media": 1.03,
-      "mae_modelo": 2.693,
+      "mae_modelo": 2.689,
       "mae_liga": 2.716,
       "linea": 9.5,
-      "ll_modelo": 0.6869,
+      "ll_modelo": 0.6856,
       "ll_liga": 0.6903,
-      "mejora_pct": 0.49,
-      "ece_pct": 1.1,
+      "mejora_pct": 0.68,
+      "ece_pct": 0.42,
       "sobre_pct": 51.8,
-      "mejora_dif_pct": 15.3,
+      "mejora_dif_pct": 18.7,
       "ctx": {},
       "ctx_oos": {
-        "mae_sin": 2.6969,
-        "mae_con": 2.6969,
+        "mae_sin": 2.693,
+        "mae_con": 2.693,
         "factores": []
+      },
+      "reg": {
+        "h": [
+          2.34628,
+          0.40319,
+          0.05672,
+          0.95773,
+          -0.65815
+        ],
+        "a": [
+          2.17124,
+          0.36543,
+          0.0311,
+          1.02257,
+          -0.50816
+        ]
+      },
+      "oos_reg": {
+        "n": 7391,
+        "mae_base": 2.1386,
+        "mae_reg": 2.0761,
+        "mejora_pct": 2.92
       }
     },
     "tarjetas": {
       "n": 15441,
-      "k": 0.0339,
-      "sd_dif": 1.82,
+      "k": 0.0368,
+      "sd_dif": 1.811,
       "beta": 0.513,
       "gamma": 0.608,
       "dif_media": -0.279,
-      "mae_modelo": 1.73,
+      "mae_modelo": 1.726,
       "mae_liga": 1.758,
       "linea": 4.5,
-      "ll_modelo": 0.6409,
+      "ll_modelo": 0.6402,
       "ll_liga": 0.6518,
-      "mejora_pct": 1.68,
-      "ece_pct": 1.02,
+      "mejora_pct": 1.77,
+      "ece_pct": 1.27,
       "sobre_pct": 40.8,
-      "mejora_dif_pct": 3.3,
+      "mejora_dif_pct": 4.2,
       "ctx": {
         "derbi": [
-          0.2116,
+          0.2607,
           299,
-          6.9
+          8.4
         ],
         "fin_temporada": [
-          -0.0824,
+          -0.0597,
           1865,
-          -6.3
-        ],
-        "temprano": [
-          0.0767,
-          1009,
-          4.4
+          -4.5
         ],
         "entre_semana": [
-          -0.0474,
+          -0.0779,
+          1862,
+          -5.5
+        ]
+      },
+      "ctx_oos": {
+        "mae_sin": 1.7226,
+        "mae_con": 1.7136,
+        "factores": [
+          "derbi",
+          "entre_semana",
+          "fin_temporada"
+        ]
+      },
+      "reg": {
+        "h": [
+          1.03835,
+          0.6386,
+          0.1004,
+          -0.32325,
+          -0.04323
+        ],
+        "a": [
+          1.4586,
+          0.51407,
+          0.15833,
+          -0.33899,
+          -0.16864
+        ]
+      },
+      "oos_reg": {
+        "n": 7391,
+        "mae_base": 1.1194,
+        "mae_reg": 1.1101,
+        "mejora_pct": 0.83
+      }
+    },
+    "faltas": {
+      "n": 15441,
+      "k": 0.0048,
+      "sd_dif": 4.778,
+      "beta": 0.836,
+      "gamma": 0.905,
+      "dif_media": -0.287,
+      "mae_modelo": 4.047,
+      "mae_liga": 4.357,
+      "linea": 24.5,
+      "ll_modelo": 0.5901,
+      "ll_liga": 0.6272,
+      "mejora_pct": 5.91,
+      "ece_pct": 1.45,
+      "sobre_pct": 40.9,
+      "mejora_dif_pct": 12.3,
+      "ctx": {
+        "derbi": [
+          0.0986,
+          299,
+          7.7
+        ],
+        "fin_temporada": [
+          -0.0215,
+          1865,
+          -4.0
+        ],
+        "noche": [
+          -0.0156,
+          5122,
+          -3.8
+        ],
+        "entre_semana": [
+          -0.0201,
           1862,
           -3.4
         ]
       },
       "ctx_oos": {
-        "mae_sin": 1.7298,
-        "mae_con": 1.7231,
+        "mae_sin": 4.0479,
+        "mae_con": 4.0379,
         "factores": [
           "derbi",
           "fin_temporada"
-        ]
-      }
-    },
-    "faltas": {
-      "n": 15441,
-      "k": 0.0055,
-      "sd_dif": 4.785,
-      "beta": 0.836,
-      "gamma": 0.905,
-      "dif_media": -0.287,
-      "mae_modelo": 4.07,
-      "mae_liga": 4.357,
-      "linea": 24.5,
-      "ll_modelo": 0.5921,
-      "ll_liga": 0.6272,
-      "mejora_pct": 5.58,
-      "ece_pct": 1.81,
-      "sobre_pct": 40.9,
-      "mejora_dif_pct": 12.1,
-      "ctx": {
-        "derbi": [
-          0.0849,
-          299,
-          6.6
-        ],
-        "fin_temporada": [
-          -0.0312,
-          1865,
-          -5.7
-        ],
-        "noche": [
-          -0.023,
-          5122,
-          -5.6
-        ],
-        "temprano": [
-          0.0274,
-          1009,
-          3.7
         ]
       },
-      "ctx_oos": {
-        "mae_sin": 4.0725,
-        "mae_con": 4.0618,
-        "factores": [
-          "derbi",
-          "fin_temporada"
+      "reg": {
+        "h": [
+          3.03735,
+          0.88619,
+          -0.01815,
+          -0.69171,
+          -0.27332
+        ],
+        "a": [
+          4.31688,
+          0.85669,
+          -0.00377,
+          -0.96049,
+          -0.8373
         ]
+      },
+      "oos_reg": {
+        "n": 7391,
+        "mae_base": 2.7894,
+        "mae_reg": 2.78,
+        "mejora_pct": 0.34
       }
     },
     "tiros": {
       "n": 15441,
-      "k": 0.0107,
-      "sd_dif": 7.064,
+      "k": 0.0102,
+      "sd_dif": 6.939,
       "beta": 0.707,
       "gamma": 1.057,
       "dif_media": 2.517,
-      "mae_modelo": 4.487,
+      "mae_modelo": 4.471,
       "mae_liga": 4.662,
       "linea": 24.5,
-      "ll_modelo": 0.6584,
+      "ll_modelo": 0.6554,
       "ll_liga": 0.6841,
-      "mejora_pct": 3.77,
-      "ece_pct": 0.54,
+      "mejora_pct": 4.21,
+      "ece_pct": 0.43,
       "sobre_pct": 53.2,
-      "mejora_dif_pct": 30.4,
-      "ctx": {
-        "fin_temporada": [
-          0.0236,
-          1865,
-          4.2
+      "mejora_dif_pct": 32.8,
+      "ctx": {},
+      "ctx_oos": {
+        "mae_sin": 4.4983,
+        "mae_con": 4.4983,
+        "factores": []
+      },
+      "reg": {
+        "h": [
+          3.0962,
+          0.54554,
+          0.04983,
+          2.28936,
+          -0.73542
+        ],
+        "a": [
+          2.94578,
+          0.51203,
+          0.0219,
+          2.63496,
+          -0.62032
         ]
       },
-      "ctx_oos": {
-        "mae_sin": 4.5224,
-        "mae_con": 4.5224,
-        "factores": []
+      "oos_reg": {
+        "n": 7391,
+        "mae_base": 3.7829,
+        "mae_reg": 3.5589,
+        "mejora_pct": 5.92
       }
     },
     "tiros_puerta": {
       "n": 15441,
-      "k": 0.0086,
-      "sd_dif": 3.236,
+      "k": 0.0063,
+      "sd_dif": 3.166,
       "beta": 0.65,
       "gamma": 1.032,
       "dif_media": 0.834,
-      "mae_modelo": 2.436,
+      "mae_modelo": 2.407,
       "mae_liga": 2.496,
       "linea": 8.5,
-      "ll_modelo": 0.6702,
+      "ll_modelo": 0.6637,
       "ll_liga": 0.6852,
-      "mejora_pct": 2.19,
-      "ece_pct": 0.79,
+      "mejora_pct": 3.14,
+      "ece_pct": 0.76,
       "sobre_pct": 49.8,
-      "mejora_dif_pct": 25.1,
+      "mejora_dif_pct": 28.3,
       "ctx": {
-        "fin_temporada": [
-          0.0373,
-          1865,
-          4.3
+        "entre_semana": [
+          -0.0341,
+          1862,
+          -3.7
         ]
       },
       "ctx_oos": {
-        "mae_sin": 2.4333,
-        "mae_con": 2.4326,
-        "factores": [
-          "fin_temporada"
+        "mae_sin": 2.4005,
+        "mae_con": 2.4005,
+        "factores": []
+      },
+      "reg": {
+        "h": [
+          0.92093,
+          0.23402,
+          0.05918,
+          1.69789,
+          -0.10577
+        ],
+        "a": [
+          0.83799,
+          0.26628,
+          0.02472,
+          1.71601,
+          -0.11218
         ]
+      },
+      "oos_reg": {
+        "n": 7391,
+        "mae_base": 1.7959,
+        "mae_reg": 1.7265,
+        "mejora_pct": 3.87
       }
     }
   }
