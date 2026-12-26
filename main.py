@@ -44,6 +44,7 @@ from disponibilidad import Disponibilidad
 import comportamiento
 import eventos
 import senales_medidas
+import mercados
 from value_calculator import RESULTADOS, calcular_valor, doble_oportunidad, seleccionar
 
 try:
@@ -116,6 +117,17 @@ def calcular_confianza(sim, valor):
 CONDUCTA = None  # se arma una vez por corrida (ver ejecutar_ciclo)
 
 
+def _mercados_de(m, sim):
+    """Córners, tarjetas, faltas, tiros, goles y hándicaps esperados (mercados.py). Nunca detiene el análisis."""
+    try:
+        gs = None
+        if sim and sim.get("goles_esperados"):
+            gs = (sim["goles_esperados"]["local"], sim["goles_esperados"]["visitante"])
+        return mercados.proyectar(m, gs)
+    except Exception:  # noqa: BLE001
+        return None
+
+
 def anotar_analisis(lista, m, evaluacion, valor, perf, tr, tz, log, **kw):
     """Agrega el análisis completo del partido (con o sin cuotas, seleccionado o no) para la pestaña «Análisis de partidos»."""
     try:
@@ -123,7 +135,7 @@ def anotar_analisis(lista, m, evaluacion, valor, perf, tr, tz, log, **kw):
         lista.append(construir_analisis(
             m, evaluacion, valor, perf, tr=tr, fecha_txt=fecha_local(m["kickoff_utc"], tz) + " (Lima)",
             estadio_txt=", ".join(x for x in (estadio.get("nombre"), estadio.get("ciudad")) if x),
-            noticias=noticias_de_ficha(m), beh=(CONDUCTA.de(m) if CONDUCTA else None), **kw))
+            noticias=noticias_de_ficha(m), beh=(CONDUCTA.de(m) if CONDUCTA else None), mk=_mercados_de(m, kw.get("sim")), **kw))
     except Exception:  # noqa: BLE001
         log.exception("No se pudo armar el análisis completo de %s", m.get("id"))
 
@@ -293,6 +305,13 @@ def ejecutar_ciclo(cfg, args, log, store):
     except Exception:  # noqa: BLE001
         log.exception("No se pudo preparar el módulo de conducta; se sigue sin él")
         CONDUCTA = None
+    try:   # estadísticas de córners/tarjetas/faltas/tiros (se renuevan cada ~20 h)
+        if modo == "en_vivo" and not args.offline:
+            mercados.asegurar(get_logger("mercados"))
+        else:
+            mercados.cargar()
+    except Exception:  # noqa: BLE001
+        log.exception("Mercados sin datos nuevos; se usa lo último guardado")
     for m in partidos:
         try:
             evaluacion = motor.evaluar(m)

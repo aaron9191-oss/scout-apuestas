@@ -123,7 +123,7 @@ def _registro_libro(m, ev, valor, perf, veredicto, mejor, h, a):
             "tnx": etiqueta_tension((perf or {}).get("tn", 0)), "top": [x["nombre"] for x in fuertes]}
 
 
-def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_txt, estadio_txt, noticias, sim=None, ficha=None, mejor_res=None, beh=None):
+def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_txt, estadio_txt, noticias, sim=None, ficha=None, mejor_res=None, beh=None, mk=None):
     """Registro de análisis de un partido. `tr` = tiers(sesgos) de factor_humano. `ficha` (opcional) es la ficha de selección ya construida (aporta `por_que`, alternativa, confianza)."""
     h, a = m["local"]["nombre"], m["visitante"]["nombre"]
     nombres = {"local": h, "empate": "Empate", "visitante": a}
@@ -168,5 +168,6 @@ def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_tx
         rec["conf"] = ficha.get("confianza")
     rec["sim"] = sim
     rec["beh"] = beh
+    rec["mk"] = mk
     rec["nombres"] = nombres
     return rec

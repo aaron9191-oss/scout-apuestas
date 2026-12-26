@@ -84,6 +84,9 @@ CSS_AN = r"""
 .an .pos{color:var(--ac)}.an .neg{color:var(--bad)}
 .an table.an-tb input{width:78px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 8px;font:inherit;font-size:.88rem}
 .an tr.an-best td{background:var(--acbg)}
+.an .an-mkf{align-items:center;flex-wrap:wrap;gap:8px}.an .an-mkf select{max-width:100%}
+.an input.an-mkq{width:84px}.an .an-mkr{display:block;font-size:.78rem;margin-top:2px}.an .an-mkc{color:var(--tx)}
+.an .an-mkb{margin-top:8px}
 .an .an-mas{display:block;margin:14px auto;background:var(--card);color:var(--ac);border:1px solid var(--ac);border-radius:10px;padding:10px 22px;font:inherit;font-weight:600;cursor:pointer}
 .an .an-vacio{text-align:center;color:var(--mut);padding:28px}
 @media(max-width:720px){.an details.an-c>summary{grid-template-columns:1fr;gap:8px}.an .an-r{flex-direction:row;align-items:center;flex-wrap:wrap}
@@ -97,7 +100,7 @@ var root=document.getElementById('an');if(!root)return;
 function $(s,r){return (r||root).querySelector(s);}function $$(s,r){return Array.prototype.slice.call((r||root).querySelectorAll(s));}
 function norm(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
 var lista=$('.an-lista'),cards=$$('details.an-c',lista),PAG=30;
-var S={q:'',lg:'',cu:'todo',ver:'todo',ord:'fecha',n:PAG};
+var S={q:'',lg:'',cu:'todo',ver:'todo',ord:'fecha',n:PAG,mk:'1x2',mt:'total',ml:2.5,ms:'mas',mp:0.6};
 function limitesHoy(){var d=new Date();d.setHours(0,0,0,0);return d.getTime();}
 function pasa(c){
   if(S.lg&&c.dataset.liga!==S.lg)return false;
@@ -109,6 +112,7 @@ function pasa(c){
   if(S.ver==='cuotas'&&c.dataset.v==='sin_cuotas')return false;
   if(S.ver==='ventaja'&&!(c.dataset.v==='seleccion'||c.dataset.v==='valor_fino'))return false;
   if(S.ver==='tension'&&+c.dataset.tn<50)return false;
+  if(S.mk!=='1x2'){var r=pmk(c);if(!r||r.p<S.mp)return false;c._mkp=r;}
   return true;}
 function render(){
   var L=cards.filter(pasa);
@@ -116,9 +120,10 @@ function render(){
     if(o==='tension')return b.dataset.tn-a.dataset.tn||a.dataset.ts-b.dataset.ts;
     if(o==='ventaja')return b.dataset.ev-a.dataset.ev||a.dataset.ts-b.dataset.ts;
     if(o==='contextos')return b.dataset.nc-a.dataset.nc||a.dataset.ts-b.dataset.ts;
+    if(o==='mk'&&a._mkp&&b._mkp)return b._mkp.p-a._mkp.p||a.dataset.ts-b.dataset.ts;
     return a.dataset.ts-b.dataset.ts;});
   cards.forEach(function(c){c.style.display='none';});
-  L.forEach(function(c,i){lista.appendChild(c);c.style.display=i<S.n?'':'none';});
+  L.forEach(function(c,i){lista.appendChild(c);c.style.display=i<S.n?'':'none';if(i<S.n)mkCard(c);});
   $('.an-cnt').textContent=L.length?('Mostrando '+Math.min(S.n,L.length)+' de '+L.length+' partidos'):'';
   var mas=$('.an-mas');mas.style.display=L.length>S.n?'':'none';mas.textContent='Mostrar más ('+(L.length-S.n)+' restantes)';
   $('.an-vacio').style.display=L.length?'none':'';}
@@ -165,9 +170,83 @@ root.addEventListener('input',function(e){var i=e.target;if(!i.classList.contain
   var ev=(p/100*q-1)*100,min=100/p;
   r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=3?'· convendría':(ev>0?'· mínimo':'· no conviene'))+' · cuota mínima '+min.toFixed(2).replace('.',',');
   r.className='an-mpr '+(ev>0?'pos':'neg');});
+
+// ===== mercados: goles, córners, tarjetas, faltas, tiros, tiros a puerta (totales, por equipo y hándicaps)
+var MKN={goles:'goles',corners:'córners',tarjetas:'tarjetas',faltas:'faltas',tiros:'tiros',tiros_puerta:'tiros a puerta'};
+var DEF={total:{goles:2.5,corners:9.5,tarjetas:4.5,faltas:24.5,tiros:24.5,tiros_puerta:8.5},local:{goles:1.5,corners:4.5,tarjetas:2.5,faltas:12.5,tiros:12.5,tiros_puerta:4.5},
+ visitante:{goles:0.5,corners:3.5,tarjetas:2.5,faltas:12.5,tiros:10.5,tiros_puerta:3.5},hcp:{goles:-0.5,corners:-1.5,tarjetas:-0.5,faltas:-0.5,tiros:-2.5,tiros_puerta:-1.5}};
+var MKQ=JSON.parse(root.getAttribute('data-mkq')||'{}');
+function lgm(x){var c=[76.18009172947146,-86.50532032941677,24.01409824083091,-1.231739572450155,0.1208650973866179e-2,-0.5395239384953e-5],y=x,t=x+5.5,s=1.000000000190015,j;t-=(x+0.5)*Math.log(t);for(j=0;j<6;j++){y+=1;s+=c[j]/y;}return -t+Math.log(2.5066282746310005*s/x);}
+function nbp(mu,k,n){var p=[],i,s=0;mu=Math.max(mu,1e-6);if(k<1e-4){for(i=0;i<n;i++){p[i]=Math.exp(i*Math.log(mu)-mu-lgm(i+1));s+=p[i];}}
+  else{var r=1/k,pp=r/(r+mu);for(i=0;i<n;i++){p[i]=Math.exp(lgm(i+r)-lgm(r)-lgm(i+1)+r*Math.log(pp)+i*Math.log(1-pp));s+=p[i];}}
+  return p.map(function(x){return x/s;});}
+function pMas(mu,k,L){var p=nbp(mu,k,100),s=0,i,f=Math.floor(L);for(i=0;i<=f&&i<p.length;i++)s+=p[i];return Math.min(1,Math.max(0,1-s));}
+function erf(x){var t=1/(1+0.3275911*Math.abs(x)),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y;}
+function phi(z){return 0.5*(1+erf(z/Math.SQRT2));}
+function pHcp(stat,s,L){var mh=s[0],ma=s[1];
+  if(stat==='goles'){var a=nbp(mh,0,25),b=nbp(ma,0,25),t=0,i,j;for(i=0;i<25;i++)for(j=0;j<25;j++)if(i+L>j)t+=a[i]*b[j];return t;}
+  return phi((mh-ma+L)/(s[3]||4));}
+function prob(s,stat,tipo,L,lado){var p,mu;
+  if(tipo==='total'){mu=s[0]+s[1];p=pMas(mu,s[2],L);return {p:lado==='mas'?p:1-p,mu:mu};}
+  if(tipo==='local'||tipo==='visitante'){mu=tipo==='local'?s[0]:s[1];p=pMas(mu,s[2],L);return {p:lado==='mas'?p:1-p,mu:mu};}
+  p=pHcp(stat,s,L);return {p:lado==='local'?p:1-p,mu:s[0]-s[1]};}
+function mkData(c){if(c._mk===undefined){var raw=c.getAttribute('data-mk');c._mk=raw?JSON.parse(raw):null;}return c._mk;}
+function pmk(c){var d=mkData(c);if(!d||!d.s||!d.s[S.mk])return null;return prob(d.s[S.mk],S.mk,S.mt,S.ml,S.ms);}
+function nl(x){return String(x).replace('.',',');}
+function lineaTxt(tipo,L,stat){return tipo==='hcp'?('Local '+(L>0?'+':'')+nl(L)):('más de '+nl(L));}
+function txtOpcion(tipo,lado,L,stat,c){var n=MKN[stat];
+  if(tipo==='total')return (lado==='mas'?'Más':'Menos')+' de '+nl(L)+' '+n;
+  if(tipo==='hcp')return lado==='local'?('Hándicap '+(c.dataset.loc)+' '+(L>0?'+':'')+nl(L)+' ('+n+')'):('Hándicap '+(c.dataset.vis)+' '+(-L>0?'+':'')+nl(-L)+' ('+n+')');
+  return (lado==='mas'?'Más':'Menos')+' de '+nl(L)+' '+n+' de '+(tipo==='local'?c.dataset.loc:c.dataset.vis);}
+function mkCard(c){var chip=c.querySelector('.an-mkc'),box=c.querySelector('.an-mkb');if(!chip&&!box)return;
+  var d=mkData(c);
+  if(S.mk==='1x2'){if(chip)chip.textContent='';if(box)box.innerHTML='<p class="an-mt">Elige un mercado en el filtro «📊 Mercado» (arriba) para ver aquí las líneas, la probabilidad y la cuota justa.</p>';return;}
+  if(!d||!d.s||!d.s[S.mk]){if(chip)chip.textContent='';if(box)box.innerHTML='<p class="an-mt">No hay datos históricos de '+MKN[S.mk]+' para esta liga o estos equipos.</p>';return;}
+  var s=d.s[S.mk],r=prob(s,S.mk,S.mt,S.ml,S.ms);
+  if(chip)chip.innerHTML=txtOpcion(S.mt,S.ms,S.ml,S.mk,c)+': <b>'+fm(r.p*100,0)+' %</b> · justa '+fm(1/Math.max(r.p,0.001),2);
+  if(!box||!c.open)return;
+  var tot=s[0]+s[1],cen,ls=[],i,rows='',A=S.mt==='hcp'?'local':'mas',B=S.mt==='hcp'?'visitante':'menos';
+  if(S.mt==='hcp'){cen=Math.round(-(s[0]-s[1])-0.5)+0.5;}else{var mu=S.mt==='total'?tot:(S.mt==='local'?s[0]:s[1]);cen=Math.floor(mu)+0.5;}
+  for(i=-3;i<=3;i++){var L=cen+i;if(S.mt!=='hcp'&&L<0.5)continue;ls.push(L);}
+  function celda(L,lado){var q=prob(s,S.mk,S.mt,L,lado),ref='',key=[c.dataset.id,S.mk,S.mt,L,lado].join('|'),val='';
+    var rf=d.r;if(rf&&S.mk==='goles'){if(S.mt==='total'&&rf.total&&Math.abs(rf.total.linea-L)<1e-9)ref=lado==='mas'?rf.total.mas:rf.total.menos;
+      if(S.mt==='hcp'&&rf.handicap&&Math.abs(rf.handicap.linea_local-L)<1e-9)ref=lado==='local'?rf.handicap.local:rf.handicap.visitante;}
+    try{val=localStorage.getItem('mkq|'+key)||'';}catch(e){}
+    if(!val&&ref)val=String(ref).replace('.',',');
+    return '<td class="n">'+fm(q.p*100,1)+' %</td><td class="n">'+fm(1/Math.max(q.p,0.001),2)+'</td><td><input class="an-mkq" inputmode="decimal" data-k="'+key+'" data-p="'+q.p.toFixed(5)+'" value="'+val+'" placeholder="tu cuota"><span class="an-mkr"></span></td>';}
+  ls.forEach(function(L){rows+='<tr><td>'+(S.mt==='hcp'?('Local '+(L>0?'+':'')+nl(L)):nl(L))+'</td>'+celda(L,A)+celda(L,B)+'</tr>';});
+  var tit=S.mt==='hcp'?['Local cubre','Visitante cubre']:['Más','Menos'];
+  box.innerHTML='<div class="sc"><table class="an-tb"><thead><tr><th>Línea</th><th class="n">'+tit[0]+'</th><th class="n">Cuota justa</th><th>Tu cuota</th><th class="n">'+tit[1]+'</th><th class="n">Cuota justa</th><th>Tu cuota</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+   +'<p class="an-mt">Esperado: '+c.dataset.loc+' '+fm(s[0],1)+' · '+c.dataset.vis+' '+fm(s[1],1)+' · total '+fm(tot,1)+' ('+(d.s[S.mk][4]||'historia')+'). Escribe la cuota de tu casa en «tu cuota»: verás el valor esperado (EV). Cuota mínima para tener ventaja = cuota justa + 3 %.</p>';
+  $$('.an-mkq',box).forEach(function(inp){evMk(inp);});}
+function evMk(i){var p=parseFloat(i.dataset.p),o=parseFloat(String(i.value).replace(',','.')),r=i.parentNode.querySelector('.an-mkr');
+  if(!(o>1)){r.textContent='';r.className='an-mkr';return;}
+  var ev=(p*o-1)*100;r.textContent=(ev>=0?'+':'')+ev.toFixed(1).replace('.',',')+' % '+(ev>=40?'· ¿cuota bien escrita?':(ev>=3?'· valor':(ev>0?'· mínimo':'· sin valor')));r.className='an-mkr '+(ev>0?'pos':'neg');}
+root.addEventListener('input',function(e){var i=e.target;if(!i.classList.contains('an-mkq'))return;evMk(i);try{localStorage.setItem('mkq|'+i.dataset.k,i.value);}catch(x){}});
+root.addEventListener('toggle',function(e){var c=e.target;if(c&&c.classList&&c.classList.contains('an-c')&&c.open)mkCard(c);},true);
+function lineasOpc(){var t=S.mt,st=S.mk,out=[],i;
+  if(t==='hcp'){for(i=-6;i<=6;i++)out.push(i+0.5);return out;}
+  var b=DEF[t][st];for(i=-5;i<=5;i++){if(b+i>=0.5)out.push(b+i);}return out;}
+function nota(){var q=MKQ[S.mk];if(!q)return '';var t=[];
+  t.push('Total: '+(q.mejora>=3?('mejora '+fm(q.mejora,1)+' % al promedio de la liga'):(q.mejora>=1?('mejora leve ('+fm(q.mejora,1)+' %)'):'casi sin ventaja sobre el promedio de la liga')));
+  t.push('Diferencia entre equipos (hándicap): '+(q.dif>=10?('señal real ('+fm(q.dif,0)+' % de la variación explicada)'):(q.dif>=5?('señal leve ('+fm(q.dif,0)+' %)'):'casi sin señal')));
+  return 'Precisión medida hacia adelante en '+q.n.toLocaleString('es')+' partidos: '+t.join(' · ')+'. No hay cuotas históricas gratis de este mercado, así que se mide la predicción, no si vence a las casas.';}
+function opcionesMk(){var t=S.mt,sel=$('.f-ml'),sl=$('.f-ms');sel.innerHTML='';lineasOpc().forEach(function(L){var o=document.createElement('option');o.value=L;o.textContent=(t==='hcp'?('Local '+(L>0?'+':'')+nl(L)):nl(L));sel.appendChild(o);});
+  if(lineasOpc().indexOf(S.ml)<0)S.ml=t==='hcp'?DEF.hcp[S.mk]:DEF[t][S.mk];sel.value=S.ml;
+  sl.innerHTML=t==='hcp'?'<option value="local">Local cubre</option><option value="visitante">Visitante cubre</option>':'<option value="mas">Más de</option><option value="menos">Menos de</option>';
+  if(t==='hcp'&&(S.ms==='mas'||S.ms==='menos'))S.ms='local';if(t!=='hcp'&&(S.ms==='local'||S.ms==='visitante'))S.ms='mas';sl.value=S.ms;}
+function mkUI(){var on=S.mk!=='1x2';$$('.an-mkx').forEach(function(x){x.style.display=on?'':'none';});
+  if(on){opcionesMk();$('.an-mkn').textContent=nota();}else{$('.an-mkn').textContent='';}}
+$('.f-mk').addEventListener('change',function(){S.mk=this.value;var fo=$('.f-o');
+  if(S.mk!=='1x2'){S.mt='total';S.ml=DEF.total[S.mk];S.ms='mas';$('.f-mt').value='total';fo.value='mk';S.ord='mk';}else if(S.ord==='mk'){S.ord='fecha';fo.value='fecha';}
+  mkUI();cards.forEach(function(c){var b=c.querySelector('.an-mkb');if(b&&c.open)mkCard(c);});reset();});
+$('.f-mt').addEventListener('change',function(){S.mt=this.value;S.ml=S.mt==='hcp'?DEF.hcp[S.mk]:DEF[S.mt][S.mk];S.ms=S.mt==='hcp'?'local':'mas';mkUI();reset();});
+$('.f-ml').addEventListener('change',function(){S.ml=parseFloat(this.value);reset();});
+$('.f-ms').addEventListener('change',function(){S.ms=this.value;reset();});
+$('.f-mp').addEventListener('change',function(){S.mp=parseFloat(this.value);reset();});
 // quita separadores del texto de búsqueda y arranca
 cards.forEach(function(c){c.dataset.txt=norm(c.dataset.txt);});
-render();
+mkUI();render();
 })();
 """
 
@@ -408,6 +487,53 @@ def _medidas(r):
     return nota_af + (f"<h4>📏 Señales medidas en la historia <small>mueven la probabilidad con su efecto real</small></h4><ul class='an-fx'>{li}</ul>")
 
 
+MK_ORDEN = ("goles", "corners", "tarjetas", "faltas", "tiros", "tiros_puerta")
+MK_NOM = {"goles": "Goles", "corners": "Córners", "tarjetas": "Tarjetas", "faltas": "Faltas", "tiros": "Tiros", "tiros_puerta": "Tiros a puerta"}
+
+
+def _mk_attr(r):
+    """Datos compactos para que el navegador calcule líneas, hándicaps y valor: {mercado: [local, visita, dispersión, sd diferencia, fuente]}."""
+    mk = r.get("mk")
+    if not mk or not mk.get("s"):
+        return ""
+    s = {k: [v["mu"][0], v["mu"][1], v.get("k") or 0.0, v.get("sd"), v.get("src", "historia")] for k, v in mk["s"].items()}
+    d = {"s": s}
+    ref = mk.get("ref") or {}
+    if ref:
+        d["r"] = {k: ref[k] for k in ("total", "handicap") if ref.get(k)}
+    return " data-mk='" + E(json.dumps(d, ensure_ascii=False, separators=(",", ":")), quote=True) + "'"
+
+
+def _mk_html(r):
+    """Resumen de lo que se espera en córners, tarjetas, faltas, tiros y goles + contenedor de líneas (lo rellena el navegador)."""
+    import mercados as _m
+    mk = r.get("mk")
+    if not mk or not mk.get("s"):
+        return ("<h4>📊 Córners, tarjetas, faltas, tiros y goles</h4><p class='an-mt'>Sin estadísticas históricas para esta liga: solo hay datos de las 8 ligas de football-data "
+                "(Inglaterra 1 y 2, España, Alemania, Italia, Francia, Países Bajos y Portugal).</p>")
+    q = _m.calidad()
+    filas = ""
+    for k in MK_ORDEN:
+        v = mk["s"].get(k)
+        if not v:
+            continue
+        c = q.get(k) or {}
+        m = c.get("mejora")
+        tot = ("<span class='an-t confirmada'>total: +%s %%</span>" % N(m, 1) if m is not None and m >= 3 else
+               ("<span class='an-t en_observacion'>total: leve +%s %%</span>" % N(m, 1) if m is not None and m >= 1 else "<span class='an-t sin_evidencia'>total: sin ventaja medida</span>"))
+        d = c.get("dif")
+        dif = ("<span class='an-t confirmada'>hándicap: señal %s %%</span>" % N(d, 0) if d is not None and d >= 10 else
+               ("<span class='an-t en_observacion'>hándicap: leve %s %%</span>" % N(d, 0) if d is not None and d >= 5 else "<span class='an-t sin_evidencia'>hándicap: casi sin señal</span>"))
+        fuente = "simulación" if v.get("src") == "simulacion" else "historia"
+        filas += (f"<tr><td>{MK_NOM[k]}</td><td class='n'>{N(v['mu'][0], 1)}</td><td class='n'>{N(v['mu'][1], 1)}</td><td class='n'><b>{N(v['mu'][0] + v['mu'][1], 1)}</b></td>"
+                  f"<td>{tot} {dif}</td><td class='an-mt'>{fuente}</td></tr>")
+    return (f"<h4>📊 Córners, tarjetas, faltas, tiros y goles <small>esperado para este partido · usa el filtro «Mercado» de arriba para ver líneas y cuotas justas</small></h4>"
+            f"<div class='sc'><table class='an-tb'><thead><tr><th>Mercado</th><th class='n'>{E(r['local'])}</th><th class='n'>{E(r['visitante'])}</th><th class='n'>Total</th><th>Precisión medida</th><th>Base</th></tr></thead><tbody>{filas}</tbody></table></div>"
+            f"<div class='an-mkb'></div>"
+            f"<p class='an-mt'>Cómo se calcula: media de la liga × cuánto genera el equipo × cuánto concede el rival (últimos partidos pesan más), calibrado con la historia. "
+            f"Los goles salen de la simulación del partido (ya ajustada a las cuotas). No son predicciones de apuesta: sirven para comparar con la cuota de tu casa.</p>")
+
+
 def _tarjeta(r, ts_ms):
     v = r["v"]
     vt, vc = V_TXT[v]
@@ -442,14 +568,14 @@ def _tarjeta(r, ts_ms):
                          "c": (r.get("comp") or 0) / 100, "l": r.get("lam", 1.0), "n": [f"1 · {r['local']}", "X · Empate", f"2 · {r['visitante']}"]},
                         ensure_ascii=False, separators=(",", ":"))
         cx = f" data-cx='{E(cx, quote=True)}'"
-    return f"""<details class="an-c"{cx} data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
+    return f"""<details class="an-c"{cx} {_mk_attr(r)} data-id="{E(str(r['id']), quote=True)}" data-loc="{E(r['local'], quote=True)}" data-vis="{E(r['visitante'], quote=True)}" data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
 <summary><div><div class="an-tt">{E(r['local'])} – {E(r['visitante'])}</div><div class="an-mt">{E(r['liga'])} · {E(r['fecha'])}{est}</div><div class="an-chips">{chips}</div></div>
-<div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}</div></summary>
+<div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}<span class="an-tn an-mkc"></span></div></summary>
 <div class="an-body">
 {_simple(r)}
 <h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}
 <h4>🧠 Contexto y psicología <small>+100 = muy favorable · −100 = muy desfavorable · son descriptivos, no probabilidades</small></h4>{equipos}{partido}
-{_medidas(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
+{_medidas(r)}{_mk_html(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
 {por}
 <h4>🎲 Simulación del partido</h4>{_sim_bloque(r) or "<p class='an-mt'>Sin cuotas no se simula este partido.</p>"}
 {_conducta(r)}
@@ -480,7 +606,9 @@ def panel_html(registros, meta_txt=""):
             return 0
     tarjetas = "".join(_tarjeta(r, ts(r)) for r in sorted(registros, key=ts))
     leyenda = "".join(f"<span>{_tier(t)}</span>" for t in ("confirmada", "en_observacion", "sin_evidencia", "sin_historial"))
-    return f"""<div class="an" id="an">
+    import mercados as _mk
+    mkq = E(json.dumps(_mk.calidad(), ensure_ascii=False, separators=(",", ":")), quote=True)
+    return f"""<div class="an" id="an" data-mkq="{mkq}">
 <div class="an-intro">
 <div class="an-stat"><span>Partidos analizados</span><strong>{n}</strong></div>
 <div class="an-stat"><span>Con cuotas 1X2</span><strong>{con_cuotas}</strong></div>
@@ -495,13 +623,18 @@ def panel_html(registros, meta_txt=""):
 <p><b>Cuota:</b> lo que paga la casa por cada 1 que apuestas (2,00 devuelve el doble si aciertas). <b>EV (valor esperado):</b> cuánto ganarías en promedio por cada 100 apostados si nuestras probabilidades fueran correctas; positivo = ventaja. <b>Ventaja o edge:</b> cuánto más probable creemos que es un resultado que lo que dice la cuota. <b>Tensión:</b> qué tanta presión emocional hay en el partido (descenso, título, clásico…). <b>Evidencia:</b> si ese factor ya demostró funcionar en partidos pasados reales o solo es una idea razonable. <b>Simulación:</b> el partido jugado miles de veces en computadora para ver qué tan firme es la conclusión.</p></details>
 <div class="an-bar">
 <div class="an-fila"><input class="f-q" type="search" placeholder="Buscar equipo o liga…" aria-label="Buscar"><select class="f-lg" aria-label="Liga"><option value="">Todas las ligas</option>{opciones}</select>
-<select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option></select></div>
+<select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option><option value="mk">Ordenar: mayor probabilidad del mercado</option></select></div>
 <div class="an-fila"><div class="an-pills"><b>Cuándo</b><button class="an-pill on" data-g="cu" data-v="todo">Todos</button><button class="an-pill" data-g="cu" data-v="hoy">Hoy</button><button class="an-pill" data-g="cu" data-v="manana">Mañana</button><button class="an-pill" data-g="cu" data-v="semana">7 días</button></div>
 <div class="an-pills"><b>Ver</b><button class="an-pill on" data-g="ver" data-v="todo">Todos</button><button class="an-pill" data-g="ver" data-v="cuotas">Con cuotas</button><button class="an-pill" data-g="ver" data-v="ventaja">Con ventaja</button><button class="an-pill" data-g="ver" data-v="tension">Tensión alta</button></div></div>
 </div>
 <div class="an-fila an-cxf"><label><b>🧠 Cuánto pesa el contexto</b> <select class="f-cx" aria-label="Peso del contexto">
 <option value="0">Nada: solo las cuotas</option><option value="0.4" selected>Actual (prudente)</option><option value="1">Alto: confío más en el contexto</option><option value="2">Muy alto</option><option value="3">Máximo (mi lectura manda)</option></select></label>
 <span class="an-mt an-cxn">Cambia cuánto mueven las 30 reglas de contexto la probabilidad y recalcula el valor de todos los partidos. Los pesos altos <b>no están validados</b>: en 19 mil partidos el contexto no superó al mercado.</span></div>
+<div class="an-fila an-mkf"><label><b>📊 Mercado</b> <select class="f-mk" aria-label="Mercado"><option value="1x2" selected>Resultado 1X2 (normal)</option><option value="goles">Goles</option><option value="corners">Córners</option><option value="tarjetas">Tarjetas</option><option value="faltas">Faltas</option><option value="tiros">Tiros</option><option value="tiros_puerta">Tiros a puerta</option></select></label>
+<select class="f-mt an-mkx" aria-label="Tipo" style="display:none"><option value="total">Total del partido</option><option value="local">Total del local</option><option value="visitante">Total del visitante</option><option value="hcp">Hándicap</option></select>
+<select class="f-ms an-mkx" aria-label="Lado" style="display:none"></select><select class="f-ml an-mkx" aria-label="Línea" style="display:none"></select>
+<label class="an-mkx" style="display:none">con probabilidad de al menos <select class="f-mp" aria-label="Probabilidad mínima"><option value="0.5">50 %</option><option value="0.55">55 %</option><option value="0.6" selected>60 %</option><option value="0.65">65 %</option><option value="0.7">70 %</option><option value="0.75">75 %</option><option value="0.8">80 %</option></select></label>
+<span class="an-mt an-mkn"></span></div>
 <div class="an-cnt"></div>
 <div class="an-lista">{tarjetas}</div>
 <div class="an-vacio" style="display:none">Ningún partido cumple esos filtros. Prueba con «Todos».</div>

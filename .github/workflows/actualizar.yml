@@ -100,7 +100,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/semana.txt
-          for f in data/seguimiento.json data/historial_partidos.json data/historial_partidos.csv data/sesgos_humanos.json data/comportamiento.json data/entrenadores.json data/eventos_equipo.json; do
+          for f in data/seguimiento.json data/historial_partidos.json data/historial_partidos.csv data/sesgos_humanos.json data/comportamiento.json data/entrenadores.json data/eventos_equipo.json data/mercados.json; do
             git add "$f" 2>/dev/null || true
           done
           # El historial de valuebets pesa más: se sube cada 6 h (entre una hora y otra viaja en la caché de Actions)
