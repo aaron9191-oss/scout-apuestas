@@ -877,8 +877,10 @@ class ContextEngine:
     def r_calendario_festivo(self, e):
         if "festivo" not in self._sv(e):
             return None
-        txt = ("Partido en plena época de fiestas: calendario cargado, viajes y rotaciones. Añade incertidumbre más que una ventaja "
-               "para un lado (en la historia no se detectó desvío frente al mercado).")
+        txt = ("Partido en plena época de fiestas: calendario cargado, viajes y rotaciones. Añade incertidumbre más que una ventaja para un lado. "
+               "Medido en 983 partidos de 8 ligas (20-dic a 3-ene) frente al resto de cada temporada: sin diferencia en victorias locales, empates, goles, ambos anotan "
+               "ni más de 2,5; tampoco frente a la cuota de Pinnacle. Navidad (25-26 dic), fin de año y Semana Santa tampoco se separan del azar, "
+               "y el rendimiento de un equipo en fiestas no se repite de un año a otro.")
         return self._act("calendario_festivo", e, 0.3, txt)
 
     def r_presion_externa(self, e):
