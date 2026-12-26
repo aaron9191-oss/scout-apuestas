@@ -251,7 +251,7 @@
     "items": []
   },
   "Mamelodi Sundowns": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
     "items": []
   },
   "TS Galaxy FC": {
@@ -601,7 +601,7 @@
     "items": []
   },
   "Alavés": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
     "items": [
       {
         "titular": "Alavés fans leave Polideportivo stand empty for five minutes in weekday football protest",
@@ -789,7 +789,7 @@
     "items": []
   },
   "Inter Kashi": {
-    "consultado": "2026-12-21T03:57:36.283558+00:00",
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
     "items": []
   },
   "Al Riyadh": {
@@ -829,7 +829,7 @@
     "items": []
   },
   "Eldense": {
-    "consultado": "2026-12-21T03:57:36.283558+00:00",
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
     "items": []
   },
   "Chelsea": {
@@ -861,13 +861,13 @@
     ]
   },
   "Real Betis": {
-    "consultado": "2026-12-21T03:57:36.283558+00:00",
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
     "items": [
       {
         "titular": "Betis' animation stand stays empty for 12 minutes in protest",
         "fuente": "Tu Futbolero",
         "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQdnNoTGZDUWx3a2lMckY1R3FwTnhjYWtSajRKMFFPWTlrZXB4TDlIVGFSaElETGRSUHR3UGNJSno3RUxISVNPdDY3MkNtdWkyeUZKcDlZVGcweTlDTFByYjJTak1VS3RwazZJbk90aG1wUk9JdGZwUGd6bS1iLXlWYm8xcjlDTWtwVUdWZmxhQmUwVUtXMkxTMFlBZEw1OHhwRi1Vag?oc=5",
-        "fecha": "2026-12-12T20:14:22Z",
+        "fecha": "2026-12-12T08:00:00Z",
         "tipo": "presion_externa"
       }
     ]
@@ -885,7 +885,7 @@
     "items": []
   },
   "Punjab FC": {
-    "consultado": "2026-12-22T00:59:37.832571+00:00",
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
     "items": []
   },
   "FC GOA": {
@@ -1968,6 +1968,38 @@
   },
   "Paris Saint-Germain": {
     "consultado": "2026-12-26T08:23:18.764330+00:00",
+    "items": []
+  },
+  "Annecy": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "items": []
+  },
+  "Saint-Étienne": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "items": []
+  },
+  "Metz": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "items": []
+  },
+  "AS Nancy Lorraine": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "items": []
+  },
+  "Stade de Reims": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "items": []
+  },
+  "Stade Laval": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "items": []
+  },
+  "Ceuta": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "items": []
+  },
+  "Orlando Pirates": {
+    "consultado": "2026-12-26T15:19:04.929928+00:00",
     "items": []
   }
 }
