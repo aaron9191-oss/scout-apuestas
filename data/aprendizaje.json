@@ -6,9 +6,97 @@
   "reglas": [
     {
       "codigo": "calendario_festivo",
+      "n": 22,
+      "dif": 0.00038,
+      "z": 1.41,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "urgencia_descenso",
+      "n": 10,
+      "dif": 0.0032,
+      "z": 1.01,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "choque_estilos",
+      "n": 6,
+      "dif": 0.00025,
+      "z": 0.06,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "baja_sensible",
+      "n": 5,
+      "dif": 0.00181,
+      "z": 0.66,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "pelea_titulo_clasificacion",
+      "n": 5,
+      "dif": 0.0023,
+      "z": 0.78,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "localia_publico",
+      "n": 5,
+      "dif": -0.00215,
+      "z": -1.06,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "historial_paternidad",
+      "n": 4,
+      "dif": 0.00333,
+      "z": 0.81,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "presion_externa",
+      "n": 4,
+      "dif": 0.00165,
+      "z": 0.61,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "dinamica_empates",
+      "n": 3,
+      "dif": 0.01191,
+      "z": 9.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "reaccion_goleada",
       "n": 2,
-      "dif": -0.0004,
-      "z": -0.58,
+      "dif": -0.00355,
+      "z": -0.63,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "regreso_figura",
+      "n": 2,
+      "dif": 3e-05,
+      "z": 0.03,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "vestuario_golpeado",
+      "n": 2,
+      "dif": -0.00916,
+      "z": -1.06,
       "mult": 1.0,
       "estado": "sin datos"
     },
@@ -21,24 +109,40 @@
       "estado": "sin datos"
     },
     {
-      "codigo": "baja_sensible",
-      "n": 1,
-      "dif": -0.00917,
-      "z": 0.0,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
       "codigo": "euforia_relajacion",
       "n": 1,
       "dif": 0.00232,
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
+    },
+    {
+      "codigo": "tecnico_nuevo",
+      "n": 1,
+      "dif": 0.0032,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "solidez_defensiva",
+      "n": 1,
+      "dif": -0.00396,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "sequia_goleadora",
+      "n": 1,
+      "dif": -0.00517,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 1,
+    "partidos_resueltos": 11,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
@@ -49,5 +153,5 @@
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-27T12:53:53Z"
+  "actualizado": "2026-12-27T16:37:46Z"
 }
