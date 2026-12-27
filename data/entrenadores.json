@@ -2470,5 +2470,17 @@
   "León": {
     "coach": null,
     "consultado": "2026-12-27"
+  },
+  "Cruz Azul": {
+    "coach": "Joel Huiqui",
+    "desde": "2026-04-22",
+    "wd": "Q845859",
+    "consultado": "2026-12-27"
+  },
+  "FC Juárez": {
+    "coach": "Martín Varini",
+    "desde": "2024-11-25",
+    "wd": "Q20051399",
+    "consultado": "2026-12-27"
   }
 }

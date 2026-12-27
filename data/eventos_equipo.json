@@ -251,7 +251,7 @@
     "items": []
   },
   "Mamelodi Sundowns": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "TS Galaxy FC": {
@@ -602,7 +602,7 @@
     "items": []
   },
   "Alavés": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": [
       {
         "titular": "Alavés fans leave Polideportivo stand empty for five minutes in weekday football protest",
@@ -790,7 +790,7 @@
     "items": []
   },
   "Inter Kashi": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Al Riyadh": {
@@ -830,7 +830,7 @@
     "items": []
   },
   "Eldense": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Chelsea": {
@@ -854,7 +854,7 @@
     "items": []
   },
   "Real Betis": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": [
       {
         "titular": "Betis' animation stand stays empty for 12 minutes in protest",
@@ -878,7 +878,7 @@
     "items": []
   },
   "Punjab FC": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "FC GOA": {
@@ -1955,35 +1955,35 @@
     "items": []
   },
   "Annecy": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Saint-Étienne": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Metz": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "AS Nancy Lorraine": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Stade de Reims": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Stade Laval": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Ceuta": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Orlando Pirates": {
-    "consultado": "2026-12-26T15:19:04.929928+00:00",
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
     "items": []
   },
   "Chennaiyin FC": {
@@ -2021,5 +2021,21 @@
   "León": {
     "consultado": "2026-12-27T08:47:52.614259+00:00",
     "items": []
+  },
+  "FC Juárez": {
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
+    "items": []
+  },
+  "Cruz Azul": {
+    "consultado": "2026-12-27T11:45:59.349795+00:00",
+    "items": [
+      {
+        "titular": "Cruz Azul protest handball not given in Apertura 2026 final first leg vs Chivas",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE9rNzNqcVo1a0dTbFJqbzlNS3NQYXA0NXppbG90bEJuOVVyeFRROXl3QW91V21DRmplSU41NlZmWExnQjUyc3FmakRXVnN4V1U?oc=5",
+        "fecha": "2026-12-11T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
   }
 }
