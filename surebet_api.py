@@ -72,6 +72,9 @@ DEFECTO = {
     "deportes": list(DEPORTES),
     "pasadas": [
         {"nombre": "peru", "casas": SHARPS + PERU + ["betano", "betsson", "bet365", "1xbet", "22bet", "codere", "caliente", "melbet"], "min_group_size": 2},
+        # pasada de casas "sharp" sola: el token de prueba de SureBet no admite las casas de Perú ni las grandes (HTTP 403), pero sí a Pinnacle,
+        # Betfair, SBOBet y BetInAsia. Con ella siguen llegando las cuotas de Pinnacle aunque las otras pasadas se rechacen.
+        {"nombre": "sharps", "casas": SHARPS, "min_group_size": 2},
         {"nombre": "mundo", "casas": GRANDES, "min_group_size": 3},
         {"nombre": "amplia", "casas": AMPLIA, "min_group_size": 3},
         # pasada propia para TUS casas: en las pasadas grandes la API devuelve un tope de resultados y las casas blandas (p. ej. Jokerbet)
