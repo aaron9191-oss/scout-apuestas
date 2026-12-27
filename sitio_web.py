@@ -16,6 +16,7 @@ from surebets_ui import CSS_SB, JS_SB, panel_html as sb_panel_html
 from humano_ui import CSS_HU, JS_HU, panel_html as hu_panel_html
 from analisis_ui import CSS_AN, JS_AN, panel_html as an_panel_html
 from micasa_ui import CSS_MC, JS_MC, panel_html as mc_panel_html
+import envivo
 import veredictos as vd
 import factor_humano
 
@@ -575,6 +576,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
     n_hist = (seg_stats or {}).get("pendientes", 0)
     an_html = an_panel_html(analisis or [])
     mc_html = mc_panel_html(analisis or [])
+    ev_html = envivo.panel_html(envivo.registrar(analisis or []))
     vd_ver = vd.panel_veredictos(analisis or [], sb_arb, sb_web)
     vd_his = vd.panel_historial(pred, apr)
     vd_apr = vd.panel_aprendizaje(pred, apr)
@@ -582,7 +584,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
         ("veredicto", "🎯", "Veredictos", "Lo mejor para apostar en este momento, cómo le va al programa y qué ha aprendido de sus errores.",
          [("veredictos", "Qué apostar ahora", ""), ("aciertos", "Aciertos y errores", ""), ("aprendio", "Lo que aprendió", "")]),
         ("partidos", "⚽", "Partidos", "El análisis completo de cada partido: contexto, psicología, simulación y noticias. «Selecciones» son solo los que además tienen valor.",
-         [("analisis", "Análisis de partidos", ""), ("selecciones", "Selecciones del día", f" ({len(fichas)})")]),
+         [("analisis", "Análisis de partidos", ""), ("envivo", "🔴 En vivo", ""), ("selecciones", "Selecciones del día", f" ({len(fichas)})")]),
         ("cuotas", "💰", "Cuotas", "Casas de apuestas que pagan distinto: ganancia sin riesgo, apuestas al medio y cuotas con valor. Filtra por casa.",
          [("surebets", "Apuestas seguras", nsb), ("middles", "Apuestas al medio", nmd), ("valuebets", "Apuestas de valor", nvb), ("micasa", "🏠 Mi casa (Doradobet)", "")]),
         ("segui", "📈", "Seguimiento", "Cómo le va al programa con el tiempo.",
@@ -605,7 +607,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{E(titulo)}</title><meta name="description" content="Selecciones de valor 1X2 con contexto previo, noticias de todo el mundo y seguimiento de resultados.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%230b6e4f'/%3E%3Cpath d='M18 40l10-10 8 6 12-16' stroke='white' stroke-width='5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-<style>{CSS}{CSS_VB}{CSS_SB}{CSS_HU}{CSS_AN}{vd.CSS_VD}{CSS_MC}</style></head>
+<style>{CSS}{CSS_VB}{CSS_SB}{CSS_HU}{CSS_AN}{vd.CSS_VD}{CSS_MC}{envivo.CSS_EV}</style></head>
 <body data-gen="{generado_utc}" data-refresco="{int(sitio.get('refresco_segundos', 600))}" data-vieja="{sitio.get('alerta_vieja_horas', 4)}">
 <header><div class="hd"><div><h1>{E(titulo)}</h1>
 <p class="sub">Análisis de contexto y psicología de cada partido, y cuotas con ventaja. Se actualiza sola cada hora.</p></div><button class="tema" id="tema" type="button" aria-label="Cambiar tema">🌓</button></div>
@@ -623,6 +625,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
 <section class="panel" id="p-aprendio">{vd_apr}</section>
 <section class="panel" id="p-analisis">{an_html}</section>
 <section class="panel" id="p-micasa">{mc_html}</section>
+<section class="panel" id="p-envivo">{ev_html}</section>
 <section class="panel" id="p-surebets">{sb_panel_html(sb_arb, "surebets")}</section>
 <section class="panel" id="p-middles">{sb_panel_html(sb_mid, "middles")}</section>
 <section class="panel" id="p-valuebets">{vb_panel_html(sb_web)}</section>
@@ -637,7 +640,7 @@ def generar_sitio(fichas, meta, cfg, estado_ia, seg_stats=None, seg_hist=None, s
 </main>
 <footer><p>Estimaciones heurísticas sobre cuotas referenciales; no garantizan resultados ni sustituyen tu criterio. Las cuotas de tu casa pueden ser distintas.
 Juego responsable: apuesta solo dinero que puedas perder. Si el juego deja de ser un entretenimiento, busca ayuda.</p></footer>
-<script>{JS}</script><script>{JS_VB}</script><script>{JS_SB}</script><script>{JS_HU}</script><script>{JS_AN}</script><script>{JS_MC}</script></body></html>"""
+<script>{JS}</script><script>{JS_VB}</script><script>{JS_SB}</script><script>{JS_HU}</script><script>{JS_AN}</script><script>{JS_MC}</script><script>{envivo.JS_EV}</script></body></html>"""
     with open(os.path.join(carpeta, "index.html"), "w", encoding="utf-8") as fh:
         fh.write(html_doc)
     with open(os.path.join(carpeta, "datos.json"), "w", encoding="utf-8") as fh:

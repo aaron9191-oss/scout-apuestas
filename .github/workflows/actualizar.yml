@@ -42,6 +42,7 @@ jobs:
             data/cache_gemini.json
             data/valuebets_surebet.json
             data/pinnacle_cuotas.json
+            data/pre_partidos.json
             data/predicciones.json
             data/aprendizaje.json
           key: cache-${{ github.run_id }}
@@ -107,7 +108,7 @@ jobs:
           done
           # El historial de valuebets pesa más: se sube cada 6 h (entre una hora y otra viaja en la caché de Actions)
           if [ "${GITHUB_EVENT_NAME}" != "schedule" ] || [ $(( $(date +%-H) % 6 )) -eq 0 ]; then
-            git add data/valuebets_surebet.json data/pinnacle_cuotas.json data/predicciones.json data/aprendizaje.json 2>/dev/null || true
+            git add data/valuebets_surebet.json data/pinnacle_cuotas.json data/pre_partidos.json data/predicciones.json data/aprendizaje.json 2>/dev/null || true
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Seguimiento actualizado"
