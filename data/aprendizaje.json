@@ -2,52 +2,213 @@
   "lam": 1.0,
   "mult": {},
   "bloqueos": [],
-  "segmentos": [],
+  "segmentos": [
+    {
+      "clave": "Liga: Premier League (Inglaterra)",
+      "n": 2,
+      "ganadas": 1,
+      "roi": -2.4,
+      "limite_alto": 86.0,
+      "estado": "pocos datos"
+    },
+    {
+      "clave": "Apuesta: gana la visita (2)",
+      "n": 2,
+      "ganadas": 1,
+      "roi": -2.4,
+      "limite_alto": 86.0,
+      "estado": "pocos datos"
+    },
+    {
+      "clave": "Hora (Lima): tarde (12 a 18 h)",
+      "n": 2,
+      "ganadas": 1,
+      "roi": -2.4,
+      "limite_alto": 86.0,
+      "estado": "pocos datos"
+    },
+    {
+      "clave": "Día: fin de semana",
+      "n": 2,
+      "ganadas": 1,
+      "roi": -2.4,
+      "limite_alto": 86.0,
+      "estado": "pocos datos"
+    },
+    {
+      "clave": "Tensión: baja",
+      "n": 2,
+      "ganadas": 1,
+      "roi": -2.4,
+      "limite_alto": 86.0,
+      "estado": "pocos datos"
+    },
+    {
+      "clave": "Cuota: menos de 1,80",
+      "n": 1,
+      "ganadas": 0,
+      "roi": -100.0,
+      "limite_alto": null,
+      "estado": "pocos datos"
+    },
+    {
+      "clave": "Cuota: 1,80 a 2,50",
+      "n": 1,
+      "ganadas": 1,
+      "roi": 95.2,
+      "limite_alto": null,
+      "estado": "pocos datos"
+    }
+  ],
   "reglas": [
     {
       "codigo": "calendario_festivo",
-      "n": 2,
-      "dif": -0.00047,
-      "z": -0.67,
-      "mult": 1.0,
-      "estado": "sin datos"
-    },
-    {
-      "codigo": "localia_publico",
-      "n": 1,
-      "dif": 0.00644,
-      "z": 0.0,
+      "n": 16,
+      "dif": 4e-05,
+      "z": 0.13,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "urgencia_descenso",
-      "n": 1,
-      "dif": -0.0129,
-      "z": 0.0,
+      "n": 6,
+      "dif": -0.00183,
+      "z": -0.42,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "pelea_titulo_clasificacion",
+      "n": 6,
+      "dif": 0.00426,
+      "z": 2.31,
       "mult": 1.0,
       "estado": "sin datos"
     },
     {
       "codigo": "historial_paternidad",
+      "n": 3,
+      "dif": 0.00094,
+      "z": 0.46,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "localia_publico",
+      "n": 2,
+      "dif": 0.00693,
+      "z": 20.12,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "euforia_relajacion",
+      "n": 2,
+      "dif": 0.00318,
+      "z": 4.53,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "presion_externa",
+      "n": 2,
+      "dif": -0.00728,
+      "z": -7.25,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "desgaste_racha_invicta",
+      "n": 2,
+      "dif": -0.00562,
+      "z": -686.23,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "dinamica_empates",
+      "n": 2,
+      "dif": -0.00371,
+      "z": -6.48,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "tecnico_nuevo",
       "n": 1,
-      "dif": -0.00399,
+      "dif": -0.0024,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "baja_sensible",
+      "n": 1,
+      "dif": -0.00091,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "semana_convulsionada",
+      "n": 1,
+      "dif": -0.00095,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "duelo_desigual_motivacion",
+      "n": 1,
+      "dif": -0.00405,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "revancha_directa",
+      "n": 1,
+      "dif": -0.00224,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "sequia_goleadora",
+      "n": 1,
+      "dif": -0.00382,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "resaca_clasico",
+      "n": 1,
+      "dif": 0.00411,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "choque_estilos",
+      "n": 1,
+      "dif": -0.00419,
       "z": 0.0,
       "mult": 1.0,
       "estado": "sin datos"
     }
   ],
   "resumen": {
-    "partidos_resueltos": 1,
-    "apuestas": 0,
-    "ganadas": 0,
-    "ganancia_u": 0.0,
-    "roi_pct": null,
+    "partidos_resueltos": 8,
+    "apuestas": 2,
+    "ganadas": 1,
+    "ganancia_u": -0.05,
+    "roi_pct": -2.4,
     "lam_estimado": 1.0,
     "lam": 1.0,
     "calidad": {},
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-26T18:47:31Z"
+  "actualizado": "2026-12-27T06:05:54Z"
 }
