@@ -744,6 +744,20 @@ class Scraper:
             except Exception:  # noqa: BLE001
                 p["cuotas_ref"] = None
 
+        if info.get("football_data"):
+            try:
+                fila = self._fd_fila(p, info["football_data"], kick)
+                p["fd_mkt"] = self._fd_mkt(fila) if fila else None
+                if fila:
+                    pin = None
+                    for pref in ("PS", "PP"):
+                        h_, d_, a_ = a_float(fila.get(pref + "H")), a_float(fila.get(pref + "D")), a_float(fila.get(pref + "A"))
+                        if cuotas_validas(h_, d_, a_):
+                            pin = {"local": h_, "empate": d_, "visitante": a_, "fuente": "Pinnacle (football-data)"}
+                            break
+                    p["pinnacle_1x2"] = pin
+            except Exception:  # noqa: BLE001
+                p["fd_mkt"] = None
         h2h = self._h2h(resumen, local, visita, info)
         noticias = self._noticias(lg) if p.get("fuente_partido") == "ESPN" else []
         ciudad = (p.get("estadio") or {}).get("ciudad") or local.get("ciudad_base")
@@ -1026,6 +1040,36 @@ class Scraper:
                 "neutral": False, "cuotas": self._fd_cuotas(row), "contexto": {}, "origen": "en_vivo",
             })
         return partidos
+
+    @staticmethod
+    def _fd_mkt(row):
+        """Más/menos 2,5 y hándicap asiático del mismo partido (Pinnacle si lo publica; si no, promedio de casas y mejor cuota)."""
+        out = {}
+        for pa, pb, pm_, pn_, nombre in (("P>2.5", "P<2.5", "Max>2.5", "Max<2.5", "Pinnacle"), ("Avg>2.5", "Avg<2.5", "Max>2.5", "Max<2.5", "promedio de casas")):
+            mas, menos = a_float(row.get(pa)), a_float(row.get(pb))
+            if mas and menos and 1.05 <= mas <= 6 and 1.05 <= menos <= 6:
+                out["total"] = {"linea": 2.5, "mas": mas, "menos": menos, "mas_max": a_float(row.get(pm_)) or mas, "menos_max": a_float(row.get(pn_)) or menos,
+                                "fuente": f"football-data ({nombre})"}
+                break
+        ln = a_float(row.get("AHh"))
+        for pa, pb, nombre in (("PAHH", "PAHA", "Pinnacle"), ("AvgAHH", "AvgAHA", "promedio de casas")):
+            h, v = a_float(row.get(pa)), a_float(row.get(pb))
+            if ln is not None and h and v and 1.05 <= h <= 6 and 1.05 <= v <= 6:
+                out["handicap"] = {"linea_local": ln, "local": h, "visitante": v, "fuente": f"football-data ({nombre})"}
+                break
+        return out or None
+
+    def _fd_fila(self, p, div, kick):
+        for row in self._fd_fixtures():
+            if (row.get("Div") or "").strip() != div:
+                continue
+            k = self._fd_fecha(row)
+            if not k or abs((k - kick).total_seconds()) > 36 * 3600:
+                continue
+            if similitud(row.get("HomeTeam"), p["local"]["nombre"]) >= 0.75 and \
+                    similitud(row.get("AwayTeam"), p["visitante"]["nombre"]) >= 0.75:
+                return row
+        return None
 
     def _cuotas_fd(self, p, div, kick):
         for row in self._fd_fixtures():

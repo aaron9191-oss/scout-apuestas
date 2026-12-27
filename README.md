@@ -149,3 +149,6 @@ acumulado/promedios, que la fuente no trae).
 
 ### Mejor mercado de cada partido
 Cada partido muestra, en la cabecera y en «Qué apostar ahora», el mejor mercado entre 1X2, total de goles y hándicap (con cuota de mercado) y las cuotas que escribas tú en goles, ambos marcan, córners, tarjetas, faltas y tiros. En totales y hándicap se usa la probabilidad del propio mercado (medido: el modelo propio no la mejora). Donde no hay cuota, se indica hacia dónde se inclina el modelo y la cuota mínima para tener +3 % de ventaja.
+
+### ¿Qué mercado conviene más? (sin mirar cuotas) y comparación con la cuota de mercado
+`mercados.senales()` mira, para cada partido, ambos anotan, más/menos 2,5 goles, córners, tarjetas, faltas, tiros y tiros a puerta. Para cada uno compara la probabilidad del modelo con la tasa normal de la liga y la reduce por la «pendiente» medida hacia adelante en la historia (`meta[...]["sg"]`: cuánto de esa distancia se cumplió en partidos no vistos). Ambos anotan lleva además la corrección por el sesgo medido de Poisson. Después, donde hay cuota (1X2 de Pinnacle y más/menos 2,5 de football-data), calcula el EV; donde no, la cuota mínima. La línea mostrada es la más equilibrada de la liga; cada casa ajusta la suya, por eso hay que mirar la tabla del mercado y escribir la cuota.

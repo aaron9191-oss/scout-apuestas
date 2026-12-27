@@ -126,6 +126,11 @@ def _mercados_de(m, sim):
         out = mercados.proyectar(m, gs)
         if out is not None and sim and sim.get("matriz_goles"):
             out["j"] = sim["matriz_goles"]
+        if out is not None:
+            try:
+                out["sg"] = mercados.senales(m, out, gs)
+            except Exception:  # noqa: BLE001
+                out["sg"] = None
         return out
     except Exception:  # noqa: BLE001
         return None

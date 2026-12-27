@@ -86,7 +86,7 @@ CSS_AN = r"""
 .an tr.an-best td{background:var(--acbg)}
 .an .an-mkf{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}.an .an-mkf select{max-width:100%}.an .an-mkb0{align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
 .an .an-mkp0{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
-.an .an-mml{display:inline-block;font-size:.8rem;border:1px solid var(--bd);border-radius:8px;padding:1px 8px;margin-top:3px}.an .an-mml.pos{border-color:var(--ac);background:var(--acbg);color:var(--ac)}.an .an-mm{border:1px solid var(--ac);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}.an .an-mm h5{margin:6px 0}.an .an-mm .neg{color:var(--bad)}.an .an-mm .pos{color:var(--ac)}.an .an-mkb1{align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.an .an-sv,.an .an-pd,.an .an-cp,.an .an-dl,.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
+.an .an-sg{border:1px solid var(--ac);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}.an .an-sg .neg{color:var(--bad)}.an .an-sg .pos{color:var(--ac)}.an .an-mml{display:inline-block;font-size:.8rem;border:1px solid var(--bd);border-radius:8px;padding:1px 8px;margin-top:3px}.an .an-mml.pos{border-color:var(--ac);background:var(--acbg);color:var(--ac)}.an .an-mm{border:1px solid var(--ac);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}.an .an-mm h5{margin:6px 0}.an .an-mm .neg{color:var(--bad)}.an .an-mm .pos{color:var(--ac)}.an .an-mkb1{align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.an .an-sv,.an .an-pd,.an .an-cp,.an .an-dl,.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
 .an .an-qb.on,.an .an-mkf1{background:var(--acbg);border-color:var(--ac);color:var(--ac);font-weight:700}.an .an-mka{color:var(--ac);border-color:var(--ac);font-weight:700}
 .an .an-mkact{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.an .an-mkl{display:block;font-size:.78rem}
 .an details.an-mg{border:1px solid var(--bd);border-radius:10px;margin:8px 0;padding:6px 12px}.an details.an-mg>summary{cursor:pointer}
@@ -376,45 +376,36 @@ function candCuota(c){var d=mkData(c),out=[],g,i,k,raw,o,r,rf=d&&d.r,mm=[];
       o=raw?parseFloat(String(raw).replace(',','.')):NaN;if(!(o>1))return;
       r=calc(c,g,it[0],it[1]);if(!r)return;
       out.push({nom:etq(it[0],it[1],c,g),o:o,p:r.p,pp:r.pp,ev:(r.p*(1-r.pp)*o+r.pp-1)*100,src:'tu cuota · probabilidad del modelo'});});});
+  inclin(c).forEach(function(x){try{raw=localStorage.getItem('mkq|'+[c.dataset.id,'sg',x.f].join('|'));}catch(e){raw=null;}
+    o=raw?parseFloat(String(raw).replace(',','.')):NaN;if(!(o>1))return;
+    out.push({nom:x.nom,o:o,p:x.p,pp:0,ev:(x.p*o-1)*100,src:'tu cuota · probabilidad del modelo'});});
   return out;}
-function inclin(c){var d=mkData(c),out=[],i,L,best,r,q;
-  function add(g,idM,idm,lst,tag){var b=null;lst.forEach(function(l){var a=calc(c,g,idM,l);if(!a)return;var p=pcv(a),s=Math.abs(p-0.5);if(!b||s<b.s)b={s:s,l:l,p:p};});
-    if(!b)return;var id=b.p>=0.5?idM:idm,r2=calc(c,g,id,b.l);if(!r2)return;var q2=pcv(r2);
-    out.push({nom:etq(id,b.l,c,g),p:q2,min:1.03/q2,justa:1/q2,g:g,tag:tag});}
-  if(mat(c)){
-    r=calc(c,'goles','btts_si');if(r){q=r.p;var id=q>=0.5?'btts_si':'btts_no';out.push({nom:etq(id,null,c,'goles'),p:q>=0.5?q:1-q,min:1.03/(q>=0.5?q:1-q),justa:1/(q>=0.5?q:1-q),g:'goles'});}
-    add('goles','mas','menos',[1.5,2.5,3.5]);
-  }
-  ['corners','tarjetas','faltas','tiros','tiros_puerta'].forEach(function(g){if(!(d&&d.s&&d.s[g]))return;var s=d.s[g];
-    add(g,'mas','menos',cerca(LIN[g].t,s[0]+s[1],3));});
-  out.sort(function(a,b){return b.p-a.p;});return out;}
+function inclin(c){var o=[];try{o=JSON.parse(c.getAttribute('data-sg')||'[]');}catch(e){}return o;}
 function mejorDe(c){if(c._bm!==undefined)return c._bm;var cd=[],inc=[];try{cd=candCuota(c);inc=inclin(c);}catch(e){}
   cd.sort(function(a,b){return b.ev-a.ev;});
   c._bm={cand:cd,inc:inc,valor:cd.filter(function(x){return x.ev>=3&&x.ev<=40;})[0]||null,mejor:cd[0]||null};return c._bm;}
-function chipMejor(c){var el=c.querySelector('.an-mmc');if(!el)return;c._bm=undefined;var b=mejorDe(c),h='';
+function chipMejor(c){var el=c.querySelector('.an-mmc');if(!el)return;c._bm=undefined;var b=mejorDe(c),h='',t=b.inc[0];
   if(b.valor)h='<span class="an-mml pos">🎯 Mejor mercado: <b>'+esc(b.valor.nom)+'</b> @ '+fm(b.valor.o,2)+' · EV '+fm(b.valor.ev,1,1)+' %</span>';
-  else if(b.inc.length){var t=b.inc[0];h='<span class="an-mml">🎯 Mejor inclinación: <b>'+esc(t.nom)+'</b> '+fm(t.p*100,0)+' % · paga ≥ '+fm(t.min,2)+'</span>';}
+  else if(t){var pr=t.precio;h='<span class="an-mml">🧭 Más se inclina: <b>'+esc(t.nom)+'</b> '+fm(t.p*100,0)+' % (liga '+fm(t.pb*100,0)+' %) · '+(pr?(pr.ev>=3?'conviene':'no conviene a '+fm(pr.o,2)):'paga ≥ '+fm(t.min,2))+'</span>';}
   el.innerHTML=h;}
 function bloqueMejor(c){var b=mejorDe(c),h='<div class="an-mm"><h5>🎯 Mejor mercado de este partido</h5>';
   if(b.cand.length){h+='<table class="an-tb"><thead><tr><th>Mercado con cuota</th><th class="n">Cuota</th><th class="n">Prob.</th><th class="n">EV</th><th>Origen</th></tr></thead><tbody>'
    +b.cand.slice(0,8).map(function(x){return '<tr><td>'+esc(x.nom)+'</td><td class="n">'+fm(x.o,2)+'</td><td class="n">'+fm(x.p*100,1)+' %</td><td class="n '+(x.ev>0?'pos':'neg')+'">'+fm(x.ev,1,1)+' %</td><td class="an-mt">'+esc(x.src)+'</td></tr>';}).join('')+'</tbody></table>';
    h+=b.valor?'<p class="an-mt">Hay valor en <b>'+esc(b.valor.nom)+'</b>. Confírmalo con la cuota de tu casa.</p>':'<p class="an-mt">Ningún mercado con cuota tiene ventaja ahora. En totales y hándicap la cuota de mercado ya es la mejor estimación (el modelo no la mejora al medirlo en la historia), así que ahí no se espera ventaja.</p>';}
   else h+='<p class="an-mt">No hay cuotas automáticas de otros mercados para este partido.</p>';
-  if(b.inc.length){h+='<h5>Hacia dónde se inclina el modelo (sin cuota automática)</h5><table class="an-tb"><thead><tr><th>Mercado (línea más equilibrada)</th><th class="n">Prob.</th><th class="n">Cuota justa</th><th class="n">Paga al menos</th></tr></thead><tbody>'
-   +b.inc.slice(0,7).map(function(x){return '<tr><td>'+esc(x.nom)+'</td><td class="n">'+fm(x.p*100,1)+' %</td><td class="n">'+fm(x.justa,2)+'</td><td class="n"><b>'+fm(x.min,2)+'</b></td></tr>';}).join('')+'</tbody></table>'
-   +'<p class="an-mt">«Paga al menos» es la cuota mínima para tener +3 % de ventaja si el modelo acierta. Escribe la cuota de tu casa en la tabla de abajo para ver el valor exacto; el modelo de córners, tarjetas, faltas y tiros no está contrastado con casas de apuestas, úsalo como pista.</p>';}
   return h+'</div>';}
 function panelMejor(){var box=document.getElementById('vd-mm');if(!box)return;var val=[],inc=[];
   cards.forEach(function(c){var b=mejorDe(c),t=c.querySelector('.an-tt'),mt=c.querySelector('.an-mt'),nom=t?t.textContent:'',meta=mt?mt.textContent:'';
-    if(b.valor)val.push({c:c,nom:nom,meta:meta,x:b.valor});
-    b.inc.slice(0,2).forEach(function(x){inc.push({c:c,nom:nom,meta:meta,x:x});});});
-  val.sort(function(a,b){return b.x.ev-a.x.ev;});inc.sort(function(a,b){return b.x.p-a.x.p;});
+    if(b.valor)val.push({nom:nom,meta:meta,x:b.valor});
+    if(b.inc.length)inc.push({nom:nom,meta:meta,x:b.inc[0]});});
+  val.sort(function(a,b){return b.x.ev-a.x.ev;});inc.sort(function(a,b){return b.x.pr-a.x.pr;});
   var h='<h3 class="vd-h">🎯 Mejor mercado de cada partido</h3>';
   if(val.length){h+='<p class="vd-sub">Mercados con cuota donde hay ventaja estimada (incluye lo que escribiste en las tablas).</p>'+val.slice(0,8).map(function(v){
     return '<div class="vd-c po"><div class="vd-top"><div><span class="vd-tipo">Mejor mercado</span><span class="vd-tt">'+esc(v.nom)+'</span></div><span class="vd-mt">'+esc(v.meta)+'</span></div><div class="vd-acc"><ul><li>Apuesta a <b>'+esc(v.x.nom)+'</b> a cuota <b>'+fm(v.x.o,2)+'</b> o más · probabilidad '+fm(v.x.p*100,0)+' % · ventaja estimada <b class="pos">'+fm(v.x.ev,1,1)+' %</b></li></ul></div><div><span class="vd-conf media">Confianza media</span> <span class="vd-mt">'+esc(v.x.src)+'</span></div></div>';}).join('');}
   else h+='<p class="vd-sub">Con las cuotas automáticas disponibles ningún mercado (1X2, total de goles ni hándicap) tiene ventaja ahora.</p>';
-  if(inc.length){h+='<p class="vd-sub">Sin cuota automática para estos mercados: dónde se inclina más el modelo y cuánto debería pagar tu casa para que valga la pena.</p><div class="tw"><table class="vd-t"><thead><tr><th>Partido</th><th>Mercado</th><th>Prob.</th><th>Paga al menos</th></tr></thead><tbody>'
-   +inc.slice(0,10).map(function(v){return '<tr><td>'+esc(v.nom)+'<br><span class="vd-mt">'+esc(v.meta)+'</span></td><td>'+esc(v.x.nom)+'</td><td>'+fm(v.x.p*100,0)+' %</td><td><b>'+fm(v.x.min,2)+'</b></td></tr>';}).join('')+'</tbody></table></div>';}
+  if(inc.length){h+='<p class="vd-sub">Qué mercado se inclina más en cada partido (el modelo mira ambos anotan, más/menos goles, córners, tarjetas, faltas y tiros sin mirar cuotas) y si conviene con la cuota de mercado donde existe:</p><div class="tw"><table class="vd-t"><thead><tr><th>Partido</th><th>Mercado que más se inclina</th><th>Modelo / liga</th><th>¿Conviene?</th></tr></thead><tbody>'
+   +inc.slice(0,14).map(function(v){var pr=v.x.precio,tx=pr?(pr.ev>=3?'<b class="pos">✅ conviene</b> a '+fm(pr.o,2)+' (EV '+fm(pr.ev,1,1)+' %)':'<b class="neg">❌ no conviene</b> a '+fm(pr.o,2)+' (EV '+fm(pr.ev,1,1)+' %)'):'paga <b>≥ '+fm(v.x.min,2)+'</b> en tu casa';
+    return '<tr><td>'+esc(v.nom)+'<br><span class="vd-mt">'+esc(v.meta)+'</span></td><td>'+esc(v.x.nom)+'</td><td>'+fm(v.x.p*100,0)+' % / '+fm(v.x.pb*100,0)+' %</td><td>'+tx+'</td></tr>';}).join('')+'</tbody></table></div>';}
   box.innerHTML=h;}
 // ===== filtros guardados, copiar y descargar
 function presets(){try{return JSON.parse(localStorage.getItem('an_presets')||'{}');}catch(e){return {};}}
@@ -434,6 +425,7 @@ $('.an-cp').addEventListener('click',function(){var t=textoLista(),b=this,ok=fun
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){});}else{var ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');ok();}catch(e){}document.body.removeChild(ta);}});
 $('.an-dl').addEventListener('click',function(){var bl=new Blob([csvLista()],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='partidos_filtrados.csv';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);document.body.removeChild(a);},500);});
 popPr();
+$$('.an-sgq').forEach(function(i){try{var v=localStorage.getItem('mkq|'+i.dataset.k);if(v){i.value=v;evMk(i);}}catch(e){}});
 cards.forEach(function(c){chipMejor(c);});panelMejor();
 // quita separadores del texto de búsqueda y arranca
 cards.forEach(function(c){c.dataset.txt=norm(c.dataset.txt);});
@@ -723,6 +715,47 @@ def _mk_oos(q):
     return (" — error medio fuera de muestra que se reduce: " + ", ".join(t)) if t else ""
 
 
+def _sg_veredicto(x):
+    pr = x.get("precio")
+    if pr:
+        ev = pr["ev"]
+        if ev >= 3:
+            return f"<b class='pos'>✅ Conviene</b> · cuota {N(pr['o'], 2)} ({E(pr['src'])}) → EV {N(ev, 1, True)} %"
+        if ev >= 0:
+            return f"<b>≈ Marginal</b> · cuota {N(pr['o'], 2)} ({E(pr['src'])}) → EV {N(ev, 1, True)} %"
+        extra = f" · con la mejor cuota del mercado ({N(pr['omax'], 2)}) EV {N(pr['evmax'], 1, True)} %" if pr.get("omax", pr["o"]) > pr["o"] + 0.005 else ""
+        return f"<b class='neg'>❌ No conviene a esa cuota</b> · {N(pr['o'], 2)} ({E(pr['src'])}) → EV {N(ev, 1, True)} %{extra}"
+    return f"Sin cuota automática: conviene <b>si paga {N(x['min'], 2)} o más</b>"
+
+
+def _sg_html(r):
+    """Qué mercado se inclina más (sin mirar cuotas) y, donde hay cuota de mercado, si conviene."""
+    mk = r.get("mk") or {}
+    sg = mk.get("sg")
+    if not sg:
+        return ""
+    top = sg[0]
+    filas = ""
+    for i, x in enumerate(sg):
+        conf = ("medida" if x["t"] >= 5 else ("débil" if x["t"] >= 2 else "no confirmada"))
+        key = f"{r['id']}|sg|{x['f']}"
+        filas += (f"<tr><td class='n'>{i + 1}</td><td><b>{E(x['nom'])}</b><br><small class='an-mt'>{('esperado ' + N(x['mu'], 1) + ' (liga ' + N(x['mul'], 1) + ') · ') if x.get('mu') is not None else ''}{E(x['fuente'])}</small></td>"
+                  f"<td class='n'>{N(x['p'] * 100, 0)} %</td><td class='n'>{N(x['pb'] * 100, 0)} %</td><td class='n'><b>{N(abs(x['dp']), 1)} pp</b></td>"
+                  f"<td class='an-mt'>{conf} (×{N(x['w'], 2)})</td><td>{_sg_veredicto(x)}</td>"
+                  f"<td><input class='an-mkq an-sgq' inputmode='decimal' data-k='{E(key, quote=True)}' data-p='{x['p']:.5f}' data-pp='0' placeholder='cuota Pinnacle'><span class='an-mkr'></span></td></tr>")
+    pr_top = top.get("precio")
+    if pr_top:
+        concl = ("conviene a la cuota de mercado" if pr_top["ev"] >= 3 else ("es marginal a la cuota de mercado" if pr_top["ev"] >= 0 else "no conviene a la cuota de mercado: la casa ya lo cobra"))
+    else:
+        concl = f"no hay cuota automática: compárala con Pinnacle o tu casa; conviene si pagan {N(top['min'], 2)} o más"
+    return (f"<h4>🧭 ¿Qué mercado conviene más? <small>el modelo mira todos los mercados sin mirar la cuota; después se compara con la cuota de mercado</small></h4>"
+            f"<div class='an-sg'><p><b>Mercado que más se inclina:</b> {E(top['nom'])} — el modelo lo ve en {N(top['p'] * 100, 0)} % frente a {N(top['pb'] * 100, 0)} % que es lo normal en esta liga; {concl}.</p>"
+            f"<div class='sc'><table class='an-tb'><thead><tr><th class='n'>#</th><th>Mercado</th><th class='n'>Modelo</th><th class='n'>Liga</th><th class='n'>Diferencia</th><th>Fiabilidad medida</th><th>¿Conviene?</th><th>Tu cuota</th></tr></thead><tbody>{filas}</tbody></table></div>"
+            f"<p class='an-mt'>Cómo leerlo: «Diferencia» es cuánto se aleja el modelo de lo habitual de la liga, ya reducida por lo que la historia confirmó (la «fiabilidad» es la parte de esa diferencia que de verdad se cumplió en partidos que el modelo no había visto). "
+            f"No es ventaja contra la casa: eso solo se sabe con la cuota. Donde hay cuota de mercado (más/menos 2,5) se calcula el EV; en ambos anotan, córners, tarjetas, faltas y tiros no hay cuota automática, por eso se muestra la cuota mínima. "
+            f"Importante: la línea de tu casa casi nunca es la que se muestra aquí (cada casa ajusta la línea al partido); abre la tabla de ese mercado más abajo, mira la línea de tu casa y escribe su cuota para ver el EV exacto. Escribir la cuota de Pinnacle o de tu casa en esta tabla calcula el EV de la línea mostrada. Las cifras de goles reflejan lo que el propio mercado ya sabe, así que ahí casi nunca hay ventaja.</p></div>")
+
+
 def _mk_html(r):
     """Resumen de lo que se espera en córners, tarjetas, faltas, tiros y goles + contenedor de líneas (lo rellena el navegador)."""
     import mercados as _m
@@ -788,19 +821,22 @@ def _tarjeta(r, ts_ms):
                          "c": (r.get("comp") or 0) / 100, "l": r.get("lam", 1.0), "n": [f"1 · {r['local']}", "X · Empate", f"2 · {r['visitante']}"]},
                         ensure_ascii=False, separators=(",", ":"))
         cx = f" data-cx='{E(cx, quote=True)}'"
+    sgd = ""
+    if (r.get("mk") or {}).get("sg"):
+        sgd = " data-sg='" + E(json.dumps(r["mk"]["sg"][:6], ensure_ascii=False, separators=(",", ":")), quote=True) + "'"
     mm = ""
     if r.get("prob") and r.get("cuotas"):
         lst = [{"n": {"local": f"Gana {r['local']} (1X2)", "empate": "Empate (1X2)", "visitante": f"Gana {r['visitante']} (1X2)"}[k],
                 "o": r["cuotas"][k], "p": round(r["prob"][k]["a"] / 100, 4)} for k in R3]
         mm = " data-mm='" + E(json.dumps(lst, ensure_ascii=False, separators=(",", ":")), quote=True) + "'"
-    return f"""<details class="an-c"{cx}{mm} {_mk_attr(r)} data-id="{E(str(r['id']), quote=True)}" data-loc="{E(r['local'], quote=True)}" data-vis="{E(r['visitante'], quote=True)}" data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
+    return f"""<details class="an-c"{cx}{mm}{sgd} {_mk_attr(r)} data-id="{E(str(r['id']), quote=True)}" data-loc="{E(r['local'], quote=True)}" data-vis="{E(r['visitante'], quote=True)}" data-liga="{E(r['liga'], quote=True)}" data-ts="{ts_ms}" data-v="{v}" data-tn="{r['tn']}" data-ev="{ev_best}" data-nc="{n_ctx}" data-txt="{E(txt, quote=True)}">
 <summary><div><div class="an-tt">{E(r['local'])} – {E(r['visitante'])}</div><div class="an-mt">{E(r['liga'])} · {E(r['fecha'])}{est}</div><div class="an-chips">{chips}</div></div>
 <div>{_barra3(pa)}</div><div class="an-r"><span class="an-badge {vc}">{vt}</span><span class="an-tn">Tensión: <b>{etiqueta_tension(r['tn'])}</b> ({r['tn']})</span>{mejor_txt}<span class="an-tn an-mkc"></span><span class="an-tn an-mmc"></span></div></summary>
 <div class="an-body">
 {_simple(r)}
 <h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}
 <h4>🧠 Contexto y psicología <small>+100 = muy favorable · −100 = muy desfavorable · son descriptivos, no probabilidades</small></h4>{equipos}{partido}
-{_medidas(r)}{_mk_html(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
+{_medidas(r)}{_sg_html(r)}{_mk_html(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
 {por}
 <h4>🎲 Simulación del partido</h4>{_sim_bloque(r) or "<p class='an-mt'>Sin cuotas no se simula este partido.</p>"}
 {_conducta(r)}

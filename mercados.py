@@ -174,6 +174,44 @@ def _pois(mu):
     return np.exp(k * math.log(max(mu, 1e-9)) - mu - np.array([math.lgamma(i + 1) for i in k]))
 
 
+def _tasa_liga(r, linea):
+    """Frecuencia con que el total (local + visita) superó la línea en los últimos VENTANA_LIGA partidos de la liga."""
+    h, a = r["h"][-VENTANA_LIGA:], r["a"][-VENTANA_LIGA:]
+    if len(h) < 60:
+        return 0.5
+    return float(np.mean(np.array(h) + np.array(a) > linea))
+
+
+def _tasas_lineas(r):
+    """{línea: frecuencia de superarla} para las líneas de media unidad alrededor del total típico de la liga."""
+    h, a = np.array(r["h"][-VENTANA_LIGA:]), np.array(r["a"][-VENTANA_LIGA:])
+    t = h + a
+    c = math.floor(float(t.mean())) + 0.5
+    return {f"{L:g}": round(float(np.mean(t > L)), 4) for L in np.arange(max(0.5, c - 4), c + 4.01, 1.0)}
+
+
+def _tasa_btts(r):
+    h, a = r["h"][-VENTANA_LIGA:], r["a"][-VENTANA_LIGA:]
+    if len(h) < 60:
+        return 0.5
+    return float(np.mean((np.array(h) > 0) & (np.array(a) > 0)))
+
+
+def _pendiente(pm, pb, o, pos):
+    """¿Cuánto de la distancia entre la probabilidad del modelo y la tasa base de la liga es real? Pendiente de (resultado − base) sobre (modelo − base),
+    ajustada con el 60 % más antiguo y vuelta a medir con el resto (con su estadístico t)."""
+    pm, pb, o, pos = (np.asarray(x, float) for x in (pm, pb, o, pos))
+    d, e = pm - pb, o - pb
+    def sl(m):
+        v = float(np.var(d[m]))
+        return float(np.cov(e[m], d[m])[0, 1] / v) if v > 1e-9 and m.sum() > 50 else 0.0
+    tr, te = pos < 0.6, pos >= 0.6
+    w_all, w_tr, w_te = sl(np.ones(len(d), bool)), sl(tr), sl(te)
+    v = float(np.var(d[te])) if te.sum() > 50 else 0.0
+    se = math.sqrt(max(float(np.var(e[te] - w_te * d[te])), 1e-9) / max(te.sum() * v, 1e-9)) if v > 1e-9 else 1.0
+    return {"w": round(float(np.clip(w_all, 0.0, 1.2)), 3), "w_tr": round(w_tr, 3), "w_oos": round(w_te, 3), "t_oos": round(w_te / se, 1), "n": int(len(d))}
+
+
 def _ajuste_ctx(X, e):
     """Regresión conjunta del error relativo del modelo sobre las banderas de contexto. Devuelve {bandera: [coef, n, t]} de las que superan ALPHA_CTX."""
     out = {}
@@ -212,7 +250,7 @@ def construir(log=None):
     datos = _filas()
     if not datos:
         return None
-    equipos, ligas, resid = {}, {}, {s: {"mu": [], "y": [], "base": [], "dif_mu": [], "dif_y": [], "fl": [], "pos": [], "mg": [], "mh": [], "ma": [], "yh": [], "ya": []} for s in STATS}
+    equipos, ligas, resid = {}, {}, {s: {"mu": [], "y": [], "base": [], "dif_mu": [], "dif_y": [], "fl": [], "pos": [], "mg": [], "mh": [], "ma": [], "yh": [], "ya": [], "ob": [], "bt": []} for s in STATS}
     pinn = []   # (p_modelo_over25, p_mercado_over25, resultado)
     for div, d in datos.items():
         reg = {s: {"h": [], "a": []} for s in STATS}      # últimos VENTANA_LIGA valores
@@ -237,6 +275,7 @@ def construir(log=None):
                     rs["mu"].append(mh + ma); rs["y"].append(tot); rs["base"].append(L[s][0] + L[s][1])
                     rs["dif_mu"].append(mh - ma); rs["dif_y"].append(y[s][0] - y[s][1]); rs["fl"].append(fl); rs["pos"].append(n_total / max(len(d), 1))
                     rs["mg"].append(mg); rs["mh"].append(mh); rs["ma"].append(ma); rs["yh"].append(y[s][0]); rs["ya"].append(y[s][1])
+                    rs["ob"].append(_tasa_liga(reg[s], LINEA_BASE[s])); rs["bt"].append(_tasa_btts(reg["goles"]) if s == "goles" else 0.0)
                     if s == "goles" and r.get("P>2.5", 0) > 1 and r.get("P<2.5", 0) > 1:
                         pm = 1 / r["P>2.5"] / (1 / r["P>2.5"] + 1 / r["P<2.5"])
                         pinn.append((mh + ma, float(pm), 1.0 if tot > 2.5 else 0.0))
@@ -247,7 +286,9 @@ def construir(log=None):
                     est.setdefault(a, {}).setdefault(s, []).append((y[s][1] / max(L[s][1], 1e-6), y[s][0] / max(L[s][0], 1e-6)))
                 reg[s]["h"].append(y[s][0]); reg[s]["a"].append(y[s][1])
             n_total += 1
-        ligas[div] = {"n": n_total, **{s: [round(float(np.mean(reg[s]["h"][-VENTANA_LIGA:])), 3), round(float(np.mean(reg[s]["a"][-VENTANA_LIGA:])), 3)] for s in STATS}}
+        ligas[div] = {"n": n_total, **{s: [round(float(np.mean(reg[s]["h"][-VENTANA_LIGA:])), 3), round(float(np.mean(reg[s]["a"][-VENTANA_LIGA:])), 3)] for s in STATS},
+                      "ob": {**{s: round(_tasa_liga(reg[s], LINEA_BASE[s]), 4) for s in STATS}, "btts": round(_tasa_btts(reg["goles"]), 4)},
+                      "lin": {s: _tasas_lineas(reg[s]) for s in STATS}}
         ult = {}
         for _, r in d.iterrows():
             ult[r["HomeTeam"]] = ult[r["AwayTeam"]] = r["Date"]
@@ -309,19 +350,37 @@ def construir(log=None):
         linea = LINEA_BASE[s]
         ll_m = ll_b = 0.0
         cal = {}
+        pm_l, pb_l, o_l = [], np.array(rs["ob"], float), []
         for mi, bi, yi in zip(mu, base, y):
             pm, pb = min(max(p_mas(mi, k, linea), 0.01), 0.99), min(max(p_mas(bi, kb, linea), 0.01), 0.99)
             o = 1.0 if yi > linea else 0.0
+            pm_l.append(pm); o_l.append(o)
             ll_m += -(o * math.log(pm) + (1 - o) * math.log(1 - pm)); ll_b += -(o * math.log(pb) + (1 - o) * math.log(1 - pb))
             b = min(int(pm * 10), 9)
             c = cal.setdefault(b, [0, 0.0, 0.0]); c[0] += 1; c[1] += pm; c[2] += o
         n = len(y)
         ece = sum(c[0] * abs(c[1] / c[0] - c[2] / c[0]) for c in cal.values() if c[0] >= 30) / n
-        meta[s] = {"n": n, "k": round(k, 4), "sd_dif": round(sd_dif, 3), "beta": round(beta, 3), "gamma": round(gamma, 3), "dif_media": round(float(dy.mean()), 3),
+        sg = _pendiente(pm_l, pb_l, o_l, rs["pos"])
+        meta[s] = {"sg": sg, "n": n, "k": round(k, 4), "sd_dif": round(sd_dif, 3), "beta": round(beta, 3), "gamma": round(gamma, 3), "dif_media": round(float(dy.mean()), 3),
                    "mae_modelo": round(float(np.mean(np.abs(y - mu))), 3), "mae_liga": round(float(np.mean(np.abs(y - base))), 3), "linea": linea,
                    "ll_modelo": round(ll_m / n, 4), "ll_liga": round(ll_b / n, 4), "mejora_pct": round((1 - ll_m / ll_b) * 100, 2), "ece_pct": round(ece * 100, 2),
                    "sobre_pct": round(float((y > linea).mean()) * 100, 1),
                    "mejora_dif_pct": round((1 - float(np.var(dy - dmu) / np.var(dy))) * 100, 1), "ctx": ctx, "ctx_oos": ctx_oos, "reg": reg, "oos_reg": oos_reg}
+    try:
+        rg = resid["goles"]
+        MG = np.array(rg["mg"], float)
+        ok = ~np.isnan(MG).any(axis=1)
+        if ok.sum() > 1500 and "goles" in meta:
+            yh_, ya_ = np.array(rg["yh"], float)[ok], np.array(rg["ya"], float)[ok]
+            mh_, ma_ = MG[ok, 0], MG[ok, 1]
+            pos_ = np.array(rg["pos"])[ok]
+            p_ou = np.array([p_mas(a_ + b_, 0.0, 2.5) for a_, b_ in zip(mh_, ma_)])
+            p_bt = (1 - np.exp(-mh_)) * (1 - np.exp(-ma_))
+            o_ou, o_bt = ((yh_ + ya_) > 2.5).astype(float), ((yh_ > 0) & (ya_ > 0)).astype(float)
+            meta["goles"]["sg_ou"] = _pendiente(p_ou, np.array(rg["ob"], float)[ok], o_ou, pos_)
+            meta["goles"]["sg_btts"] = {**_pendiente(p_bt, np.array(rg["bt"], float)[ok], o_bt, pos_), "sesgo": round(float(np.mean(o_bt - p_bt)), 4)}
+    except Exception:  # noqa: BLE001
+        pass
     if pinn:
         a = np.array(pinn)
         k = meta.get("goles", {}).get("k", 0.0)
@@ -447,6 +506,116 @@ def proyectar(m, goles_sim=None):
                 out["s"][s] = {"mu": [round(mh, 3), round(ma, 3)], "k": me.get("k", 0.1), "sd": me.get("sd_dif"), "n": min(eh["n"], ea["n"]), "src": "historia"}
             out["fuente"] = "football-data"
     return out if out["s"] else None
+
+
+def _mu_cuotas(p1x2, total=None):
+    """(μ local, μ visita) que reproducen 1X2 sin margen y, si se da, P(total > línea): total = (línea, p_más). None si falla."""
+    try:
+        from scipy.optimize import least_squares
+        tgt = [p1x2[0], p1x2[1], p1x2[2]] + ([total[1]] if total else [])
+
+        def f(x):
+            P = np.outer(_pois(math.exp(x[0])), _pois(math.exp(x[1])))
+            P /= P.sum()
+            v = [P[_II > _JJ].sum(), P[_II == _JJ].sum(), P[_II < _JJ].sum()]
+            if total:
+                v.append(P[(_II + _JJ) > total[0]].sum())
+            return np.array(v) - np.array(tgt)
+        sol = least_squares(f, [0.2, 0.0], xtol=1e-5, ftol=1e-5)
+        return math.exp(sol.x[0]), math.exp(sol.x[1])
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _nv2(a, b):
+    x, y = 1.0 / a, 1.0 / b
+    return x / (x + y)
+
+
+def senales(m, out, goles_sim=None):
+    """Qué mercado se inclina más, SIN mirar cuotas: para cada familia compara la probabilidad del modelo con la tasa de la liga y la reduce según lo que la historia
+    confirmó (pendiente medida hacia adelante). Después, donde hay cuota de mercado (Pinnacle/promedio), calcula si conviene. Devuelve lista ordenada o None."""
+    D = cargar()
+    div = DIVS.get(m.get("liga_codigo"))
+    if not D or not div or div not in D.get("ligas", {}) or not out or not out.get("s"):
+        return None
+    me = D.get("meta") or {}
+    lg = D["ligas"][div]
+    res = []
+
+    def nombre_lado(mas, g, L):
+        u = {"corners": "córners", "tarjetas": "tarjetas", "faltas": "faltas", "tiros": "tiros", "tiros_puerta": "tiros a puerta", "goles": "goles"}[g]
+        return f"{'Más' if mas else 'Menos'} de {L:g} {u}".replace(".", ",")
+
+    def item(f, nom, p, pb, w, t, fuente, precio=None, ln=None, mu_=None, mul=None):
+        fi = max(0.25, min(1.0, t / 3.0))
+        dp = (p - pb) * 100
+        it = {"f": f, "nom": nom, "p": round(p, 4), "pb": round(pb, 4), "dp": round(dp, 1), "w": round(w, 2), "t": round(t, 1), "fuente": fuente,
+              "pr": round(abs(dp) * fi, 1), "justa": round(1 / max(p, 0.01), 2), "min": round(1.03 / max(p, 0.01), 2)}
+        if ln is not None:
+            it["L"] = ln
+        if mu_ is not None:
+            it["mu"], it["mul"] = round(mu_, 1), round(mul, 1)
+        if precio:
+            it["precio"] = precio
+        res.append(it)
+
+    # --- goles (más/menos 2,5 y ambos anotan) con los goles esperados que salen de las cuotas del partido
+    cu = m.get("cuotas") or {}
+    pin = m.get("pinnacle_1x2") or None
+    fx = m.get("fd_mkt") or {}
+    ref = m.get("mercados") or {}
+    base1 = pin or (cu if cu and all(cu.get(k) for k in ("local", "empate", "visitante")) else None)
+    tot = fx.get("total") or ref.get("total")
+    mu = None
+    fuente_g = ""
+    if base1:
+        try:
+            p3 = _devig([base1["local"], base1["empate"], base1["visitante"]])
+            t_ = (float(tot["linea"]), _nv2(tot["mas"], tot["menos"])) if tot else None
+            mu = _mu_cuotas(p3, t_)
+            fuente_g = "cuotas 1X2" + (" de Pinnacle" if pin else "") + (f" + más/menos {float(tot['linea']):g} ({'Pinnacle' if 'Pinnacle' in str(tot.get('fuente')) else 'promedio de casas'})".replace(".", ",") if t_ else "")
+        except Exception:  # noqa: BLE001
+            mu = None
+    if mu is None and goles_sim:
+        mu, fuente_g = (goles_sim[0], goles_sim[1]), "simulación del partido (sin cuotas de total)"
+    if mu:
+        sou, sbt = me.get("goles", {}).get("sg_ou"), me.get("goles", {}).get("sg_btts")
+        if sou:
+            pm = _nv2(tot["mas"], tot["menos"]) if (tot and abs(float(tot["linea"]) - 2.5) < 1e-9) else p_mas(mu[0] + mu[1], 0.0, 2.5)   # con cuota de total, la probabilidad del propio mercado
+            pb = lg["ob"]["goles"]
+            pc = pb + min(sou["w"], 1.0) * (pm - pb)
+            mas = pc >= pb
+            ps, pbs = (pc, pb) if mas else (1 - pc, 1 - pb)
+            precio = None
+            if tot and abs(float(tot["linea"]) - 2.5) < 1e-9:
+                o = tot["mas"] if mas else tot["menos"]
+                omax = (tot.get("mas_max") if mas else tot.get("menos_max")) or o
+                precio = {"o": o, "omax": omax, "ev": round((ps * o - 1) * 100, 1), "evmax": round((ps * omax - 1) * 100, 1), "src": tot.get("fuente") or "mercado"}
+            item("ou25", nombre_lado(mas, "goles", 2.5), ps, pbs, sou["w"], sou["t_oos"], fuente_g, precio, 2.5, mu[0] + mu[1], lg["goles"][0] + lg["goles"][1])
+        if sbt:
+            pm = (1 - math.exp(-mu[0])) * (1 - math.exp(-mu[1])) + sbt.get("sesgo", 0.0)     # el modelo de Poisson subestima ambos anotan: se corrige con lo medido
+            pb = lg["ob"]["btts"]
+            pc = pb + min(sbt["w"], 1.0) * (pm - pb)
+            si = pc >= pb
+            ps, pbs = (pc, pb) if si else (1 - pc, 1 - pb)
+            item("btts", f"Ambos anotan: {'Sí' if si else 'No'}", ps, pbs, sbt["w"], sbt["t_oos"], fuente_g + " (corregido por el sesgo medido)", None)
+    # --- córners, tarjetas, faltas, tiros: modelo del equipo + goles esperados
+    for g in ("corners", "tarjetas", "faltas", "tiros", "tiros_puerta"):
+        v, mg_, lin = out["s"].get(g), me.get(g), (lg.get("lin") or {}).get(g)
+        if not v or not mg_ or not lin or not mg_.get("sg"):
+            continue
+        L = min(lin, key=lambda x: abs(lin[x] - 0.5))
+        Lf = float(L)
+        pm = p_mas(v["mu"][0] + v["mu"][1], v.get("k") or 0.0, Lf)
+        pb = lin[L]
+        w = mg_["sg"]["w"]
+        pc = pb + min(w, 1.0) * (pm - pb)
+        mas = pc >= pb
+        ps, pbs = (pc, pb) if mas else (1 - pc, 1 - pb)
+        item(g, nombre_lado(mas, g, Lf), ps, pbs, w, mg_["sg"]["t_oos"], "historia de los dos equipos" + (" + goles esperados por las cuotas" if out.get("s_mercado") else ""), None, Lf, v["mu"][0] + v["mu"][1], lg[g][0] + lg[g][1])
+    res.sort(key=lambda x: -x["pr"])
+    return res or None
 
 
 def calidad():
