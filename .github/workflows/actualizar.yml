@@ -41,6 +41,7 @@ jobs:
             data/cache_noticias.json
             data/cache_gemini.json
             data/valuebets_surebet.json
+            data/pinnacle_cuotas.json
             data/predicciones.json
             data/aprendizaje.json
           key: cache-${{ github.run_id }}
@@ -92,6 +93,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}    # opcional
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}        # opcional
           SUREBET_API_TOKEN: ${{ secrets.SUREBET_API_TOKEN }}      # opcional (sin él usa el token de prueba público de SureBet)
+          ODDS_API_KEY: ${{ secrets.ODDS_API_KEY }}                # opcional: cuotas de Pinnacle de todos los mercados (the-odds-api.com)
         run: python main.py --web
 
       - name: Guardar historial y seguimiento en el repositorio
@@ -105,7 +107,7 @@ jobs:
           done
           # El historial de valuebets pesa más: se sube cada 6 h (entre una hora y otra viaja en la caché de Actions)
           if [ "${GITHUB_EVENT_NAME}" != "schedule" ] || [ $(( $(date +%-H) % 6 )) -eq 0 ]; then
-            git add data/valuebets_surebet.json data/predicciones.json data/aprendizaje.json 2>/dev/null || true
+            git add data/valuebets_surebet.json data/pinnacle_cuotas.json data/predicciones.json data/aprendizaje.json 2>/dev/null || true
           fi
           if ! git diff --cached --quiet; then
             git commit -m "Seguimiento actualizado"

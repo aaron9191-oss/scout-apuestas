@@ -33,6 +33,7 @@ from scraper import Scraper, SourceTracker, parse_fecha
 from sitio_web import generar_sitio
 from storage_and_logger import cargar_json, HistoryStore, exportar_reporte, get_logger, nivel_consola
 from simulador import Simulador
+import cuotas_pinnacle
 from surebet_api import actualizar as actualizar_surebet
 import surebets_feed
 from contexto_valuebets import resumen_partido
@@ -320,6 +321,13 @@ def ejecutar_ciclo(cfg, args, log, store):
             mercados.cargar()
     except Exception:  # noqa: BLE001
         log.exception("Mercados sin datos nuevos; se usa lo último guardado")
+    try:    # cuotas de Pinnacle de todos los mercados (solo si existe el secreto ODDS_API_KEY)
+        if modo != "respaldo_demo" and not args.offline:
+            res_pin = cuotas_pinnacle.enriquecer(cfg, get_logger("pinnacle"), partidos)
+            if res_pin:
+                log.info("Pinnacle: %s", res_pin)
+    except Exception:  # noqa: BLE001
+        log.exception("Pinnacle sin datos en esta corrida")
     for m in partidos:
         try:
             evaluacion = motor.evaluar(m)

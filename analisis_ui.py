@@ -742,6 +742,30 @@ def _sg_veredicto(x):
     return f"Sin cuota automática · cuota de Claude {justa}: <b>conviene si tu casa paga {N(x['min'], 2)} o más</b>"
 
 
+def _pin_html(r):
+    """Todos los mercados con cuota de Pinnacle frente a la probabilidad del modelo (con el contexto del partido): dónde hay valor y dónde solo se paga el margen."""
+    mk = r.get("mk") or {}
+    pc = mk.get("pc")
+    if not pc:
+        return ""
+    fam = {"1x2": "1X2", "goles": "Goles", "ah": "Hándicap", "btts": "Ambos anotan", "dnb": "Sin empate", "corners": "Córners", "tarjetas": "Tarjetas"}
+    filas = ""
+    for x in pc[:40]:
+        ev = x["ev"]
+        veredicto = ("<b class='pos'>✅ Valor</b>" if ev >= 3 else ("<b>≈ Marginal</b>" if ev >= 0 else "<b class='neg'>❌ Solo margen</b>"))
+        cx = f"{N(x['ctx_pp'], 1, True)} pp" if x.get("ctx_pp") is not None and abs(x["ctx_pp"]) >= 0.05 else "—"
+        fia = ("medida" if x.get("t", 0) >= 5 else "débil") if x.get("t") is not None else ("el mercado + contexto" if x["f"] != "1x2" else "reglas de contexto")
+        filas += (f"<tr><td class='an-mt'>{fam.get(x['f'], x['f'])}</td><td><b>{E(x['nom'])}</b></td><td class='n'><b>{N(x['o'], 2)}</b></td><td class='n'>{N(x['pn'] * 100, 1)} %</td>"
+                  f"<td class='n'>{N(x['p'] * 100, 1)} %</td><td class='n'>{cx}</td><td class='n'><b>{N(x['justa'], 2)}</b></td><td class='n'><b>{N(ev, 1, True)} %</b></td><td>{veredicto}</td><td class='an-mt'>{fia}</td></tr>")
+    n_val = sum(1 for x in pc if x["ev"] >= 3)
+    cabecera = (f"{n_val} mercado{'s' if n_val != 1 else ''} con valor a la cuota de Pinnacle" if n_val else "ningún mercado con valor claro a la cuota de Pinnacle")
+    return (f"<h4>🎯 Pinnacle contra el modelo, mercado por mercado <small>{cabecera}</small></h4>"
+            f"<div class='sc'><table class='an-tb'><thead><tr><th>Mercado</th><th>Apuesta</th><th class='n'>Cuota Pinnacle</th><th class='n'>Sin margen</th><th class='n'>Modelo</th><th class='n'>Contexto</th><th class='n'>Cuota justa de Claude</th><th class='n'>EV</th><th></th><th>Base</th></tr></thead><tbody>{filas}</tbody></table></div>"
+            f"<p class='an-mt'>Cómo leerlo: «Sin margen» es lo que Pinnacle cree de verdad (su cuota sin la comisión). «Modelo» parte de eso y le suma lo que el <b>contexto de este partido</b> cambia (columna Contexto). "
+            f"En goles, ambos anotan y hándicaps el modelo propio no supera al mercado (medido), por eso casi todo sale «Solo margen»: lo normal es perder el margen de Pinnacle (≈ 2–3 % en 1X2 y totales). "
+            f"En córners y tarjetas el modelo de los dos equipos sí aporta (se muestra su fiabilidad medida). Un «Valor» es una pista para mirar el partido con calma, no una promesa: con pocos partidos el azar domina.</p>")
+
+
 def _sg_html(r):
     """Qué mercado se inclina más (sin mirar cuotas) y, donde hay cuota de mercado, si conviene."""
     mk = r.get("mk") or {}
@@ -858,7 +882,7 @@ def _tarjeta(r, ts_ms):
 {_simple(r)}
 <h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}
 <h4>🧠 Contexto y psicología <small>+100 = muy favorable · −100 = muy desfavorable · son descriptivos, no probabilidades</small></h4>{equipos}{partido}
-{_medidas(r)}{_sg_html(r)}{_mk_html(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
+{_medidas(r)}{_sg_html(r)}{_pin_html(r)}{_mk_html(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
 {por}
 <h4>🎲 Simulación del partido</h4>{_sim_bloque(r) or "<p class='an-mt'>Sin cuotas no se simula este partido.</p>"}
 {_conducta(r)}

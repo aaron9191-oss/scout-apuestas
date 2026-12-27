@@ -614,7 +614,12 @@ def senales(m, out, goles_sim=None, valor=None):
             pc = pb + min(sbt["w"], 1.0) * (pm - pb)
             si = pc >= pb
             ps, pbs = (pc, pb) if si else (1 - pc, 1 - pb)
-            item("btts", f"Ambos anotan: {'Sí' if si else 'No'}", ps, pbs, sbt["w"], sbt["t_oos"], fuente_g + " (corregido por el sesgo medido)", None)
+            pbt = (m.get("pin_mk") or {}).get("btts")
+            precio = None
+            if pbt:
+                o = pbt["si"] if si else pbt["no"]
+                precio = {"o": o, "omax": o, "ev": round((ps * o - 1) * 100, 1), "evmax": round((ps * o - 1) * 100, 1), "src": "Pinnacle"}
+            item("btts", f"Ambos anotan: {'Sí' if si else 'No'}", ps, pbs, sbt["w"], sbt["t_oos"], fuente_g + " (corregido por el sesgo medido)", precio)
             res[-1]["ctx_pp"] = round((pm - pm0) * 100 * (1 if si else -1), 1)
     # --- córners, tarjetas, faltas, tiros: modelo del equipo + goles esperados
     for g in ("corners", "tarjetas", "faltas", "tiros", "tiros_puerta"):
@@ -630,11 +635,157 @@ def senales(m, out, goles_sim=None, valor=None):
         mas = pc >= pb
         ps, pbs = (pc, pb) if mas else (1 - pc, 1 - pb)
         cxs = (out.get("cx") or {}).get(g)
-        item(g, nombre_lado(mas, g, Lf), ps, pbs, w, mg_["sg"]["t_oos"], "historia de los dos equipos" + (" + goles esperados por las cuotas" if out.get("s_mercado") else ""), None, Lf, v["mu"][0] + v["mu"][1], lg[g][0] + lg[g][1])
+        precio = None
+        pl = ((m.get("pin_mk") or {}).get({"corners": "corners", "tarjetas": "tarjetas"}.get(g, "_")) or {}).get(f"{Lf:g}")
+        if pl:
+            o = pl["mas"] if mas else pl["menos"]
+            precio = {"o": o, "omax": o, "ev": round((ps * o - 1) * 100, 1), "evmax": round((ps * o - 1) * 100, 1), "src": "Pinnacle"}
+        item(g, nombre_lado(mas, g, Lf), ps, pbs, w, mg_["sg"]["t_oos"], "historia de los dos equipos" + (" + goles esperados por las cuotas" if out.get("s_mercado") else ""), precio, Lf, v["mu"][0] + v["mu"][1], lg[g][0] + lg[g][1])
         if cxs:
             res[-1]["ctx_n"] = ", ".join(f"{k} {v:+.1f} %" for k, v in cxs.items())
     res.sort(key=lambda x: -x["pr"])
+    if m.get("pin_mk"):
+        try:
+            out["pc"] = comparar_pinnacle(m, out, lg, me, mu, mu_ctx, valor)
+        except Exception:  # noqa: BLE001
+            out["pc"] = None
     return res or None
+
+
+def _mat(mu):
+    P = np.outer(_pois(mu[0]), _pois(mu[1]))
+    return P / P.sum()
+
+
+def _lado_goles(P, L, mas):
+    """(probabilidad de ganar, de devolución) de más/menos L goles, L entera o con .5."""
+    t = _II + _JJ
+    return (float(P[t > L].sum()), float(P[t == L].sum())) if mas else (float(P[t < L].sum()), float(P[t == L].sum()))
+
+
+def _lado_ah(P, h, local):
+    """(gana, devolución) del hándicap h del LOCAL (h puede ser entero o .5): local gana si goles_l - goles_v + h > 0."""
+    d = _II - _JJ + h
+    return (float(P[d > 0].sum()), float(P[d == 0].sum())) if local else (float(P[d < 0].sum()), float(P[d == 0].sum()))
+
+
+def comparar_pinnacle(m, out, lg, me, mu, mu_ctx, valor):
+    """Cada mercado con cuota de Pinnacle frente a la probabilidad del modelo (con el contexto del partido). Devuelve filas ordenadas por valor.
+
+    Regla de honestidad: en goles, ambos anotan y hándicaps el modelo propio NO supera al mercado (medido: el coeficiente del modelo sobre el mercado no es distinto
+    de cero), así que la probabilidad parte de la de Pinnacle sin margen y solo se mueve lo que el contexto del partido cambia los goles esperados.
+    En córners y tarjetas la probabilidad es la del modelo de los dos equipos, encogida hacia la tasa de la liga según la pendiente medida fuera de muestra."""
+    pin = m.get("pin_mk") or {}
+    filas = []
+
+    def fila(f, nom, L, o, pn, p, extra=None, push=0.0, t=None, lado=None):
+        ev = (p * o + push - 1) * 100
+        r = {"f": f, "nom": nom, "o": round(o, 3), "pn": round(pn, 4), "p": round(p, 4), "ev": round(ev, 1), "dp": round((p - pn) * 100, 1),
+             "justa": round(1 / max(p, 0.01), 2), "lado": lado}
+        if L is not None:
+            r["L"] = L
+        if t is not None:
+            r["t"] = round(t, 1)
+        if extra is not None:
+            r["ctx_pp"] = round(extra * 100, 1)
+        filas.append(r)
+
+    P0 = _mat(mu) if mu else None
+    P1 = _mat(mu_ctx) if (mu and mu_ctx) else P0
+    # --- 1X2 (probabilidad ajustada por contexto, ya calculada en el valor del partido)
+    h = pin.get("h2h")
+    if h and valor:
+        try:
+            for k, nom in (("local", f"Gana {m['local']['nombre']}"), ("empate", "Empate"), ("visitante", f"Gana {m['visitante']['nombre']}")):
+                pn = float(_devig([h["local"], h["empate"], h["visitante"]])[("local", "empate", "visitante").index(k)])
+                p = valor["resultados"][k]["p_ajustada"] / 100.0
+                fila("1x2", nom, None, h[k], pn, p, p - pn, lado=k)
+        except Exception:  # noqa: BLE001
+            pass
+    if P0 is not None:
+        # --- más/menos de goles (líneas con .5 o enteras; las de cuarto de gol no se evalúan)
+        for Ls, v in (pin.get("totales") or {}).items():
+            L = float(Ls)
+            if abs(L * 2 - round(L * 2)) > 1e-9:
+                continue
+            w0, p0 = _lado_goles(P0, L, True)
+            w1, p1 = _lado_goles(P1, L, True)
+            u0, _ = _lado_goles(P0, L, False)
+            u1, _ = _lado_goles(P1, L, False)
+            pn = _nv2(v["mas"], v["menos"])
+            mejor = None
+            for mas, o, pnl, d, pp0, pp1 in ((True, v["mas"], pn, w1 - w0, p0, p1), (False, v["menos"], 1 - pn, u1 - u0, p0, p1)):
+                p = min(0.97, max(0.03, pnl * (1 - pp0) + d))
+                ev = (p * o + pp1 - 1) * 100
+                if mejor is None or ev > mejor[0]:
+                    mejor = (ev, mas, o, pnl, p, d, pp1, pp0)
+            _, mas, o, pnl, p, d, pp1, pp0 = mejor
+            fila("goles", f"{'Más' if mas else 'Menos'} de {L:g} goles".replace(".", ","), L, o, pnl * (1 - pp0), p, d, push=pp1, lado="mas" if mas else "menos")
+        # --- hándicap asiático (solo líneas enteras o .5)
+        for Hs, v in (pin.get("ah") or {}).items():
+            hl = float(Hs)
+            if abs(hl * 2 - round(hl * 2)) > 1e-9:
+                continue
+            w0, k0 = _lado_ah(P0, hl, True)
+            w1, k1 = _lado_ah(P1, hl, True)
+            a0, _ = _lado_ah(P0, hl, False)
+            a1, _ = _lado_ah(P1, hl, False)
+            pn = _nv2(v["loc"], v["vis"])
+            mejor = None
+            for loc, o, pnl, d in ((True, v["loc"], pn, w1 - w0), (False, v["vis"], 1 - pn, a1 - a0)):
+                p = min(0.97, max(0.03, pnl * (1 - k0) + d))
+                ev = (p * o + k1 - 1) * 100
+                if mejor is None or ev > mejor[0]:
+                    mejor = (ev, loc, o, pnl, p, d)
+            _, loc, o, pnl, p, d = mejor
+            pnl = pnl * (1 - k0)
+            hh = hl if loc else -hl
+            eq = m["local"]["nombre"] if loc else m["visitante"]["nombre"]
+            fila("ah", f"Hándicap {eq} {hh:+g}".replace(".", ","), hh, o, pnl, p, d, push=k1, lado="local" if loc else "visitante")
+        # --- ambos anotan y apuesta sin empate
+        pb = pin.get("btts")
+        if pb and mu:
+            b0 = (1 - math.exp(-mu[0])) * (1 - math.exp(-mu[1]))
+            b1 = (1 - math.exp(-mu_ctx[0])) * (1 - math.exp(-mu_ctx[1])) if mu_ctx else b0
+            pn = _nv2(pb["si"], pb["no"])
+            d = b1 - b0
+            ps, pnn = min(0.97, max(0.03, pn + d)), min(0.97, max(0.03, 1 - pn - d))
+            if ps * pb["si"] >= pnn * pb["no"]:
+                fila("btts", "Ambos anotan: Sí", None, pb["si"], pn, ps, d, lado="si")
+            else:
+                fila("btts", "Ambos anotan: No", None, pb["no"], 1 - pn, pnn, -d, lado="no")
+        dn = pin.get("dnb")
+        if dn:
+            def _dnb(P):
+                ph, pa = float(P[_II > _JJ].sum()), float(P[_II < _JJ].sum())
+                return ph / (ph + pa)
+            d = _dnb(P1) - _dnb(P0)
+            pn = _nv2(dn["local"], dn["visitante"])
+            pl = min(0.97, max(0.03, pn + d))
+            if pl * dn["local"] >= (1 - pl) * dn["visitante"]:
+                fila("dnb", f"Sin empate: {m['local']['nombre']}", None, dn["local"], pn, pl, d, lado="local")
+            else:
+                fila("dnb", f"Sin empate: {m['visitante']['nombre']}", None, dn["visitante"], 1 - pn, 1 - pl, -d, lado="visitante")
+    # --- córners y tarjetas: modelo de los dos equipos encogido hacia la liga
+    for g, clave in (("corners", "corners"), ("tarjetas", "tarjetas")):
+        v, mg_, lin = out["s"].get(g), me.get(g), (lg.get("lin") or {}).get(g)
+        if not v or not mg_ or not lin or not mg_.get("sg"):
+            continue
+        w, t = min(mg_["sg"]["w"], 1.0), mg_["sg"]["t_oos"]
+        for Ls, cu in (pin.get(clave) or {}).items():
+            if Ls not in lin:
+                continue
+            L = float(Ls)
+            pm = p_mas(v["mu"][0] + v["mu"][1], v.get("k") or 0.0, L)
+            pc = lin[Ls] + w * (pm - lin[Ls])
+            pn = _nv2(cu["mas"], cu["menos"])
+            u = {"corners": "córners", "tarjetas": "tarjetas"}[g]
+            if pc * cu["mas"] >= (1 - pc) * cu["menos"]:
+                fila(g, f"Más de {L:g} {u}".replace(".", ","), L, cu["mas"], pn, pc, None, t=t, lado="mas")
+            else:
+                fila(g, f"Menos de {L:g} {u}".replace(".", ","), L, cu["menos"], 1 - pn, 1 - pc, None, t=t, lado="menos")
+    filas.sort(key=lambda r: -r["ev"])
+    return filas
 
 
 def calidad():
