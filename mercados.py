@@ -587,6 +587,7 @@ def senales(m, out, goles_sim=None, valor=None):
     if mu is None and goles_sim:
         mu, fuente_g = (goles_sim[0], goles_sim[1]), "simulación del partido (sin cuotas de total)"
     if mu:
+        out["gm"] = {"mu": [round(float(mu[0]), 3), round(float(mu[1]), 3)], "mc": ([round(float(mu_ctx[0]), 3), round(float(mu_ctx[1]), 3)] if mu_ctx else None), "f": fuente_g}
         sou, sbt = me.get("goles", {}).get("sg_ou"), me.get("goles", {}).get("sg_btts")
         if sou:
             pm = _nv2(tot["mas"], tot["menos"]) if (tot and abs(float(tot["linea"]) - 2.5) < 1e-9) else p_mas(mu[0] + mu[1], 0.0, 2.5)   # con cuota de total, la probabilidad del propio mercado
