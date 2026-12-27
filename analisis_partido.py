@@ -127,7 +127,7 @@ def construir_analisis(m, ev, valor, perf, *, tr, seleccionado, motivo, fecha_tx
     """Registro de análisis de un partido. `tr` = tiers(sesgos) de factor_humano. `ficha` (opcional) es la ficha de selección ya construida (aporta `por_que`, alternativa, confianza)."""
     h, a = m["local"]["nombre"], m["visitante"]["nombre"]
     nombres = {"local": h, "empate": "Empate", "visitante": a}
-    rec = {"id": str(m["id"]), "liga": m.get("liga_nombre") or "", "ko": m.get("kickoff_utc"), "fecha": fecha_txt, "estadio": estadio_txt,
+    rec = {"id": str(m["id"]), "liga": m.get("liga_nombre") or "", "ko": m.get("kickoff_utc"), "lc": m.get("liga_codigo"), "fecha": fecha_txt, "estadio": estadio_txt,
            "local": h, "visitante": a, "comp": round(ev.get("completitud", 0) * 100), "cs": ev.get("scores"),
            "forma": ev.get("forma"), "tn": (perf or {}).get("tn", 0), "ix": (perf or {}).get("ix"), "fo": (perf or {}).get("fo"),
            "us": (perf or {}).get("us") or [], "sm": (perf or {}).get("sm") or [], "nw": noticias, "motivo": motivo}

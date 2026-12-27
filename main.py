@@ -117,7 +117,7 @@ def calcular_confianza(sim, valor):
 CONDUCTA = None  # se arma una vez por corrida (ver ejecutar_ciclo)
 
 
-def _mercados_de(m, sim):
+def _mercados_de(m, sim, valor=None):
     """Córners, tarjetas, faltas, tiros, goles y hándicaps esperados (mercados.py). Nunca detiene el análisis."""
     try:
         gs = None
@@ -128,7 +128,7 @@ def _mercados_de(m, sim):
             out["j"] = sim["matriz_goles"]
         if out is not None:
             try:
-                out["sg"] = mercados.senales(m, out, gs)
+                out["sg"] = mercados.senales(m, out, gs, valor)
             except Exception:  # noqa: BLE001
                 out["sg"] = None
         return out
@@ -143,7 +143,7 @@ def anotar_analisis(lista, m, evaluacion, valor, perf, tr, tz, log, **kw):
         lista.append(construir_analisis(
             m, evaluacion, valor, perf, tr=tr, fecha_txt=fecha_local(m["kickoff_utc"], tz) + " (Lima)",
             estadio_txt=", ".join(x for x in (estadio.get("nombre"), estadio.get("ciudad")) if x),
-            noticias=noticias_de_ficha(m), beh=(CONDUCTA.de(m) if CONDUCTA else None), mk=_mercados_de(m, kw.get("sim")), **kw))
+            noticias=noticias_de_ficha(m), beh=(CONDUCTA.de(m) if CONDUCTA else None), mk=_mercados_de(m, kw.get("sim"), valor), **kw))
     except Exception:  # noqa: BLE001
         log.exception("No se pudo armar el análisis completo de %s", m.get("id"))
 
@@ -397,6 +397,7 @@ def ejecutar_ciclo(cfg, args, log, store):
         pred = Predicciones(cfg, get_logger("predicciones"))
         if modo == "en_vivo":
             pred.registrar(analisis)
+            pred.registrar_mk(analisis)
             cerradas = pred.resolver()
             aprendizaje.recalcular(pred.d)
             pred.guardar()

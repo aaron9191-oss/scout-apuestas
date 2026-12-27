@@ -226,6 +226,49 @@ def _lectura_error(b):
     return L
 
 
+FAM_NOM = {"ou25": "Más/menos 2,5 goles", "btts": "Ambos anotan", "corners": "Córners", "tarjetas": "Tarjetas", "faltas": "Faltas", "tiros": "Tiros", "tiros_puerta": "Tiros a puerta"}
+
+
+def _hist_mk(d):
+    """Historial de los mercados (ambos anotan, goles, córners, tarjetas, faltas, tiros): lo que pensó el modelo y lo que pasó."""
+    mk = (d.get("agregado") or {}).get("mk") or {}
+    res = d.get("mk_res") or []
+    pend = len(d.get("pend_mk") or {})
+    if not mk:
+        return (f"<h3 class='vd-h'>📊 Historial de mercados (ambos anotan, goles, córners, tarjetas, faltas, tiros)</h3><div class='vd-vacio'><b>Todavía no hay mercados resueltos.</b><br>"
+                f"El programa ya guardó {pend} partidos con lo que pensaba de cada mercado y los cerrará con las cifras reales (goles, córners, tarjetas, faltas, tiros) cuando terminen.</div>")
+    filas = ""
+    for f in ("ou25", "btts", "corners", "tarjetas", "faltas", "tiros", "tiros_puerta"):
+        a = mk.get(f)
+        if not a or not a["n"]:
+            continue
+        n = a["n"]
+        acierto, prom, base = 100 * a["h"] / n, 100 * a["sp"] / n, 100 * a["sb"] / n
+        mejora = (1 - a["br"] / a["brb"]) * 100 if a["brb"] else 0.0
+        top = f"{a['ht']}/{a['nt']}" if a["nt"] else "–"
+        roi = (f"<b class='{'pos' if a['u'] >= 0 else 'neg'}'>{N(100 * a['u'] / a['np'], 1, True)} %</b> ({a['np']})" if a["np"] else "–")
+        filas += (f"<tr><td>{E(FAM_NOM[f])}</td><td>{n}</td><td>{N(acierto, 0)} %</td><td>{N(prom, 0)} %</td><td>{N(base, 0)} %</td>"
+                  f"<td class='{'pos' if mejora > 0 else 'neg'}'>{N(mejora, 1, True)} %</td><td>{top}</td><td>{roi}</td></tr>")
+    kp = ("<div class='tw'><table class='vd-t'><thead><tr><th>Mercado</th><th>Predicciones</th><th>Aciertos</th><th>Lo que decía el modelo</th><th>Tasa normal de la liga</th>"
+          "<th>Mejora sobre la liga</th><th>Su favorito (acertó)</th><th>Rendimiento a cuota (n)</th></tr></thead>"
+          f"<tbody>{filas}</tbody></table></div><p class='vd-sub'>«Mejora sobre la liga» compara el error del modelo con el de apostar siempre a la tasa normal de la liga (positivo = el modelo aporta). "
+          "«Su favorito» es el mercado que más se inclinaba en cada partido. El rendimiento a cuota solo existe donde hubo cuota de mercado (más/menos 2,5).</p>")
+    tr = ""
+    for e in reversed(res[-40:]):
+        top = next((x for x in e["k"] if x.get("top")), e["k"][0])
+        otros = sum(1 for x in e["k"] if x["hit"])
+        cifra = {"ou25": "goles", "corners": "córners", "tarjetas": "tarjetas", "faltas": "faltas", "tiros": "tiros", "tiros_puerta": "tiros a puerta"}.get(top["f"])
+        real = f"{top['v']} {cifra}" if cifra else ("Sí marcaron ambos" if top["v"] == 1 else "No marcaron ambos")
+        u = f"<br><b class='{'pos' if top['u'] > 0 else 'neg'}'>{N(top['u'], 2, True)} u</b>" if top.get("u") is not None else ""
+        tr += (f"<tr><td>{E(_lima_iso(e['ko']))}</td><td><b>{E(e['h'])} – {E(e['a'])}</b><br><small>{E(e.get('lg') or '')} · {E(e['sc'])}</small></td>"
+               f"<td>{E(top['nom'])}<br><small>modelo {N(top['p'] * 100, 0)} % · liga {N(top['pb'] * 100, 0)} %</small></td><td>{E(real)}</td>"
+               f"<td><span class='vd-est {'ganada' if top['hit'] else 'perdida'}'>{'Acertó' if top['hit'] else 'Falló'}</span>{u}<br><small>{otros}/{len(e['k'])} mercados acertados</small></td></tr>")
+    tabla = ("<div class='tw'><table class='vd-t'><thead><tr><th>Cuándo</th><th>Partido</th><th>Mercado que más se inclinaba</th><th>Lo que pasó</th><th>Resultado</th></tr></thead>"
+             f"<tbody>{tr}</tbody></table></div>")
+    return ("<h3 class='vd-h'>📊 Historial de mercados (ambos anotan, goles, córners, tarjetas, faltas, tiros)</h3>"
+            f"<p class='vd-sub'>{len(res)} partidos cerrados · {pend} pendientes. Cada partido guarda lo que el modelo pensaba de todos los mercados antes de empezar.</p>{kp}{tabla}")
+
+
 def panel_historial(pred, apr):
     d = pred or {}
     ap = d.get("apuestas", [])
@@ -249,7 +292,7 @@ def panel_historial(pred, apr):
     if not ap:
         vacio = (f"<div class='vd-vacio'><b>Todavía no hay apuestas resueltas.</b><br>El programa ya guardó {pend} partidos con su predicción y los irá cerrando cuando terminen. "
                  f"Cada apuesta del veredicto aparecerá aquí con su resultado y la lectura de por qué ganó o perdió.</div>")
-        return f"<div class='vd'>{kp}{marc}{vacio}</div>"
+        return f"<div class='vd'>{kp}{marc}{vacio}{_hist_mk(d)}</div>"
     filas = ""
     for b in reversed(ap[-60:]):
         nom = {"local": b["h"], "empate": "Empate", "visitante": b["a"]}[b["k"]]
@@ -263,7 +306,7 @@ def panel_historial(pred, apr):
     if perdidas:
         errores = "<h3 class='vd-h'>📚 Errores para estudiar</h3><p class='vd-sub'>Lo que pasó en cada apuesta perdida y qué se puede aprender.</p>" + "".join(
             f"<div class='vd-c evi'><div class='vd-tt'>{E(b['h'])} – {E(b['a'])}</div><ul class='vd-acc'>{''.join('<li>' + E(x) + '</li>' for x in _lectura_error(b))}</ul></div>" for b in perdidas)
-    return f"<div class='vd'>{kp}{marc}{tabla}{errores}</div>"
+    return f"<div class='vd'>{kp}{marc}{tabla}{errores}{_hist_mk(d)}</div>"
 
 
 # ------------------------------------------------------------------ pantalla 3

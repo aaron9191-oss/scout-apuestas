@@ -152,3 +152,8 @@ Cada partido muestra, en la cabecera y en «Qué apostar ahora», el mejor merca
 
 ### ¿Qué mercado conviene más? (sin mirar cuotas) y comparación con la cuota de mercado
 `mercados.senales()` mira, para cada partido, ambos anotan, más/menos 2,5 goles, córners, tarjetas, faltas, tiros y tiros a puerta. Para cada uno compara la probabilidad del modelo con la tasa normal de la liga y la reduce por la «pendiente» medida hacia adelante en la historia (`meta[...]["sg"]`: cuánto de esa distancia se cumplió en partidos no vistos). Ambos anotan lleva además la corrección por el sesgo medido de Poisson. Después, donde hay cuota (1X2 de Pinnacle y más/menos 2,5 de football-data), calcula el EV; donde no, la cuota mínima. La línea mostrada es la más equilibrada de la liga; cada casa ajusta la suya, por eso hay que mirar la tabla del mercado y escribir la cuota.
+
+### Historial de mercados, cuota justa de Claude y filtros
+- `predicciones.py` guarda antes de cada partido de ESPN lo que el modelo pensaba de ambos anotan, más/menos 2,5, córners, tarjetas, faltas, tiros y tiros a puerta (`pend_mk`) y lo cierra con las cifras reales del resumen del partido (`mk_res`, `agregado.mk`). La pantalla «Aciertos y errores» muestra aciertos, calibración frente a la liga y rendimiento a cuota.
+- Cada mercado muestra la **cuota justa de Claude** (1 ÷ probabilidad con el contexto del partido: 1X2 ajustado por las reglas de contexto, derbi, fin de temporada, hora…) frente a la cuota del mercado.
+- Filtros: botones agrupados (goles, resultado, córners, tarjetas, faltas, tiros), seguridad mínima global, «Limpiar todo», nuevos órdenes («mejor mercado con cuota» y «mercado que más se inclina») y el constructor a medida plegado.

@@ -532,7 +532,7 @@ def _nv2(a, b):
     return x / (x + y)
 
 
-def senales(m, out, goles_sim=None):
+def senales(m, out, goles_sim=None, valor=None):
     """Qué mercado se inclina más, SIN mirar cuotas: para cada familia compara la probabilidad del modelo con la tasa de la liga y la reduce según lo que la historia
     confirmó (pendiente medida hacia adelante). Después, donde hay cuota de mercado (Pinnacle/promedio), calcula si conviene. Devuelve lista ordenada o None."""
     D = cargar()
@@ -549,8 +549,9 @@ def senales(m, out, goles_sim=None):
 
     def item(f, nom, p, pb, w, t, fuente, precio=None, ln=None, mu_=None, mul=None):
         fi = max(0.25, min(1.0, t / 3.0))
+        lado = "si" if nom.endswith("Sí") else ("no" if nom.endswith("No") else ("mas" if nom.startswith("Más") else "menos"))
         dp = (p - pb) * 100
-        it = {"f": f, "nom": nom, "p": round(p, 4), "pb": round(pb, 4), "dp": round(dp, 1), "w": round(w, 2), "t": round(t, 1), "fuente": fuente,
+        it = {"f": f, "lado": lado, "nom": nom, "p": round(p, 4), "pb": round(pb, 4), "dp": round(dp, 1), "w": round(w, 2), "t": round(t, 1), "fuente": fuente,
               "pr": round(abs(dp) * fi, 1), "justa": round(1 / max(p, 0.01), 2), "min": round(1.03 / max(p, 0.01), 2)}
         if ln is not None:
             it["L"] = ln
@@ -569,11 +570,17 @@ def senales(m, out, goles_sim=None):
     tot = fx.get("total") or ref.get("total")
     mu = None
     fuente_g = ""
+    mu_ctx = None   # goles esperados con el contexto del partido (1X2 ajustado por las reglas de contexto)
     if base1:
         try:
             p3 = _devig([base1["local"], base1["empate"], base1["visitante"]])
             t_ = (float(tot["linea"]), _nv2(tot["mas"], tot["menos"])) if tot else None
             mu = _mu_cuotas(p3, t_)
+            if valor and mu:
+                pa = [valor["resultados"][k]["p_ajustada"] / 100.0 for k in ("local", "empate", "visitante")]
+                z = sum(pa)
+                if z > 0.9:
+                    mu_ctx = _mu_cuotas([x / z for x in pa], t_)
             fuente_g = "cuotas 1X2" + (" de Pinnacle" if pin else "") + (f" + más/menos {float(tot['linea']):g} ({'Pinnacle' if 'Pinnacle' in str(tot.get('fuente')) else 'promedio de casas'})".replace(".", ",") if t_ else "")
         except Exception:  # noqa: BLE001
             mu = None
@@ -584,6 +591,10 @@ def senales(m, out, goles_sim=None):
         if sou:
             pm = _nv2(tot["mas"], tot["menos"]) if (tot and abs(float(tot["linea"]) - 2.5) < 1e-9) else p_mas(mu[0] + mu[1], 0.0, 2.5)   # con cuota de total, la probabilidad del propio mercado
             pb = lg["ob"]["goles"]
+            dctx = 0.0
+            if mu_ctx and mu:
+                dctx = p_mas(mu_ctx[0] + mu_ctx[1], 0.0, 2.5) - p_mas(mu[0] + mu[1], 0.0, 2.5)
+                pm = min(0.97, max(0.03, pm + dctx))
             pc = pb + min(sou["w"], 1.0) * (pm - pb)
             mas = pc >= pb
             ps, pbs = (pc, pb) if mas else (1 - pc, 1 - pb)
@@ -593,13 +604,18 @@ def senales(m, out, goles_sim=None):
                 omax = (tot.get("mas_max") if mas else tot.get("menos_max")) or o
                 precio = {"o": o, "omax": omax, "ev": round((ps * o - 1) * 100, 1), "evmax": round((ps * omax - 1) * 100, 1), "src": tot.get("fuente") or "mercado"}
             item("ou25", nombre_lado(mas, "goles", 2.5), ps, pbs, sou["w"], sou["t_oos"], fuente_g, precio, 2.5, mu[0] + mu[1], lg["goles"][0] + lg["goles"][1])
+            res[-1]["ctx_pp"] = round(dctx * 100 * (1 if mas else -1), 1)
         if sbt:
-            pm = (1 - math.exp(-mu[0])) * (1 - math.exp(-mu[1])) + sbt.get("sesgo", 0.0)     # el modelo de Poisson subestima ambos anotan: se corrige con lo medido
+            pm0 = (1 - math.exp(-mu[0])) * (1 - math.exp(-mu[1])) + sbt.get("sesgo", 0.0)     # el modelo de Poisson subestima ambos anotan: se corrige con lo medido
+            pm = pm0
+            if mu_ctx:
+                pm = pm0 + (1 - math.exp(-mu_ctx[0])) * (1 - math.exp(-mu_ctx[1])) - (1 - math.exp(-mu[0])) * (1 - math.exp(-mu[1]))
             pb = lg["ob"]["btts"]
             pc = pb + min(sbt["w"], 1.0) * (pm - pb)
             si = pc >= pb
             ps, pbs = (pc, pb) if si else (1 - pc, 1 - pb)
             item("btts", f"Ambos anotan: {'Sí' if si else 'No'}", ps, pbs, sbt["w"], sbt["t_oos"], fuente_g + " (corregido por el sesgo medido)", None)
+            res[-1]["ctx_pp"] = round((pm - pm0) * 100 * (1 if si else -1), 1)
     # --- córners, tarjetas, faltas, tiros: modelo del equipo + goles esperados
     for g in ("corners", "tarjetas", "faltas", "tiros", "tiros_puerta"):
         v, mg_, lin = out["s"].get(g), me.get(g), (lg.get("lin") or {}).get(g)
@@ -613,7 +629,10 @@ def senales(m, out, goles_sim=None):
         pc = pb + min(w, 1.0) * (pm - pb)
         mas = pc >= pb
         ps, pbs = (pc, pb) if mas else (1 - pc, 1 - pb)
+        cxs = (out.get("cx") or {}).get(g)
         item(g, nombre_lado(mas, g, Lf), ps, pbs, w, mg_["sg"]["t_oos"], "historia de los dos equipos" + (" + goles esperados por las cuotas" if out.get("s_mercado") else ""), None, Lf, v["mu"][0] + v["mu"][1], lg[g][0] + lg[g][1])
+        if cxs:
+            res[-1]["ctx_n"] = ", ".join(f"{k} {v:+.1f} %" for k, v in cxs.items())
     res.sort(key=lambda x: -x["pr"])
     return res or None
 

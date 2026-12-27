@@ -85,7 +85,7 @@ CSS_AN = r"""
 .an table.an-tb input{width:78px;background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:5px 8px;font:inherit;font-size:.88rem}
 .an tr.an-best td{background:var(--acbg)}
 .an .an-mkf{border:1px solid var(--bd);border-radius:12px;padding:10px 14px;margin:8px 0}.an .an-mkf select{max-width:100%}.an .an-mkb0{align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
-.an .an-mkp0{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.an .an-mkp0{margin:8px 0 2px}.an .an-gr{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:6px 0}.an .an-gr>b{min-width:78px;font-size:.78rem;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}.an .an-mkh1{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}.an .an-seg{font-size:.86rem;white-space:nowrap}.an details.an-adv{border:1px dashed var(--bd);border-radius:10px;padding:6px 12px;margin:8px 0}.an details.an-adv>summary{cursor:pointer;font-weight:600;font-size:.9rem;color:var(--mut)}.an .an-clr{margin-left:auto;font-weight:600}.an .an-qb{padding:5px 12px}.an .an-qb.on{box-shadow:0 0 0 2px var(--ac) inset}
 .an .an-sg{border:1px solid var(--ac);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}.an .an-sg .neg{color:var(--bad)}.an .an-sg .pos{color:var(--ac)}.an .an-mml{display:inline-block;font-size:.8rem;border:1px solid var(--bd);border-radius:8px;padding:1px 8px;margin-top:3px}.an .an-mml.pos{border-color:var(--ac);background:var(--acbg);color:var(--ac)}.an .an-mm{border:1px solid var(--ac);border-radius:12px;padding:8px 12px;margin:8px 0;background:var(--card)}.an .an-mm h5{margin:6px 0}.an .an-mm .neg{color:var(--bad)}.an .an-mm .pos{color:var(--ac)}.an .an-mkb1{align-items:center;flex-wrap:wrap;gap:8px;margin-top:6px}.an .an-sv,.an .an-pd,.an .an-cp,.an .an-dl,.an .an-qb,.an .an-mkf1,.an .an-mkx0,.an .an-mka{background:var(--card);color:var(--tx);border:1px solid var(--bd);border-radius:999px;padding:4px 12px;font:inherit;font-size:.82rem;cursor:pointer}
 .an .an-qb.on,.an .an-mkf1{background:var(--acbg);border-color:var(--ac);color:var(--ac);font-weight:700}.an .an-mka{color:var(--ac);border-color:var(--ac);font-weight:700}
 .an .an-mkact{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}.an .an-mkl{display:block;font-size:.78rem}
@@ -118,6 +118,7 @@ function pasa(c){
   if(S.ver==='cuotas'&&c.dataset.v==='sin_cuotas')return false;
   if(S.ver==='ventaja'&&!(c.dataset.v==='seleccion'||c.dataset.v==='valor_fino'))return false;
   if(S.ver==='tension'&&+c.dataset.tn<50)return false;
+  if(S.ver==='mercado'&&!mejorDe(c).valor)return false;
   if(!pasaMk(c))return false;
   return true;}
 function render(){
@@ -126,6 +127,8 @@ function render(){
     if(o==='tension')return b.dataset.tn-a.dataset.tn||a.dataset.ts-b.dataset.ts;
     if(o==='ventaja')return b.dataset.ev-a.dataset.ev||a.dataset.ts-b.dataset.ts;
     if(o==='contextos')return b.dataset.nc-a.dataset.nc||a.dataset.ts-b.dataset.ts;
+    if(o==='evm'){var ea=mejorDe(a).mejor,eb=mejorDe(b).mejor;return (eb?eb.ev:-99)-(ea?ea.ev:-99)||a.dataset.ts-b.dataset.ts;}
+    if(o==='inc'){var ia=mejorDe(a).inc[0],ib=mejorDe(b).inc[0];return (ib?ib.pr:-1)-(ia?ia.pr:-1)||a.dataset.ts-b.dataset.ts;}
     if(o==='fl'&&a._fp&&b._fp){var ma=a._fp.reduce(function(x,y){return x+y;},0)/a._fp.length,mb=b._fp.reduce(function(x,y){return x+y;},0)/b._fp.length;return mb-ma||a.dataset.ts-b.dataset.ts;}
     return a.dataset.ts-b.dataset.ts;});
   LAST=L;cards.forEach(function(c){c.style.display='none';});
@@ -190,10 +193,13 @@ var LIN={goles:{t:rango(0.5,5.5,1),e:rango(0.5,3.5,1),h:rango(-3,3,0.5),dt:2.5,d
 var GEN=[['mas','t'],['menos','t'],['l_mas','e'],['l_menos','e'],['v_mas','e'],['v_menos','e'],['h_l','h'],['h_v','h']];
 var GOL=[['btts_si',0],['btts_no',0],['mas','t'],['menos','t'],['w1',0],['wx',0],['w2',0],['dc_1x',0],['dc_x2',0],['dc_12',0],['dnb_1',0],['dnb_2',0],
  ['l_mas','e'],['l_menos','e'],['v_mas','e'],['v_menos','e'],['h_l','h'],['h_v','h'],['cs_l',0],['cs_v',0],['wn_l',0],['wn_v',0],['par',0],['impar',0],['bm','t']];
-var RAP=[['goles','btts_si',null,'Ambos anotan: Sí'],['goles','btts_no',null,'Ambos anotan: No'],['goles','mas',2.5,'Más de 2,5 goles'],['goles','menos',2.5,'Menos de 2,5 goles'],
- ['goles','mas',1.5,'Más de 1,5 goles'],['goles','menos',3.5,'Menos de 3,5 goles'],['goles','dc_1x',null,'Local o empate'],['goles','dc_x2',null,'Empate o visitante'],
- ['corners','mas',9.5,'Más de 9,5 córners'],['corners','menos',9.5,'Menos de 9,5 córners'],['tarjetas','mas',4.5,'Más de 4,5 tarjetas'],['faltas','mas',24.5,'Más de 24,5 faltas'],
- ['tiros','mas',24.5,'Más de 24,5 tiros'],['tiros_puerta','mas',8.5,'Más de 8,5 tiros a puerta']];
+var RAP=[['goles','btts_si',null,'Ambos anotan: Sí','Goles'],['goles','btts_no',null,'Ambos anotan: No','Goles'],['goles','mas',2.5,'Más de 2,5','Goles'],['goles','menos',2.5,'Menos de 2,5','Goles'],
+ ['goles','mas',1.5,'Más de 1,5','Goles'],['goles','mas',3.5,'Más de 3,5','Goles'],['goles','menos',3.5,'Menos de 3,5','Goles'],
+ ['goles','w1',null,'Gana el local','Resultado'],['goles','w2',null,'Gana la visita','Resultado'],['goles','dc_1x',null,'Local o empate','Resultado'],['goles','dc_x2',null,'Empate o visitante','Resultado'],['goles','dc_12',null,'Hay ganador','Resultado'],['goles','cs_l',null,'Local no recibe gol','Resultado'],
+ ['corners','mas',9.5,'Más de 9,5','Córners'],['corners','menos',9.5,'Menos de 9,5','Córners'],['corners','mas',10.5,'Más de 10,5','Córners'],
+ ['tarjetas','mas',3.5,'Más de 3,5','Tarjetas'],['tarjetas','mas',4.5,'Más de 4,5','Tarjetas'],['tarjetas','menos',4.5,'Menos de 4,5','Tarjetas'],
+ ['faltas','mas',24.5,'Más de 24,5','Faltas'],['faltas','menos',24.5,'Menos de 24,5','Faltas'],
+ ['tiros','mas',24.5,'Más de 24,5','Tiros'],['tiros_puerta','mas',8.5,'Más de 8,5 a puerta','Tiros'],['tiros_puerta','menos',8.5,'Menos de 8,5 a puerta','Tiros']];
 var MKQ=JSON.parse(root.getAttribute('data-mkq')||'{}');
 S.fl=[];
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
@@ -333,11 +339,14 @@ function nota(){var seen={},t=[];S.fl.forEach(function(f){if(seen[f.g])return;se
    +'; la diferencia entre equipos (hándicap) '+(q.dif>=10?('tiene señal real'):(q.dif>=5?'tiene señal leve':'casi no tiene señal'))+' (medido en '+q.n.toLocaleString('es')+' partidos).');});
   return t.join(' ');}
 function actFl(){var box=$('.an-mkact');
-  box.innerHTML=S.fl.length?(S.fl.map(function(f,i){return '<button class="an-mkf1" data-i="'+i+'" title="Quitar este filtro">'+esc(etq(f.id,f.L,null,f.g))+' · ≥ '+Math.round(f.min*100)+' % ✕</button>';}).join('')+'<button class="an-mkx0">Quitar todos</button>'):'<span class="an-mt">Sin filtros de mercado: se muestran todos los partidos.</span>';
-  $('.an-mkn').textContent=nota();
+  box.innerHTML=S.fl.length?(S.fl.map(function(f,i){return '<button class="an-mkf1" data-i="'+i+'" title="Quitar este filtro">'+esc(etq(f.id,f.L,null,f.g))+' · ≥ '+Math.round(f.min*100)+' % ✕</button>';}).join('')+'<button class="an-mkx0">Quitar todos</button>'):'<span class="an-mt">Aún no elegiste nada: se muestran todos los partidos.</span>';
+  $('.an-mkn').textContent=S.fl.length?nota():'';var gcd=$('.an-gcd');if(gcd)gcd.style.display=S.fl.length?'':'none';
   $$('.an-qb').forEach(function(b){var r=RAP[+b.dataset.i];b.classList.toggle('on',S.fl.some(function(f){return f.g===r[0]&&f.id===r[1]&&f.L===r[2];}));});
   var fo=$('.f-o');if(S.fl.length&&S.ord!=='fl'){S.ord='fl';fo.value='fl';}else if(!S.fl.length&&S.ord==='fl'){S.ord='fecha';fo.value='fecha';}
   cards.forEach(function(c){c._mkb=0;});reset();}
+function limpiarTodo(){S.q='';S.lg='';S.cu='todo';S.ver='todo';S.ord='fecha';S.fl=[];
+  $('.f-q').value='';$('.f-lg').value='';$('.f-o').value='fecha';
+  $$('.an-pill').forEach(function(x){x.classList.toggle('on',x.dataset.v==='todo');});actFl();}
 function addFl(g,id,L,min){var i,f;for(i=0;i<S.fl.length;i++){f=S.fl[i];if(f.g===g&&f.id===id&&f.L===L){f.min=min;actFl();return;}}S.fl.push({g:g,id:id,L:L,min:min});actFl();}
 function minSel(){return parseFloat($('.f-mp').value);}
 function popMm(){var g=$('.f-mg').value,sel=$('.f-mm');sel.innerHTML='';plant(g).forEach(function(t){var o=document.createElement('option');o.value=t[0];o.textContent=etq(t[0],null,null,g);sel.appendChild(o);});popLn();}
@@ -345,13 +354,16 @@ function popLn(){var g=$('.f-mg').value,id=$('.f-mm').value,k=kindDe(g,id),sel=$
   if(!k){sel.style.display='none';return;}sel.style.display='';
   lineas(g,k).forEach(function(L){var o=document.createElement('option');o.value=L;o.textContent=(k==='h'?sg(L):nl(L));sel.appendChild(o);});sel.value=defL(g,k);}
 (function(){var q=$('.an-mkp0'),mg=$('.f-mg');
-  q.innerHTML=RAP.map(function(r,i){return '<button class="an-qb" data-i="'+i+'">'+r[3]+'</button>';}).join('');
+  var gr=[],mp={};RAP.forEach(function(r,i){if(!mp[r[4]]){mp[r[4]]=[];gr.push(r[4]);}mp[r[4]].push('<button class="an-qb" data-i="'+i+'">'+r[3]+'</button>');});
+  q.innerHTML=gr.map(function(g){return '<div class="an-gr"><b>'+g+'</b>'+mp[g].join('')+'</div>';}).join('');
   Object.keys(GN).forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=GN[g];mg.appendChild(o);});popMm();
   q.addEventListener('click',function(e){var b=e.target.closest('.an-qb');if(!b)return;var r=RAP[+b.dataset.i],i,f;
     for(i=0;i<S.fl.length;i++){f=S.fl[i];if(f.g===r[0]&&f.id===r[1]&&f.L===r[2]){S.fl.splice(i,1);actFl();return;}}
     addFl(r[0],r[1],r[2],minSel());});
   mg.addEventListener('change',popMm);$('.f-mm').addEventListener('change',popLn);
   $('.an-mka').addEventListener('click',function(){var g=mg.value,id=$('.f-mm').value,k=kindDe(g,id);addFl(g,id,k?parseFloat($('.f-ml').value):null,minSel());});
+  $('.f-mp').addEventListener('change',function(){if(S.fl.length){S.fl.forEach(function(f){f.min=minSel();});actFl();}});
+  $('.an-clr').addEventListener('click',limpiarTodo);
   $('.an-mkact').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
     if(b.classList.contains('an-mkx0')){S.fl=[];actFl();return;}
     if(b.classList.contains('an-mkf1')){S.fl.splice(+b.dataset.i,1);actFl();}});})();
@@ -717,15 +729,17 @@ def _mk_oos(q):
 
 def _sg_veredicto(x):
     pr = x.get("precio")
+    justa = N(x["justa"], 2)
     if pr:
         ev = pr["ev"]
+        base = f"cuota de Claude {justa} · el mercado paga {N(pr['o'], 2)} ({E(pr['src'])}) → EV {N(ev, 1, True)} %"
         if ev >= 3:
-            return f"<b class='pos'>✅ Conviene</b> · cuota {N(pr['o'], 2)} ({E(pr['src'])}) → EV {N(ev, 1, True)} %"
+            return f"<b class='pos'>✅ Conviene</b> · {base}"
         if ev >= 0:
-            return f"<b>≈ Marginal</b> · cuota {N(pr['o'], 2)} ({E(pr['src'])}) → EV {N(ev, 1, True)} %"
+            return f"<b>≈ Marginal</b> · {base}"
         extra = f" · con la mejor cuota del mercado ({N(pr['omax'], 2)}) EV {N(pr['evmax'], 1, True)} %" if pr.get("omax", pr["o"]) > pr["o"] + 0.005 else ""
-        return f"<b class='neg'>❌ No conviene a esa cuota</b> · {N(pr['o'], 2)} ({E(pr['src'])}) → EV {N(ev, 1, True)} %{extra}"
-    return f"Sin cuota automática: conviene <b>si paga {N(x['min'], 2)} o más</b>"
+        return f"<b class='neg'>❌ No conviene</b> · {base}{extra}"
+    return f"Sin cuota automática · cuota de Claude {justa}: <b>conviene si tu casa paga {N(x['min'], 2)} o más</b>"
 
 
 def _sg_html(r):
@@ -739,21 +753,29 @@ def _sg_html(r):
     for i, x in enumerate(sg):
         conf = ("medida" if x["t"] >= 5 else ("débil" if x["t"] >= 2 else "no confirmada"))
         key = f"{r['id']}|sg|{x['f']}"
-        filas += (f"<tr><td class='n'>{i + 1}</td><td><b>{E(x['nom'])}</b><br><small class='an-mt'>{('esperado ' + N(x['mu'], 1) + ' (liga ' + N(x['mul'], 1) + ') · ') if x.get('mu') is not None else ''}{E(x['fuente'])}</small></td>"
+        cx = ""
+        if x.get("ctx_pp") is not None and abs(x["ctx_pp"]) >= 0.05:
+            cx = f"<br><small class='an-mt'>contexto: {N(x['ctx_pp'], 1, True)} pp</small>"
+        elif x.get("ctx_n"):
+            cx = f"<br><small class='an-mt'>contexto: {E(x['ctx_n'])}</small>"
+        filas += (f"<tr><td class='n'>{i + 1}</td><td><b>{E(x['nom'])}</b>{cx}<br><small class='an-mt'>{('esperado ' + N(x['mu'], 1) + ' (liga ' + N(x['mul'], 1) + ') · ') if x.get('mu') is not None else ''}{E(x['fuente'])}</small></td>"
                   f"<td class='n'>{N(x['p'] * 100, 0)} %</td><td class='n'>{N(x['pb'] * 100, 0)} %</td><td class='n'><b>{N(abs(x['dp']), 1)} pp</b></td>"
-                  f"<td class='an-mt'>{conf} (×{N(x['w'], 2)})</td><td>{_sg_veredicto(x)}</td>"
+                  f"<td class='an-mt'>{conf} (×{N(x['w'], 2)})</td><td class='n'><b>{N(x['justa'], 2)}</b></td><td>{_sg_veredicto(x)}</td>"
                   f"<td><input class='an-mkq an-sgq' inputmode='decimal' data-k='{E(key, quote=True)}' data-p='{x['p']:.5f}' data-pp='0' placeholder='cuota Pinnacle'><span class='an-mkr'></span></td></tr>")
     pr_top = top.get("precio")
     if pr_top:
         concl = ("conviene a la cuota de mercado" if pr_top["ev"] >= 3 else ("es marginal a la cuota de mercado" if pr_top["ev"] >= 0 else "no conviene a la cuota de mercado: la casa ya lo cobra"))
     else:
-        concl = f"no hay cuota automática: compárala con Pinnacle o tu casa; conviene si pagan {N(top['min'], 2)} o más"
-    return (f"<h4>🧭 ¿Qué mercado conviene más? <small>el modelo mira todos los mercados sin mirar la cuota; después se compara con la cuota de mercado</small></h4>"
-            f"<div class='an-sg'><p><b>Mercado que más se inclina:</b> {E(top['nom'])} — el modelo lo ve en {N(top['p'] * 100, 0)} % frente a {N(top['pb'] * 100, 0)} % que es lo normal en esta liga; {concl}.</p>"
-            f"<div class='sc'><table class='an-tb'><thead><tr><th class='n'>#</th><th>Mercado</th><th class='n'>Modelo</th><th class='n'>Liga</th><th class='n'>Diferencia</th><th>Fiabilidad medida</th><th>¿Conviene?</th><th>Tu cuota</th></tr></thead><tbody>{filas}</tbody></table></div>"
-            f"<p class='an-mt'>Cómo leerlo: «Diferencia» es cuánto se aleja el modelo de lo habitual de la liga, ya reducida por lo que la historia confirmó (la «fiabilidad» es la parte de esa diferencia que de verdad se cumplió en partidos que el modelo no había visto). "
-            f"No es ventaja contra la casa: eso solo se sabe con la cuota. Donde hay cuota de mercado (más/menos 2,5) se calcula el EV; en ambos anotan, córners, tarjetas, faltas y tiros no hay cuota automática, por eso se muestra la cuota mínima. "
-            f"Importante: la línea de tu casa casi nunca es la que se muestra aquí (cada casa ajusta la línea al partido); abre la tabla de ese mercado más abajo, mira la línea de tu casa y escribe su cuota para ver el EV exacto. Escribir la cuota de Pinnacle o de tu casa en esta tabla calcula el EV de la línea mostrada. Las cifras de goles reflejan lo que el propio mercado ya sabe, así que ahí casi nunca hay ventaja.</p></div>")
+        concl = f"no hay cuota automática: la cuota justa de Claude es {N(top['justa'], 2)}; conviene si Pinnacle o tu casa pagan {N(top['min'], 2)} o más"
+    ctx_n = [c["n"] for c in (r.get("ctx") or []) if max(abs(v) for v in c["d"]) >= 0.4][:3]
+    ctx_t = (f"<p class='an-mt'>Contexto del partido que ya está dentro de las cifras: {E('; '.join(ctx_n))}.</p>" if ctx_n else "")
+    return (f"<h4>🧭 ¿Qué mercado conviene más? <small>el modelo mira todos los mercados sin mirar la cuota; después se compara la cuota justa de Claude con la del mercado</small></h4>"
+            f"<div class='an-sg'><p><b>Mercado que más se inclina:</b> {E(top['nom'])} — el modelo lo ve en {N(top['p'] * 100, 0)} % frente a {N(top['pb'] * 100, 0)} % que es lo normal en esta liga; {concl}.</p>{ctx_t}"
+            f"<div class='sc'><table class='an-tb'><thead><tr><th class='n'>#</th><th>Mercado</th><th class='n'>Modelo</th><th class='n'>Liga</th><th class='n'>Diferencia</th><th>Fiabilidad medida</th><th class='n'>Cuota justa de Claude</th><th>¿Conviene?</th><th>Tu cuota</th></tr></thead><tbody>{filas}</tbody></table></div>"
+            f"<p class='an-mt'>Cómo leerlo: la <b>cuota justa de Claude</b> es 1 ÷ la probabilidad del modelo, ya con el contexto del partido (reglas de contexto sobre el 1X2, derbi, fin de temporada, hora…). Apostar tiene sentido cuando la casa paga <b>más</b> que esa cuota (con margen de +3 %). "
+            f"«Diferencia» es cuánto se aleja el modelo de lo habitual de la liga, ya reducida por lo que la historia confirmó (la «fiabilidad» es la parte de esa diferencia que de verdad se cumplió en partidos que el modelo no había visto). "
+            f"Donde hay cuota de mercado (más/menos 2,5) se calcula el EV; en ambos anotan, córners, tarjetas, faltas y tiros no hay cuota automática. "
+            f"Importante: la línea de tu casa casi nunca es la que se muestra aquí (cada casa ajusta la línea al partido); abre la tabla de ese mercado más abajo, mira la línea de tu casa y escribe su cuota para ver el EV exacto. Las cifras de goles reflejan lo que el propio mercado ya sabe, así que ahí casi nunca hay ventaja.</p></div>")
 
 
 def _mk_html(r):
@@ -884,22 +906,25 @@ def panel_html(registros, meta_txt=""):
 <p><b>Cuota:</b> lo que paga la casa por cada 1 que apuestas (2,00 devuelve el doble si aciertas). <b>EV (valor esperado):</b> cuánto ganarías en promedio por cada 100 apostados si nuestras probabilidades fueran correctas; positivo = ventaja. <b>Ventaja o edge:</b> cuánto más probable creemos que es un resultado que lo que dice la cuota. <b>Tensión:</b> qué tanta presión emocional hay en el partido (descenso, título, clásico…). <b>Evidencia:</b> si ese factor ya demostró funcionar en partidos pasados reales o solo es una idea razonable. <b>Simulación:</b> el partido jugado miles de veces en computadora para ver qué tan firme es la conclusión.</p></details>
 <div class="an-bar">
 <div class="an-fila"><input class="f-q" type="search" placeholder="Buscar equipo o liga…" aria-label="Buscar"><select class="f-lg" aria-label="Liga"><option value="">Todas las ligas</option>{opciones}</select>
-<select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option><option value="fl">Ordenar: mayor probabilidad de mis filtros de mercado</option></select></div>
+<select class="f-o" aria-label="Ordenar"><option value="fecha">Ordenar: más próximos</option><option value="tension">Ordenar: mayor tensión</option><option value="ventaja">Ordenar: mejor valor</option><option value="contextos">Ordenar: más contextos</option><option value="evm">Ordenar: mejor mercado con cuota (EV)</option><option value="inc">Ordenar: mercado que más se inclina</option><option value="fl">Ordenar: mayor probabilidad de mis filtros</option></select></div>
 <div class="an-fila"><div class="an-pills"><b>Cuándo</b><button class="an-pill on" data-g="cu" data-v="todo">Todos</button><button class="an-pill" data-g="cu" data-v="hoy">Hoy</button><button class="an-pill" data-g="cu" data-v="manana">Mañana</button><button class="an-pill" data-g="cu" data-v="semana">7 días</button></div>
-<div class="an-pills"><b>Ver</b><button class="an-pill on" data-g="ver" data-v="todo">Todos</button><button class="an-pill" data-g="ver" data-v="cuotas">Con cuotas</button><button class="an-pill" data-g="ver" data-v="ventaja">Con ventaja</button><button class="an-pill" data-g="ver" data-v="tension">Tensión alta</button></div></div>
+<div class="an-pills"><b>Ver</b><button class="an-pill on" data-g="ver" data-v="todo">Todos</button><button class="an-pill" data-g="ver" data-v="cuotas">Con cuotas</button><button class="an-pill" data-g="ver" data-v="ventaja">Con ventaja (1X2)</button><button class="an-pill" data-g="ver" data-v="mercado">Mercado que conviene</button><button class="an-pill" data-g="ver" data-v="tension">Tensión alta</button></div><button class="an-clr" title="Quitar todos los filtros">↺ Limpiar todo</button></div>
 </div>
-<div class="an-fila an-cxf"><label><b>🧠 Cuánto pesa el contexto</b> <select class="f-cx" aria-label="Peso del contexto">
-<option value="0">Nada: solo las cuotas</option><option value="0.4" selected>Actual (prudente)</option><option value="1">Alto: confío más en el contexto</option><option value="2">Muy alto</option><option value="3">Máximo (mi lectura manda)</option></select></label>
-<span class="an-mt an-cxn">Cambia cuánto mueven las 30 reglas de contexto la probabilidad y recalcula el valor de todos los partidos. Los pesos altos <b>no están validados</b>: en 19 mil partidos el contexto no superó al mercado.</span></div>
-<div class="an-mkf"><div><b>📊 Filtrar por mercado</b> <span class="an-mt">Toca un botón o arma el tuyo con «Añadir filtro». Puedes juntar varios: el partido debe cumplir <b>todos</b>.</span></div>
+<div class="an-mkf">
+<div class="an-mkh1"><b>🎯 ¿Qué quieres encontrar?</b> <span class="an-mt">Toca lo que buscas; puedes juntar varios (el partido debe cumplirlos todos).</span>
+<label class="an-seg">Seguridad mínima <select class="f-mp" aria-label="Probabilidad mínima"><option value="0.5">50 %</option><option value="0.55">55 %</option><option value="0.6" selected>60 %</option><option value="0.65">65 %</option><option value="0.7">70 %</option><option value="0.75">75 %</option><option value="0.8">80 %</option><option value="0.9">90 %</option></select></label></div>
 <div class="an-mkp0"></div>
-<div class="an-fila an-mkb0"><select class="f-mg" aria-label="Tipo de mercado"></select><select class="f-mm" aria-label="Opción"></select><select class="f-ml" aria-label="Línea"></select>
-<label>probabilidad mínima <select class="f-mp" aria-label="Probabilidad mínima"><option value="0.5">50 %</option><option value="0.55">55 %</option><option value="0.6" selected>60 %</option><option value="0.65">65 %</option><option value="0.7">70 %</option><option value="0.75">75 %</option><option value="0.8">80 %</option><option value="0.9">90 %</option></select></label>
-<button class="an-mka">＋ Añadir filtro</button></div>
 <div class="an-mkact"></div>
+<details class="an-adv"><summary>🛠 Armar un filtro a medida (cualquier mercado y línea)</summary>
+<div class="an-fila an-mkb0"><select class="f-mg" aria-label="Tipo de mercado"></select><select class="f-mm" aria-label="Opción"></select><select class="f-ml" aria-label="Línea"></select>
+<button class="an-mka">＋ Añadir filtro</button></div></details>
+<details class="an-adv an-gcd"><summary>💾 Guardar estos filtros, copiar o descargar la lista</summary>
 <div class="an-fila an-mkb1"><button class="an-sv">💾 Guardar estos filtros</button><select class="f-pr" aria-label="Mis filtros guardados"></select><button class="an-pd" style="display:none">Borrar este guardado</button>
-<span class="an-mt">|</span><button class="an-cp">📋 Copiar la lista</button><button class="an-dl">⬇ Descargar CSV</button></div>
+<span class="an-mt">|</span><button class="an-cp">📋 Copiar la lista</button><button class="an-dl">⬇ Descargar CSV</button></div></details>
 <div class="an-mkn an-mt"></div></div>
+<details class="an-adv"><summary>🧠 Ajuste avanzado: cuánto pesa el contexto</summary><div class="an-fila an-cxf"><label><b>🧠 Cuánto pesa el contexto</b> <select class="f-cx" aria-label="Peso del contexto">
+<option value="0">Nada: solo las cuotas</option><option value="0.4" selected>Actual (prudente)</option><option value="1">Alto: confío más en el contexto</option><option value="2">Muy alto</option><option value="3">Máximo (mi lectura manda)</option></select></label>
+<span class="an-mt an-cxn">Cambia cuánto mueven las 30 reglas de contexto la probabilidad y recalcula el valor de todos los partidos. Los pesos altos <b>no están validados</b>: en 19 mil partidos el contexto no superó al mercado.</span></div></details>
 <div class="an-cnt"></div>
 <div class="an-lista">{tarjetas}</div>
 <div class="an-vacio" style="display:none">Ningún partido cumple esos filtros. Prueba con «Todos».</div>
