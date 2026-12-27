@@ -12,7 +12,7 @@
     "items": []
   },
   "Kruger United": {
-    "consultado": "2026-12-20T07:03:43.878395+00:00",
+    "consultado": "2026-12-27T13:52:27.686851+00:00",
     "items": []
   },
   "Genclerbirligi": {
@@ -882,7 +882,7 @@
     "items": []
   },
   "FC GOA": {
-    "consultado": "2026-12-22T00:59:37.832571+00:00",
+    "consultado": "2026-12-27T13:52:27.686851+00:00",
     "items": []
   },
   "Mohun Bagan Super Giant": {
@@ -1987,7 +1987,7 @@
     "items": []
   },
   "Chennaiyin FC": {
-    "consultado": "2026-12-26T17:39:50.269703+00:00",
+    "consultado": "2026-12-27T13:52:27.686851+00:00",
     "items": []
   },
   "Marumo Gallants": {
@@ -2037,5 +2037,9 @@
         "tipo": "presion_externa"
       }
     ]
+  },
+  "Sekhukhune United FC": {
+    "consultado": "2026-12-27T13:52:27.686851+00:00",
+    "items": []
   }
 }
