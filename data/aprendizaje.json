@@ -3,9 +3,42 @@
   "mult": {},
   "bloqueos": [],
   "segmentos": [],
-  "reglas": [],
+  "reglas": [
+    {
+      "codigo": "calendario_festivo",
+      "n": 2,
+      "dif": -0.0004,
+      "z": -0.58,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "tecnico_cuerda_floja",
+      "n": 1,
+      "dif": -0.00414,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "baja_sensible",
+      "n": 1,
+      "dif": -0.00917,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    },
+    {
+      "codigo": "euforia_relajacion",
+      "n": 1,
+      "dif": 0.00232,
+      "z": 0.0,
+      "mult": 1.0,
+      "estado": "sin datos"
+    }
+  ],
   "resumen": {
-    "partidos_resueltos": 0,
+    "partidos_resueltos": 1,
     "apuestas": 0,
     "ganadas": 0,
     "ganancia_u": 0.0,
@@ -16,5 +49,5 @@
     "min_regla": 30,
     "min_segmento": 25
   },
-  "actualizado": "2026-12-27T07:05:13Z"
+  "actualizado": "2026-12-27T12:53:53Z"
 }
