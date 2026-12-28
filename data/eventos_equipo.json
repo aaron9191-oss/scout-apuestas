@@ -256,7 +256,7 @@
     "items": []
   },
   "Brighton & Hove Albion": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Ipswich Town": {
@@ -319,7 +319,7 @@
     ]
   },
   "Everton": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Sunderland": {
@@ -756,7 +756,7 @@
     "items": []
   },
   "Macarthur FC": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Central Coast Mariners FC": {
@@ -800,7 +800,7 @@
     "items": []
   },
   "Benfica": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "RC Celta Fortuna": {
@@ -844,7 +844,7 @@
     ]
   },
   "FC Famalicao": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "FC Porto": {
@@ -876,15 +876,15 @@
     "items": []
   },
   "Mansfield Town": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Leyton Orient": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Sporting CP": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Estoril": {
@@ -920,31 +920,23 @@
     "items": []
   },
   "Leeds United": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
-    "items": [
-      {
-        "titular": "Protesting fans force Man United game to be delayed amid club crisis",
-        "fuente": "Nine.com.au",
-        "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNQnpHdG1fWTNfeVhiU3M2bVdOZXBQQS1KM3JFR0ZrS2llMVZmLUNyVGxiYXR3YUNkRE5GSTBiaWNqZHhHZk5hczBjU0xQaW5WZ0VNRjJJMkQxc3ZQdFZjMmppMDQwNVZOMHJ2VTFxVlExdEJodm9OSXB1c0s3LUpCVGhCOHdOeXoxeFJzeWlDVmFmX25XcVMwV1pFR0xGY0lDMXltNXJwQWlQMVFKRW1ILTEzZmxpQ0hfczhENXdrZ2VSOUxHR2c?oc=5",
-        "fecha": "2026-12-05T08:00:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
+    "items": []
   },
   "Bolton Wanderers": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Burnley": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Sheffield United": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Middlesbrough": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Royal Charleroi SC": {
@@ -956,7 +948,7 @@
     "items": []
   },
   "Brentford": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": [
       {
         "titular": "Police called to Manchester United training ground after fans protest 4-0 Brentford defeat",
@@ -989,7 +981,7 @@
     ]
   },
   "Tottenham Hotspur": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "AFC Bournemouth": {
@@ -997,91 +989,83 @@
     "items": []
   },
   "Blackburn Rovers": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Birmingham City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Cardiff City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Millwall": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Charlton Athletic": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Southampton": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Lincoln City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "West Bromwich Albion": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Portsmouth": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Watford": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Preston North End": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Derby County": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Queens Park Rangers": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Bristol City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Stoke City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Wrexham": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "West Ham United": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Norwich City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
-    "items": [
-      {
-        "titular": "Jon Dahl Tomasson: Norwich City appoint Dane as head coach in Philippe Clement's absence",
-        "fuente": "BBC",
-        "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFAteW5Fb2laVEhId1B3TGxHYWx4NUtkb2Etelc2STBId0NGYy1lSU1VOWFZTGNnV1VHejRJcU9xa0tzc2FHQ0Z6VWNDWVAwcldDdllPQVZaSGpPeHo3WjhIZ202VUpVQVNI?oc=5",
-        "fecha": "2026-12-24T10:25:37Z",
-        "tipo": "tecnico_nuevo"
-      }
-    ]
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
+    "items": []
   },
   "Wolverhampton Wanderers": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Swansea City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Cercle Brugge KSV": {
@@ -1113,19 +1097,19 @@
     "items": []
   },
   "Bradford City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Stockport County": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Burton Albion": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Sheffield Wednesday": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": [
       {
         "titular": "SWFC: Shoelaces, stewards and help - The story of Wednesday’s Leicester protest",
@@ -1137,19 +1121,19 @@
     ]
   },
   "Doncaster Rovers": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Wigan Athletic": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Huddersfield Town": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Blackpool": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": [
       {
         "titular": "Blackpool Supporters Trust ‘kept moral high ground’ during Oyston family’s protest and defamation fears",
@@ -1161,47 +1145,39 @@
     ]
   },
   "Leicester City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "AFC Wimbledon": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Luton Town": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Bromley": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Barnsley": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Milton Keynes Dons": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Notts County": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Cambridge United": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
-    "items": [
-      {
-        "titular": "Explained: Why did Manchester United fans protest at Carrington?",
-        "fuente": "Sky Sports",
-        "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNU5LdFRVX0lKNDQtOC11b0NIbDZ0ajRaWFlaSGw1RS16Tk5PcW9UVlZrbkFtSktiQXNGLUFWNTlsWlEzdWNnMGxVNXJWeklqLTNWclItc2dqakYtT3pPNDVjWVgzTXpKZHBzcjdKYXJTa2p3S1lnRE05NFlJZmRHOTBna2dZS29ydU9yMzNaVEdzMWluTzZRQTB6TGEtMVR4RW0tMHNrUmREUW9jQmdRdzBn?oc=5",
-        "fecha": "2026-12-05T08:00:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
+    "items": []
   },
   "Oxford United": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": [
       {
         "titular": "Man United fan protests disappointing but frustration justified – co-chairman",
@@ -1227,23 +1203,23 @@
     ]
   },
   "Plymouth Argyle": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Peterborough United": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Wycombe Wanderers": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Stevenage": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Reading": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Dunfermline Athletic": {
@@ -1291,7 +1267,7 @@
     "items": []
   },
   "Hull City": {
-    "consultado": "2026-12-28T01:10:45.278906+00:00",
+    "consultado": "2026-12-28T21:43:12.647145+00:00",
     "items": []
   },
   "Liverpool": {
