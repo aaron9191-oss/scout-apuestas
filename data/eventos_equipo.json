@@ -1,10 +1,10 @@
 {
   "Adelaide United FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Newcastle Jets": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "AmaZulu": {
@@ -85,11 +85,11 @@
     "items": []
   },
   "Aberdeen": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Celtic": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
       {
         "titular": "Three reasons why Celtic fans should be inspired by Manchester United’s protests",
@@ -260,8 +260,15 @@
     "items": []
   },
   "Ipswich Town": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
+      {
+        "titular": "Ipswich Town in advanced talks to appoint Carlos Corberan as new head coach",
+        "fuente": "Yahoo Sports",
+        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPSl9yZVVxeTV1UEM0czFJNGl6N1lYa0ZWTDcwaUE4YWRSb2QzUmlvRmRGMFNNQlpvSXVKUFBSbG1IUjVfbl9zTGljLWF6U2o1cGdzckg3MmtieERTeU9XRTZmREVTN0pMNWVsdnl1ZUMyQ3JOdVZRRTBoV1VNdk1VRE4zOGgwN3BWZG1HYjNzNDFDZw?oc=5",
+        "fecha": "2026-12-28T18:16:00Z",
+        "tipo": "tecnico_nuevo"
+      },
       {
         "titular": "Thomas Tuchel keeps his right-hand man! England assistant Anthony Barry snubs Ipswich Town job after talks collapse to replace sacked Gary O'Neil",
         "fuente": "Yahoo Sports",
@@ -275,31 +282,24 @@
         "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOcmg4YWJkOEloZUgzMzJtRVdzTUlhWkhhMkRERHJEaUtIVHNMNmJNclMtV3JYZ0dCb3lmYWJPX3V6UEU3NklxY2NnXy1aTV9heTlxWFZ2SGc3cFlkR2xSSm1xLXlQUnZtamNONDVLQzExeE5ta3B6NmgzV2hNdTd5YlRsMkNoa1BhbVJvT0xnQUV5bkJPM1E?oc=5",
         "fecha": "2026-12-23T05:24:00Z",
         "tipo": "tecnico_nuevo"
-      },
-      {
-        "titular": "Gary O’Neil sacked by Ipswich Town",
-        "fuente": "Yahoo Sports",
-        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdE1UQlhPczJOT2hMdmJzdWpudm9IcW51SG0yOGxJU3RQYkpmVGRwbFRuU215ZUU4NDl1UC1LV3hWUFJSSVU1ZnU0SGVJT2g5NkV6SkxXaFZtZVdoemIxaElFejU0ei1TZENpMjZ4TW5Hd0E3a2J4VDJ6cTF3RHYzLWFEN3daTEtoaGc?oc=5",
-        "fecha": "2026-12-20T20:03:20Z",
-        "tipo": "tecnico_nuevo"
       }
     ]
   },
   "Nottingham Forest": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
+      {
+        "titular": "🟢 Old Trafford was turned into a sea of green and gold today (December 27) at Manchester United's match against Nottingham Forest as fans continue to protest against the club's owners.\n\nOrganisers from PBLUnited met fans at the Bishop's Blaize from around 1.30pm, were they began handing out green and gold placards from various distribution points to display at Sunday's Premier League against Forest.\n\nThe placards, displaying the ‘global green and gold day’ message on the front and 'love united, change the owners' on the back, were held up by fans as the teams made their way onto the pitch.\n\nIt's understood the group came to the game with around 20,000 flyers printed out. The display of distain towards the club's owners was designed as a 'visual message' and a 'peaceful alternative' to the previous protest at the team's Carrington training ground.",
+        "fuente": "Facebook",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQX2RuUktpTnVJNExSOE1BdFJaSlRPQnp0SW9mc2dBQnlRQ0lKcHUyZUtyTFVPc01uNVU1WkJfbG40NDF2eEtiRVp4a0VYZTIydEpQZ3F3ZEhHdUpSZ0xJcVVuMjRKMmdmbGh1U0EtbkZpd3h0cTdORlZJck0wR1EzZV9nQWpZRGtpdS1xYmhEaXFkTlhuc19BTzE1YS1aNEx0czJuckhXR3drWlFBR0R5OHNDcnA1QWdSWFRhdTZHMk52NHgtSDZpY2hjblByVENSUDkycG8zVU5tZllaSXdwR0Yzcms?oc=5",
+        "fecha": "2026-12-28T05:27:04Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "Old Trafford turns green and gold in new Man Utd fan protest before Nottingham Forest game",
         "fuente": "Football Ground Guide",
         "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQOVJNa0twZDVTcEVXTWM3bzk3MFUxLW1TV1F6UER5MWRubHdMRkw0OFRLblVMTmRHN0s5WjF6MkR6WGtwblpySjNqSTd6ZU03dWhyeW41X2hqV1hOaXpoNmdwSmZhRC1Ybk9HOGtabG1Ic1MzZXkwVVFvSzRNWXBiY2hRMkpwcGxrOFBXYnlEbUZBR1pWSjlJdVJPTWtrRzVjV05tMFRWZGZoUnoyeUEtN25FdFVVbWoyTk9nQ0MtRXhWYXBjaHA4UHo0ekg?oc=5",
         "fecha": "2026-12-27T20:06:54Z",
-        "tipo": "presion_externa"
-      },
-      {
-        "titular": "🟢 Old Trafford was turned into a sea of green and gold today (December 27) at Manchester United's match against Nottingham Forest as fans continue to protest against the club's owners.\n\nOrganisers from PBLUnited met fans at the Bishop's Blaize from around 1.30pm, were they began handing out green and gold placards from various distribution points to display at Sunday's Premier League against Forest.\n\nThe placards, displaying the ‘global green and gold day’ message on the front and 'love united, change the owners' on the back, were held up by fans as the teams made their way onto the pitch.\n\nIt's understood the group came to the game with around 20,000 flyers printed out. The display of distain towards the club's owners was designed as a 'visual message' and a 'peaceful alternative' to the previous protest at the team's Carrington training ground.",
-        "fuente": "Facebook",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSnpaT2s2cU5RWEFtbnpTdkdBVWh5eFF2WmZVR2U2Yzl3R3RNQ3R5MzRXZm53RG41bjladXdHeHdMX1h6bXZ4T0dreEpMaGhkaTJlY1VsYlk4UzU4Z3Vsa2RqMTV2dVlnS1laa2VCcUVnNkhGWnZoU1JLVDVGaUV0c0xxNnhyWXYzWGVCY1dWczJvVnRaWFZnVDVWdkItQnNtaXlGX3hEeWNCdkRyMk9KSTB0Rl9QSktMWDFsUmIwdjNUUTRmRmVWLVB1Mms1YkVsMFFPZUM5QUZxcHB1ZWlTd0J1Z1hsNjQ?oc=5",
-        "fecha": "2026-12-27T17:47:21Z",
         "tipo": "presion_externa"
       },
       {
@@ -323,11 +323,11 @@
     "items": []
   },
   "Sunderland": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Crystal Palace": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Torino": {
@@ -416,11 +416,11 @@
     ]
   },
   "Rangers": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Heart of Midlothian": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Sint-Truidense": {
@@ -504,7 +504,7 @@
     "items": []
   },
   "Arsenal": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
       {
         "titular": "Man Utd 'take drastic action' amid fresh fears protests will cause Arsenal disruption",
@@ -516,20 +516,20 @@
     ]
   },
   "Manchester United": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
       {
-        "titular": "🟢 Old Trafford was turned into a sea of green and gold today (December 27) at Manchester United's match against Nottingham Forest as fans continue to protest against the club's owners.\n\nOrganisers from PBLUnited met fans at the Bishop's Blaize from around 1.30pm, were they began handing out green and gold placards from various distribution points to display at Sunday's Premier League against Forest.\n\nThe placards, displaying the ‘global green and gold day’ message on the front and 'love united, change the owners' on the back, were held up by fans as the teams made their way onto the pitch.\n\nIt's understood the group came to the game with around 20,000 flyers printed out. The display of distain towards the club's owners was designed as a 'visual message' and a 'peaceful alternative' to the previous protest at the team's Carrington training ground.",
-        "fuente": "Facebook",
-        "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOLWFJLUVUU1Q5N1ptdDNaZG8xRlRUV1l2VG53SU96el8zdDVxNDNhMVQ3NHEyMHBlbWp2NzZvamt1Z3lHbHJWcVV2c1Z4X0lKQVV3M0lvSjU0ci0wUnowdVE3SmwtSDFPNk8xV2lyc1EzcUNLamVaRkhmcEJqZmQzTDNzd1dzZ0RoN1BXWW9jMWl2RFdSZFR2QTdmYndzZnAtM0phZnR1WFRhc0RvR1haVWNQenkxMV90TnlpZWVYQmRVYngzQnUwQXBYRDZwOWFNSk5ReEpINGlLSEQ4T1RNOVJfVzQ2ZFE?oc=5",
-        "fecha": "2026-12-27T17:47:21Z",
+        "titular": "Glimmer of hope for Manchester United amid fan protests",
+        "fuente": "Al Jazeera",
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTjg1alpwZHdWUWdWM2VGWUJpNDlHSFpZZEctV0NvTW9ZbFVqd1pJNl9KUzNPYVZmMXBDUlVJNWpRbGZxOUJESFNqM2Z1R2hDSEI2cEhpZm9keVlqWGlLS1JJMDdER2lmYXZSN2FfZDZYVmhFUy14LUdxcnVvYUNQMlN3Yk9VaFFrOVBnVzVfN242T0Qzd1dlaU9adEh6MHo10gGmAUFVX3lxTFBEUGNxVXJrdS1FMFpvcU5Oakx6cDQ1N3VVdnJjbVNyaUIwMVhjLUo5ZWRIYUlvYmFLVlVjdTl0LWswU0tYMGdHT1k5elpVbm0xU0lLSERHUzhrSHBGcVg4cmN0S2dWRUxETGFTVW1MaW1TellmNk1iMVlYTWN2TnVFSUtwM0U2NnkzRGw0QUtYMWJGNTYtUHlJTzR5Wm8wY28zc0syMkE?oc=5",
+        "fecha": "2026-12-28T07:14:06Z",
         "tipo": "presion_externa"
       },
       {
-        "titular": "Old Trafford turns green and gold as Manchester United fans protest against owners",
-        "fuente": "Manchester Evening News",
-        "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNVGZsTG9TdWNKaDJPQVlqakl3dVBRRnhiaTFGTzJ4NGFndV9jVmJmQXBHUE5xbmpWZGZtWFMzZ0IzVnYzbmlOUmRXcnowLWlIb2UxQlRra2VuMU9taEl4Qjh4d1Y2TEEzRmVYQkNBa0s4eUhWSlVQd2lGMXZMUjQtMHl6RkJOUkctOHFVWHpLenVCZG95VXI2cDFCU2FfdG9jTks1cUtoLVZQenPSAbABQVVfeXFMUExDU0NiZERpVXAyZjdCeEZscXd2QW0wMFFDODB2OXMxa1NqcFZpcFlESXRKREMyeTEzZlJ0ZFRod0NHakpFYS04N21vQkc5NTNwWFo1M1ZKVmxDS2pJRGhuVHVvYW5XTnoxRlZadlVDem9tOHBsSDBjcmpMbm80TTZfNUU1T0dCSnE5ejdqU24tSG5QamdsVTk2bGZJQXRPZy16RTM1eFNITmtKZ1ZRYUs?oc=5",
-        "fecha": "2026-12-27T17:34:00Z",
+        "titular": "🟢 Old Trafford was turned into a sea of green and gold today (December 27) at Manchester United's match against Nottingham Forest as fans continue to protest against the club's owners.\n\nOrganisers from PBLUnited met fans at the Bishop's Blaize from around 1.30pm, were they began handing out green and gold placards from various distribution points to display at Sunday's Premier League against Forest.\n\nThe placards, displaying the ‘global green and gold day’ message on the front and 'love united, change the owners' on the back, were held up by fans as the teams made their way onto the pitch.\n\nIt's understood the group came to the game with around 20,000 flyers printed out. The display of distain towards the club's owners was designed as a 'visual message' and a 'peaceful alternative' to the previous protest at the team's Carrington training ground.",
+        "fuente": "Facebook",
+        "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQX2RuUktpTnVJNExSOE1BdFJaSlRPQnp0SW9mc2dBQnlRQ0lKcHUyZUtyTFVPc01uNVU1WkJfbG40NDF2eEtiRVp4a0VYZTIydEpQZ3F3ZEhHdUpSZ0xJcVVuMjRKMmdmbGh1U0EtbkZpd3h0cTdORlZJck0wR1EzZV9nQWpZRGtpdS1xYmhEaXFkTlhuc19BTzE1YS1aNEx0czJuckhXR3drWlFBR0R5OHNDcnA1QWdSWFRhdTZHMk52NHgtSDZpY2hjblByVENSUDkycG8zVU5tZllaSXdwR0Yzcms?oc=5",
+        "fecha": "2026-12-28T05:27:04Z",
         "tipo": "presion_externa"
       },
       {
@@ -540,10 +540,10 @@
         "tipo": "presion_externa"
       },
       {
-        "titular": "Green and gold on show as United fans continue protest",
-        "fuente": "About Manchester",
-        "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPR1pYenprOE80bTNMQUE4eHNqLWhlajlTWDNUOU02d0IyOEk0SERCQloyRGs1SjI2eGE3cVYxb09oZTc3bU5OUWxqOUlLMmhsSjdSRms0T1BvMmRvN213MUptczkxdF8wZld2cDZVSHNHQW4xLTFXalpId3ZlOE02M1RCNGJiVkRSU1FjallB?oc=5",
-        "fecha": "2026-12-27T16:41:03Z",
+        "titular": "Old Trafford turns green and gold as Manchester United fans keep up ownership protests",
+        "fuente": "Irish Independent",
+        "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQNWhIeEw3Zzd6eXFRXzZEUFJMT0RzREZsdHhwekxKZUZxZWV0eWlCY04zT2llaWhrVUN5RGdDMDFRWG5WWnB0ZktNaThWbFppOVJuLWZTLWdDd3FfUmNmcHYySDFiVXZTVEMyOEV1N0FSdER6Z1NGRFF3ZGI4ei15Mld4Z1gwVXcyaUVJcERCMEdSanhETy0zNDF1dFVqUjlKbVU1UnZRV01mdzJIWTJPTk5SNFNIYXV3R1RHVHdTeV9rVDN5WVNjbUs3cWpuYUdoeF94UmgtNTJIOV85VjIyWWQ2b2wzQmhLc2dfTm02dw?oc=5",
+        "fecha": "2026-12-27T16:55:00Z",
         "tipo": "presion_externa"
       }
     ]
@@ -648,7 +648,7 @@
     "items": []
   },
   "Maritimo": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "KVC Westerlo": {
@@ -760,7 +760,7 @@
     "items": []
   },
   "Central Coast Mariners FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Mumbai City FC": {
@@ -772,11 +772,11 @@
     "items": []
   },
   "Al Riyadh": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Hilal": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Trabzonspor": {
@@ -788,11 +788,11 @@
     "items": []
   },
   "Al Ittihad": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Shabab": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Rio Ave": {
@@ -812,7 +812,7 @@
     "items": []
   },
   "Chelsea": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
       {
         "titular": "Man Utd end winless run after fans' protest delays kickoff, Chelsea thrash Liverpool",
@@ -824,7 +824,7 @@
     ]
   },
   "Aston Villa": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Athletic Club": {
@@ -888,7 +888,7 @@
     "items": []
   },
   "Estoril": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
       {
         "titular": "Vitória SC fans confront squad and Tiago Margarido at 1am after Estoril draw",
@@ -904,19 +904,19 @@
     "items": []
   },
   "Inverness Caledonian Thistle": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Ayr United": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Greenock Morton": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Western Sydney Wanderers FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Leeds United": {
@@ -944,7 +944,7 @@
     "items": []
   },
   "Fulham": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Brentford": {
@@ -985,7 +985,7 @@
     "items": []
   },
   "AFC Bournemouth": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Blackburn Rovers": {
@@ -1073,27 +1073,27 @@
     "items": []
   },
   "Motherwell": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Dundee": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "St Mirren": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Falkirk": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Dundee United": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "St Johnstone": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Bradford City": {
@@ -1223,7 +1223,7 @@
     "items": []
   },
   "Dunfermline Athletic": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Raith Rovers": {
@@ -1239,7 +1239,7 @@
     ]
   },
   "Livingston": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Stenhousemuir": {
@@ -1251,7 +1251,7 @@
     "items": []
   },
   "Queen's Park": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "US Avellino": {
@@ -1271,19 +1271,11 @@
     "items": []
   },
   "Liverpool": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
-    "items": [
-      {
-        "titular": "Man Utd end winless run after protest delays kickoff, Man City and Liverpool slip up",
-        "fuente": "Reuters",
-        "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNc0NWOGp4RXIxSnVnQ2N5UU91a0EwTDlVejZ5UWJHeXJVS1RzeVpqcUxCbnJ0dnp3UVJ5U0ZWYUFMTFYzQVo1bHBJVGVIYWw2c0FubFVCS3FZX2g0UVFkOXR4VUlibGZhWWtZYUttN1NtaTlhSkdmbGVtTUN2WC1GWWtHSk1Ua0ctd0x2UFU1QlNrQkJqaFU5NDI0Z3ZWQlJJQ3p6V1NDYw?oc=5",
-        "fecha": "2026-12-05T08:00:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
+    "items": []
   },
   "Kilmarnock": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "RAAL La Louvière": {
@@ -1295,7 +1287,7 @@
     "items": []
   },
   "Newcastle United": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
       {
         "titular": "Manchester United chief sacked ahead of Newcastle United match",
@@ -1314,7 +1306,7 @@
     ]
   },
   "Manchester City": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
       {
         "titular": "Enzo Maresca's Likelihood of Being Sacked By Manchester City Revealed After Five Premier League Games Without Win",
@@ -1326,39 +1318,24 @@
     ]
   },
   "Melbourne City FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Auckland FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
-    "items": [
-      {
-        "titular": "Feyenoord fans confront players and staff after 6-5 loss to FC Groningen",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1sb0tMeFd4cGJrZkpaVnRLTm9GSFN5LXRtQmRaajhMZ28wc281Z1VlNzhUV3dLTXhwV2U0UUxXdXNXSktwUnUzVlFlS01iQnM?oc=5",
-        "fecha": "2026-12-14T11:50:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
+    "items": []
   },
   "Modena": {
     "consultado": "2026-12-28T03:03:19.387270+00:00",
     "items": []
   },
   "Hibernian": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Coventry City": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": [
-      {
-        "titular": "Manchester United fans' green-and-gold protest delays Coventry City match by 95 minutes",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBfd1poU2NnN1V0RjREd3RrTk00S2hyMmxNMGJxS04yaDNlTUd2NWpEUmNRUmpHTklvd2dMVVJPcVNRQWVZQXhYODhxUEg0UEk?oc=5",
-        "fecha": "2026-12-06T15:07:00Z",
-        "tipo": "presion_externa"
-      },
       {
         "titular": "Manchester United fan training ground protest delays start of match vs. Coventry City",
         "fuente": "Yahoo Sports",
@@ -1464,7 +1441,7 @@
     "items": []
   },
   "Sydney FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Gil Vicente": {
@@ -1476,51 +1453,51 @@
     "items": []
   },
   "Melbourne Victory": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Wellington Phoenix": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Casa Pia": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Brisbane Roar FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Perth Glory FC": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Alverca": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Ettifaq": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Fayha": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Kholood": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Hazem": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Taawoun": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Abha": {
-    "consultado": "2026-12-28T02:11:49.953404+00:00",
+    "consultado": "2026-12-28T22:51:37.396132+00:00",
     "items": []
   },
   "Al Fateh": {
