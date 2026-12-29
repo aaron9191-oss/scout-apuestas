@@ -633,7 +633,7 @@
     "items": []
   },
   "AEK Athens": {
-    "consultado": "2026-12-22T21:43:57.777553+00:00",
+    "consultado": "2026-12-29T20:51:29.132808+00:00",
     "items": []
   },
   "Estrela": {
@@ -673,7 +673,7 @@
     "items": []
   },
   "Borussia Mönchengladbach": {
-    "consultado": "2026-12-20T07:16:03.429938+00:00",
+    "consultado": "2026-12-29T20:51:29.132808+00:00",
     "items": [
       {
         "titular": "Borussia Mönchengladbach supporters carry on with 'bingo card' protest against kickoff times",
@@ -2038,6 +2038,14 @@
   },
   "Golden Arrows": {
     "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "items": []
+  },
+  "Atromitos": {
+    "consultado": "2026-12-29T20:51:29.132808+00:00",
+    "items": []
+  },
+  "Bayern Munich": {
+    "consultado": "2026-12-29T20:51:29.132808+00:00",
     "items": []
   }
 }
