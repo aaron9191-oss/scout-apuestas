@@ -34,6 +34,7 @@ from sitio_web import generar_sitio
 from storage_and_logger import cargar_json, HistoryStore, exportar_reporte, get_logger, nivel_consola
 from simulador import Simulador
 import cuotas_pinnacle
+import cuotas_promedio
 from surebet_api import actualizar as actualizar_surebet
 import surebets_feed
 from contexto_valuebets import resumen_partido
@@ -145,6 +146,10 @@ def anotar_analisis(lista, m, evaluacion, valor, perf, tr, tz, log, **kw):
             m, evaluacion, valor, perf, tr=tr, fecha_txt=fecha_local(m["kickoff_utc"], tz) + " (Lima)",
             estadio_txt=", ".join(x for x in (estadio.get("nombre"), estadio.get("ciudad")) if x),
             noticias=noticias_de_ficha(m), beh=(CONDUCTA.de(m) if CONDUCTA else None), mk=_mercados_de(m, kw.get("sim"), valor), **kw))
+        try:
+            lista[-1]["prom"] = cuotas_promedio.filas(m, valor)
+        except Exception:  # noqa: BLE001
+            log.exception("Cuotas promedio de %s", m.get("id"))
     except Exception:  # noqa: BLE001
         log.exception("No se pudo armar el análisis completo de %s", m.get("id"))
 

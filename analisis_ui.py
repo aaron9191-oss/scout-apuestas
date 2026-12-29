@@ -6,6 +6,7 @@ Pestaña principal «Análisis de partidos»: una tarjeta por partido con el con
 el entorno, las noticias y la simulación, más las probabilidades frente a la cuota. Se renderiza en el servidor (HTML estático)
 y un poco de JS filtra y ordena.
 """
+import cuotas_promedio
 import html
 import json
 import re
@@ -882,7 +883,7 @@ def _tarjeta(r, ts_ms):
 {_simple(r)}
 <h4>📝 Lectura del partido</h4><div class="an-lect">{lect}</div>{motivo}
 <h4>🧠 Contexto y psicología <small>+100 = muy favorable · −100 = muy desfavorable · son descriptivos, no probabilidades</small></h4>{equipos}{partido}
-{_medidas(r)}{_sg_html(r)}{_pin_html(r)}{_mk_html(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
+{_medidas(r)}{_sg_html(r)}{_pin_html(r)}{cuotas_promedio.tabla_html(r)}{_mk_html(r)}<h4>📈 Cuotas y probabilidades</h4>{_tabla_prob(r)}
 {por}
 <h4>🎲 Simulación del partido</h4>{_sim_bloque(r) or "<p class='an-mt'>Sin cuotas no se simula este partido.</p>"}
 {_conducta(r)}

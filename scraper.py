@@ -748,9 +748,11 @@ class Scraper:
             try:
                 fila = self._fd_fila(p, info["football_data"], kick)
                 p["fd_mkt"] = self._fd_mkt(fila) if fila else None
+                import cuotas_promedio      # aquí para no crear un ciclo con mercados.py
+                p["prom"] = cuotas_promedio.de_fila(fila)
                 if fila:
                     pin = None
-                    for pref in ("PS", "PP"):
+                    for pref in ("PS",):   # «PP» es Paddy Power, no Pinnacle
                         h_, d_, a_ = a_float(fila.get(pref + "H")), a_float(fila.get(pref + "D")), a_float(fila.get(pref + "A"))
                         if cuotas_validas(h_, d_, a_):
                             pin = {"local": h_, "empate": d_, "visitante": a_, "fuente": "Pinnacle (football-data)"}
@@ -1016,7 +1018,7 @@ class Scraper:
 
     @staticmethod
     def _fd_cuotas(row):
-        for prefijo, nombre in (("PS", "Pinnacle"), ("PP", "Pinnacle"), ("BFE", "Betfair Exchange"), ("Avg", "promedio de mercado"), ("B365", "Bet365")):
+        for prefijo, nombre in (("PS", "Pinnacle"), ("BFE", "Betfair Exchange"), ("Avg", "promedio de mercado"), ("B365", "Bet365")):
             h, d, a = a_float(row.get(prefijo + "H")), a_float(row.get(prefijo + "D")), a_float(row.get(prefijo + "A"))
             if cuotas_validas(h, d, a):
                 return {"local": h, "empate": d, "visitante": a, "fuente": f"football-data.co.uk ({nombre})"}

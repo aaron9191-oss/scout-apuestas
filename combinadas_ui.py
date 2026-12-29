@@ -7,7 +7,8 @@ La página busca, entre todas las selecciones de los partidos elegidos (una por 
 se acerque a lo que pides y que tengan la MAYOR probabilidad conjunta según el modelo (programación dinámica; todo corre en tu navegador).
 
 Cuotas:
-  * reales: 1X2 (cuota de la fuente), más/menos 2,5 (promedio de casas) y todo lo que Pinnacle publique si hay clave de The Odds API;
+  * publicadas: promedio y mejor cuota de 1X2, más/menos y hándicap (cuotas_promedio.py), y Pinnacle si hay clave de The Odds API;
+  * derivadas de esos promedios: doble oportunidad, sin empate, otras líneas de goles y ambos anotan (quedan «condicionadas»);
   * aproximadas: el resto de mercados no tiene cuota automática; se estima como 1 ÷ probabilidad del modelo × (1 − margen típico de la casa).
     Son solo una guía: cada selección tiene un recuadro para escribir la cuota real de tu casa y la combinada se recalcula.
 Límites honestos: la probabilidad conjunta es el producto (partidos distintos → independientes); una combinada multiplica el margen de la casa, por eso casi
@@ -49,7 +50,7 @@ JS_CB = r"""
   var root=document.getElementById('cb');if(!root)return;
   var D=JSON.parse(document.getElementById('cb-data').textContent),KEY='cb_v2';
   var FAMS=[['1x2','Resultado 1X2'],['dc','Doble oportunidad'],['goles','Goles'],['btts','Ambos anotan'],['corners','Córners'],['tarjetas','Tarjetas'],['faltas','Faltas'],['tiros','Tiros'],['ah','Hándicap'],['dnb','Sin empate']];
-  var S={stake:10,modo:'cuota',val:5,nmin:2,nmax:4,pmin:55,margen:5,evp:1,evc:3,real:false,sola:false,fams:{},lig:{},dia:{},hor:{},otr:{},off:{},q:''};
+  var S={stake:10,modo:'cuota',val:5,nmin:2,nmax:4,pmin:55,margen:5,evp:1,evc:3,real:false,sola:false,cuo:'prom',fams:{},lig:{},dia:{},hor:{},otr:{},off:{},q:''};
   FAMS.forEach(function(f){S.fams[f[0]]=f[0]!=='faltas'});
   try{var g=JSON.parse(localStorage.getItem(KEY)||'null');if(g&&typeof g==='object'){for(var k in g)if(['off','lig','dia','hor','otr','q'].indexOf(k)<0)S[k]=g[k]}}catch(e){}
   function guardar(){try{var c={};for(var k in S)if(['off','lig','dia','hor','otr','q'].indexOf(k)<0)c[k]=S[k];localStorage.setItem(KEY,JSON.stringify(c))}catch(e){}}
@@ -65,7 +66,8 @@ JS_CB = r"""
   function diaEt(k){if(k==='?')return 'Sin fecha';var d=new Date(k+'T12:00:00Z'),dif=Math.round((Date.parse(k+'T00:00:00Z')-Date.parse(hoyK+'T00:00:00Z'))/864e5);
     return (dif===0?'Hoy':dif===1?'Mañana':'')+(dif<2?' · ':'')+d.toLocaleDateString('es-PE',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'})}
   function franja(m){var d=lima(m);if(!d)return '?';var h=d.getUTCHours();return h<12?'Mañana (antes de 12:00)':(h<18?'Tarde (12–18)':'Noche (desde 18:00)')}
-  function conValor(m){return m.s.some(function(x){return x[4]&&x[3]&&(x[2]*x[3]-1)*100>=S.evp})}
+  function cuo(x){return S.cuo==='max'&&x[7]?x[7]:x[3]}
+  function conValor(m){return m.s.some(function(x){return x[4]===1&&x[3]&&(x[2]*cuo(x)-1)*100>=S.evp})}
   function conSel(m){return m.s.some(function(x){return x[6]})}
 
   // ---- controles numéricos
@@ -74,6 +76,7 @@ JS_CB = r"""
   var mo=$('#cb-modo');mo.value=S.modo;mo.addEventListener('change',function(){S.modo=mo.value;guardar();etqVal()});
   function etqVal(){$('#cb-vl').textContent={cuota:'Cuota total que quiero',ganar:'Quiero ganar (ganancia neta)',cobrar:'Quiero cobrar (en total)'}[S.modo]}etqVal();
   $('#cb-perfil').addEventListener('change',function(e){var v=e.target.value;if(v!==''){document.getElementById('cb-pmin').value=S.pmin=+v;guardar()}});
+  var cq=document.getElementById('cb-cuo');cq.value=S.cuo;cq.addEventListener('change',function(){S.cuo=cq.value;guardar();lista()});
   var rl=document.getElementById('cb-real');rl.checked=!!S.real;rl.addEventListener('change',function(){S.real=rl.checked;guardar()});
   var sl=document.getElementById('cb-sola');sl.checked=!!S.sola;sl.addEventListener('change',function(){S.sola=sl.checked;guardar()});
   function chips(){$('#cb-fams').innerHTML=FAMS.map(function(f){return "<button type='button' data-f='"+f[0]+"' class='"+(S.fams[f[0]]?'on':'')+"'>"+f[1]+"</button>"}).join('')}chips();
@@ -116,16 +119,16 @@ JS_CB = r"""
   // ---- búsqueda (una selección por partido; programación dinámica sobre el logaritmo de la cuota)
   function legs(m,modo){   // modo: 'A' solo patas con valor real · 'B' valor real + sin cuota real · 'C' todas
     var out=[];m.s.forEach(function(x){
-      var fam=x[0],p=x[2],o=x[3],real=x[4]?1:0,sel=x[6]?1:0;
+      var fam=x[0],p=x[2],o=cuo(x),real=x[4]===1?1:0,der=x[4]===2?1:0,sel=x[6]?1:0;
       if(!S.fams[fam]||p<S.pmin/100||p>.985)return;
       if(S.real&&!real)return;
       var ev=real&&o?(p*o-1)*100:null;
-      if(!real||!o)o=Math.max(1.01,(1/p)*(1-S.margen/100));
+      if(!o||!(real||der))o=Math.max(1.01,(1/p)*(1-S.margen/100));
       if(o<1.06)return;
       var valor=real&&ev!==null&&ev>=S.evp;
       if(modo==='A'&&!valor)return;
       if(modo==='B'&&!(valor||!real))return;
-      out.push({nom:x[1],fam:fam,p:p,o:o,real:real,ev:ev,valor:valor,sel:sel,src:x[5]||''})});
+      out.push({nom:x[1],fam:fam,p:p,o:o,real:real,ev:ev,valor:valor,der:der,mx:x[7]||0,cm:x[8]||'',sel:sel,src:x[5]||''})});
     out.sort(function(a,b){return b.p-a.p});return out.slice(0,16)}
   function dp(M,cuota,nmin,nmax,tolLo,tolHi){
     var T=Math.log(cuota),lo=Math.log(cuota*tolLo),hi=Math.log(cuota*tolHi),B=.015,t=[];
@@ -156,17 +159,18 @@ JS_CB = r"""
     var vistos={},A=[],Bq=[],Cq=[],ancho=false;
     function acum(lst){lst.forEach(function(r){var k=clave(r);if(vistos[k])return;vistos[k]=1;var e=estado(r);r.st=e;(e==='A'?A:(e==='B'?Bq:Cq)).push(r)})}
     acum(armar('A',M0,cuota,nmin,nmax,[.9,1.12]));
-    if(!A.length){acum(armar('A',M0,cuota,nmin,nmax,[.65,1.5]));ancho=A.length>0;}
+    if(!A.length){acum(armar('A',M0,cuota,nmin,nmax,[.65,1.5]));if(!A.length)acum(armar('A',M0,cuota,nmin,nmax,[1.05/cuota,4]));ancho=A.length>0;}
     if(!S.sola){acum(armar('B',M0,cuota,nmin,nmax,[.9,1.12]));acum(armar('C',M0,cuota,nmin,nmax,[.9,1.12]))}
     function top(lst,n,f){var porN={},fin=[],rest=[];lst.sort(f);lst.forEach(function(r){if(!porN[r.n]){porN[r.n]=1;fin.push(r)}else rest.push(r)});fin.sort(f);return fin.concat(rest).slice(0,n)}
     A=top(A,5,function(a,b){return evR(b).ev-evR(a).ev});Bq=top(Bq,4,function(a,b){return b.lp-a.lp});Cq=top(Cq,3,function(a,b){return b.lp-a.lp});
-    return {cuota:cuota,stake:stake,A:A,B:Bq,C:Cq,ancho:ancho,nVal:nVal,mVal:mVal,nM:M0.length}}
+    var sug=0;if(!A.length&&S.cuo==='prom'){S.cuo='max';M0.forEach(function(m){sug+=legs(m,'A').length});S.cuo='prom'}
+    return {sug:sug,cuota:cuota,stake:stake,A:A,B:Bq,C:Cq,ancho:ancho,nVal:nVal,mVal:mVal,nM:M0.length}}
 
   // ---- dibujo y recálculo
   function tarjeta(r,i,stake,tit){
     var rows=r.legs.map(function(g){var l=g.l,min=(1+S.evp/100)/l.p,est=l.real?(l.valor?"<span class='cb-st pos'>✔ valor "+(l.ev>=0?'+':'')+f1(l.ev,1)+" %</span>":"<span class='cb-st neg'>sin valor "+f1(l.ev,1)+" %</span>"):"<span class='cb-ap'>≈ aproximada · paga al menos "+f1(min,2)+"</span>";
       return "<tr data-p='"+l.p+"' data-min='"+min.toFixed(3)+"'><td>"+esc(g.m.h)+" vs "+esc(g.m.a)+"<div class='cb-ap'>"+esc(g.m.l)+(l.sel?" · ⭐ en Selecciones":"")+"</div></td><td><b>"+esc(l.nom)+"</b></td><td class='n'>"+f1(l.p*100,1)+" %</td>"
-      +"<td class='n'><input class='cb-o' data-real='"+l.real+"' type='text' inputmode='decimal' value='"+f1(l.o,2)+"'></td><td class='cb-est'>"+est+"<div class='cb-ap'>"+(l.real?esc(l.src):'')+"</div></td></tr>"}).join('');
+      +"<td class='n'><input class='cb-o' data-real='"+l.real+"' type='text' inputmode='decimal' value='"+f1(l.o,2)+"'></td><td class='cb-est'>"+est+"<div class='cb-ap'>"+(l.real?(S.cuo==='max'&&l.mx?'mejor cuota'+(l.cm?': '+esc(l.cm):' publicada'):esc(l.src)+(l.mx>l.o?' · la mejor paga '+f1(l.mx,2)+(l.cm?' ('+esc(l.cm)+')':''):'')):(l.der?esc(l.src):'estimada con el modelo'))+"</div></td></tr>"}).join('');
     return "<div class='cb-c"+(r.st==='A'?' cb-ok':'')+"' data-st='"+stake+"'><h4>"+tit+" "+(i+1)+" · "+r.n+" selecciones</h4><div class='cb-sum'></div><div class='cb-ver'></div>"
       +"<table><thead><tr><th>Partido</th><th>Selección</th><th class='n'>Prob. modelo</th><th class='n'>Cuota</th><th>Valor</th></tr></thead><tbody>"+rows+"</tbody></table></div>"}
   function recalc(c){var st=parseFloat(c.dataset.st),tot=1,pj=1,val=true,tod=true;
@@ -185,11 +189,12 @@ JS_CB = r"""
   function pintar(R){var out=$('#cb-out');
     if(R.err){out.innerHTML="<div class='cb-warn'>"+esc(R.err)+"</div>";return}
     var h="<p class='cb-nota'>Objetivo: cuota total ≈ <b>"+f1(R.cuota,2)+"</b> apostando <b>"+money(R.stake)+"</b>. Entre los "+R.nM+" partidos elegidos hay <b>"+R.nVal+"</b> selección(es) con valor real (EV ≥ "+f1(S.evp,1)+" %) en <b>"+R.mVal+"</b> partido(s).</p>";
-    h+=seccion('✅ Aprobadas','todas las selecciones con cuota real y valor, y EV conjunto ≥ '+f1(S.evc,1)+' % según el modelo con contexto'+(R.ancho?' · (con la cuota total más abierta que pediste: no había exactamente tu objetivo)':''),R.A,'Aprobada',R.stake);
+    h+=seccion('✅ Aprobadas','todas las selecciones con cuota real y valor, y EV conjunto ≥ '+f1(S.evc,1)+' % según el modelo con contexto'+(R.ancho?' · (ninguna aprobada llega justo a la cuota que pediste: estas son las que hay)':''),R.A,'Aprobada',R.stake);
     if(!R.A.length)h+="<div class='cb-warn'><b>Ninguna combinada queda aprobada</b> con tus filtros y objetivo. Es lo normal: el margen de la casa se multiplica en cada selección y pocas patas tienen valor real. Abajo van las más cercanas, sin aprobación."+(S.sola?" Desmarca «solo aprobadas» para verlas.":"")+"</div>";
     h+=seccion('🟡 Condicionadas','tienen alguna selección sin cuota real; se aprueban si tu casa paga lo indicado',R.B,'Condicionada',R.stake);
     h+=seccion('Sin aprobación','las más probables cerca de tu objetivo; cuota real sin valor',R.C,'Combinada',R.stake);
-    out.innerHTML=h;out.querySelectorAll('.cb-c').forEach(recalc)}
+    if(R.sug)h="<div class='cb-warn'>Con la cuota promedio no hay combinadas aprobadas, pero con la <b>mejor cuota publicada</b> hay "+R.sug+" selección(es) con valor. <button type='button' class='cb-usa'>Usar la mejor cuota</button></div>"+h;
+    out.innerHTML=h;var us=out.querySelector('.cb-usa');if(us)us.addEventListener('click',function(){S.cuo=cq.value='max';guardar();lista();pintar(buscar())});out.querySelectorAll('.cb-c').forEach(recalc)}
   $('#cb-go').addEventListener('click',function(){guardar();pintar(buscar())});
   root.addEventListener('input',function(e){if(e.target.classList.contains('cb-o')){e.target.dataset.real='1';recalc(e.target.closest('.cb-c'))}});
 })();
@@ -233,6 +238,14 @@ def _sel(r):
         f = {"goles": "goles", "btts": "btts", "corners": "corners", "tarjetas": "tarjetas", "ah": "ah", "dnb": "dnb"}.get(x.get("f"))
         if f and x.get("o") and x.get("p"):
             out[x["nom"]] = [f, x["nom"], round(x["p"], 4), x["o"], 1, "Pinnacle"]
+    pm = r.get("prom") or {}      # cuotas promedio del mercado: [.., cuota, 1 publicada | 2 derivada, fuente, ¿Selecciones?, mejor cuota, casa]
+    for x in pm.get("x") or []:
+        v = out.get(x["nom"])
+        if v and v[5] == "Pinnacle":
+            continue
+        pub = x["t"] == "r"
+        out[x["nom"]] = [x["f"], x["nom"], x["p"], x["o"], 1 if pub else 2, pm["src"] if pub else "calculada del promedio", v[6] if v and len(v) > 6 else 0,
+                         x["mx"] if pub else 0, x["cm"] if pub else ""]
     return list(out.values())
 
 
@@ -261,12 +274,13 @@ Usa una selección por partido (así no se correlacionan) y la probabilidad de c
 <div><label>Selecciones: máximo</label><input type='number' id='cb-nmax' min='1' max='12'></div>
 <div><label>Perfil</label><select id='cb-perfil'><option value=''>— a medida —</option><option value='72'>Seguro (≥ 72 % cada una)</option><option value='55'>Equilibrado (≥ 55 %)</option><option value='40'>Atrevido (≥ 40 %)</option></select></div>
 <div><label>Probabilidad mínima por selección (%)</label><input type='number' id='cb-pmin' min='1' max='99'></div>
+<div><label>Cuotas a usar</label><select id='cb-cuo'><option value='prom'>Promedio del mercado</option><option value='max'>Mejor cuota publicada</option></select></div>
 <div><label>Margen típico de la casa (%) para cuotas aproximadas</label><input type='number' id='cb-margen' min='0' max='30' step='any'></div>
 <div><label>Valor mínimo por selección: EV (%)</label><input type='number' id='cb-evp' step='any'></div>
 <div><label>Valor mínimo de la combinada: EV (%)</label><input type='number' id='cb-evc' step='any'></div>
 </div>
 <label style='font-size:.88rem'><input type='checkbox' id='cb-sola'> Mostrar solo combinadas aprobadas</label> &nbsp;
-<label style='font-size:.88rem'><input type='checkbox' id='cb-real'> Solo cuotas reales (1X2, más/menos 2,5 y Pinnacle si hay clave)</label>
+<label style='font-size:.88rem'><input type='checkbox' id='cb-real'> Solo cuotas publicadas (1X2, más/menos goles y hándicap)</label>
 <h4 style='margin:10px 0 2px'>Mercados</h4><div class='cb-chips' id='cb-fams'></div>
 <h4 style='margin:10px 0 2px'>Partidos <span id='cb-np' class='cb-ap'></span></h4>
 <div class='cb-fl'><b>Liga</b><div class='cb-chips' id='cb-ligas'></div></div>
@@ -278,6 +292,6 @@ Usa una selección por partido (así no se correlacionan) y la probabilidad de c
 <button type='button' class='cb-go' id='cb-go'>🎰 Generar combinadas</button>
 <div id='cb-out'></div>
 <p class='cb-nota'><b>Antes de apostar:</b> una combinada multiplica el margen de la casa en cada selección, así que casi nunca tiene valor aunque cada pata parezca segura; el «EV» solo es fiable con cuotas reales.
-Los mercados sin cuota automática (ambos anotan, córners, tarjetas, faltas, tiros, doble oportunidad) usan una cuota aproximada: escribe la real de tu casa. La probabilidad conjunta es el producto de las individuales (partidos distintos).
+Las cuotas promedio y las mejores cuotas salen de football-data.co.uk; si un partido no está ahí se usa la única casa que publica ESPN. Doble oportunidad, sin empate, ambos anotan y otras líneas de goles se calculan a partir de esos promedios. Córners, tarjetas, faltas y tiros no tienen promedio público: su cuota es una estimación. La mejor cuota puede ser de una casa que no opera en Perú, y cada selección puede ser de una casa distinta: para jugar la combinada, escribe las cuotas de TU casa. La probabilidad conjunta es el producto de las individuales (partidos distintos).
 Las probabilidades de goles por simulación y de estadísticas son orientativas. Una sola derrota pierde todo: apuesta solo lo que puedas perder.</p>
 <script type='application/json' id='cb-data'>{blob}</script></div>"""
