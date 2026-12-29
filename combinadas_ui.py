@@ -38,7 +38,8 @@ CSS_CB = """
 #cb table{border-collapse:collapse;width:100%;font-size:.86rem}
 #cb th,#cb td{padding:4px 7px;border-bottom:1px solid var(--bd);text-align:left;vertical-align:middle}
 #cb td.n,#cb th.n{text-align:right;font-variant-numeric:tabular-nums}
-#cb .cb-o{width:78px;padding:3px 5px}
+#cb input.cb-o[type=text]{width:62px;min-width:62px;padding:4px 6px}
+#cb .cb-c{overflow-x:auto}
 #cb .cb-ap{color:var(--mut);font-size:.78rem}
 #cb .cb-ev.pos{color:var(--ac);font-weight:700}#cb .cb-ev.neg{color:var(--bad);font-weight:700}
 #cb .cb-sec{margin:14px 0 4px;font-size:1.02rem;font-weight:700}#cb .cb-sec small{font-weight:400;color:var(--mut)}#cb .cb-ok{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}#cb .cb-st{font-weight:700}#cb .cb-st.pos{color:var(--ac)}#cb .cb-st.neg{color:var(--bad)}
