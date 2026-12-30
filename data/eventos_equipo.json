@@ -32,8 +32,15 @@
     "items": []
   },
   "Fiorentina": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
+      {
+        "titular": "Paratici thanks Fiorentina fans after protest: \"We must thank them\"",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAxRHpSQXVXOTZvOU1BbDNjSFZ1cE5FemlkUzJad0pNZldWUzUyc3Vmei1nX3NPbF8xZ19QbFhTY1BJUUg2Ti04WmcwZWlsRkU?oc=5",
+        "fecha": "2026-12-28T10:03:00Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "Watch as Fiorentina fans stage furious Stadio Franchi protest after humiliating Bologna derby defeat",
         "fuente": "Football Ground Guide",
@@ -46,13 +53,6 @@
         "fuente": "LiveScore",
         "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPM0lRU1RjV2Y2Zjc3dXFkSFpKVGltUmtDUlpWdW9uSGZQbHdRRnVmVzVvbTRaOVYwTE9pZXdjRDcxX1g5ZHJmemhyNHhRcHJTd0RLMllsT2pHX1gyY29MQU9FMXBKNjhYemdQU1FINHZqWXNzaW5DR3BtLUE0aHcxajlQaHp4TXpDN19DWE5fanN5R2dWMGdkYUhnN2JRcFpSZVMtQkh0RnBtT2t3Vm56dEdsOWxma00zTGl2cg?oc=5",
         "fecha": "2026-12-20T14:57:41Z",
-        "tipo": "presion_externa"
-      },
-      {
-        "titular": "Fiorentina fans protest outside the Franchi against Vanoli",
-        "fuente": "Tu Futbolero",
-        "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOQUNkeEx6eExoZmZ0NU1nSnN2bk8wcmttbmptZ2ZRT1NfN1lXNnNsRGNpYWg1dk1zVk9Celd3cUNWSDBSUEZzT1RSeGtOSWRwMHJpd2FFQ0hWazM1ZEc5LWtGdlhxZTdrTm5mejl3akd3Q1F3TGlubW5FdHFvTGhfbm1jNDdFaWg5MW5Td0RGSnloTjFYVVJENWhta0F4c04zWjFr?oc=5",
-        "fecha": "2026-12-20T13:56:13Z",
         "tipo": "presion_externa"
       },
       {
@@ -147,7 +147,7 @@
     "items": []
   },
   "Rayo Vallecano": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Why was Rayo Vallecano vs. Athletic played in an empty stadium? Fans' paper-plane protest in October",
@@ -225,7 +225,7 @@
     ]
   },
   "Richards Bay FC": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Siwelele": {
@@ -317,15 +317,15 @@
     "items": []
   },
   "Torino": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Cagliari": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Venezia": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Reyer Venezia beat Famila Schio 79-66 as fans protest 17:30 tip-off",
@@ -337,7 +337,7 @@
     ]
   },
   "Monza": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Spalletti tells furious Juventus fans to protest louder after Monza defeat |",
@@ -349,7 +349,7 @@
       {
         "titular": "'They should protest even louder' - Luciano Spalletti admits furious Juventus fans 'are right' after humiliating Monza collapse",
         "fuente": "Goal.com",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQb1laQ3lia0N1TE80aTNLSFE5UTJTc3BCVlBMMGs2YWNtTk9VZnVwZVhMOTM3WU5Gc2Exdm0wcXBvSXBMd0dJNlZVdGhOWGVjRGh0TmJDZmtzZUpZQ0xWeTBIemhYaVBfeGpJVm9WYnNuRFNQVnlMR3U2cVBzOFY0LWJsRFZLQzRrOVNqcC1Vemk2VmRJYm1fMkxKUUlsLVU?oc=5",
+        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPenVTdDNFR1pOM1l5aGIxbi1JYmlJeEVTYWNjdlNyUUQwLTJCS3NqQi1CMHpkOEdRUXB1eG52S0I0enBTb2pxMEpTck5fdDg5dzhZcV9ZeDBQTGpOZGVHVFRyaVFlM3NtQjF3N1FoRTFyYzJCYm5TRnczUGY4SEtiSl9EbjV0QnktRUxEQ1JoTS1WRGpQcllqVlpWZmRlSFU?oc=5",
         "fecha": "2026-12-15T08:00:00Z",
         "tipo": "presion_externa"
       }
@@ -364,7 +364,7 @@
     "items": []
   },
   "Odisha FC": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Kerala Blasters FC": {
@@ -376,8 +376,15 @@
     "items": []
   },
   "VfB Stuttgart": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
+      {
+        "titular": "VfB Stuttgart Beats Dynamo Dresden Amid Fan Protest",
+        "fuente": "cwibc.co.id",
+        "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBCWkQ3MjEtS3dhNDR5Q19aYmpQSHdGMV9QRDNoRHU4UkFPdnJPRlExemZjU0dRLXBpd0xfZk9JQ0VqNnJNUkN2c3Y1dDRTMEJYN3BCVm9ndG5CbWZocGg3R2xzNndibms?oc=5",
+        "fecha": "2026-12-02T08:00:00Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "VfB Stuttgart and Dynamo Dresden ultras sustain rare 90-minute atmosphere boycott",
         "fuente": "Get German Football News",
@@ -416,15 +423,15 @@
     "items": []
   },
   "Atlético Madrid": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Tenerife": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Real Oviedo": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Raúl backed by Real Oviedo despite one point from 12 as fans confront squad at airport",
@@ -468,7 +475,7 @@
     "items": []
   },
   "Palermo": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Virtus Entella": {
@@ -554,11 +561,11 @@
     ]
   },
   "TSG Hoffenheim": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "OFI Crete": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Kalamata": {
@@ -566,7 +573,7 @@
     "items": []
   },
   "Genoa": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Udinese": {
@@ -594,7 +601,7 @@
     "items": []
   },
   "Levante": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Union St.-Gilloise": {
@@ -606,7 +613,7 @@
     "items": []
   },
   "FC Andorra": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Cádiz": {
@@ -626,7 +633,7 @@
     "items": []
   },
   "AEK Athens": {
-    "consultado": "2026-12-29T20:51:29.132808+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Estrela": {
@@ -666,7 +673,7 @@
     "items": []
   },
   "Borussia Mönchengladbach": {
-    "consultado": "2026-12-29T20:51:29.132808+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Borussia Mönchengladbach supporters carry on with 'bingo card' protest against kickoff times",
@@ -702,15 +709,15 @@
     "items": []
   },
   "Castellón": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Granada": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Santa Clara": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Vitória de Guimaraes": {
@@ -806,7 +813,7 @@
     "items": []
   },
   "Athletic Club": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Real Betis": {
@@ -822,7 +829,7 @@
     "items": []
   },
   "Bengaluru FC": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Punjab FC": {
@@ -842,7 +849,7 @@
     "items": []
   },
   "Académico de Viseu": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Mansfield Town": {
@@ -870,7 +877,7 @@
     ]
   },
   "Arbroath": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Inverness Caledonian Thistle": {
@@ -1213,7 +1220,7 @@
     "items": []
   },
   "Raith Rovers": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Raith Rovers’ fans protest over sponsorship plan with data centre firm",
@@ -1229,11 +1236,11 @@
     "items": []
   },
   "Stenhousemuir": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Partick Thistle": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Queen's Park": {
@@ -1320,7 +1327,7 @@
     ]
   },
   "Modena": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Hibernian": {
@@ -1366,11 +1373,11 @@
     ]
   },
   "Empoli": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Cremonese": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Ascoli": {
@@ -1378,7 +1385,7 @@
     "items": []
   },
   "Mantova": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Vicenza fans protest after 4-1 Mantova defeat, call on Renzo Rosso family to sell club",
@@ -1390,7 +1397,7 @@
     ]
   },
   "Padova": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Sudtirol": {
@@ -1398,7 +1405,7 @@
     "items": []
   },
   "Carrarese": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Benevento": {
@@ -1414,7 +1421,7 @@
     "items": []
   },
   "Cesena": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Pisa": {
@@ -1434,7 +1441,7 @@
     "items": []
   },
   "Sampdoria": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Hellas Verona": {
@@ -1502,19 +1509,19 @@
     "items": []
   },
   "Al Fateh": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Neom SC": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Al Ahli": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Al Nassr": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Best photos of December 24: Hezbollah supporters protest in Beirut to Al Nassr winning Saudi Super Cup",
@@ -1808,11 +1815,11 @@
     "items": []
   },
   "Racing Santander": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Las Palmas": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Juventus": {
@@ -1842,11 +1849,11 @@
     ]
   },
   "Lens": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Paris Saint-Germain": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Annecy": {
@@ -1902,11 +1909,11 @@
     "items": []
   },
   "Atlante": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Querétaro": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Atlas": {
@@ -1958,11 +1965,11 @@
     "items": []
   },
   "SC Paderborn 07": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "RB Leipzig": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": [
       {
         "titular": "Man Utd fan group rules out protest before Leipzig game",
@@ -1979,51 +1986,51 @@
         "tipo": "presion_externa"
       },
       {
-        "titular": "Man United arrive early for RB Leipzig match in response to fan protests",
-        "fuente": "ESPN",
-        "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOTldpLTZsVFRlZlAtTUdybG9CV3hEWmE0Q29JUTZ6cUo3cjVvSlhLcmZaeDBzcDYzNUpabkY4ajRpRzZOOGdMbi1uNmtGM1F0SFRNcGUta0dYZkdsOHVTMnNxWEdId1Ayc2RGby0xUW5VcjhRTngySUViRDBoVjhoMXdGRUJ4YmNHQWxGTC1rdDQxTS1SeU1VMGwwQ055d1RJTjBNc0RVTF8wVjVvUUE?oc=5",
+        "titular": "Why Man Utd Fans Didn’t Hold Another Carrington Protest Ahead of RB Leipzig Match",
+        "fuente": "Sports Illustrated",
+        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQRmFHS05ndVktTDRSTjRINjhFY1AyZ0dvX2VrMjc0S0FoU3dpM3R0TWxaaW50b0dqUDFVckpZV0d2cnRtZUtWVmJfeGVZSlNKTGlacnU3Sm44RXZvZHQwQkM4dmVNcUhueGwxUjVhQTdick5mbXhPaGd6WTdPUjRqRQ?oc=5",
         "fecha": "2026-12-08T08:00:00Z",
         "tipo": "presion_externa"
       },
       {
-        "titular": "Why Man Utd Fans Didn’t Hold Another Carrington Protest Ahead of RB Leipzig Match",
-        "fuente": "Sports Illustrated",
-        "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQRmFHS05ndVktTDRSTjRINjhFY1AyZ0dvX2VrMjc0S0FoU3dpM3R0TWxaaW50b0dqUDFVckpZV0d2cnRtZUtWVmJfeGVZSlNKTGlacnU3Sm44RXZvZHQwQkM4dmVNcUhueGwxUjVhQTdick5mbXhPaGd6WTdPUjRqRQ?oc=5",
+        "titular": "Man Utd fan group release protest statement after school closed ahead of RB Leipzig clash",
+        "fuente": "The Mirror",
+        "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOc19JZmJ5MU9EbmNDZE1KVFNNVW9wdTVWdlg4ZjlxNy1NaFVkZDVOcWVTQUpQLU81T0ZvR3JmcERUUkZLZGFEN2dMYjBCRkxVY0E5ZEtLRmsxNDVaSFl1WE1mYXFMQ0FuV2lUa2tQYllUVXJ6NkFIUzhhZDJhbFRkU1pGdGtZb0RWWlHSAY8BQVVfeXFMTWtISm01aWZUMUhSOWozcDI2bXNEWm5jNERady1SeHFhanh2a1lnaXU3N2tvNlV1SFNxNjdBUV82RGhaY1lXeXF3UnlCME1fQUcxN0tRSTFsTDg0OWhtdWJBZnNzWUV0SmQ4UC02WWpHS0kwWnJlcEJKUUV0QVR6M3NZUlpqSm5GSzdVekpjYkE?oc=5",
         "fecha": "2026-12-08T08:00:00Z",
         "tipo": "presion_externa"
       }
     ]
   },
   "SV Elversberg": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "FC Augsburg": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Levadiakos": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Sparta Rotterdam": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Excelsior": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Golden Arrows": {
-    "consultado": "2026-12-29T19:58:08.989795+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Atromitos": {
-    "consultado": "2026-12-29T20:51:29.132808+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   },
   "Bayern Munich": {
-    "consultado": "2026-12-29T20:51:29.132808+00:00",
+    "consultado": "2026-12-30T16:52:02.763348+00:00",
     "items": []
   }
 }
