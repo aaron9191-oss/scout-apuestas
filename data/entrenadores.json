@@ -2500,5 +2500,33 @@
     "desde": "2023-12-12",
     "wd": "Q1143000",
     "consultado": "2026-12-30"
+  },
+  "América": {
+    "coach": null,
+    "consultado": "2026-12-30"
+  },
+  "Guadalajara": {
+    "coach": null,
+    "consultado": "2026-12-30"
+  },
+  "Necaxa": {
+    "coach": "Nicolás Larcamón",
+    "desde": "2024-11-26",
+    "wd": "Q1280895",
+    "consultado": "2026-12-30"
+  },
+  "Santos": {
+    "coach": null,
+    "consultado": "2026-12-30"
+  },
+  "Tigres UANL": {
+    "coach": "Victor Veljko Paunović Ramírez",
+    "desde": "2024-06-09",
+    "wd": "Q849823",
+    "consultado": "2026-12-30"
+  },
+  "Tijuana": {
+    "coach": null,
+    "consultado": "2026-12-30"
   }
 }
