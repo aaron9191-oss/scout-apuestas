@@ -2528,5 +2528,29 @@
   "Tijuana": {
     "coach": null,
     "consultado": "2026-12-30"
+  },
+  "Monterrey": {
+    "coach": null,
+    "consultado": "2027-01-02"
+  },
+  "NorthEast United FC": {
+    "coach": "Ricki Herbert",
+    "desde": null,
+    "wd": "Q16840338",
+    "consultado": "2027-01-02"
+  },
+  "Pachuca": {
+    "coach": "Guillermo Almada",
+    "desde": "2021-12-02",
+    "wd": "Q736937",
+    "consultado": "2027-01-02"
+  },
+  "Puebla": {
+    "coach": null,
+    "consultado": "2027-01-02"
+  },
+  "Toluca": {
+    "coach": null,
+    "consultado": "2027-01-02"
   }
 }
