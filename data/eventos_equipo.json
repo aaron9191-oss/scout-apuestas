@@ -65,7 +65,7 @@
     ]
   },
   "Bologna": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
       {
         "titular": "Watch as Fiorentina fans stage furious Stadio Franchi protest after humiliating Bologna derby defeat",
@@ -166,15 +166,8 @@
     ]
   },
   "Málaga": {
-    "consultado": "2026-12-30T11:45:56.667448+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
-      {
-        "titular": "Malaga fan groups call for protests, to pressure management during shareholders' meeting",
-        "fuente": "AllFootball",
-        "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOSGx2VXFVQnBwSXk1MUNnUkF2a09Tc1IxOWViUC1ucWFBYnV2dHlfcEg3QUlmV0tVUWppb3U5TjJ5TVJUdEc0Sm1DNXJubjZES2hiZmVWdnpzcGJoQnRKbldUNnFGcDM2M3pla285bUZKdm10dnlmdkVUdEs2UGZnU1ZVMldFbWUtWTU5QzNYQkc5UQ?oc=5",
-        "fecha": "2026-12-21T12:44:15Z",
-        "tipo": "presion_externa"
-      },
       {
         "titular": "Paco López appointed Málaga CF head coach",
         "fuente": "Málaga CF",
@@ -188,6 +181,13 @@
         "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE81UHdxc0lzQWlPWFpGQ0E4RWUwZFR0cmE0OTZybFdrMnktMXBFU2RPZ0E3dGhvc1VqR2Fady0tU3dqVEJQZGphNHRWa3VWX0FnNUxDcHJWMnlkaGR3RElmcU9qaTBxaUNzcTU2Zk1scDRBV0xr?oc=5",
         "fecha": "2026-12-15T08:00:00Z",
         "tipo": "tecnico_nuevo"
+      },
+      {
+        "titular": "Málaga fan groups protest from Saturday's Barcelona match over seven-year judicial administration",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1HRDlhQ21ydERxc0RLUGNJM01fcHNxRGp0WDYwQmhaVlFTWWxkQW1EeWJyTUNGUDBHUEF2dW9VdFc0VkEyeHk2M21ZUmRLMWc?oc=5",
+        "fecha": "2026-12-11T08:00:00Z",
+        "tipo": "presion_externa"
       }
     ]
   },
@@ -200,11 +200,11 @@
     "items": []
   },
   "Albacete": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Mallorca": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Feyenoord Rotterdam": {
@@ -244,7 +244,7 @@
     "items": []
   },
   "Mamelodi Sundowns": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "TS Galaxy FC": {
@@ -319,7 +319,7 @@
     ]
   },
   "Everton": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Sunderland": {
@@ -425,7 +425,7 @@
     "items": []
   },
   "Celta Vigo": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Atlético Madrid": {
@@ -433,17 +433,31 @@
     "items": []
   },
   "Tenerife": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Real Oviedo": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
+      {
+        "titular": "Real Oviedo fans confront Raúl González and players at Asturias airport after Andorra defeat",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE42R3k1NGROVXFudXplbmNaOGRSNTBaODVSUjlBLUZKZUdsakNid1FUb2xXZWFIY2FPSnFFeDh5WjVpVGxReXNOWWlrOFgwR0E?oc=5",
+        "fecha": "2026-12-07T13:20:00Z",
+        "tipo": "presion_externa"
+      },
       {
         "titular": "Raúl backed by Real Oviedo despite one point from 12 as fans confront squad at airport",
         "fuente": "懂球帝",
         "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE51S1oyMHNjSF9nU2tocVhHdFpLLUVCSDV4Zlg2UnFtcDBkRmVvVi1rdE91cHJNOUFKNjd3a3JkdWtOTFd0SHFnOGRSbGtuUFk?oc=5",
         "fecha": "2026-12-06T17:19:00Z",
+        "tipo": "presion_externa"
+      },
+      {
+        "titular": "Real Oviedo draw 2-2 with Celta Fortuna as fans protest against Grupo Pachuca",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE1mVXhQQ2pzdE1YNlFqaWRNUTN1V3ptQlNTYnhPd0N6VUpib3VDVUVheXIycFphNENEMzZqRFpINjhnZHJaQkFUT3BvOS1lb0k?oc=5",
+        "fecha": "2026-12-01T08:00:00Z",
         "tipo": "presion_externa"
       }
     ]
@@ -453,7 +467,7 @@
     "items": []
   },
   "Moreirense": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Panathinaikos": {
@@ -587,7 +601,7 @@
     "items": []
   },
   "Alavés": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
       {
         "titular": "Alavés fans leave Polideportivo stand empty for five minutes in weekday football protest",
@@ -599,11 +613,11 @@
     ]
   },
   "Elche": {
-    "consultado": "2026-12-30T11:45:56.667448+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Getafe": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Levante": {
@@ -623,15 +637,15 @@
     "items": []
   },
   "Cádiz": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Sporting Gijón": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Leganés": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Aris": {
@@ -647,7 +661,7 @@
     "items": []
   },
   "Maritimo": {
-    "consultado": "2026-12-30T15:56:59.565930+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "KVC Westerlo": {
@@ -703,19 +717,27 @@
     "items": []
   },
   "Napoli": {
-    "consultado": "2026-12-30T11:45:56.667448+00:00",
-    "items": []
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
+    "items": [
+      {
+        "titular": "Sassuolo fans unfurl protest banner before Napoli match after six straight defeats",
+        "fuente": "懂球帝",
+        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLWkV3UGtkOVRKUUJoV0NSVEtMd0lPMkNzQk5SQk1KNHB0Nm1Kdl8yM0hNN09CenowTzRSVmVMMHZnb0tZSFRJTi1uM2dSU1E?oc=5",
+        "fecha": "2026-11-29T08:00:00Z",
+        "tipo": "presion_externa"
+      }
+    ]
   },
   "Deportivo": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Real Madrid": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Castellón": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Granada": {
@@ -727,7 +749,7 @@
     "items": []
   },
   "Vitória de Guimaraes": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Municipal": {
@@ -759,7 +781,7 @@
     "items": []
   },
   "Inter Kashi": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Al Riyadh": {
@@ -779,7 +801,7 @@
     "items": []
   },
   "Al Ittihad": {
-    "consultado": "2026-12-31T14:26:34.384295+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Al Shabab": {
@@ -787,7 +809,7 @@
     "items": []
   },
   "Rio Ave": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Benfica": {
@@ -795,11 +817,11 @@
     "items": []
   },
   "RC Celta Fortuna": {
-    "consultado": "2026-12-30T21:48:23.876251+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Eldense": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Chelsea": {
@@ -819,11 +841,11 @@
     "items": []
   },
   "Athletic Club": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Real Betis": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "FC Famalicao": {
@@ -839,7 +861,7 @@
     "items": []
   },
   "Punjab FC": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "FC GOA": {
@@ -855,7 +877,7 @@
     "items": []
   },
   "Académico de Viseu": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Mansfield Town": {
@@ -871,16 +893,8 @@
     "items": []
   },
   "Estoril": {
-    "consultado": "2026-12-30T15:56:59.565930+00:00",
-    "items": [
-      {
-        "titular": "Vitória SC fans confront squad and Tiago Margarido at 1am after Estoril draw",
-        "fuente": "懂球帝",
-        "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5FYXNYNFpRWEpNRzJPMEJiR3FLcVRaLVZaRE51bExkeGxEOEtELUlsdFZ3aXc1d1U2WXZMZ0dLNHlqclhvNlc1Tmo2Umk2RWc?oc=5",
-        "fecha": "2026-12-07T14:35:00Z",
-        "tipo": "presion_externa"
-      }
-    ]
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
+    "items": []
   },
   "Arbroath": {
     "consultado": "2027-01-01T18:57:00.459775+00:00",
@@ -903,7 +917,7 @@
     "items": []
   },
   "Leeds United": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
       {
         "titular": "Manchester United finally end winless run after fans’ protest delays kickoff",
@@ -972,7 +986,7 @@
     ]
   },
   "Tottenham Hotspur": {
-    "consultado": "2026-12-30T14:08:06.399562+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "AFC Bournemouth": {
@@ -1321,14 +1335,14 @@
     "items": []
   },
   "Manchester City": {
-    "consultado": "2026-12-30T15:56:59.565930+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
       {
-        "titular": "Manchester United fan training ground protest delays start of match vs. Coventry City",
+        "titular": "Aaron Ramsey appointed Bristol City head coach as he ditches Oxford",
         "fuente": "Yahoo Sports",
-        "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPUkU0bU9SSEZjVEZYSXczeHFfVmtxcFh4N0g2a1AybW5qOWVZNWdJcXRtcVd1VmdMTHhleVd4Yml3ZlhlVGdMMXkzYm9oQ18xMjMxSUpjUjU0clNJbmtvak1QOG5qZ3pWZU5makZmZjBmX3FfU2QxLXR2b0ZjZ3gtMVNJdVpGaHNhX0JEY19ic25kVmhxcGhVV0c5MmxWY2pGSzN5Vnc4cWM3M2IwM3gwOHNTdnFRZ1lseGNKTG9rTlJGa3VKVVZDZVpXY0xaNmFhUE5OSS1B?oc=5",
-        "fecha": "2026-12-05T08:00:00Z",
-        "tipo": "presion_externa"
+        "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxObTY1RWdPSGxMc0ZEMkpuU3BGMnFxQXg4R2ZLeDRKb0ptS1VrSUFkcGpIVlJyQnZzYUZLQTVQWWdpVnNHN0loZEYzRmhyMWlITlZyZENVNzM1SmJDSVlyWVBqbDRtS0JLQUhjZGJKNDJCNnZCTTZCSkVXTW1IaFkycWFVUjN4eDFOU3d5QXl3ZV9Jb1Roc0E2U3F5UkVocGtM?oc=5",
+        "fecha": "2026-12-30T17:42:32Z",
+        "tipo": "tecnico_nuevo"
       },
       {
         "titular": "Enzo Maresca's Likelihood of Being Sacked By Manchester City Revealed After Five Premier League Games Without Win",
@@ -1518,11 +1532,11 @@
     "items": []
   },
   "Al Fayha": {
-    "consultado": "2026-12-30T15:56:59.565930+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Al Kholood": {
-    "consultado": "2026-12-31T14:26:34.384295+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Al Hazem": {
@@ -1538,11 +1552,11 @@
     "items": []
   },
   "Al Fateh": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Neom SC": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Al Ahli": {
@@ -1550,7 +1564,7 @@
     "items": []
   },
   "Al Nassr": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
       {
         "titular": "Best photos of December 24: Hezbollah supporters protest in Beirut to Al Nassr winning Saudi Super Cup",
@@ -1860,19 +1874,19 @@
     "items": []
   },
   "Lille": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Strasbourg": {
-    "consultado": "2027-01-01T11:02:04.029025+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Paris FC": {
-    "consultado": "2026-12-31T06:08:33.538526+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Le Havre AC": {
-    "consultado": "2026-12-31T06:08:33.538526+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Alajuelense": {
@@ -1880,31 +1894,24 @@
     "items": []
   },
   "Cartaginés": {
-    "consultado": "2026-12-31T06:08:33.538526+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Parma": {
-    "consultado": "2026-12-30T11:45:56.667448+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Racing Santander": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Las Palmas": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Juventus": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": [
-      {
-        "titular": "Vieri: \"The Roma fans' protests after the Juventus match were absurd.\"",
-        "fuente": "Siamo la Roma",
-        "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPZUlVUTJQWnNiV21YUkJVM3JDVGEwbFJnZ19aVENTVlJHR3dKU2p0b0Zaa2tmdy1ZNHdBNHp3UFpSLUxBN1Q4aEtxV1g3dkVIUnZGNUowWmtXb3VUZVQxcU45RXZPQ216bXB4T29OVmZJMnZMMmZxUFB5U0lsZjRSLUZKS2xxQVZjNzZDOEpBYncwMW9GcE1Qd1JyZTZhRms?oc=5",
-        "fecha": "2026-12-24T09:11:00Z",
-        "tipo": "presion_externa"
-      },
       {
         "titular": "Spalletti tells furious Juventus fans to protest louder after Monza defeat |",
         "fuente": "theeagleonline.com.ng",
@@ -1922,43 +1929,43 @@
     ]
   },
   "Lens": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Paris Saint-Germain": {
-    "consultado": "2026-12-30T16:52:02.763348+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Annecy": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Saint-Étienne": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Metz": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "AS Nancy Lorraine": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Stade de Reims": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Stade Laval": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Ceuta": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Orlando Pirates": {
-    "consultado": "2026-12-30T22:46:33.412307+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Chennaiyin FC": {
@@ -2026,7 +2033,7 @@
     "items": []
   },
   "Saprissa": {
-    "consultado": "2026-12-31T06:08:33.538526+00:00",
+    "consultado": "2027-01-02T07:48:23.402170+00:00",
     "items": []
   },
   "Eintracht Frankfurt": {
